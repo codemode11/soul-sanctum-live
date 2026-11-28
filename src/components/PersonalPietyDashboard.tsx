@@ -17,7 +17,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { NotebookWithBallpenIcon } from './SanctumIcons';
-import spiritualChecklistBannerImg from '../assets/images/spiritual_checklist_banner_40.jpg';
+import spiritualChecklistBannerImg from '../assets/images/spiritual_checklist_banner_v2.jpg';
 
 export type ChecklistCategory =
   | 'daily-essential'

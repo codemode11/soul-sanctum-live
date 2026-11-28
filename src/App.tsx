@@ -1511,10 +1511,10 @@ export default function App() {
                     </span>
                   </div>
 
-                  {/* 1 Expansive Main Story (~73%) + 3 Compact Small Stories (~27%) */}
-                  <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2.35fr)_minmax(290px,1fr)] xl:grid-cols-[minmax(0,2.6fr)_minmax(310px,1fr)] gap-5 lg:gap-6 xl:gap-7 items-stretch">
+                  {/* Expansive Full-Width Main Story (60/40) on Top + 3 Horizontal Stories Row Below */}
+                  <div className="flex flex-col gap-5 lg:gap-6">
                     {/* MAIN STORY — LARGE COMMANDING FEATURE (60% IMAGE / 40% TEXT FRAME) */}
-                    <article className="group rounded-xl overflow-hidden bg-white border border-[#C6AF96] hover:border-[#8C5E2A]/70 shadow-[0_14px_40px_rgba(62,38,16,0.13)] transition-colors grid grid-rows-[3fr_2fr]">
+                    <article className="group rounded-xl overflow-hidden bg-white border border-[#C6AF96] hover:border-[#8C5E2A]/70 shadow-[0_14px_40px_rgba(62,38,16,0.13)] transition-colors grid grid-rows-[3fr_2fr] lg:min-h-[760px] xl:min-h-[860px] 2xl:min-h-[920px]">
                       <button
                         type="button"
                         onClick={openMainStory}
@@ -1565,21 +1565,21 @@ export default function App() {
                       </div>
                     </article>
 
-                    {/* THREE OTHER STORIES — LARGER IMAGES ABOVE WHITE TITLE CARDS */}
+                    {/* THREE OTHER STORIES — HORIZONTAL 3-COLUMN ROW BELOW MAIN STORY */}
                     <nav
                       aria-label="Featured Catholic Articles"
-                      className="rounded-xl bg-white/45 backdrop-blur-xs border border-[#C6AF96] shadow-[0_14px_40px_rgba(62,38,16,0.11)] p-4 sm:p-5 flex flex-col justify-between gap-3.5"
+                      className="rounded-xl bg-white/45 backdrop-blur-xs border border-[#C6AF96] shadow-[0_14px_40px_rgba(62,38,16,0.11)] p-4 sm:p-5 lg:p-6 flex flex-col gap-4"
                     >
                       <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#C6AF96]/80">
-                        <span className="font-cinzel text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#704516]">
+                        <span className="font-cinzel text-[10.5px] sm:text-[11px] font-bold tracking-[0.18em] uppercase text-[#704516]">
                           More Sunday Stories
                         </span>
-                        <span className="font-serif italic text-[11px] text-[#524436]">
+                        <span className="font-serif italic text-[11px] sm:text-xs text-[#524436]">
                           Catholic Articles
                         </span>
                       </div>
 
-                      <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-col lg:justify-between gap-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-5">
                         {HERO_RIGHT_ARTICLES.map((item) => (
                           <button
                             key={item.id}
@@ -1606,14 +1606,14 @@ export default function App() {
                             </div>
 
                             {/* Story Headline & Metadata on Crisp White Background */}
-                            <div className="min-w-0 flex-1 flex flex-col gap-1 p-3 sm:p-3.5 bg-white">
-                              <span className="font-cinzel text-[9.5px] font-bold tracking-[0.15em] uppercase text-[#704516]">
+                            <div className="min-w-0 flex-1 flex flex-col gap-1.5 p-3.5 sm:p-4 lg:p-5 bg-white">
+                              <span className="font-cinzel text-[9.5px] sm:text-[10px] font-bold tracking-[0.15em] uppercase text-[#704516]">
                                 {item.sourceName}
                               </span>
-                              <h3 className="font-serif text-[15px] sm:text-[14.5px] lg:text-[15.5px] xl:text-[16px] font-bold text-[#19110A] group-hover:text-[#663E14] leading-snug line-clamp-2 transition-colors">
+                              <h3 className="font-serif text-[15px] sm:text-[15.5px] lg:text-[18px] font-bold text-[#19110A] group-hover:text-[#663E14] leading-snug line-clamp-2 transition-colors">
                                 {item.title}
                               </h3>
-                              <span className="font-serif italic text-[11.5px] text-[#524436] group-hover:text-[#33281E] transition-colors">
+                              <span className="font-serif italic text-[11.5px] sm:text-xs lg:text-[13px] text-[#524436] group-hover:text-[#33281E] transition-colors mt-auto pt-0.5">
                                 {item.byline}
                               </span>
                             </div>

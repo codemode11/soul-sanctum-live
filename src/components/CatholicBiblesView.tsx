@@ -491,9 +491,9 @@ export const CatholicBiblesView: React.FC = () => {
             isTopSettingsOpen ? 'rounded-t-xl' : 'rounded-xl'
           }`}
         >
-          {/* Right-Side Consecrated Holy Bible, Statues & Candles Photography (exact 40% of whole banner width) */}
+          {/* Right-Side Consecrated Holy Bible, Statues & Candles Photography */}
           <div
-            className="pointer-events-none select-none absolute inset-y-0 right-0 w-[40%] overflow-hidden z-[15] opacity-100"
+            className="pointer-events-none select-none absolute inset-y-0 right-0 w-[40%] overflow-hidden z-[15] opacity-100 flex justify-end"
             aria-hidden="true"
           >
             <img
@@ -501,10 +501,10 @@ export const CatholicBiblesView: React.FC = () => {
               alt=""
               decoding="async"
               referrerPolicy="no-referrer"
-              className="h-full w-full object-cover object-center brightness-[1.03] contrast-[1.05]"
+              className="h-full w-full sm:w-auto max-w-none object-cover sm:object-contain object-[50%_18%] sm:object-right brightness-[1.03] contrast-[1.05]"
               style={{
-                maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 5%, black 12%)',
-                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 5%, black 12%)',
+                maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.72) 10%, black 22%)',
+                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.72) 10%, black 22%)',
               }}
             />
             {/* Subtle Bottom Edge Polish */}
