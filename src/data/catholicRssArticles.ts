@@ -215,6 +215,8 @@ export interface HeroRightArticleConfig {
   publishedDate: string;
   readTime: string;
   summary: string;
+  imageUrl?: string;
+  imagePosition?: string;
   isLead?: boolean;
 }
 
@@ -229,32 +231,38 @@ export const HERO_RIGHT_ARTICLES: HeroRightArticleConfig[] = [
     link: 'https://stpaulcenter.com/posts/watch-for-him-scott-hahn-reflects-on-the-first-sunday-of-advent',
     publishedDate: 'November 28, 2026',
     readTime: '4 min read',
-    summary: 'The new Church year begins with a plea for God’s visitation as Dr. Scott Hahn reflects on the readings for the First Sunday of Advent.',
+    summary: 'The new Church year begins with a plea for God’s visitation as Dr. Scott Hahn reflects on Isaiah, Psalm 80, First Corinthians, and Mark’s Gospel.',
+    imageUrl: '/images/sunday-stories/advent-watch-for-him.jpg',
+    imagePosition: 'object-center',
     isLead: true
   },
   {
-    id: 'hero-ewtn-pope-leo-lent-2027',
+    id: 'hero-ewtn-pope-leo-faith-must-become-charity',
     sourceId: 'ewtn-news',
     sourceName: 'EWTN News',
-    title: 'Pope Leo XIV chooses theme of human fragility for Lent 2027',
-    author: 'Ishmael Adibuah',
-    byline: 'by Ishmael Adibuah',
-    link: 'https://www.ewtnnews.com/vatican/pope-leo-xiv-chooses-theme-of-human-fragility-for-lent-2027',
-    publishedDate: 'November 27, 2026',
-    readTime: '4 min read',
-    summary: 'The message for Lent 2027 is drawn from 2 Corinthians 12:9 and from Pope Leo XIV’s encyclical Magnifica Humanitas.'
-  },
-  {
-    id: 'hero-ncr-pope-leo-faith-must-become-charity',
-    sourceId: 'ncregister',
-    sourceName: 'National Catholic Register',
     title: 'Pope Leo XIV at Roman Shrine: ‘Faith Must Become Charity’',
-    author: 'Antonio Tarallo/ACI Stampa',
-    byline: 'by Antonio Tarallo/ACI Stampa',
-    link: 'https://www.ncregister.com/cna/pope-leo-xiv-faith-must-become-charity',
+    author: 'Antonio Tarallo',
+    byline: 'by Antonio Tarallo',
+    link: 'https://www.ewtnnews.com/vatican/pope-leo-xiv-faith-must-become-charity',
     publishedDate: 'November 27, 2026',
     readTime: '5 min read',
-    summary: 'During Mass at a Rome parish, the Pontiff urged the community to serve people who are often overlooked, including the poor, the elderly, and foreign workers.'
+    summary: 'During Mass at the Roman church and shrine of Sant’Andrea delle Fratte, Pope Leo XIV urged the faithful to serve the poor, the elderly, and the overlooked.',
+    imageUrl: '/images/sunday-stories/pope-leo-roman-shrine.jpg',
+    imagePosition: 'object-top'
+  },
+  {
+    id: 'hero-wof-guide-to-the-proverbial-life',
+    sourceId: 'word-on-fire',
+    sourceName: 'Word on Fire',
+    title: 'A Guide to the Proverbial Life',
+    author: 'Henry T. Edmondson III',
+    byline: 'by Henry T. Edmondson III',
+    link: 'https://www.wordonfire.org/articles/a-guide-to-the-proverbial-life/',
+    publishedDate: 'November 19, 2026',
+    readTime: '8 min read',
+    summary: 'The best way to read the Book of Proverbs is one proverb at a time, followed by quiet reflection and meditation on timeless biblical wisdom.',
+    imageUrl: '/images/sunday-stories/guide-proverbial-life.jpg',
+    imagePosition: 'object-center'
   }
 ];
 
@@ -288,6 +296,7 @@ export function createHeroRightArticleStub(config: HeroRightArticleConfig): Cath
     summary: config.summary,
     content: config.summary,
     link: config.link,
+    imageUrl: config.imageUrl,
     categories: ['Featured', config.sourceName],
     isFullContentLoaded: false
   };
@@ -302,6 +311,17 @@ export function matchesRequestedCatholicArticle(
 
   const lowerTitle = normalizeMatchText(article.title || '');
   const normLink = normalizeMatchUrl(article.link || '');
+
+  if (
+    requestedId === 'ncregister-watch-as-advent-begins' ||
+    requestedId.includes('112926-sunday-guide') ||
+    requestedId.includes('watch-as-advent-begins')
+  ) {
+    return (
+      normLink.includes('112926-sunday-guide') ||
+      lowerTitle.includes('watch as advent begins')
+    );
+  }
 
   if (
     requestedId === 'catholic-exchange-christ-the-king' ||
@@ -820,7 +840,54 @@ When humanity forgets that its existence, reason, and relational capacity are gi
     categories: ['Theology', 'Magisterium', 'St. Augustine', 'University of Notre Dame'],
     isFullContentLoaded: true
   },
-  // Catholic Exchange — Featured Main Story
+  // National Catholic Register — Featured Main Story
+  {
+    id: 'ncregister-watch-as-advent-begins',
+    sourceId: 'ncregister',
+    sourceName: 'National Catholic Register',
+    title: 'Watch as Advent Begins',
+    author: 'Msgr. Charles Pope',
+    publishedDate: 'November 27, 2026',
+    readTime: '5 min read',
+    summary: 'Sunday, Nov. 29, is the First Sunday of Advent. Today’s readings from Isaiah and Mark’s Gospel set forth our need for a Savior and summon us to spiritual vigilance: “Be watchful! Be alert!”',
+    content: `Sunday, Nov. 29, is the First Sunday of Advent. Mass readings: Isaiah 63:16B-17, 19B; 64:2-7; Psalm 80:2-3, 15-16, 18-19; 1 Corinthians 1:3-9; Mark 13:33-37.
+
+Today’s first reading, from Isaiah, sets forth our need for a Savior.
+
+The text says, “Why [O Lord] do you let us wander from your ways?”
+
+It is a common human tendency to wander or drift gradually. It is relatively rare for someone to suddenly decide to reject God, especially if he was raised with some faith. Rather, what usually happens is that we just drift away and get lost. And so we must depend on God being like a shepherd who seeks his lost sheep.
+
+“Oh, that you would rend the heavens and come down, with the mountains quaking before you, while you wrought awesome deeds we could not hope for …” the text continues.
+
+Here, Isaiah gives voice to the human demand to see on our own terms. We demand signs and wonders before we will believe.
+
+We need a Savior to give us a new heart and mind, attuned to the small, still voice of God in a strident world.
+
+The text adds, “Would that you might meet us doing right, that we were mindful of you in our ways! … [W]e are sinful; all of us have become as unclean people.”
+
+We can be “unmindful” of God, too. And we are like unclean people as a group: We sin against God in numerous ways.
+
+Save us, O Lord, from our mediocrity and fear. Come, Lord Jesus!
+
+“All our good deeds are like polluted rags; we have all withered like leaves, and our guilt carries us away like the wind”: If we think there is no good in us at all, then we may think, “Why even bother?”
+
+Thankfully, Isaiah ends on a final hopeful note:
+
+“Yet, O LORD, you are our father; we are the clay and you the potter: We are all the work of your hands.”
+
+God has so loved us that he sent his Son, who is not ashamed to call us brethren.
+
+Our cry, “Come, Lord Jesus!” is heard and heeded by the Father, who loves us and is fashioning us into his very image. God will fix and fashion us well. Help is on the way!
+
+May we watch, as Jesus instructs:
+
+“Jesus said to his disciples: ‘Be watchful! Be alert! You do not know when the time will come. It is like a man traveling abroad. He leaves home and places his servants in charge, each with his own work, and orders the gatekeeper to be on the watch. Watch, therefore; you do not know when the lord of the house is coming, whether in the evening, or at midnight, or at cockcrow, or in the morning. May he not come suddenly and find you sleeping. What I say to you, I say to all: “Watch!”’”`,
+    link: 'https://www.ncregister.com/features/112926-sunday-guide',
+    imageUrl: '/images/sunday-stories/advent-main-story.jpg',
+    categories: ['First Sunday of Advent', 'Sunday Guide', 'Gospel of Mark', 'Advent'],
+    isFullContentLoaded: true
+  },
   {
     id: 'catholic-exchange-christ-the-king',
     sourceId: 'catholic-exchange',

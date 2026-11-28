@@ -68,8 +68,7 @@ import {
   CatholicArticleItem,
   CURATED_CATHOLIC_ARTICLES,
   HERO_RIGHT_ARTICLES,
-  HeroRightArticleConfig,
-  fetchLiveHeroRightArticles
+  HeroRightArticleConfig
 } from './data/catholicRssArticles';
 
 import { getMassReadingsForDate } from './data/massReadings';
@@ -214,14 +213,14 @@ export default function App() {
   const [selectedArtId, setSelectedArtId] = useState<string | undefined>(undefined);
   const [activeEstablishingImageId, setActiveEstablishingImageId] = useState<string>(() => {
     try {
-      const stored = localStorage.getItem('sanctum_establishing_image_v8');
+      const stored = localStorage.getItem('sanctum_establishing_image_v9');
       if (!stored) {
-        localStorage.setItem('sanctum_establishing_image_v8', 'christ-the-king-main-story');
-        return 'christ-the-king-main-story';
+        localStorage.setItem('sanctum_establishing_image_v9', 'first-sunday-advent-main-story');
+        return 'first-sunday-advent-main-story';
       }
       return stored;
     } catch {
-      return 'christ-the-king-main-story';
+      return 'first-sunday-advent-main-story';
     }
   });
 
@@ -279,7 +278,7 @@ export default function App() {
   const handleSelectEstablishingImage = (img: NiepokalanowHighResImage) => {
     setActiveEstablishingImageId(img.id);
     try {
-      localStorage.setItem('sanctum_establishing_image_v8', img.id);
+      localStorage.setItem('sanctum_establishing_image_v9', img.id);
     } catch {
       // ignore storage errors
     }
@@ -474,27 +473,9 @@ export default function App() {
   const [activeCatholicArticleSourceId, setActiveCatholicArticleSourceId] = useState<string | null>(null);
   const [activeCatholicArticleId, setActiveCatholicArticleId] = useState<string | null>(null);
   const [activeCatholicArticleConfig, setActiveCatholicArticleConfig] = useState<HeroRightArticleConfig | null>(null);
-  const [heroRightArticles, setHeroRightArticles] = useState<HeroRightArticleConfig[]>(HERO_RIGHT_ARTICLES);
   const [featuredMastheadArticle] = useState<CatholicArticleItem>(
-    () => CURATED_CATHOLIC_ARTICLES.find(a => a.id === 'catholic-exchange-christ-the-king') || CURATED_CATHOLIC_ARTICLES[0]
+    () => CURATED_CATHOLIC_ARTICLES.find(a => a.id === 'ncregister-watch-as-advent-begins') || CURATED_CATHOLIC_ARTICLES[0]
   );
-
-  // Refresh the Homepage Featured Catholic Articles live on mount and on daily date rollover
-  useEffect(() => {
-    let cancelled = false;
-    fetchLiveHeroRightArticles()
-      .then(fresh => {
-        if (!cancelled && fresh.length > 0) {
-          setHeroRightArticles(fresh);
-        }
-      })
-      .catch(() => {
-        // Keep current curated fallback articles if offline
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [currentDateStr]);
 
   // Audio state for Catholic Podcasts
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
@@ -1252,7 +1233,9 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen relative flex flex-col overflow-x-clip bg-stone-950 text-stone-900 selection:bg-amber-300 selection:text-amber-950">
+    <div className={`min-h-screen relative flex flex-col overflow-x-clip text-stone-900 selection:bg-amber-300 selection:text-amber-950 ${
+      effectiveEstablishingImageId === 'first-sunday-advent-main-story' ? 'bg-white' : 'bg-stone-950'
+    }`}>
       {gmpQuotaExceeded && (
         <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
           <span>
@@ -1275,11 +1258,17 @@ export default function App() {
       
       {/* Fixed Full-Website Sacred Sanctum Background: Centered and Enlarged */}
       <div className={`fixed inset-0 z-0 select-none pointer-events-none overflow-hidden flex flex-col items-center justify-start ${
-        activeEstablishingImage.id === 'christ-the-king-main-story'
+        activeEstablishingImage.id === 'christ-the-king-main-story' || activeEstablishingImage.id === 'first-sunday-advent-main-story'
           ? 'px-0'
           : 'px-4 sm:px-6 lg:px-8'
       }`}>
-        {/* Full-Bleed Frosted Glass Ambient Extension (replaces gray side/top/bottom margins on all screens) */}
+        {/* Full-Bleed Ambient Backdrop for Editorial Front-Page Layouts: Smooth Eased Transition from Pure White at Masthead to Lighter Warm Brown */}
+        {activeEstablishingImage.id === 'first-sunday-advent-main-story' && (
+          <div
+            className="absolute inset-0 overflow-hidden pointer-events-none bg-[linear-gradient(180deg,#FFFFFF_0%,#FFFFFF_8%,#FDFBF9_16%,#F9F5F0_26%,#F2E9DF_38%,#E7D9C8_50%,#D9C4AC_64%,#CBB092_78%,#C0A07F_90%,#B79470_100%)]"
+            aria-hidden="true"
+          />
+        )}
         {activeEstablishingImage.id === 'christ-the-king-main-story' && (
           <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
             <img
@@ -1296,9 +1285,11 @@ export default function App() {
         <div 
           ref={imageParallaxRef}
           className={`relative w-full mx-auto flex items-start justify-center overflow-hidden will-change-transform backface-hidden ${
-            activeEstablishingImage.id === 'christ-the-king-main-story'
-              ? 'hidden sm:flex max-w-[1440px]'
-              : 'max-w-7xl'
+            activeEstablishingImage.id === 'first-sunday-advent-main-story'
+              ? 'hidden'
+              : activeEstablishingImage.id === 'christ-the-king-main-story'
+                ? 'hidden sm:flex max-w-[1440px]'
+                : 'max-w-7xl'
           }`}
         >
           {activeEstablishingImage.id === 'faith-scholarship-science' ? (
@@ -1415,37 +1406,43 @@ export default function App() {
         </div>
 
         {/* Seamless Atmospheric Gradient Transitions from Masthead into Contents */}
-        {activeEstablishingImage.id !== 'christ-the-king-main-story' && (
+        {activeEstablishingImage.id !== 'christ-the-king-main-story' && activeEstablishingImage.id !== 'first-sunday-advent-main-story' && (
           <div className="absolute inset-0 bg-stone-950/5" />
         )}
         {/* Seamless vertical gradient fade */}
         <div 
           ref={gradientOverlayRef}
           className={`absolute inset-0 pointer-events-none will-change-[opacity] ${
-            activeEstablishingImage.id === 'christ-the-king-main-story'
-              ? 'bg-gradient-to-b from-transparent via-transparent to-black/20'
-              : 'bg-gradient-to-b from-transparent via-transparent to-stone-950/80'
+            activeEstablishingImage.id === 'first-sunday-advent-main-story'
+              ? 'bg-transparent'
+              : activeEstablishingImage.id === 'christ-the-king-main-story'
+                ? 'bg-gradient-to-b from-transparent via-transparent to-black/20'
+                : 'bg-gradient-to-b from-transparent via-transparent to-stone-950/80'
           }`}
         />
         {/* Symmetrical left and right vignettes to frame non-frosted scenes */}
-        {activeEstablishingImage.id !== 'christ-the-king-main-story' && (
+        {activeEstablishingImage.id !== 'christ-the-king-main-story' && activeEstablishingImage.id !== 'first-sunday-advent-main-story' && (
           <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(12,10,9,0.35)_0%,transparent_10%,transparent_90%,rgba(12,10,9,0.35)_100%)] pointer-events-none" />
         )}
         {/* Warm altar candlelight glow extending across bottom contents with gentle parallax rise */}
-        <div 
-          ref={candleGlowRef}
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(217,119,6,0.14)_0%,transparent_65%)] pointer-events-none will-change-transform" 
-        />
+        {activeEstablishingImage.id !== 'first-sunday-advent-main-story' && (
+          <div 
+            ref={candleGlowRef}
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(217,119,6,0.14)_0%,transparent_65%)] pointer-events-none will-change-transform" 
+          />
+        )}
       </div>
 
       {/* Foreground Container with Frosted Glass Transparency and Sacred Ambiance */}
       <div className="relative z-10 flex flex-col min-h-screen">
         
-        {/* Masthead Section: Clean stacked flow on smartphone; full-viewport hero on tablet/desktop */}
+        {/* Masthead Section: Clean stacked flow on smartphone; editorial showcase on desktop */}
         <div className={`w-full flex flex-col ${
-          effectiveEstablishingImageId === 'christ-the-king-main-story'
-            ? 'justify-start sm:justify-between min-h-0 sm:min-h-[100dvh] pb-4 sm:pb-4'
-            : 'justify-between min-h-[calc(100dvh-74px)] sm:min-h-[92vh] lg:min-h-screen pb-3 sm:pb-10'
+          effectiveEstablishingImageId === 'first-sunday-advent-main-story'
+            ? 'justify-start min-h-0 pb-6 sm:pb-8 lg:pb-10'
+            : effectiveEstablishingImageId === 'christ-the-king-main-story'
+              ? 'justify-start sm:justify-between min-h-0 sm:min-h-[100dvh] pb-4 sm:pb-4'
+              : 'justify-between min-h-[calc(100dvh-74px)] sm:min-h-[92vh] lg:min-h-screen pb-3 sm:pb-10'
         }`}>
           {/* Sacred Top Header */}
           <Header
@@ -1464,205 +1461,371 @@ export default function App() {
             scheduledMasthead={activeScheduledMasthead}
           />
 
-          {/* Smartphone-Only Full-Width Uncropped Christ the King Artwork over Frosted Glass Backdrop */}
-          {effectiveEstablishingImageId === 'christ-the-king-main-story' && (
-            <div className="sm:hidden relative w-full overflow-hidden select-none shadow-[0_8px_28px_rgba(0,0,0,0.28)]">
-              <img
-                src={activeEstablishingImage.imageUrl}
-                alt={activeEstablishingImage.title}
-                decoding="async"
-                onError={(e) => {
-                  const target = e.currentTarget;
-                  if (!target.src.includes('niepokalanow_white_host_sanctuary.jpg')) {
-                    target.src = '/images/sacred-art/niepokalanow_white_host_sanctuary.jpg';
-                  }
-                }}
-                className="w-full h-auto block brightness-[1.01] contrast-[1.04]"
-              />
-            </div>
-          )}
-
-          {/* Lower Masthead: Transferred Motto & Liturgical Day + Right-Side Article Links + Main Story Card */}
-          <div className={effectiveEstablishingImageId === 'christ-the-king-main-story' ? 'w-full mt-2.5 sm:mt-auto flex flex-col' : 'w-full flex flex-col'}>
-            {(() => {
-              const showClassicLeftMotto =
-                effectiveEstablishingImageId === 'christ-the-king-main-story' &&
-                (!activeScheduledMasthead || activeScheduledMasthead.layoutVariant === 'classic-split');
-              const cleanLiturgicalTitle = currentMassReading.liturgicalDay.replace(/\s*\(Blessed Virgin Mary on Saturday\)/gi, '').trim();
-              const hasMemorialSplit = cleanLiturgicalTitle.includes(' / ');
-              const isChristTheKingTitle = /^solemnity of our lord jesus christ,\s*king of the universe$/i.test(cleanLiturgicalTitle);
-              const mainTitlePart = isChristTheKingTitle
-                ? 'Solemnity of Our Lord Jesus Christ'
-                : hasMemorialSplit
-                  ? cleanLiturgicalTitle.split(' / ')[0]
-                  : cleanLiturgicalTitle;
-              const memorialPart = isChristTheKingTitle
-                ? 'King of the Universe'
-                : hasMemorialSplit
-                  ? cleanLiturgicalTitle.split(' / ')[1]
-                  : null;
+          {effectiveEstablishingImageId === 'first-sunday-advent-main-story' ? (
+            /* =====================================================================
+               NEW EDITORIAL BROADSHEET HERO: 1 LARGE MAIN STORY + 3 SMALL STORIES
+               ===================================================================== */
+            (() => {
+              const cleanLiturgicalTitle = currentMassReading.liturgicalDay
+                .replace(/\s*\(Blessed Virgin Mary on Saturday\)/gi, '')
+                .trim();
+              const liturgicalTitleParts = cleanLiturgicalTitle
+                .split(/\s*\/\s*/)
+                .filter(Boolean);
               const mottoText = activeScheduledMasthead?.mottoText || 'Pray without ceasing.';
               const mottoCitation = activeScheduledMasthead?.mottoCitation || '1 Thessalonians 5:17';
 
-              return (
-                <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 mb-3 sm:mb-3 md:mb-4 lg:mb-6 xl:mb-8 pointer-events-auto">
-                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3.5 sm:gap-6">
-                    {showClassicLeftMotto ? (
-                      <div className="pl-0 sm:pl-[64px] xl:pl-[74px] 2xl:pl-[84px] max-w-md sm:max-w-[380px] mx-auto sm:mx-0 text-center sm:text-left">
-                        <div className="flex flex-row sm:flex-col items-baseline justify-center sm:items-start gap-x-2 flex-wrap">
-                          <span className="text-sm sm:text-lg md:text-xl font-serif not-italic text-white font-semibold tracking-wide [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.92))]">
-                            {mottoText}
-                          </span>
-                          <span className="text-xs sm:text-base md:text-[17px] font-serif not-italic font-semibold text-[#E8C55A] tracking-wide [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_6px_rgba(0,0,0,0.95))] sm:mt-0.5">
-                            {mottoCitation}
-                          </span>
-                        </div>
+              const openMainStory = () => {
+                setActiveCatholicArticleSourceId(featuredMastheadArticle.sourceId);
+                setActiveCatholicArticleId(featuredMastheadArticle.id);
+                setActiveCatholicArticleConfig(null);
+                handleSelectTab('catholic-articles');
+              };
 
-                        <div className="flex flex-col items-center sm:items-start gap-0.5 text-center sm:text-left pt-1 sm:pt-2">
-                          <span className="font-serif font-bold text-xs sm:text-sm text-amber-100/95 sm:text-white leading-snug [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.92))]">
-                            {mainTitlePart}
-                          </span>
-                          {memorialPart && (
-                            <span className="font-serif font-bold not-italic text-xs sm:text-sm text-amber-100/95 sm:text-white leading-snug [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.92))]">
-                              {memorialPart}
+              return (
+                <section
+                  aria-label="Featured Sunday Catholic Stories"
+                  className="w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pointer-events-auto"
+                >
+                  {/* Quiet Institutional Motto & Daily Liturgical Ribbon */}
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-4 pb-3 sm:pb-3.5 mb-4 sm:mb-5 border-b border-[#CBB59B]/45">
+                    <div className="flex items-baseline flex-wrap gap-x-2">
+                      <span className="font-serif text-sm sm:text-[15px] text-[#1C1209] font-medium tracking-wide">
+                        {mottoText}
+                      </span>
+                      <span className="font-serif text-xs sm:text-sm font-semibold text-[#7A4B1E] tracking-wide">
+                        {mottoCitation}
+                      </span>
+                    </div>
+                    <span className="font-serif text-xs sm:text-sm font-semibold text-[#3A2616] sm:text-right">
+                      {liturgicalTitleParts.map((part, idx) => (
+                        <React.Fragment key={`${part}-${idx}`}>
+                          {idx > 0 && (
+                            <span className="mx-2 text-[#8C6A48] font-normal select-none" aria-hidden="true">
+                              |
                             </span>
                           )}
+                          {part}
+                        </React.Fragment>
+                      ))}
+                    </span>
+                  </div>
+
+                  {/* 1 Expansive Main Story (~73%) + 3 Compact Small Stories (~27%) */}
+                  <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2.35fr)_minmax(290px,1fr)] xl:grid-cols-[minmax(0,2.6fr)_minmax(310px,1fr)] gap-5 lg:gap-6 xl:gap-7 items-stretch">
+                    {/* MAIN STORY — LARGE COMMANDING FEATURE (60% IMAGE / 40% TEXT FRAME) */}
+                    <article className="group rounded-xl overflow-hidden bg-white border border-[#C6AF96] hover:border-[#8C5E2A]/70 shadow-[0_14px_40px_rgba(62,38,16,0.13)] transition-colors grid grid-rows-[3fr_2fr]">
+                      <button
+                        type="button"
+                        onClick={openMainStory}
+                        className="relative w-full h-full min-h-0 overflow-hidden bg-[#161412] block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#704516]"
+                        title={`Read "${featuredMastheadArticle.title}"`}
+                      >
+                        <img
+                          src={featuredMastheadArticle.imageUrl || '/images/sunday-stories/advent-main-story.jpg'}
+                          alt={featuredMastheadArticle.title}
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-[1.015] transition-transform duration-500 ease-out"
+                        />
+                      </button>
+
+                      <div className="min-h-0 p-5 sm:p-6 lg:p-7 xl:p-8 flex flex-col justify-between gap-4 bg-white">
+                        <div className="space-y-2.5 sm:space-y-3">
+                          <div className="font-cinzel text-[11px] font-bold tracking-[0.22em] uppercase text-[#704516]">
+                            Main Story · {featuredMastheadArticle.sourceName}
+                          </div>
+
+                          <h2
+                            onClick={openMainStory}
+                            className="font-serif text-2xl sm:text-3xl lg:text-[36px] xl:text-[42px] font-bold text-[#19110A] group-hover:text-[#663E14] leading-[1.14] tracking-tight text-balance cursor-pointer transition-colors"
+                          >
+                            {featuredMastheadArticle.title}
+                          </h2>
+
+                          <p className="font-serif text-[15px] sm:text-[16.5px] text-[#33281E] leading-relaxed max-w-3xl">
+                            {featuredMastheadArticle.summary}
+                          </p>
+
+                          <p className="font-serif italic text-sm sm:text-[15px] text-[#524436] pt-0.5">
+                            by {featuredMastheadArticle.author}
+                          </p>
+                        </div>
+
+                        <div className="pt-3.5 border-t border-stone-200 flex items-center justify-end gap-3">
+                          <button
+                            type="button"
+                            onClick={openMainStory}
+                            className="inline-flex items-center justify-center min-h-[42px] px-6 py-2 rounded-lg bg-[#6F471D] hover:bg-[#5A3815] text-[#FAF6EF] font-cinzel text-xs font-bold tracking-[0.14em] uppercase transition-colors shadow-xs cursor-pointer"
+                            title="Read this full story in Catholic Articles"
+                          >
+                            Read Full Story
+                          </button>
                         </div>
                       </div>
-                    ) : (
-                      <div className="hidden sm:block" aria-hidden="true" />
-                    )}
+                    </article>
 
-                    {/* Right-Side Featured Catholic Articles Column */}
+                    {/* THREE OTHER STORIES — LARGER IMAGES ABOVE WHITE TITLE CARDS */}
                     <nav
                       aria-label="Featured Catholic Articles"
-                      className="w-full max-w-md sm:max-w-[330px] md:max-w-[360px] lg:max-w-[400px] xl:max-w-[420px] mx-auto sm:mx-0 sm:ml-auto sm:mr-2 lg:mr-6 xl:mr-10 rounded-xl bg-[#2B1A0F]/46 sm:bg-[#2B1A0F]/38 border border-amber-300/40 backdrop-blur-[4px] shadow-[0_8px_28px_rgba(0,0,0,0.38)] px-4 py-3 sm:px-5 sm:py-3.5"
+                      className="rounded-xl bg-white/45 backdrop-blur-xs border border-[#C6AF96] shadow-[0_14px_40px_rgba(62,38,16,0.11)] p-4 sm:p-5 flex flex-col justify-between gap-3.5"
                     >
-                      <div className="divide-y divide-amber-200/20">
-                        {heroRightArticles.map((item, idx) => (
+                      <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#C6AF96]/80">
+                        <span className="font-cinzel text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#704516]">
+                          More Sunday Stories
+                        </span>
+                        <span className="font-serif italic text-[11px] text-[#524436]">
+                          Catholic Articles
+                        </span>
+                      </div>
+
+                      <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-col lg:justify-between gap-3.5">
+                        {HERO_RIGHT_ARTICLES.map((item) => (
                           <button
                             key={item.id}
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
                               setActiveCatholicArticleSourceId(item.sourceId);
-                              setActiveCatholicArticleId(item.link || item.id);
+                              setActiveCatholicArticleId(item.id);
                               setActiveCatholicArticleConfig(item);
                               handleSelectTab('catholic-articles');
                             }}
                             title={`Read "${item.title}" in Catholic Articles (${item.sourceName})`}
-                            className={`group w-full text-left block cursor-pointer transition-colors ${
-                              idx === 0 ? 'pb-2.5 sm:pb-3' : idx === heroRightArticles.length - 1 ? 'pt-2.5' : 'py-2.5'
-                            }`}
+                            className="group w-full text-left rounded-lg overflow-hidden bg-white border border-[#B8AEA0] hover:border-[#8C5E2A]/65 shadow-xs flex flex-col cursor-pointer transition-colors"
                           >
-                            <span
-                              className={`block font-serif text-white group-hover:text-amber-200 transition-colors [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.95))] ${
-                                item.isLead
-                                  ? 'text-[18px] sm:text-[19px] md:text-[20px] lg:text-[22px] font-bold leading-[1.24] tracking-tight'
-                                  : 'text-[13px] sm:text-[13.5px] md:text-[14px] lg:text-[14.5px] font-semibold leading-snug text-amber-50/95'
-                              }`}
-                            >
-                              {item.title}
-                            </span>
-                            <span
-                              className={`block font-serif italic text-amber-200/95 group-hover:text-amber-100 transition-colors [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.92))] ${
-                                item.isLead
-                                  ? 'text-[12px] sm:text-[13px] mt-1'
-                                  : 'text-[11px] sm:text-[11.5px] mt-0.5 text-amber-200/85'
-                              }`}
-                            >
-                              {item.byline}
-                            </span>
+                            {/* Large Image Above Title */}
+                            <div className="w-full aspect-[16/9] overflow-hidden bg-[#C7BEB0]">
+                              <img
+                                src={item.imageUrl || '/images/sunday-stories/advent-watch-for-him.jpg'}
+                                alt={item.title}
+                                decoding="async"
+                                referrerPolicy="no-referrer"
+                                className={`w-full h-full object-cover ${item.imagePosition || 'object-center'} group-hover:scale-[1.03] transition-transform duration-300`}
+                              />
+                            </div>
+
+                            {/* Story Headline & Metadata on Crisp White Background */}
+                            <div className="min-w-0 flex-1 flex flex-col gap-1 p-3 sm:p-3.5 bg-white">
+                              <span className="font-cinzel text-[9.5px] font-bold tracking-[0.15em] uppercase text-[#704516]">
+                                {item.sourceName}
+                              </span>
+                              <h3 className="font-serif text-[15px] sm:text-[14.5px] lg:text-[15.5px] xl:text-[16px] font-bold text-[#19110A] group-hover:text-[#663E14] leading-snug line-clamp-2 transition-colors">
+                                {item.title}
+                              </h3>
+                              <span className="font-serif italic text-[11.5px] text-[#524436] group-hover:text-[#33281E] transition-colors">
+                                {item.byline}
+                              </span>
+                            </div>
                           </button>
                         ))}
                       </div>
                     </nav>
                   </div>
-                </div>
+                </section>
               );
-            })()}
+            })()
+          ) : (
+            <>
+              {/* Smartphone-Only Full-Width Uncropped Christ the King Artwork over Frosted Glass Backdrop */}
+              {effectiveEstablishingImageId === 'christ-the-king-main-story' && (
+                <div className="sm:hidden relative w-full overflow-hidden select-none shadow-[0_8px_28px_rgba(0,0,0,0.28)]">
+                  <img
+                    src={activeEstablishingImage.imageUrl}
+                    alt={activeEstablishingImage.title}
+                    decoding="async"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (!target.src.includes('niepokalanow_white_host_sanctuary.jpg')) {
+                        target.src = '/images/sacred-art/niepokalanow_white_host_sanctuary.jpg';
+                      }
+                    }}
+                    className="w-full h-auto block brightness-[1.01] contrast-[1.04]"
+                  />
+                </div>
+              )}
 
-            {/* Main Story: Featured Catholic Article Masthead Dispatch */}
-            <div className={`max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-0 ${
-              effectiveEstablishingImageId === 'christ-the-king-main-story'
-                ? 'mt-0'
-                : effectiveEstablishingImageId === 'our-lady-monstrance-connors'
-                  ? 'mt-3 sm:mt-6 md:mt-8 lg:mt-10'
-                  : 'sm:mt-64 md:mt-72 lg:mt-80'
-            }`}>
-            <div className={`w-full max-w-4xl mx-auto rounded-xl text-amber-100 transition-all text-center ${
-              effectiveEstablishingImageId === 'christ-the-king-main-story'
-                ? 'bg-[#2B1A0F]/32 sm:bg-[#2B1A0F]/22 hover:bg-[#2B1A0F]/36 border border-amber-300/45 sm:border-amber-400/50 hover:border-amber-300 backdrop-blur-md sm:backdrop-blur-[2px] shadow-[0_8px_32px_rgba(0,0,0,0.32)] py-3 px-3.5 sm:py-4 sm:px-7 space-y-1.5 sm:space-y-2'
-                : 'bg-black/30 sm:bg-black/40 hover:bg-black/50 border border-amber-500/45 hover:border-amber-400 backdrop-blur-[2px] shadow-[0_12px_40px_rgba(0,0,0,0.55)] py-3.5 px-4 sm:py-5 sm:px-8 space-y-2 sm:space-y-2.5'
-            }`}>
-              <div className="flex items-center justify-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
-                <span className="font-cinzel text-[10px] sm:text-xs font-bold tracking-[0.18em] sm:tracking-[0.25em] uppercase text-amber-300 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
-                  CATHOLIC ARTICLES • {featuredMastheadArticle.sourceName}
-                </span>
-              </div>
-              
-              {/* Full Lead Headline */}
-              <h2 
-                onClick={() => {
-                  setActiveCatholicArticleSourceId(featuredMastheadArticle.sourceId);
-                  setActiveCatholicArticleId(featuredMastheadArticle.id);
-                  handleSelectTab('catholic-articles');
-                }}
-                className="font-serif text-[19px] sm:text-2xl md:text-3xl font-extrabold text-white hover:text-amber-200 leading-snug max-w-4xl mx-auto drop-shadow-[0_2px_12px_rgba(0,0,0,0.98)] tracking-tight cursor-pointer transition-colors"
-              >
-                {featuredMastheadArticle.title.endsWith(' Most Blessed Sacrament') ? (
-                  <>
-                    <span>{featuredMastheadArticle.title.slice(0, -' Most Blessed Sacrament'.length)}</span>
-                    <span className="block">Most Blessed Sacrament</span>
-                  </>
-                ) : (
-                  featuredMastheadArticle.title
-                )}
-              </h2>
+              {/* Lower Masthead: Transferred Motto & Liturgical Day + Right-Side Article Links + Main Story Card */}
+              <div className={effectiveEstablishingImageId === 'christ-the-king-main-story' ? 'w-full mt-2.5 sm:mt-auto flex flex-col' : 'w-full flex flex-col'}>
+                {(() => {
+                  const showClassicLeftMotto =
+                    effectiveEstablishingImageId === 'christ-the-king-main-story' &&
+                    (!activeScheduledMasthead || activeScheduledMasthead.layoutVariant === 'classic-split');
+                  const cleanLiturgicalTitle = currentMassReading.liturgicalDay.replace(/\s*\(Blessed Virgin Mary on Saturday\)/gi, '').trim();
+                  const hasMemorialSplit = cleanLiturgicalTitle.includes(' / ');
+                  const isChristTheKingTitle = /^solemnity of our lord jesus christ,\s*king of the universe$/i.test(cleanLiturgicalTitle);
+                  const mainTitlePart = isChristTheKingTitle
+                    ? 'Solemnity of Our Lord Jesus Christ'
+                    : hasMemorialSplit
+                      ? cleanLiturgicalTitle.split(' / ')[0]
+                      : cleanLiturgicalTitle;
+                  const memorialPart = isChristTheKingTitle
+                    ? 'King of the Universe'
+                    : hasMemorialSplit
+                      ? cleanLiturgicalTitle.split(' / ')[1]
+                      : null;
+                  const mottoText = activeScheduledMasthead?.mottoText || 'Pray without ceasing.';
+                  const mottoCitation = activeScheduledMasthead?.mottoCitation || '1 Thessalonians 5:17';
 
-              {/* Subtitle & Call to Action */}
-              <p className="text-[12.5px] sm:text-sm md:text-base text-stone-100 font-serif italic max-w-4xl mx-auto leading-relaxed pt-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-                {featuredMastheadArticle.summary.endsWith(' on the Solemnity of Christ the King?') ? (
-                  <>
-                    <span>{featuredMastheadArticle.summary.slice(0, -' on the Solemnity of Christ the King?'.length)}</span>
-                    <span className="sm:block"> on the Solemnity of Christ the King?</span>
-                  </>
-                ) : (
-                  featuredMastheadArticle.summary
-                )}
-              </p>
+                  return (
+                    <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 mb-3 sm:mb-3 md:mb-4 lg:mb-6 xl:mb-8 pointer-events-auto">
+                      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3.5 sm:gap-6">
+                        {showClassicLeftMotto ? (
+                          <div className="pl-0 sm:pl-[64px] xl:pl-[74px] 2xl:pl-[84px] max-w-md sm:max-w-[380px] mx-auto sm:mx-0 text-center sm:text-left">
+                            <div className="flex flex-row sm:flex-col items-baseline justify-center sm:items-start gap-x-2 flex-wrap">
+                              <span className="text-sm sm:text-lg md:text-xl font-serif not-italic text-white font-semibold tracking-wide [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.92))]">
+                                {mottoText}
+                              </span>
+                              <span className="text-xs sm:text-base md:text-[17px] font-serif not-italic font-semibold text-[#E8C55A] tracking-wide [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_6px_rgba(0,0,0,0.95))] sm:mt-0.5">
+                                {mottoCitation}
+                              </span>
+                            </div>
 
-              <div className="pt-1.5 sm:pt-2 flex flex-col md:grid md:grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-2.5 md:gap-3">
-                <div className="hidden md:block" aria-hidden="true" />
-                <span className="text-[11px] sm:text-xs font-serif text-amber-200/90 text-center">
-                  by {featuredMastheadArticle.author}
-                </span>
-                <div className="w-full md:w-auto flex justify-center md:justify-self-end">
-                  <button
+                            <div className="flex flex-col items-center sm:items-start gap-0.5 text-center sm:text-left pt-1 sm:pt-2">
+                              <span className="font-serif font-bold text-xs sm:text-sm text-amber-100/95 sm:text-white leading-snug [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.92))]">
+                                {mainTitlePart}
+                              </span>
+                              {memorialPart && (
+                                <span className="font-serif font-bold not-italic text-xs sm:text-sm text-amber-100/95 sm:text-white leading-snug [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.92))]">
+                                  {memorialPart}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="hidden sm:block" aria-hidden="true" />
+                        )}
+
+                        {/* Right-Side Featured Catholic Articles Column */}
+                        <nav
+                          aria-label="Featured Catholic Articles"
+                          className="w-full max-w-md sm:max-w-[330px] md:max-w-[360px] lg:max-w-[400px] xl:max-w-[420px] mx-auto sm:mx-0 sm:ml-auto sm:mr-2 lg:mr-6 xl:mr-10 rounded-xl bg-[#2B1A0F]/46 sm:bg-[#2B1A0F]/38 border border-amber-300/40 backdrop-blur-[4px] shadow-[0_8px_28px_rgba(0,0,0,0.38)] px-4 py-3 sm:px-5 sm:py-3.5"
+                        >
+                          <div className="divide-y divide-amber-200/20">
+                            {HERO_RIGHT_ARTICLES.map((item, idx) => (
+                              <button
+                                key={item.id}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setActiveCatholicArticleSourceId(item.sourceId);
+                                  setActiveCatholicArticleId(item.id);
+                                  setActiveCatholicArticleConfig(item);
+                                  handleSelectTab('catholic-articles');
+                                }}
+                                title={`Read "${item.title}" in Catholic Articles (${item.sourceName})`}
+                                className={`group w-full text-left flex items-start gap-3 cursor-pointer transition-colors ${
+                                  idx === 0 ? 'pb-2.5 sm:pb-3' : idx === HERO_RIGHT_ARTICLES.length - 1 ? 'pt-2.5' : 'py-2.5'
+                                }`}
+                              >
+                                {item.imageUrl && (
+                                  <div className="w-20 h-16 shrink-0 rounded-md overflow-hidden bg-stone-900 border border-amber-200/25">
+                                    <img
+                                      src={item.imageUrl}
+                                      alt={item.title}
+                                      decoding="async"
+                                      referrerPolicy="no-referrer"
+                                      className={`w-full h-full object-cover ${item.imagePosition || 'object-center'}`}
+                                    />
+                                  </div>
+                                )}
+                                <div className="min-w-0 flex-1">
+                                  <span
+                                    className={`block font-serif text-white group-hover:text-amber-200 transition-colors [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.95))] ${
+                                      item.isLead
+                                        ? 'text-[16px] sm:text-[17px] font-bold leading-[1.24] tracking-tight'
+                                        : 'text-[13px] sm:text-[13.5px] md:text-[14px] font-semibold leading-snug text-amber-50/95'
+                                    }`}
+                                  >
+                                    {item.title}
+                                  </span>
+                                  <span
+                                    className={`block font-serif italic text-amber-200/95 group-hover:text-amber-100 transition-colors [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.92))] ${
+                                      item.isLead
+                                        ? 'text-[12px] mt-1'
+                                        : 'text-[11px] sm:text-[11.5px] mt-0.5 text-amber-200/85'
+                                    }`}
+                                  >
+                                    {item.byline}
+                                  </span>
+                                </div>
+                              </button>
+                            ))}
+                          </div>
+                        </nav>
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                {/* Main Story: Featured Catholic Article Masthead Dispatch */}
+                <div className={`max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-0 ${
+                  effectiveEstablishingImageId === 'christ-the-king-main-story'
+                    ? 'mt-0'
+                    : effectiveEstablishingImageId === 'our-lady-monstrance-connors'
+                      ? 'mt-3 sm:mt-6 md:mt-8 lg:mt-10'
+                      : 'sm:mt-64 md:mt-72 lg:mt-80'
+                }`}>
+                <div className={`w-full max-w-4xl mx-auto rounded-xl text-amber-100 transition-all text-center ${
+                  effectiveEstablishingImageId === 'christ-the-king-main-story'
+                    ? 'bg-[#2B1A0F]/32 sm:bg-[#2B1A0F]/22 hover:bg-[#2B1A0F]/36 border border-amber-300/45 sm:border-amber-400/50 hover:border-amber-300 backdrop-blur-md sm:backdrop-blur-[2px] shadow-[0_8px_32px_rgba(0,0,0,0.32)] py-3 px-3.5 sm:py-4 sm:px-7 space-y-1.5 sm:space-y-2'
+                    : 'bg-black/30 sm:bg-black/40 hover:bg-black/50 border border-amber-500/45 hover:border-amber-400 backdrop-blur-[2px] shadow-[0_12px_40px_rgba(0,0,0,0.55)] py-3.5 px-4 sm:py-5 sm:px-8 space-y-2 sm:space-y-2.5'
+                }`}>
+                  <div className="flex items-center justify-center gap-2">
+                    <span className="font-cinzel text-[10px] sm:text-xs font-bold tracking-[0.18em] sm:tracking-[0.25em] uppercase text-amber-300 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+                      CATHOLIC ARTICLES • {featuredMastheadArticle.sourceName}
+                    </span>
+                  </div>
+                  
+                  {/* Full Lead Headline */}
+                  <h2 
                     onClick={() => {
                       setActiveCatholicArticleSourceId(featuredMastheadArticle.sourceId);
                       setActiveCatholicArticleId(featuredMastheadArticle.id);
                       handleSelectTab('catholic-articles');
                     }}
-                    className="inline-flex items-center justify-center min-h-[40px] px-5 py-1.5 sm:px-5 sm:py-2 rounded-lg bg-[#A67C52] hover:bg-[#966B43] border border-[#C49B6E]/60 text-amber-50 font-cinzel text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all shadow-[0_4px_18px_rgba(166,124,82,0.4)] hover:scale-102 cursor-pointer"
-                    title="Read this full story in Catholic Articles"
+                    className="font-serif text-[19px] sm:text-2xl md:text-3xl font-extrabold text-white hover:text-amber-200 leading-snug max-w-4xl mx-auto drop-shadow-[0_2px_12px_rgba(0,0,0,0.98)] tracking-tight cursor-pointer transition-colors"
                   >
-                    <span>Read Full Story</span>
-                  </button>
+                    {featuredMastheadArticle.title}
+                  </h2>
+
+                  {/* Subtitle & Call to Action */}
+                  <p className="text-[12.5px] sm:text-sm md:text-base text-stone-100 font-serif italic max-w-4xl mx-auto leading-relaxed pt-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+                    {featuredMastheadArticle.summary}
+                  </p>
+
+                  <div className="pt-1.5 sm:pt-2 flex flex-col md:grid md:grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-2.5 md:gap-3">
+                    <div className="hidden md:block" aria-hidden="true" />
+                    <span className="text-[11px] sm:text-xs font-serif text-amber-200/90 text-center">
+                      by {featuredMastheadArticle.author}
+                    </span>
+                    <div className="w-full md:w-auto flex justify-center md:justify-self-end">
+                      <button
+                        onClick={() => {
+                          setActiveCatholicArticleSourceId(featuredMastheadArticle.sourceId);
+                          setActiveCatholicArticleId(featuredMastheadArticle.id);
+                          handleSelectTab('catholic-articles');
+                        }}
+                        className="inline-flex items-center justify-center min-h-[40px] px-5 py-1.5 sm:px-5 sm:py-2 rounded-lg bg-[#A67C52] hover:bg-[#966B43] border border-[#C49B6E]/60 text-amber-50 font-cinzel text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all shadow-[0_4px_18px_rgba(166,124,82,0.4)] hover:scale-102 cursor-pointer"
+                        title="Read this full story in Catholic Articles"
+                      >
+                        <span>Read Full Story</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                {effectiveEstablishingImageId !== 'our-lady-monstrance-connors' &&
+                  (featuredMastheadArticle.imageCredit || activeEstablishingImage.creditShort) && (
+                  <div className="max-w-4xl mx-auto mt-1.5 px-1 sm:px-2 text-center sm:text-right">
+                    <span className="text-[10px] sm:text-[11px] font-cinzel tracking-wider uppercase text-amber-100/80 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
+                      Credit: {featuredMastheadArticle.imageCredit || activeEstablishingImage.creditShort}
+                    </span>
+                  </div>
+                )}
                 </div>
               </div>
-            </div>
-            {effectiveEstablishingImageId !== 'our-lady-monstrance-connors' &&
-              (featuredMastheadArticle.imageCredit || activeEstablishingImage.creditShort) && (
-              <div className="max-w-4xl mx-auto mt-1.5 px-1 sm:px-2 text-center sm:text-right">
-                <span className="text-[10px] sm:text-[11px] font-cinzel tracking-wider uppercase text-amber-100/80 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
-                  Credit: {featuredMastheadArticle.imageCredit || activeEstablishingImage.creditShort}
-                </span>
-              </div>
-            )}
-            </div>
-          </div>
+            </>
+          )}
         </div>
 
         {/* Main Body Layout (clicking empty margins while reading/praying gradually reveals the Masthead & Main Story) */}

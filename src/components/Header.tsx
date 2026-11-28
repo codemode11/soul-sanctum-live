@@ -103,17 +103,27 @@ export const Header: React.FC<HeaderProps> = ({
     );
   };
 
+  const isLightEditorialMasthead =
+    activeEstablishingImageId === 'first-sunday-advent-main-story';
+  const isEditorialMasthead =
+    isLightEditorialMasthead ||
+    activeEstablishingImageId === 'christ-the-king-main-story';
+
   return (
-    <header className={`relative z-30 text-white flex flex-col ${
-      activeEstablishingImageId === 'christ-the-king-main-story'
-        ? 'bg-[#23140B]/82 backdrop-blur-md lg:bg-transparent lg:backdrop-blur-none border-b border-amber-300/30 lg:border-b-0 flex-initial'
-        : 'bg-transparent flex-1 sm:flex-initial'
+    <header className={`relative z-30 flex flex-col ${
+      isLightEditorialMasthead
+        ? 'bg-transparent text-[#1A120B] flex-initial'
+        : isEditorialMasthead
+          ? 'text-white bg-[#23140B]/82 backdrop-blur-md lg:bg-transparent lg:backdrop-blur-none border-b border-amber-300/30 lg:border-b-0 flex-initial'
+          : 'text-white bg-transparent flex-1 sm:flex-initial'
     }`}>
       {/* Website Masthead */}
       <div className={`relative z-10 w-full mx-auto flex flex-col ${
-        activeEstablishingImageId === 'christ-the-king-main-story'
-          ? 'max-w-[1440px] py-2.5 sm:pt-5 sm:pb-3 lg:pt-7 lg:pb-5 xl:pt-8 px-3.5 sm:px-6 lg:px-10 xl:px-14 flex-initial'
-          : 'max-w-7xl pt-6 pb-2.5 sm:pt-9 sm:pb-6 md:pt-10 md:pb-7 px-5 sm:px-10 md:px-12 lg:px-14 flex-1 sm:flex-initial'
+        isLightEditorialMasthead
+          ? 'max-w-[1480px] py-3 sm:py-4 lg:py-4 px-4 sm:px-6 lg:px-8 xl:px-10 flex-initial'
+          : isEditorialMasthead
+            ? 'max-w-[1440px] py-2.5 sm:pt-5 sm:pb-3 lg:pt-7 lg:pb-5 xl:pt-8 px-3.5 sm:px-6 lg:px-10 xl:px-14 flex-initial'
+            : 'max-w-7xl pt-6 pb-2.5 sm:pt-9 sm:pb-6 md:pt-10 md:pb-7 px-5 sm:px-10 md:px-12 lg:px-14 flex-1 sm:flex-initial'
       }`}>
         {layoutVariant === 'solemn-centered' ? (
           /* =====================================================================
@@ -263,7 +273,7 @@ export const Header: React.FC<HeaderProps> = ({
              CLASSIC SANCTUM SPLIT LAYOUT (DEFAULT) — RESPONSIVE MOBILE & DESKTOP
              ===================================================================== */
           <div className={`flex-1 sm:flex-initial flex justify-between ${
-            activeEstablishingImageId === 'christ-the-king-main-story'
+            isEditorialMasthead
               ? 'flex-row items-center sm:items-start gap-2 sm:gap-6'
               : 'flex-col sm:flex-row items-stretch sm:items-start gap-3 sm:gap-6'
           }`}>
@@ -271,38 +281,40 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Brand Lockup Row + Liturgical Day Title Aligned Under Text Column */}
             <div className="flex items-center sm:items-start justify-between gap-2 sm:gap-3 min-w-0">
               <div className={`flex ${
-                activeEstablishingImageId === 'christ-the-king-main-story'
+                isEditorialMasthead
                   ? 'items-center gap-2.5 sm:gap-4'
                   : 'items-center sm:items-start gap-3 sm:gap-5'
               }`}>
                 <div 
                   className={`relative flex items-center justify-center bg-[#120A05] ${activeColorTheme.bgGradient} ${activeFrame.previewClass} overflow-hidden text-amber-100 shrink-0 border border-[#8B5A2B]/70 shadow-[0_4px_20px_rgba(0,0,0,0.9)] select-none ${
-                    activeEstablishingImageId === 'christ-the-king-main-story'
-                      ? 'w-9 h-9 sm:w-12 sm:h-12 xl:w-[58px] xl:h-[58px] 2xl:w-[68px] 2xl:h-[68px]'
+                    isEditorialMasthead
+                      ? 'w-9 h-9 sm:w-12 sm:h-12 xl:w-[54px] xl:h-[54px]'
                       : 'w-11 h-11 sm:w-14 sm:h-14 mt-0.5 sm:mt-1'
                   }`}
                   title={activeEmblem.name}
                 >
                   {renderEmblemIcon(
-                    activeEstablishingImageId === 'christ-the-king-main-story'
-                      ? 'w-5 h-5 sm:w-8 sm:h-8 xl:w-9 xl:h-9 2xl:w-10 2xl:h-10'
+                    isEditorialMasthead
+                      ? 'w-5 h-5 sm:w-7 sm:h-7 xl:w-8 xl:h-8'
                       : 'w-7 h-7 sm:w-9 sm:h-9',
-                    activeEstablishingImageId === 'christ-the-king-main-story'
+                    isEditorialMasthead
                       ? 'text-base sm:text-2xl xl:text-3xl'
                       : 'text-xl sm:text-3xl'
                   )}
                 </div>
 
                 <div className={`${
-                  activeEstablishingImageId === 'christ-the-king-main-story'
+                  isEditorialMasthead
                     ? 'flex flex-col justify-center text-left'
                     : 'space-y-0.5 sm:space-y-1 text-left'
                 }`}>
                   <div className="relative inline-flex items-center gap-2 sm:gap-3 isolate">
-                    <div
-                      className="absolute -inset-x-4 sm:-inset-x-5 -inset-y-1.5 sm:-inset-y-2 bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.45)_0%,rgba(245,158,11,0.22)_50%,transparent_78%)] blur-xl pointer-events-none z-0"
-                      aria-hidden="true"
-                    />
+                    {!isLightEditorialMasthead && (
+                      <div
+                        className="absolute -inset-x-4 sm:-inset-x-5 -inset-y-1.5 sm:-inset-y-2 bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.45)_0%,rgba(245,158,11,0.22)_50%,transparent_78%)] blur-xl pointer-events-none z-0"
+                        aria-hidden="true"
+                      />
+                    )}
                     <h1 
                       className="relative z-10 font-cinzel select-none transition-all duration-300 flex flex-col items-start justify-center text-left leading-[0.95]"
                       style={{ fontFamily: "'Cinzel', serif", fontWeight: 800 }}
@@ -310,30 +322,34 @@ export const Header: React.FC<HeaderProps> = ({
                     >
                       <span
                         className={`font-extrabold block text-left ${
-                          activeEstablishingImageId === 'christ-the-king-main-story'
-                            ? 'text-[17px] sm:text-2xl lg:text-2xl xl:text-3xl 2xl:text-4xl tracking-[0.16em] sm:tracking-[0.22em] xl:tracking-[0.24em]'
+                          isEditorialMasthead
+                            ? 'text-[17px] sm:text-2xl lg:text-2xl xl:text-[30px] tracking-[0.16em] sm:tracking-[0.22em] xl:tracking-[0.24em]'
                             : 'text-xl sm:text-3xl md:text-4xl tracking-[0.2em] sm:tracking-[0.26em]'
                         }`}
                         style={{
                           fontFamily: "'Cinzel', serif",
                           fontWeight: 800,
-                          color: '#FFFDF7',
-                          textShadow: '1px 2px 2px rgba(0, 0, 0, 0.95), 2px 4px 10px rgba(0, 0, 0, 0.85)',
+                          color: isLightEditorialMasthead ? '#23150B' : '#FFFDF7',
+                          textShadow: isLightEditorialMasthead
+                            ? 'none'
+                            : '1px 2px 2px rgba(0, 0, 0, 0.95), 2px 4px 10px rgba(0, 0, 0, 0.85)',
                         }}
                       >
                         SOUL
                       </span>
                       <span
                         className={`font-extrabold block text-left mt-0.5 ${
-                          activeEstablishingImageId === 'christ-the-king-main-story'
-                            ? 'text-[17px] sm:text-2xl lg:text-2xl xl:text-3xl 2xl:text-4xl tracking-[0.16em] sm:tracking-[0.22em] xl:tracking-[0.24em]'
+                          isEditorialMasthead
+                            ? 'text-[17px] sm:text-2xl lg:text-2xl xl:text-[30px] tracking-[0.16em] sm:tracking-[0.22em] xl:tracking-[0.24em]'
                             : 'text-xl sm:text-3xl md:text-4xl tracking-[0.2em] sm:tracking-[0.26em]'
                         }`}
                         style={{
                           fontFamily: "'Cinzel', serif",
                           fontWeight: 800,
-                          color: '#FFFDF7',
-                          textShadow: '1px 2px 2px rgba(0, 0, 0, 0.95), 2px 4px 10px rgba(0, 0, 0, 0.85)',
+                          color: isLightEditorialMasthead ? '#23150B' : '#FFFDF7',
+                          textShadow: isLightEditorialMasthead
+                            ? 'none'
+                            : '1px 2px 2px rgba(0, 0, 0, 0.95), 2px 4px 10px rgba(0, 0, 0, 0.85)',
                         }}
                       >
                         SANCTUM
@@ -341,7 +357,7 @@ export const Header: React.FC<HeaderProps> = ({
                     </h1>
                   </div>
 
-                  {activeEstablishingImageId !== 'christ-the-king-main-story' && (
+                  {!isEditorialMasthead && (
                     <>
                       <div className="flex flex-col pt-0 -mt-0.5">
                         <span className="text-sm sm:text-lg md:text-xl font-serif not-italic text-white font-semibold tracking-wide drop-shadow-md">
@@ -370,10 +386,10 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             </div>
 
-            {/* Date & Liturgical Feast Controls: White Text with Black Drop Shadows */}
+            {/* Date & Liturgical Feast Controls */}
             <div className={`relative z-20 flex flex-col gap-1 text-xs shrink-0 ${
-              activeEstablishingImageId === 'christ-the-king-main-story'
-                ? 'mt-0 items-end w-auto self-center sm:self-start'
+              isEditorialMasthead
+                ? 'mt-0 items-end w-auto self-center'
                 : 'mt-auto sm:mt-0 items-start sm:items-end w-full sm:w-auto self-stretch sm:self-start'
             }`}>
               
@@ -381,10 +397,12 @@ export const Header: React.FC<HeaderProps> = ({
                 <div className="relative w-auto">
                   <div 
                     onClick={() => setIsCalendarOpen(!isCalendarOpen)}
-                    className={`flex items-center justify-end gap-1.5 sm:gap-2 text-white hover:text-amber-200 cursor-pointer transition-colors group select-none ${
-                      activeEstablishingImageId === 'christ-the-king-main-story'
-                        ? 'py-1.5 px-2.5 lg:py-0.5 lg:px-0 rounded-lg lg:rounded-none bg-white/10 lg:bg-transparent border border-amber-400/30 lg:border-0'
-                        : 'py-0.5'
+                    className={`flex items-center justify-end gap-1.5 sm:gap-2 cursor-pointer transition-colors group select-none ${
+                      isLightEditorialMasthead
+                        ? 'py-0.5 text-[#1C1209] hover:text-[#663E14]'
+                        : isEditorialMasthead
+                          ? 'py-1.5 px-2.5 sm:py-1.5 sm:px-3 rounded-lg bg-white/10 hover:bg-white/15 text-white hover:text-amber-200 border border-amber-300/30'
+                          : 'py-0.5 text-white hover:text-amber-200'
                     }`}
                     title="Open Catholic Liturgical Calendar (Feasts, Colors and Memorials)"
                     role="button"
@@ -396,15 +414,29 @@ export const Header: React.FC<HeaderProps> = ({
                     }}
                   >
                     <div className="flex items-center gap-1.5">
-                      <CalendarIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300 sm:text-white group-hover:text-amber-200 group-hover:scale-110 transition-transform shrink-0 [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]" />
-                      <span className="sm:hidden font-serif font-bold text-xs text-amber-50 whitespace-nowrap">
+                      <CalendarIcon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:scale-110 transition-transform shrink-0 ${
+                        isLightEditorialMasthead
+                          ? 'text-[#704516]'
+                          : 'text-amber-300 sm:text-white group-hover:text-amber-200 [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
+                      }`} />
+                      <span className={`sm:hidden font-serif font-bold text-xs whitespace-nowrap ${
+                        isLightEditorialMasthead ? 'text-[#1C1209]' : 'text-amber-50'
+                      }`}>
                         {formattedCompactDate}
                       </span>
-                      <span className="hidden sm:inline font-serif font-bold text-sm sm:text-base text-white group-hover:text-amber-200 [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]">
+                      <span className={`hidden sm:inline font-serif font-bold text-sm sm:text-base ${
+                        isLightEditorialMasthead
+                          ? 'text-[#1C1209] group-hover:text-[#663E14]'
+                          : 'text-white group-hover:text-amber-200 [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
+                      }`}>
                         {formattedDate}
                       </span>
                     </div>
-                    <ChevronDown className={`w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-200 sm:text-white group-hover:text-amber-200 transition-transform duration-200 [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))] ${isCalendarOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 ${
+                      isLightEditorialMasthead
+                        ? 'text-[#524436] group-hover:text-[#704516]'
+                        : 'text-amber-200 sm:text-white group-hover:text-amber-200 [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
+                    } ${isCalendarOpen ? 'rotate-180' : ''}`} />
                   </div>
 
                   <LiturgicalCalendarPicker
@@ -442,7 +474,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
               )}
 
-              {onOpenAdoration && activeEstablishingImageId !== 'faith-scholarship-science' && activeEstablishingImageId !== 'pope-leo-peru-homecoming' && activeEstablishingImageId !== 'our-lady-monstrance-connors' && activeEstablishingImageId !== 'christ-the-king-main-story' && (
+              {onOpenAdoration && activeEstablishingImageId !== 'faith-scholarship-science' && activeEstablishingImageId !== 'pope-leo-peru-homecoming' && activeEstablishingImageId !== 'our-lady-monstrance-connors' && !isEditorialMasthead && (
                 <div className="flex flex-col items-end mt-6 lg:mt-10 max-w-[195px] sm:max-w-[210px] md:max-w-[220px]">
                   <div
                     className="flex flex-col items-end text-right px-3.5 py-3 sm:px-4 sm:py-3.5 rounded-xl bg-black/65 text-amber-200 backdrop-blur-md shadow-2xl w-full border border-white/15"

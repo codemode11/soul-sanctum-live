@@ -15,6 +15,17 @@ export interface NiepokalanowHighResImage {
 
 export const NIEPOKALANOW_HIGH_RES_IMAGES: NiepokalanowHighResImage[] = [
   {
+    id: 'first-sunday-advent-main-story',
+    title: 'Watch as Advent Begins',
+    shortLabel: '0. First Sunday of Advent — Wreath',
+    resolution: 'High-Res Masthead Photograph',
+    imageUrl: '/images/sunday-stories/advent-main-story.jpg',
+    description: 'The first purple candle of the Advent wreath—the Candle of Hope—shines in the quiet darkness as the Church begins a new liturgical year awaiting the coming of Christ.',
+    attributionText: 'First Sunday of Advent — Cycle B',
+    attributionUrl: 'https://www.ncregister.com/features/112926-sunday-guide',
+    objectPosition: '50% 50%'
+  },
+  {
     id: 'christ-the-king-main-story',
     title: 'How Is Christ the King in Your Life?',
     shortLabel: '0. Christ the King of the Universe',
