@@ -1683,10 +1683,7 @@ export default function App() {
                     >
                       <div className="shrink-0 flex items-baseline justify-between gap-2 pb-2 border-b border-[#C1AAD9]/80">
                         <span className="font-cinzel text-[10px] font-bold tracking-[0.18em] uppercase text-[#5B2E8A]">
-                          More Sunday Stories
-                        </span>
-                        <span className="font-serif italic text-[11px] text-[#524363]">
-                          Catholic Articles
+                          Other Articles
                         </span>
                       </div>
 
