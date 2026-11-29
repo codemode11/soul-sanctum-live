@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
+import { fetchLiveHolyMassStreams } from './src/utils/holyMassLiveServer';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -937,6 +938,20 @@ app.get('/api/catholic-facebook', async (req, res) => {
       error: err?.message || 'Unable to refresh Catholic Facebook feed.',
       posts: [],
       fetchedAt: Date.now(),
+    });
+  }
+});
+
+app.get('/api/holy-mass-live', async (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+  try {
+    const payload = await fetchLiveHolyMassStreams();
+    return res.json(payload);
+  } catch (err: any) {
+    return res.status(500).json({
+      error: err?.message || 'Unable to refresh Holy Mass Live streams.',
+      streams: {},
+      updatedAt: Date.now(),
     });
   }
 });

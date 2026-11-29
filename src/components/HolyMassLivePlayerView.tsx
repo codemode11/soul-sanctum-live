@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { 
   Tv, 
   Globe, 
@@ -25,27 +25,79 @@ interface HolyMassLivePlayerViewProps {
   initialStreamId?: string;
 }
 
+interface LiveStreamApiUpdate {
+  videoId: string;
+  title: string;
+  publishedAt: string;
+  videoEmbedUrl: string;
+  youtubeLiveUrl: string;
+  thumbnailUrl: string;
+}
+
 export const HolyMassLivePlayerView: React.FC<HolyMassLivePlayerViewProps> = ({
   initialStreamId
 }) => {
-  const [selectedStream, setSelectedStream] = useState<HolyMassLiveStream>(() => {
+  const [streams, setStreams] = useState<HolyMassLiveStream[]>(HOLY_MASS_LIVESTREAMS);
+  const [selectedStreamId, setSelectedStreamId] = useState<string>(() => {
     if (initialStreamId) {
       const found = HOLY_MASS_LIVESTREAMS.find(s => s.id === initialStreamId);
-      if (found) return found;
+      if (found) return found.id;
     }
-    return HOLY_MASS_LIVESTREAMS[0]; // Vatican by default
+    return HOLY_MASS_LIVESTREAMS[0].id; // Vatican by default
   });
+
+  const selectedStream = streams.find(s => s.id === selectedStreamId) || streams[0];
 
   const [selectedCategory, setSelectedCategory] = useState<LiveStreamCategory | 'all'>('all');
   const [selectedRegion, setSelectedRegion] = useState<LiveStreamRegion>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [copied, setCopied] = useState(false);
   const [streamKey, setStreamKey] = useState(Date.now());
+  const [isRefreshingStreams, setIsRefreshingStreams] = useState(false);
   const [isTopSettingsOpen, setIsTopSettingsOpen] = useState(false);
   const playerStageRef = useRef<HTMLDivElement>(null);
 
+  const refreshLiveStreams = useCallback(async (alsoReloadPlayer = false) => {
+    setIsRefreshingStreams(true);
+    try {
+      const res = await fetch(`/api/holy-mass-live?_cb=${Date.now()}`, {
+        cache: 'no-store',
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const updates: Record<string, LiveStreamApiUpdate> = data?.streams || {};
+        if (Object.keys(updates).length > 0) {
+          setStreams(
+            HOLY_MASS_LIVESTREAMS.map((stream) => {
+              const live = updates[stream.id];
+              if (!live || !live.videoId) return stream;
+              return {
+                ...stream,
+                name: live.title || stream.name,
+                videoEmbedUrl: live.videoEmbedUrl,
+                youtubeLiveUrl: live.youtubeLiveUrl,
+                thumbnailUrl: live.thumbnailUrl,
+              };
+            })
+          );
+        }
+      }
+    } catch {
+      // Keep verified curated fallback streams if offline
+    } finally {
+      if (alsoReloadPlayer) {
+        setStreamKey(Date.now());
+      }
+      setIsRefreshingStreams(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshLiveStreams(false);
+  }, [refreshLiveStreams]);
+
   // Filter streams
-  const filteredStreams = HOLY_MASS_LIVESTREAMS.filter(stream => {
+  const filteredStreams = streams.filter(stream => {
     const matchesCategory = selectedCategory === 'all' || stream.category === selectedCategory;
     const matchesRegion = 
       selectedRegion === 'all' 
@@ -81,29 +133,29 @@ Live on Soul Sanctum Catholic Sanctuary.`;
       id: 'all' as const,
       label: 'All Livestreams',
       icon: <Globe className="w-4 h-4 text-amber-700" />,
-      count: HOLY_MASS_LIVESTREAMS.length,
+      count: streams.length,
       desc: 'All active Catholic Masses, Adoration & Shrines'
     },
     {
       id: 'mass' as const,
       label: 'Holy Mass',
       icon: <Sparkles className="w-4 h-4 text-amber-600" />,
-      count: HOLY_MASS_LIVESTREAMS.filter(s => s.category === 'mass').length,
+      count: streams.filter(s => s.category === 'mass').length,
       desc: 'Papal, Cathedral & Daily TV Masses'
     },
     {
       id: 'adoration' as const,
       label: 'Eucharistic Adoration',
       icon: <Flame className="w-4 h-4 text-red-600" />,
-      count: HOLY_MASS_LIVESTREAMS.filter(s => s.category === 'adoration').length,
+      count: streams.filter(s => s.category === 'adoration').length,
       desc: '24/7 Perpetual Adoration Chapels'
     },
     {
       id: 'apparition' as const,
       label: 'Apparition Sites',
       icon: <Heart className="w-4 h-4 text-blue-600" />,
-      count: HOLY_MASS_LIVESTREAMS.filter(s => s.category === 'apparition').length,
-      desc: 'Lourdes, Fátima, Guadalupe, Knock & More'
+      count: streams.filter(s => s.category === 'apparition').length,
+      desc: 'Lourdes, Fátima, Knock, Walsingham & Medjugorje'
     }
   ].filter(c => c.id === 'all' || c.count > 0);
 
@@ -141,15 +193,16 @@ Live on Soul Sanctum Catholic Sanctuary.`;
 
             {/* Quick Actions & Settings Drop-Down Button */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              {/* Quick Reload Stream */}
+              {/* Refresh Live Broadcasts & Reload Player */}
               <button
                 type="button"
-                onClick={() => setStreamKey(Date.now())}
-                className="h-8 px-2.5 rounded-md bg-[#1C120C]/90 hover:bg-[#25170F] text-[#D4A373] hover:text-[#F7EBE1] border border-[#8B5A2B]/50 hover:border-[#D4A373]/70 transition-all cursor-pointer flex items-center gap-1.5 text-xs font-sans"
-                title="Reload video stream"
+                onClick={() => refreshLiveStreams(true)}
+                disabled={isRefreshingStreams}
+                className="h-8 px-2.5 rounded-md bg-[#1C120C]/90 hover:bg-[#25170F] text-[#D4A373] hover:text-[#F7EBE1] border border-[#8B5A2B]/50 hover:border-[#D4A373]/70 transition-all cursor-pointer flex items-center gap-1.5 text-xs font-sans disabled:opacity-70"
+                title="Refresh today's live Mass broadcasts and reload video stream"
               >
-                <RefreshCw className="w-3.5 h-3.5 text-[#D4A373]" />
-                <span className="hidden sm:inline">Reload</span>
+                <RefreshCw className={`w-3.5 h-3.5 text-[#D4A373] ${isRefreshingStreams ? 'animate-spin' : ''}`} />
+                <span className="hidden sm:inline">{isRefreshingStreams ? 'Refreshing...' : 'Refresh'}</span>
               </button>
 
               {/* Settings Drop-Down Icon Button */}
@@ -349,10 +402,10 @@ Live on Soul Sanctum Catholic Sanctuary.`;
                   setSelectedCategory(cat.id);
                   if (cat.id === 'adoration') {
                     const defaultAdoration =
-                      HOLY_MASS_LIVESTREAMS.find(s => s.id === 'st-benedicts-perpetual-adoration-shrine') ||
-                      HOLY_MASS_LIVESTREAMS.find(s => s.category === 'adoration');
+                      streams.find(s => s.id === 'st-benedicts-perpetual-adoration-shrine') ||
+                      streams.find(s => s.category === 'adoration');
                     if (defaultAdoration) {
-                      setSelectedStream(defaultAdoration);
+                      setSelectedStreamId(defaultAdoration.id);
                       setStreamKey(Date.now());
                     }
                   }
@@ -415,7 +468,7 @@ Live on Soul Sanctum Catholic Sanctuary.`;
               <div
                 key={stream.id}
                 onClick={() => {
-                  setSelectedStream(stream);
+                  setSelectedStreamId(stream.id);
                   setStreamKey(Date.now());
                   const targetEl = playerStageRef.current || document.getElementById('main-content-area');
                   if (targetEl) {

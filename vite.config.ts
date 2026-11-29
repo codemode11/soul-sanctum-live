@@ -2046,7 +2046,7 @@ export default defineConfig(() => {
               },
             },
             {
-              urlPattern: /\/api\/(?:catholic-rss|catholic-article-full).*/i,
+              urlPattern: /\/api\/(?:catholic-rss|catholic-article-full|holy-mass-live).*/i,
               handler: 'NetworkOnly',
             },
             {
