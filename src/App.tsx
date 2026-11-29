@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Analytics, type BeforeSendEvent } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Header } from './components/Header';
 import {
   Navigation,
@@ -1221,6 +1222,7 @@ export default function App() {
         {!IS_OWNER_ANALYTICS_EXCLUDED && (
           <Analytics route="/dashboard" path="/dashboard" debug={false} beforeSend={analyticsBeforeSend} />
         )}
+        <SpeedInsights />
         <div className="max-w-7xl mx-auto">
           <PersonalCatholicDashboardView
             currentDateStr={currentDateStr}
@@ -1255,6 +1257,7 @@ export default function App() {
       {!IS_OWNER_ANALYTICS_EXCLUDED && (
         <Analytics route={`/${activeTab}`} path={`/${activeTab}`} debug={false} beforeSend={analyticsBeforeSend} />
       )}
+      <SpeedInsights />
       
       {/* Fixed Full-Website Sacred Sanctum Background: Centered and Enlarged */}
       <div className={`fixed inset-0 z-0 select-none pointer-events-none overflow-hidden flex flex-col items-center justify-start ${
