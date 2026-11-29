@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Analytics, type BeforeSendEvent } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Header } from './components/Header';
 import {
   Navigation,
@@ -1219,7 +1220,10 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#18110C] text-[#24140B] py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
         {!IS_OWNER_ANALYTICS_EXCLUDED && (
-          <Analytics route="/dashboard" path="/dashboard" debug={false} beforeSend={analyticsBeforeSend} />
+          <>
+            <Analytics route="/dashboard" path="/dashboard" debug={false} beforeSend={analyticsBeforeSend} />
+            <SpeedInsights />
+          </>
         )}
         <div className="max-w-7xl mx-auto">
           <PersonalCatholicDashboardView
@@ -1253,7 +1257,10 @@ export default function App() {
         </div>
       )}
       {!IS_OWNER_ANALYTICS_EXCLUDED && (
-        <Analytics route={`/${activeTab}`} path={`/${activeTab}`} debug={false} beforeSend={analyticsBeforeSend} />
+        <>
+          <Analytics route={`/${activeTab}`} path={`/${activeTab}`} debug={false} beforeSend={analyticsBeforeSend} />
+          <SpeedInsights />
+        </>
       )}
       
       {/* Fixed Full-Website Sacred Sanctum Background: Centered and Enlarged */}
