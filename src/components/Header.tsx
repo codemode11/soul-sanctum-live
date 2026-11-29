@@ -120,7 +120,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Website Masthead */}
       <div className={`relative z-10 w-full mx-auto flex flex-col ${
         isLightEditorialMasthead
-          ? 'max-w-[1380px] py-2 sm:py-2.5 lg:py-2 px-4 sm:px-6 lg:px-8 flex-initial'
+          ? 'max-w-[1420px] py-2 sm:py-2.5 lg:py-2 px-4 sm:px-6 lg:px-8 flex-initial'
           : isEditorialMasthead
             ? 'max-w-[1440px] py-2.5 sm:pt-5 sm:pb-3 lg:pt-7 lg:pb-5 xl:pt-8 px-3.5 sm:px-6 lg:px-10 xl:px-14 flex-initial'
             : 'max-w-7xl pt-6 pb-2.5 sm:pt-9 sm:pb-6 md:pt-10 md:pb-7 px-5 sm:px-10 md:px-12 lg:px-14 flex-1 sm:flex-initial'

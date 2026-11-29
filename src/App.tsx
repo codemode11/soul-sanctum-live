@@ -1003,9 +1003,114 @@ export default function App() {
     glideWindowToY(0, durationMs);
   }, [glideWindowToY]);
 
+  const goToDivineOfficeImmediately = React.useCallback(() => {
+    cancelGridGlide();
+    setIsAdorationOpen(false);
+    setIsMobileMenuOpen(false);
+    setActiveTab('divine-office');
+
+    if (typeof window !== 'undefined') {
+      if (window.location.pathname !== '/' && !window.location.pathname.startsWith('/dashboard')) {
+        try {
+          window.history.replaceState({ inAppTab: 'divine-office' }, '', '/');
+        } catch {
+          // Ignore restricted history mutations in sandboxed embeds
+        }
+      }
+
+      const jumpNow = () => {
+        const targetY = getGridSnapTargetY();
+        if (targetY === null) return;
+        const roundedY = Math.round(targetY);
+        isProgrammaticSnapRef.current = true;
+        window.scrollTo({ top: roundedY, behavior: 'auto' });
+        lastSettledScrollYRef.current = roundedY;
+        if (programmaticSnapResetTimerRef.current !== null) {
+          window.clearTimeout(programmaticSnapResetTimerRef.current);
+        }
+        programmaticSnapResetTimerRef.current = window.setTimeout(() => {
+          isProgrammaticSnapRef.current = false;
+          lastSettledScrollYRef.current = window.scrollY;
+          programmaticSnapResetTimerRef.current = null;
+        }, 60);
+      };
+
+      jumpNow();
+      window.requestAnimationFrame(jumpNow);
+    }
+  }, [cancelGridGlide, getGridSnapTargetY]);
+
+  const handleHomepageCtrlClick = React.useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!e.ctrlKey) return;
+      if (e.type === 'click' && e.button !== 0) return;
+      if (
+        isAdorationOpen ||
+        isAngelusOpen ||
+        isNotificationsOpen ||
+        isCebuParishesOpen ||
+        Boolean(podcastModalEpisode)
+      ) {
+        return;
+      }
+
+      e.preventDefault();
+      e.stopPropagation();
+      goToDivineOfficeImmediately();
+    },
+    [
+      goToDivineOfficeImmediately,
+      isAdorationOpen,
+      isAngelusOpen,
+      isCebuParishesOpen,
+      isNotificationsOpen,
+      podcastModalEpisode,
+    ]
+  );
+
+  const handleIndexBackgroundCtrlClick = React.useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!e.ctrlKey) return;
+      if (e.type === 'click' && e.button !== 0) return;
+      if (
+        isAdorationOpen ||
+        isAngelusOpen ||
+        isNotificationsOpen ||
+        isCebuParishesOpen ||
+        Boolean(podcastModalEpisode)
+      ) {
+        return;
+      }
+
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+
+      // Trigger on the background around and inside the Index (outside actual buttons, links, inputs, and main content)
+      if (
+        target.closest(
+          'main, footer, button, a, input, textarea, select, label, audio, video, iframe, [role="button"], [role="radio"], [role="dialog"], [aria-modal="true"]'
+        )
+      ) {
+        return;
+      }
+
+      e.preventDefault();
+      e.stopPropagation();
+      goToDivineOfficeImmediately();
+    },
+    [
+      goToDivineOfficeImmediately,
+      isAdorationOpen,
+      isAngelusOpen,
+      isCebuParishesOpen,
+      isNotificationsOpen,
+      podcastModalEpisode,
+    ]
+  );
+
   const handleMainBodyMarginClick = React.useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
-      if (e.button !== 0 || e.defaultPrevented) return;
+      if (e.ctrlKey || e.button !== 0 || e.defaultPrevented) return;
       if (typeof window === 'undefined' || window.scrollY <= 40) return;
       if (
         isAdorationOpen ||
@@ -1437,13 +1542,17 @@ export default function App() {
       <div className="relative z-10 flex flex-col min-h-screen">
         
         {/* Masthead Section: Clean stacked flow on smartphone; editorial showcase on desktop */}
-        <div className={`w-full flex flex-col ${
-          effectiveEstablishingImageId === 'first-sunday-advent-main-story'
-            ? 'justify-start min-h-0 lg:h-[100dvh] lg:max-h-[820px] lg:min-h-[540px] pb-4 sm:pb-5 lg:pb-3.5'
-            : effectiveEstablishingImageId === 'christ-the-king-main-story'
-              ? 'justify-start sm:justify-between min-h-0 sm:min-h-[100dvh] pb-4 sm:pb-4'
-              : 'justify-between min-h-[calc(100dvh-74px)] sm:min-h-[92vh] lg:min-h-screen pb-3 sm:pb-10'
-        }`}>
+        <div
+          onClickCapture={handleHomepageCtrlClick}
+          onContextMenuCapture={handleHomepageCtrlClick}
+          className={`w-full flex flex-col ${
+            effectiveEstablishingImageId === 'first-sunday-advent-main-story'
+              ? 'justify-start min-h-0 lg:h-[100dvh] lg:min-h-[600px] pb-4 sm:pb-5 lg:pb-5'
+              : effectiveEstablishingImageId === 'christ-the-king-main-story'
+                ? 'justify-start sm:justify-between min-h-0 sm:min-h-[100dvh] pb-4 sm:pb-4'
+                : 'justify-between min-h-[calc(100dvh-74px)] sm:min-h-[92vh] lg:min-h-screen pb-3 sm:pb-10'
+          }`}
+        >
           {/* Sacred Top Header */}
           <Header
             currentDateStr={currentDateStr}
@@ -1485,10 +1594,10 @@ export default function App() {
               return (
                 <section
                   aria-label="Featured Sunday Catholic Stories"
-                  className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-1 sm:pt-1.5 pointer-events-auto lg:flex-1 lg:min-h-0 lg:flex lg:flex-col"
+                  className="w-full max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-8 pt-1 sm:pt-2 pointer-events-auto lg:flex-1 lg:min-h-0 lg:flex lg:flex-col"
                 >
                   {/* Quiet Institutional Motto & Daily Liturgical Ribbon */}
-                  <div className="shrink-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 pb-2 mb-2.5 sm:mb-3 border-b border-[#B69AD4]/45">
+                  <div className="shrink-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 pb-2.5 mb-3.5 border-b border-[#B69AD4]/45">
                     <div className="flex items-baseline flex-wrap gap-x-2">
                       <span className="font-serif text-xs sm:text-sm text-[#1E132B] font-medium tracking-wide">
                         {mottoText}
@@ -1511,10 +1620,10 @@ export default function App() {
                     </span>
                   </div>
 
-                  {/* 1 Expansive Main Story (~74%) + 3 Compact Small Stories (~26%) — Fits Above the Fold */}
-                  <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,2.75fr)_minmax(260px,1fr)] xl:grid-cols-[minmax(0,2.9fr)_minmax(285px,1fr)] gap-4 lg:gap-5 items-stretch">
-                    {/* MAIN STORY — LARGE COMMANDING FEATURE (~58% IMAGE / ~42% TEXT FRAME) */}
-                    <article className="group rounded-xl overflow-hidden bg-white border border-[#C1AAD9] hover:border-[#6D3F9E]/70 shadow-[0_14px_40px_rgba(58,28,92,0.14)] transition-colors flex flex-col lg:h-full lg:min-h-0 lg:grid lg:grid-rows-[1.38fr_1fr]">
+                  {/* 1 Expansive Main Story (~74%) + 3 Compact Small Stories (~26%) — Fills Full Viewport Cleanly */}
+                  <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,2.75fr)_minmax(270px,1fr)] xl:grid-cols-[minmax(0,2.85fr)_minmax(295px,1fr)] gap-4 lg:gap-6 items-stretch">
+                    {/* MAIN STORY — LARGE COMMANDING FEATURE (60% IMAGE / 40% TEXT FRAME) */}
+                    <article className="group rounded-xl overflow-hidden bg-white border border-[#C1AAD9] hover:border-[#6D3F9E]/70 shadow-[0_14px_40px_rgba(58,28,92,0.14)] transition-colors flex flex-col lg:h-full lg:min-h-0 lg:grid lg:grid-rows-[3fr_2fr]">
                       <button
                         type="button"
                         onClick={openMainStory}
@@ -1530,33 +1639,33 @@ export default function App() {
                         />
                       </button>
 
-                      <div className="min-h-0 p-4 sm:p-5 lg:px-6 lg:py-4 xl:px-7 xl:py-5 flex flex-col justify-between gap-2.5 bg-white">
-                        <div className="space-y-1.5 sm:space-y-2">
-                          <div className="font-cinzel text-[10px] sm:text-[10.5px] font-bold tracking-[0.2em] uppercase text-[#5B2E8A]">
+                      <div className="min-h-0 p-4 sm:p-5 lg:px-7 lg:py-5 xl:px-8 xl:py-6 flex flex-col justify-between gap-3 bg-white">
+                        <div className="space-y-2 sm:space-y-2.5">
+                          <div className="font-cinzel text-[10.5px] font-bold tracking-[0.2em] uppercase text-[#5B2E8A]">
                             Main Story · {featuredMastheadArticle.sourceName}
                           </div>
 
                           <h2
                             onClick={openMainStory}
-                            className="font-serif text-xl sm:text-2xl lg:text-[28px] xl:text-[34px] font-bold text-[#1C1229] group-hover:text-[#542882] leading-[1.12] tracking-tight text-balance cursor-pointer transition-colors"
+                            className="font-serif text-xl sm:text-2xl lg:text-[32px] xl:text-[38px] font-bold text-[#1C1229] group-hover:text-[#542882] leading-[1.13] tracking-tight text-balance cursor-pointer transition-colors"
                           >
                             {featuredMastheadArticle.title}
                           </h2>
 
-                          <p className="font-serif text-[13.5px] sm:text-[14.5px] xl:text-[15.5px] text-[#2E2438] leading-snug max-w-3xl">
+                          <p className="font-serif text-[14px] sm:text-[15px] xl:text-[16px] text-[#2E2438] leading-relaxed max-w-3xl">
                             {featuredMastheadArticle.summary}
                           </p>
 
-                          <p className="font-serif italic text-xs sm:text-[13px] xl:text-sm text-[#524363]">
+                          <p className="font-serif italic text-xs sm:text-[13.5px] xl:text-[14.5px] text-[#524363] pt-0.5">
                             by {featuredMastheadArticle.author}
                           </p>
                         </div>
 
-                        <div className="pt-2.5 border-t border-purple-100 flex items-center justify-end gap-3">
+                        <div className="pt-3 border-t border-purple-100 flex items-center justify-end gap-3">
                           <button
                             type="button"
                             onClick={openMainStory}
-                            className="inline-flex items-center justify-center min-h-[36px] px-5 py-1.5 rounded-lg bg-[#5A2D87] hover:bg-[#47216D] text-[#FAF7FD] font-cinzel text-[11px] font-bold tracking-[0.14em] uppercase transition-colors shadow-xs cursor-pointer"
+                            className="inline-flex items-center justify-center min-h-[38px] px-5 py-2 rounded-lg bg-[#5A2D87] hover:bg-[#47216D] text-[#FAF7FD] font-cinzel text-[11px] font-bold tracking-[0.14em] uppercase transition-colors shadow-xs cursor-pointer"
                             title="Read this full story in Catholic Articles"
                           >
                             Read Full Story
@@ -1565,60 +1674,68 @@ export default function App() {
                       </div>
                     </article>
 
-                    {/* THREE OTHER STORIES — PROPORTIONALLY SIZED TO FIT VIEWPORT WITHOUT SCROLLING */}
+                    {/* THREE OTHER STORIES — GENEROUS IMAGE & TITLE SPACE FILLING FULL VIEWPORT */}
                     <nav
                       aria-label="Featured Catholic Articles"
-                      className="rounded-xl bg-white/45 backdrop-blur-xs border border-[#C1AAD9] shadow-[0_14px_40px_rgba(58,28,92,0.12)] p-3 sm:p-3.5 flex flex-col gap-2.5 lg:h-full lg:min-h-0"
+                      className="rounded-xl bg-white/45 backdrop-blur-xs border border-[#C1AAD9] shadow-[0_14px_40px_rgba(58,28,92,0.12)] p-3.5 sm:p-4 flex flex-col gap-3 lg:h-full lg:min-h-0"
                     >
-                      <div className="shrink-0 flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#C1AAD9]/80">
+                      <div className="shrink-0 flex items-baseline justify-between gap-2 pb-2 border-b border-[#C1AAD9]/80">
                         <span className="font-cinzel text-[10px] font-bold tracking-[0.18em] uppercase text-[#5B2E8A]">
                           More Sunday Stories
                         </span>
-                        <span className="font-serif italic text-[10.5px] text-[#524363]">
+                        <span className="font-serif italic text-[11px] text-[#524363]">
                           Catholic Articles
                         </span>
                       </div>
 
-                      <div className="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-col gap-2.5">
-                        {HERO_RIGHT_ARTICLES.map((item) => (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setActiveCatholicArticleSourceId(item.sourceId);
-                              setActiveCatholicArticleId(item.id);
-                              setActiveCatholicArticleConfig(item);
-                              handleSelectTab('catholic-articles');
-                            }}
-                            title={`Read "${item.title}" in Catholic Articles (${item.sourceName})`}
-                            className="group w-full lg:flex-1 lg:min-h-0 text-left rounded-lg overflow-hidden bg-white border border-[#C2B3D4] hover:border-[#6D3F9E]/65 shadow-xs flex flex-col cursor-pointer transition-colors"
-                          >
-                            {/* Proportionally Scaled Image Above Title */}
-                            <div className="relative w-full aspect-[16/9] lg:aspect-auto lg:flex-1 lg:min-h-[76px] overflow-hidden bg-[#D2C6E0]">
-                              <img
-                                src={item.imageUrl || '/images/sunday-stories/advent-watch-for-him.jpg'}
-                                alt={item.title}
-                                decoding="async"
-                                referrerPolicy="no-referrer"
-                                className={`absolute inset-0 w-full h-full object-cover ${item.imagePosition || 'object-center'} group-hover:scale-[1.03] transition-transform duration-300`}
-                              />
-                            </div>
+                      <div className="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-col gap-3 lg:gap-3.5">
+                        {HERO_RIGHT_ARTICLES.map((item) => {
+                          const posClass =
+                            item.imagePosition === 'object-bottom'
+                              ? 'object-bottom'
+                              : item.imagePosition === 'object-top'
+                                ? 'object-top'
+                                : 'object-center';
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setActiveCatholicArticleSourceId(item.sourceId);
+                                setActiveCatholicArticleId(item.id);
+                                setActiveCatholicArticleConfig(item);
+                                handleSelectTab('catholic-articles');
+                              }}
+                              title={`Read "${item.title}" in Catholic Articles (${item.sourceName})`}
+                              className="group w-full lg:flex-1 lg:min-h-0 text-left rounded-lg overflow-hidden bg-white border border-[#C2B3D4] hover:border-[#6D3F9E]/65 shadow-xs flex flex-col cursor-pointer transition-colors"
+                            >
+                              {/* Roomy Proportionally Scaled Image Above Title */}
+                              <div className="relative w-full aspect-[16/9] lg:aspect-auto lg:flex-1 lg:min-h-[96px] overflow-hidden bg-[#D2C6E0]">
+                                <img
+                                  src={item.imageUrl || '/images/sunday-stories/advent-watch-for-him.jpg'}
+                                  alt={item.title}
+                                  decoding="async"
+                                  referrerPolicy="no-referrer"
+                                  className={`absolute inset-0 w-full h-full object-cover ${posClass} group-hover:scale-[1.03] transition-transform duration-300`}
+                                />
+                              </div>
 
-                            {/* Compact Story Headline & Metadata on Crisp White Background */}
-                            <div className="min-w-0 shrink-0 flex flex-col gap-0.5 px-2.5 py-2 bg-white">
-                              <span className="font-cinzel text-[8.5px] font-bold tracking-[0.14em] uppercase text-[#5B2E8A] leading-tight">
-                                {item.sourceName}
-                              </span>
-                              <h3 className="font-serif text-[13px] xl:text-[14px] font-bold text-[#1C1229] group-hover:text-[#542882] leading-[1.22] line-clamp-2 transition-colors">
-                                {item.title}
-                              </h3>
-                              <span className="font-serif italic text-[10.5px] text-[#524363] group-hover:text-[#2E2438] leading-tight transition-colors">
-                                {item.byline}
-                              </span>
-                            </div>
-                          </button>
-                        ))}
+                              {/* Spacious Story Headline & Metadata on Crisp White Background */}
+                              <div className="min-w-0 shrink-0 flex flex-col gap-1 px-3 py-2.5 lg:px-3.5 lg:py-2.5 bg-white">
+                                <span className="font-cinzel text-[9px] font-bold tracking-[0.15em] uppercase text-[#5B2E8A] leading-tight">
+                                  {item.sourceName}
+                                </span>
+                                <h3 className="font-serif text-[13.5px] xl:text-[15px] font-bold text-[#1C1229] group-hover:text-[#542882] leading-[1.26] line-clamp-2 transition-colors">
+                                  {item.title}
+                                </h3>
+                                <span className="font-serif italic text-[11px] xl:text-[11.5px] text-[#524363] group-hover:text-[#2E2438] leading-tight transition-colors">
+                                  {item.byline}
+                                </span>
+                              </div>
+                            </button>
+                          );
+                        })}
                       </div>
                     </nav>
                   </div>
@@ -1828,9 +1945,11 @@ export default function App() {
           )}
         </div>
 
-        {/* Main Body Layout (clicking empty margins while reading/praying gradually reveals the Masthead & Main Story) */}
+        {/* Main Body Layout (clicking empty margins while reading/praying gradually reveals the Masthead & Main Story; Ctrl+click on Index background jumps immediately to Divine Office) */}
         <div
           onClick={handleMainBodyMarginClick}
+          onClickCapture={handleIndexBackgroundCtrlClick}
+          onContextMenuCapture={handleIndexBackgroundCtrlClick}
           className="flex-1 w-full mx-auto pt-3 sm:pt-8 flex flex-col items-center transition-all duration-300"
         >
           {/* Edge-to-Edge Semi-Transparent Frosted Glass Background Container */}

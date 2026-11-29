@@ -248,7 +248,7 @@ export const HERO_RIGHT_ARTICLES: HeroRightArticleConfig[] = [
     readTime: '5 min read',
     summary: 'During Mass at the Roman church and shrine of Sant’Andrea delle Fratte, Pope Leo XIV urged the faithful to serve the poor, the elderly, and the overlooked.',
     imageUrl: '/images/sunday-stories/pope-leo-roman-shrine.jpg',
-    imagePosition: 'object-top'
+    imagePosition: 'object-bottom'
   },
   {
     id: 'hero-wof-guide-to-the-proverbial-life',
