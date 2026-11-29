@@ -1262,10 +1262,10 @@ export default function App() {
           ? 'px-0'
           : 'px-4 sm:px-6 lg:px-8'
       }`}>
-        {/* Full-Bleed Ambient Backdrop for Editorial Front-Page Layouts: Smooth Eased Transition from Pure White at Masthead to Lighter Warm Brown */}
+        {/* Full-Bleed Ambient Backdrop for Editorial Front-Page Layouts: Smooth Eased Transition from Pure White at Masthead to Liturgical Advent Purple */}
         {activeEstablishingImage.id === 'first-sunday-advent-main-story' && (
           <div
-            className="absolute inset-0 overflow-hidden pointer-events-none bg-[linear-gradient(180deg,#FFFFFF_0%,#FFFFFF_8%,#FDFBF9_16%,#F9F5F0_26%,#F2E9DF_38%,#E7D9C8_50%,#D9C4AC_64%,#CBB092_78%,#C0A07F_90%,#B79470_100%)]"
+            className="absolute inset-0 overflow-hidden pointer-events-none bg-[linear-gradient(180deg,#FFFFFF_0%,#FFFFFF_8%,#FCFAFD_16%,#F5EFFA_26%,#EAE0F4_38%,#D8C7EB_50%,#C2A8DF_64%,#A884CE_78%,#9167BD_90%,#7D51AC_100%)]"
             aria-hidden="true"
           />
         )}
@@ -1488,20 +1488,20 @@ export default function App() {
                   className="w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pointer-events-auto"
                 >
                   {/* Quiet Institutional Motto & Daily Liturgical Ribbon */}
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-4 pb-3 sm:pb-3.5 mb-4 sm:mb-5 border-b border-[#CBB59B]/45">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-4 pb-3 sm:pb-3.5 mb-4 sm:mb-5 border-b border-[#B69AD4]/45">
                     <div className="flex items-baseline flex-wrap gap-x-2">
-                      <span className="font-serif text-sm sm:text-[15px] text-[#1C1209] font-medium tracking-wide">
+                      <span className="font-serif text-sm sm:text-[15px] text-[#1E132B] font-medium tracking-wide">
                         {mottoText}
                       </span>
-                      <span className="font-serif text-xs sm:text-sm font-semibold text-[#7A4B1E] tracking-wide">
+                      <span className="font-serif text-xs sm:text-sm font-semibold text-[#5E348C] tracking-wide">
                         {mottoCitation}
                       </span>
                     </div>
-                    <span className="font-serif text-xs sm:text-sm font-semibold text-[#3A2616] sm:text-right">
+                    <span className="font-serif text-xs sm:text-sm font-semibold text-[#331F4A] sm:text-right">
                       {liturgicalTitleParts.map((part, idx) => (
                         <React.Fragment key={`${part}-${idx}`}>
                           {idx > 0 && (
-                            <span className="mx-2 text-[#8C6A48] font-normal select-none" aria-hidden="true">
+                            <span className="mx-2 text-[#8361A8] font-normal select-none" aria-hidden="true">
                               |
                             </span>
                           )}
@@ -1514,11 +1514,11 @@ export default function App() {
                   {/* 1 Expansive Main Story (~73%) + 3 Compact Small Stories (~27%) */}
                   <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2.35fr)_minmax(290px,1fr)] xl:grid-cols-[minmax(0,2.6fr)_minmax(310px,1fr)] gap-5 lg:gap-6 xl:gap-7 items-stretch">
                     {/* MAIN STORY — LARGE COMMANDING FEATURE (60% IMAGE / 40% TEXT FRAME) */}
-                    <article className="group rounded-xl overflow-hidden bg-white border border-[#C6AF96] hover:border-[#8C5E2A]/70 shadow-[0_14px_40px_rgba(62,38,16,0.13)] transition-colors grid grid-rows-[3fr_2fr]">
+                    <article className="group rounded-xl overflow-hidden bg-white border border-[#C1AAD9] hover:border-[#6D3F9E]/70 shadow-[0_14px_40px_rgba(58,28,92,0.14)] transition-colors grid grid-rows-[3fr_2fr]">
                       <button
                         type="button"
                         onClick={openMainStory}
-                        className="relative w-full h-full min-h-0 overflow-hidden bg-[#161412] block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#704516]"
+                        className="relative w-full h-full min-h-0 overflow-hidden bg-[#16121C] block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5B2E8A]"
                         title={`Read "${featuredMastheadArticle.title}"`}
                       >
                         <img
@@ -1532,31 +1532,31 @@ export default function App() {
 
                       <div className="min-h-0 p-5 sm:p-6 lg:p-7 xl:p-8 flex flex-col justify-between gap-4 bg-white">
                         <div className="space-y-2.5 sm:space-y-3">
-                          <div className="font-cinzel text-[11px] font-bold tracking-[0.22em] uppercase text-[#704516]">
+                          <div className="font-cinzel text-[11px] font-bold tracking-[0.22em] uppercase text-[#5B2E8A]">
                             Main Story · {featuredMastheadArticle.sourceName}
                           </div>
 
                           <h2
                             onClick={openMainStory}
-                            className="font-serif text-2xl sm:text-3xl lg:text-[36px] xl:text-[42px] font-bold text-[#19110A] group-hover:text-[#663E14] leading-[1.14] tracking-tight text-balance cursor-pointer transition-colors"
+                            className="font-serif text-2xl sm:text-3xl lg:text-[36px] xl:text-[42px] font-bold text-[#1C1229] group-hover:text-[#542882] leading-[1.14] tracking-tight text-balance cursor-pointer transition-colors"
                           >
                             {featuredMastheadArticle.title}
                           </h2>
 
-                          <p className="font-serif text-[15px] sm:text-[16.5px] text-[#33281E] leading-relaxed max-w-3xl">
+                          <p className="font-serif text-[15px] sm:text-[16.5px] text-[#2E2438] leading-relaxed max-w-3xl">
                             {featuredMastheadArticle.summary}
                           </p>
 
-                          <p className="font-serif italic text-sm sm:text-[15px] text-[#524436] pt-0.5">
+                          <p className="font-serif italic text-sm sm:text-[15px] text-[#524363] pt-0.5">
                             by {featuredMastheadArticle.author}
                           </p>
                         </div>
 
-                        <div className="pt-3.5 border-t border-stone-200 flex items-center justify-end gap-3">
+                        <div className="pt-3.5 border-t border-purple-100 flex items-center justify-end gap-3">
                           <button
                             type="button"
                             onClick={openMainStory}
-                            className="inline-flex items-center justify-center min-h-[42px] px-6 py-2 rounded-lg bg-[#6F471D] hover:bg-[#5A3815] text-[#FAF6EF] font-cinzel text-xs font-bold tracking-[0.14em] uppercase transition-colors shadow-xs cursor-pointer"
+                            className="inline-flex items-center justify-center min-h-[42px] px-6 py-2 rounded-lg bg-[#5A2D87] hover:bg-[#47216D] text-[#FAF7FD] font-cinzel text-xs font-bold tracking-[0.14em] uppercase transition-colors shadow-xs cursor-pointer"
                             title="Read this full story in Catholic Articles"
                           >
                             Read Full Story
@@ -1568,13 +1568,13 @@ export default function App() {
                     {/* THREE OTHER STORIES — LARGER IMAGES ABOVE WHITE TITLE CARDS */}
                     <nav
                       aria-label="Featured Catholic Articles"
-                      className="rounded-xl bg-white/45 backdrop-blur-xs border border-[#C6AF96] shadow-[0_14px_40px_rgba(62,38,16,0.11)] p-4 sm:p-5 flex flex-col justify-between gap-3.5"
+                      className="rounded-xl bg-white/45 backdrop-blur-xs border border-[#C1AAD9] shadow-[0_14px_40px_rgba(58,28,92,0.12)] p-4 sm:p-5 flex flex-col justify-between gap-3.5"
                     >
-                      <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#C6AF96]/80">
-                        <span className="font-cinzel text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#704516]">
+                      <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#C1AAD9]/80">
+                        <span className="font-cinzel text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#5B2E8A]">
                           More Sunday Stories
                         </span>
-                        <span className="font-serif italic text-[11px] text-[#524436]">
+                        <span className="font-serif italic text-[11px] text-[#524363]">
                           Catholic Articles
                         </span>
                       </div>
@@ -1592,10 +1592,10 @@ export default function App() {
                               handleSelectTab('catholic-articles');
                             }}
                             title={`Read "${item.title}" in Catholic Articles (${item.sourceName})`}
-                            className="group w-full text-left rounded-lg overflow-hidden bg-white border border-[#B8AEA0] hover:border-[#8C5E2A]/65 shadow-xs flex flex-col cursor-pointer transition-colors"
+                            className="group w-full text-left rounded-lg overflow-hidden bg-white border border-[#C2B3D4] hover:border-[#6D3F9E]/65 shadow-xs flex flex-col cursor-pointer transition-colors"
                           >
                             {/* Large Image Above Title */}
-                            <div className="w-full aspect-[16/9] overflow-hidden bg-[#C7BEB0]">
+                            <div className="w-full aspect-[16/9] overflow-hidden bg-[#D2C6E0]">
                               <img
                                 src={item.imageUrl || '/images/sunday-stories/advent-watch-for-him.jpg'}
                                 alt={item.title}
@@ -1607,13 +1607,13 @@ export default function App() {
 
                             {/* Story Headline & Metadata on Crisp White Background */}
                             <div className="min-w-0 flex-1 flex flex-col gap-1 p-3 sm:p-3.5 bg-white">
-                              <span className="font-cinzel text-[9.5px] font-bold tracking-[0.15em] uppercase text-[#704516]">
+                              <span className="font-cinzel text-[9.5px] font-bold tracking-[0.15em] uppercase text-[#5B2E8A]">
                                 {item.sourceName}
                               </span>
-                              <h3 className="font-serif text-[15px] sm:text-[14.5px] lg:text-[15.5px] xl:text-[16px] font-bold text-[#19110A] group-hover:text-[#663E14] leading-snug line-clamp-2 transition-colors">
+                              <h3 className="font-serif text-[15px] sm:text-[14.5px] lg:text-[15.5px] xl:text-[16px] font-bold text-[#1C1229] group-hover:text-[#542882] leading-snug line-clamp-2 transition-colors">
                                 {item.title}
                               </h3>
-                              <span className="font-serif italic text-[11.5px] text-[#524436] group-hover:text-[#33281E] transition-colors">
+                              <span className="font-serif italic text-[11.5px] text-[#524363] group-hover:text-[#2E2438] transition-colors">
                                 {item.byline}
                               </span>
                             </div>

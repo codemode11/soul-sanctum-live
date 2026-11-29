@@ -112,7 +112,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className={`relative z-30 flex flex-col ${
       isLightEditorialMasthead
-        ? 'bg-transparent text-[#1A120B] flex-initial'
+        ? 'bg-transparent text-[#1E132B] flex-initial'
         : isEditorialMasthead
           ? 'text-white bg-[#23140B]/82 backdrop-blur-md lg:bg-transparent lg:backdrop-blur-none border-b border-amber-300/30 lg:border-b-0 flex-initial'
           : 'text-white bg-transparent flex-1 sm:flex-initial'
@@ -329,7 +329,7 @@ export const Header: React.FC<HeaderProps> = ({
                         style={{
                           fontFamily: "'Cinzel', serif",
                           fontWeight: 800,
-                          color: isLightEditorialMasthead ? '#23150B' : '#FFFDF7',
+                          color: isLightEditorialMasthead ? '#241438' : '#FFFDF7',
                           textShadow: isLightEditorialMasthead
                             ? 'none'
                             : '1px 2px 2px rgba(0, 0, 0, 0.95), 2px 4px 10px rgba(0, 0, 0, 0.85)',
@@ -346,7 +346,7 @@ export const Header: React.FC<HeaderProps> = ({
                         style={{
                           fontFamily: "'Cinzel', serif",
                           fontWeight: 800,
-                          color: isLightEditorialMasthead ? '#23150B' : '#FFFDF7',
+                          color: isLightEditorialMasthead ? '#241438' : '#FFFDF7',
                           textShadow: isLightEditorialMasthead
                             ? 'none'
                             : '1px 2px 2px rgba(0, 0, 0, 0.95), 2px 4px 10px rgba(0, 0, 0, 0.85)',
@@ -399,7 +399,7 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={() => setIsCalendarOpen(!isCalendarOpen)}
                     className={`flex items-center justify-end gap-1.5 sm:gap-2 cursor-pointer transition-colors group select-none ${
                       isLightEditorialMasthead
-                        ? 'py-0.5 text-[#1C1209] hover:text-[#663E14]'
+                        ? 'py-0.5 text-[#1E132B] hover:text-[#5B2E8A]'
                         : isEditorialMasthead
                           ? 'py-1.5 px-2.5 sm:py-1.5 sm:px-3 rounded-lg bg-white/10 hover:bg-white/15 text-white hover:text-amber-200 border border-amber-300/30'
                           : 'py-0.5 text-white hover:text-amber-200'
@@ -416,17 +416,17 @@ export const Header: React.FC<HeaderProps> = ({
                     <div className="flex items-center gap-1.5">
                       <CalendarIcon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:scale-110 transition-transform shrink-0 ${
                         isLightEditorialMasthead
-                          ? 'text-[#704516]'
+                          ? 'text-[#5B2E8A]'
                           : 'text-amber-300 sm:text-white group-hover:text-amber-200 [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
                       }`} />
                       <span className={`sm:hidden font-serif font-bold text-xs whitespace-nowrap ${
-                        isLightEditorialMasthead ? 'text-[#1C1209]' : 'text-amber-50'
+                        isLightEditorialMasthead ? 'text-[#1E132B]' : 'text-amber-50'
                       }`}>
                         {formattedCompactDate}
                       </span>
                       <span className={`hidden sm:inline font-serif font-bold text-sm sm:text-base ${
                         isLightEditorialMasthead
-                          ? 'text-[#1C1209] group-hover:text-[#663E14]'
+                          ? 'text-[#1E132B] group-hover:text-[#5B2E8A]'
                           : 'text-white group-hover:text-amber-200 [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
                       }`}>
                         {formattedDate}
@@ -434,7 +434,7 @@ export const Header: React.FC<HeaderProps> = ({
                     </div>
                     <ChevronDown className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 ${
                       isLightEditorialMasthead
-                        ? 'text-[#524436] group-hover:text-[#704516]'
+                        ? 'text-[#524363] group-hover:text-[#5B2E8A]'
                         : 'text-amber-200 sm:text-white group-hover:text-amber-200 [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
                     } ${isCalendarOpen ? 'rotate-180' : ''}`} />
                   </div>
