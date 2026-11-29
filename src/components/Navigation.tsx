@@ -203,6 +203,7 @@ interface NavigationProps {
   onOpenAdoration?: () => void;
   isAndroidPreviewMode?: boolean;
   isFullScreen?: boolean;
+  scrollIndexToTopSignal?: number;
 }
 
 export interface NavItem {
@@ -226,7 +227,8 @@ export const Navigation: React.FC<NavigationProps> = ({
   onCloseMobile,
   onOpenAdoration,
   isAndroidPreviewMode = false,
-  isFullScreen = false
+  isFullScreen = false,
+  scrollIndexToTopSignal = 0
 }) => {
   const asideRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -366,12 +368,34 @@ export const Navigation: React.FC<NavigationProps> = ({
     }
   };
 
+  const lastScrollTopSignalRef = useRef<number>(scrollIndexToTopSignal);
+
   useLayoutEffect(() => {
-    if (sidebarRef.current && scrollPosRef.current > 0) {
-      sidebarRef.current.scrollTop = scrollPosRef.current;
-      updateProgressFromElement(sidebarRef.current);
+    const sidebar = sidebarRef.current;
+    if (scrollIndexToTopSignal !== lastScrollTopSignalRef.current) {
+      lastScrollTopSignalRef.current = scrollIndexToTopSignal;
+      scrollPosRef.current = 0;
+      setScrollProgress(0);
+      if (sidebar) {
+        sidebar.scrollTop = 0;
+        updateProgressFromElement(sidebar);
+      }
+      if (typeof window !== 'undefined') {
+        window.requestAnimationFrame(() => {
+          if (sidebarRef.current && scrollPosRef.current === 0) {
+            sidebarRef.current.scrollTop = 0;
+            updateProgressFromElement(sidebarRef.current);
+          }
+        });
+      }
+      return;
     }
-  }, [activeTab, updateProgressFromElement]);
+
+    if (sidebar && scrollPosRef.current > 0) {
+      sidebar.scrollTop = scrollPosRef.current;
+      updateProgressFromElement(sidebar);
+    }
+  }, [activeTab, scrollIndexToTopSignal, updateProgressFromElement]);
 
   // Exact user-specified order of 15 items:
   // 1. Mass Readings
@@ -687,6 +711,7 @@ export const Navigation: React.FC<NavigationProps> = ({
         <button
           type="button"
           onClick={() => {
+            scrollPosRef.current = 0;
             onSelectTab('divine-office');
             if (sidebarRef.current) {
               sidebarRef.current.scrollTo({ top: 0, behavior: 'smooth' });

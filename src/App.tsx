@@ -211,6 +211,7 @@ export default function App() {
   const [currentEmblem] = useState<SacredEmblem>(getSavedEmblem);
   const [iconStyleConfig] = useState<IconStyleConfig>(getSavedIconStyle);
   const [selectedArtId, setSelectedArtId] = useState<string | undefined>(undefined);
+  const [indexScrollToTopSignal, setIndexScrollToTopSignal] = useState<number>(0);
   const [activeEstablishingImageId, setActiveEstablishingImageId] = useState<string>(() => {
     try {
       const stored = localStorage.getItem('sanctum_establishing_image_v9');
@@ -1008,6 +1009,7 @@ export default function App() {
     setIsAdorationOpen(false);
     setIsMobileMenuOpen(false);
     setActiveTab('divine-office');
+    setIndexScrollToTopSignal((prev) => prev + 1);
 
     if (typeof window !== 'undefined') {
       if (window.location.pathname !== '/' && !window.location.pathname.startsWith('/dashboard')) {
@@ -1979,6 +1981,7 @@ export default function App() {
                 onOpenMobile={() => setIsMobileMenuOpen(true)}
                 onCloseMobile={() => setIsMobileMenuOpen(false)}
                 onOpenAdoration={() => setIsAdorationOpen(true)}
+                scrollIndexToTopSignal={indexScrollToTopSignal}
               />
             </div>
 
