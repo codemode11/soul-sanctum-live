@@ -120,7 +120,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Website Masthead */}
       <div className={`relative z-10 w-full mx-auto flex flex-col ${
         isLightEditorialMasthead
-          ? 'max-w-[1480px] py-3 sm:py-4 lg:py-4 px-4 sm:px-6 lg:px-8 xl:px-10 flex-initial'
+          ? 'max-w-[1380px] py-2 sm:py-2.5 lg:py-2 px-4 sm:px-6 lg:px-8 flex-initial'
           : isEditorialMasthead
             ? 'max-w-[1440px] py-2.5 sm:pt-5 sm:pb-3 lg:pt-7 lg:pb-5 xl:pt-8 px-3.5 sm:px-6 lg:px-10 xl:px-14 flex-initial'
             : 'max-w-7xl pt-6 pb-2.5 sm:pt-9 sm:pb-6 md:pt-10 md:pb-7 px-5 sm:px-10 md:px-12 lg:px-14 flex-1 sm:flex-initial'
@@ -287,19 +287,25 @@ export const Header: React.FC<HeaderProps> = ({
               }`}>
                 <div 
                   className={`relative flex items-center justify-center bg-[#120A05] ${activeColorTheme.bgGradient} ${activeFrame.previewClass} overflow-hidden text-amber-100 shrink-0 border border-[#8B5A2B]/70 shadow-[0_4px_20px_rgba(0,0,0,0.9)] select-none ${
-                    isEditorialMasthead
-                      ? 'w-9 h-9 sm:w-12 sm:h-12 xl:w-[54px] xl:h-[54px]'
-                      : 'w-11 h-11 sm:w-14 sm:h-14 mt-0.5 sm:mt-1'
+                    isLightEditorialMasthead
+                      ? 'w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11'
+                      : isEditorialMasthead
+                        ? 'w-9 h-9 sm:w-12 sm:h-12 xl:w-[54px] xl:h-[54px]'
+                        : 'w-11 h-11 sm:w-14 sm:h-14 mt-0.5 sm:mt-1'
                   }`}
                   title={activeEmblem.name}
                 >
                   {renderEmblemIcon(
-                    isEditorialMasthead
-                      ? 'w-5 h-5 sm:w-7 sm:h-7 xl:w-8 xl:h-8'
-                      : 'w-7 h-7 sm:w-9 sm:h-9',
-                    isEditorialMasthead
-                      ? 'text-base sm:text-2xl xl:text-3xl'
-                      : 'text-xl sm:text-3xl'
+                    isLightEditorialMasthead
+                      ? 'w-5 h-5 sm:w-6 sm:h-6 xl:w-7 xl:h-7'
+                      : isEditorialMasthead
+                        ? 'w-5 h-5 sm:w-7 sm:h-7 xl:w-8 xl:h-8'
+                        : 'w-7 h-7 sm:w-9 sm:h-9',
+                    isLightEditorialMasthead
+                      ? 'text-base sm:text-xl xl:text-2xl'
+                      : isEditorialMasthead
+                        ? 'text-base sm:text-2xl xl:text-3xl'
+                        : 'text-xl sm:text-3xl'
                   )}
                 </div>
 
@@ -322,9 +328,11 @@ export const Header: React.FC<HeaderProps> = ({
                     >
                       <span
                         className={`font-extrabold block text-left ${
-                          isEditorialMasthead
-                            ? 'text-[17px] sm:text-2xl lg:text-2xl xl:text-[30px] tracking-[0.16em] sm:tracking-[0.22em] xl:tracking-[0.24em]'
-                            : 'text-xl sm:text-3xl md:text-4xl tracking-[0.2em] sm:tracking-[0.26em]'
+                          isLightEditorialMasthead
+                            ? 'text-[16px] sm:text-lg lg:text-[20px] xl:text-[23px] tracking-[0.16em] sm:tracking-[0.2em] xl:tracking-[0.22em]'
+                            : isEditorialMasthead
+                              ? 'text-[17px] sm:text-2xl lg:text-2xl xl:text-[30px] tracking-[0.16em] sm:tracking-[0.22em] xl:tracking-[0.24em]'
+                              : 'text-xl sm:text-3xl md:text-4xl tracking-[0.2em] sm:tracking-[0.26em]'
                         }`}
                         style={{
                           fontFamily: "'Cinzel', serif",
@@ -339,9 +347,11 @@ export const Header: React.FC<HeaderProps> = ({
                       </span>
                       <span
                         className={`font-extrabold block text-left mt-0.5 ${
-                          isEditorialMasthead
-                            ? 'text-[17px] sm:text-2xl lg:text-2xl xl:text-[30px] tracking-[0.16em] sm:tracking-[0.22em] xl:tracking-[0.24em]'
-                            : 'text-xl sm:text-3xl md:text-4xl tracking-[0.2em] sm:tracking-[0.26em]'
+                          isLightEditorialMasthead
+                            ? 'text-[16px] sm:text-lg lg:text-[20px] xl:text-[23px] tracking-[0.16em] sm:tracking-[0.2em] xl:tracking-[0.22em]'
+                            : isEditorialMasthead
+                              ? 'text-[17px] sm:text-2xl lg:text-2xl xl:text-[30px] tracking-[0.16em] sm:tracking-[0.22em] xl:tracking-[0.24em]'
+                              : 'text-xl sm:text-3xl md:text-4xl tracking-[0.2em] sm:tracking-[0.26em]'
                         }`}
                         style={{
                           fontFamily: "'Cinzel', serif",
