@@ -37,6 +37,7 @@ import { MedjugorjeMessagesView } from './components/MedjugorjeMessagesView';
 import { MarianApparitionsView } from './components/MarianApparitionsView';
 import { CatholicProphecyView } from './components/CatholicProphecyView';
 import { CatholicWarfareView } from './components/CatholicWarfareView';
+import { CatholicApologeticsView } from './components/CatholicApologeticsView';
 import { SpiritualBooksReaderView } from './components/SpiritualBooksReaderView';
 import Hls from 'hls.js';
 import { CatholicPodcastsView } from './components/CatholicPodcastsView';
@@ -2179,6 +2180,9 @@ export default function App() {
 
             {/* Catholic Warfare — Spiritual Combat & Armor of God */}
             {activeTab === 'catholic-warfare' && <CatholicWarfareView />}
+
+            {/* Catholic Apologetics — Heresies, Controversies & Magisterial Resolutions */}
+            {activeTab === 'apologetics' && <CatholicApologeticsView />}
 
             {/* 11. Novena Tracker */}
             {activeTab === 'novenas' && (

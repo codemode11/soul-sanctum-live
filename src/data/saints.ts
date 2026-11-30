@@ -1,4 +1,5 @@
 import { Saint } from '../types';
+import { DECEMBER_SAINTS } from './saintsDecember';
 
 export interface CompanionSaint {
   name: string;
@@ -2289,7 +2290,8 @@ In the Gospels, it is Andrew who points out the boy with five barley loaves and 
         shortDescription: "Early Christian virgin remembered in the Roman Martyrology on the Feast of St. Andrew for steadfast fidelity to Christ."
       }
     ]
-  }
+  },
+  ...DECEMBER_SAINTS
 ];
 
 const MONTH_NAMES = [

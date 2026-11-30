@@ -3117,4 +3117,83 @@ svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-aura {
   }
 }
 
+/* ============================================================================
+   Catholic Apologetics — Pillar & Scales of Truth Hover Animation
+   ============================================================================ */
+.sanctum-apologetics-icon .sanctum-apologetics-aura {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.7);
+  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+}
+
+.sanctum-apologetics-icon .sanctum-apologetics-cross {
+  transition: stroke 0.35s ease, filter 0.35s ease;
+}
+
+.sanctum-apologetics-icon .sanctum-apologetics-beam {
+  transform-box: view-box;
+  transform-origin: 12px 8.2px;
+}
+
+.sanctum-apologetics-icon .sanctum-apologetics-pan {
+  transition: stroke 0.35s ease, fill 0.35s ease;
+}
+
+@keyframes sanctumApologeticsWeigh {
+  0% {
+    transform: rotate(0deg);
+  }
+  22% {
+    transform: rotate(-9deg);
+  }
+  52% {
+    transform: rotate(6deg);
+  }
+  76% {
+    transform: rotate(-2.5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.group:hover .sanctum-apologetics-icon .sanctum-apologetics-beam,
+svg.sanctum-apologetics-icon:hover .sanctum-apologetics-beam {
+  animation: sanctumApologeticsWeigh 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+.group:hover .sanctum-apologetics-icon .sanctum-apologetics-cross line,
+svg.sanctum-apologetics-icon:hover .sanctum-apologetics-cross line {
+  stroke: #FDE047;
+  filter: drop-shadow(0 0 2.5px rgba(253, 224, 71, 0.7));
+}
+
+.group:hover .sanctum-apologetics-icon .sanctum-apologetics-aura,
+svg.sanctum-apologetics-icon:hover .sanctum-apologetics-aura {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.group:hover .sanctum-apologetics-icon .sanctum-apologetics-pan,
+svg.sanctum-apologetics-icon:hover .sanctum-apologetics-pan {
+  stroke: #FDE047;
+  fill: #FDE047;
+  fill-opacity: 0.24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .sanctum-apologetics-icon .sanctum-apologetics-beam,
+  svg.sanctum-apologetics-icon:hover .sanctum-apologetics-beam {
+    animation: none;
+  }
+  .group:hover .sanctum-apologetics-icon .sanctum-apologetics-aura,
+  svg.sanctum-apologetics-icon:hover .sanctum-apologetics-aura {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
 

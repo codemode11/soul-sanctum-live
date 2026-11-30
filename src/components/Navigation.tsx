@@ -65,7 +65,8 @@ import {
   VirtualPilgrimageShellIcon,
   CatholicRadioNavIcon,
   CatholicCinemaNavIcon,
-  CatholicWarfareSwordShieldIcon
+  CatholicWarfareSwordShieldIcon,
+  CatholicApologeticsIcon
 } from './SanctumIcons';
 
 export type ActiveTab = 
@@ -96,6 +97,7 @@ export type ActiveTab =
   | 'medjugorje'
   | 'catholic-prophecy'
   | 'catholic-warfare'
+  | 'apologetics'
   | 'novenas'
   | 'calendar'
   | 'church-history'
@@ -470,11 +472,67 @@ export const Navigation: React.FC<NavigationProps> = ({
       subtext: '73-Book WEB-CE, Douay-Rheims, NABRE, RSV-CE & ESV-CE' 
     },
     { 
-      id: 'bible-flashcards', 
-      label: 'Bible Flashcards', 
-      icon: BibleFlashcardsIcon, 
-      tag: 'Memory', 
-      subtext: 'Scripture Memorization and Recall' 
+      id: 'live-mass', 
+      label: 'Holy Mass Live', 
+      icon: HolyMassLiveTvAltarIcon, 
+      tag: 'Live', 
+      subtext: 'St. Peter\'s and Global Sanctuaries' 
+    },
+    { 
+      id: 'rosary', 
+      label: 'Chaplet and Rosary', 
+      icon: RosaryAndChapletIcon, 
+      tag: 'Marian', 
+      subtext: 'Divine Mercy, Stations of the Cross & Rosary' 
+    },
+    { 
+      id: 'catholic-social', 
+      label: 'Catholic Social', 
+      icon: CatholicSocialShareIcon, 
+      tag: 'Social & Media', 
+      subtext: 'EWTN, Facebook, Instagram, Christendom & Favorites' 
+    },
+    { 
+      id: 'vatican-news', 
+      label: 'Vatican News', 
+      icon: StPetersBasilicaIcon, 
+      tag: 'Global', 
+      subtext: 'Holy See and Church Updates' 
+    },
+    {
+      id: 'fio-audio',
+      label: 'Fio.fm Audio',
+      icon: FioAudioNavIcon,
+      tag: 'Streaming',
+      subtext: 'Catholic Music, Chant, Podcasts & Audiobooks'
+    },
+    {
+      id: 'catholic-radio',
+      label: 'Catholic Radio',
+      icon: CatholicRadioNavIcon,
+      tag: 'Live',
+      subtext: 'Vatican Radio, EWTN, Radio Maria & Global Live'
+    },
+    { 
+      id: 'catholic-podcasts', 
+      label: 'Catholic Podcasts', 
+      icon: CatholicPodcastNavIcon, 
+      tag: 'Audio', 
+      subtext: 'Ascension, Word on Fire and Live Audio' 
+    },
+    { 
+      id: 'catholic-articles', 
+      label: 'Catholic Articles', 
+      icon: CatholicArticlesRssIcon, 
+      tag: 'RSS Feeds', 
+      subtext: 'St. Paul Center, Catholic Answers, Word on Fire and More' 
+    },
+    {
+      id: 'catholic-cinema',
+      label: 'Catholic Cinema',
+      icon: CatholicCinemaNavIcon,
+      tag: 'Films',
+      subtext: 'Catholic Documentaries, Saints Biographies & Classic Movies'
     },
     {
       id: 'magisterium-ai',
@@ -491,6 +549,13 @@ export const Navigation: React.FC<NavigationProps> = ({
       subtext: 'Contemplation of Sacred Art' 
     },
     { 
+      id: 'bible-flashcards', 
+      label: 'Bible Flashcards', 
+      icon: BibleFlashcardsIcon, 
+      tag: 'Memory', 
+      subtext: 'Scripture Memorization and Recall' 
+    },
+    { 
       id: 'quotations', 
       label: 'Quotations', 
       icon: DoveWithHaloIcon, 
@@ -505,95 +570,11 @@ export const Navigation: React.FC<NavigationProps> = ({
       subtext: 'In-App Classics and Lectio' 
     },
     { 
-      id: 'catholic-podcasts', 
-      label: 'Catholic Podcasts', 
-      icon: CatholicPodcastNavIcon, 
-      tag: 'Audio', 
-      subtext: 'Ascension, Word on Fire and Live Audio' 
-    },
-    {
-      id: 'catholic-radio',
-      label: 'Catholic Radio',
-      icon: CatholicRadioNavIcon,
-      tag: 'Live',
-      subtext: 'Vatican Radio, EWTN, Radio Maria & Global Live'
-    },
-    {
-      id: 'catholic-cinema',
-      label: 'Catholic Cinema',
-      icon: CatholicCinemaNavIcon,
-      tag: 'Films',
-      subtext: 'Catholic Documentaries, Saints Biographies & Classic Movies'
-    },
-    {
-      id: 'fio-audio',
-      label: 'Fio.fm Audio',
-      icon: FioAudioNavIcon,
-      tag: 'Streaming',
-      subtext: 'Catholic Music, Chant, Podcasts & Audiobooks'
-    },
-    { 
-      id: 'live-mass', 
-      label: 'Holy Mass Live', 
-      icon: HolyMassLiveTvAltarIcon, 
-      tag: 'Live', 
-      subtext: 'St. Peter\'s and Global Sanctuaries' 
-    },
-    {
-      id: 'parish-finder',
-      label: 'Church Finder',
-      icon: ParishFinderPinIcon,
-      tag: 'Nearby',
-      subtext: 'Parishes, Mass, Confession & Adoration Map'
-    },
-    {
-      id: 'virtual-pilgrimage',
-      label: 'Virtual Pilgrimages',
-      icon: VirtualPilgrimageShellIcon,
-      tag: 'Shrines',
-      subtext: '14 Catholic Sacred Sites Worldwide'
-    },
-    { 
-      id: 'vatican-news', 
-      label: 'Vatican News', 
-      icon: StPetersBasilicaIcon, 
-      tag: 'Global', 
-      subtext: 'Holy See and Church Updates' 
-    },
-    { 
-      id: 'catholic-articles', 
-      label: 'Catholic Articles', 
-      icon: CatholicArticlesRssIcon, 
-      tag: 'RSS Feeds', 
-      subtext: 'St. Paul Center, Catholic Answers, Word on Fire and More' 
-    },
-    { 
-      id: 'catholic-social', 
-      label: 'Catholic Social', 
-      icon: CatholicSocialShareIcon, 
-      tag: 'Social & Media', 
-      subtext: 'EWTN, Facebook, Instagram, Christendom & Favorites' 
-    },
-    { 
-      id: 'catholic-glossary', 
-      label: 'Catholic Glossary', 
-      icon: CatholicGlossaryBookIcon, 
-      tag: 'Terms', 
-      subtext: 'Theological and Liturgical Terms' 
-    },
-    { 
       id: 'treasury-prayers', 
       label: 'Treasury of Prayers', 
       icon: ThreePrayerBooksIcon, 
       tag: 'Devotion', 
       subtext: 'Classic Catholic Prayers' 
-    },
-    { 
-      id: 'rosary', 
-      label: 'Chaplet and Rosary', 
-      icon: RosaryAndChapletIcon, 
-      tag: 'Marian', 
-      subtext: 'Divine Mercy, Stations of the Cross & Rosary' 
     },
     { 
       id: 'eucharistic-miracles', 
@@ -624,17 +605,18 @@ export const Navigation: React.FC<NavigationProps> = ({
       subtext: 'Armor of God, St. Michael, Deliverance Prayers & Exorcist Diary' 
     },
     { 
-      id: 'novenas', 
-      label: 'Novena Tracker', 
-      icon: NovenaHands9Icon, 
-      subtext: '9-Day Petitions and Intentions' 
+      id: 'apologetics', 
+      label: 'Catholic Apologetics', 
+      icon: CatholicApologeticsIcon, 
+      tag: 'Defense', 
+      subtext: 'Heresies, Councils & Magisterial Resolutions (33 AD–Present)' 
     },
     { 
-      id: 'calendar', 
-      label: 'Church Calendar', 
-      icon: ChurchCalendarPageFlipIcon, 
-      tag: 'Liturgical', 
-      subtext: 'Seasons, Solemnities and Fasts' 
+      id: 'catholic-glossary', 
+      label: 'Catholic Glossary', 
+      icon: CatholicGlossaryBookIcon, 
+      tag: 'Terms', 
+      subtext: 'Theological and Liturgical Terms' 
     },
     { 
       id: 'church-history', 
@@ -644,11 +626,38 @@ export const Navigation: React.FC<NavigationProps> = ({
       subtext: '21 Ecumenical Councils, Popes, and 2,000-Year History' 
     },
     { 
+      id: 'novenas', 
+      label: 'Novena Tracker', 
+      icon: NovenaHands9Icon, 
+      subtext: '9-Day Petitions and Intentions' 
+    },
+    { 
       id: 'sacred-art', 
       label: 'Sacred Art Gallery', 
       icon: SacredArtGallerySwapIcon, 
       tag: 'Masters', 
       subtext: 'Caravaggio, Millet and Altar' 
+    },
+    { 
+      id: 'calendar', 
+      label: 'Church Calendar', 
+      icon: ChurchCalendarPageFlipIcon, 
+      tag: 'Liturgical', 
+      subtext: 'Seasons, Solemnities and Fasts' 
+    },
+    {
+      id: 'parish-finder',
+      label: 'Church Finder',
+      icon: ParishFinderPinIcon,
+      tag: 'Nearby',
+      subtext: 'Parishes, Mass, Confession & Adoration Map'
+    },
+    {
+      id: 'virtual-pilgrimage',
+      label: 'Virtual Pilgrimages',
+      icon: VirtualPilgrimageShellIcon,
+      tag: 'Shrines',
+      subtext: '14 Catholic Sacred Sites Worldwide'
     },
     { 
       id: 'prayer-requests', 
