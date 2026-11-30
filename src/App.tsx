@@ -1372,10 +1372,10 @@ export default function App() {
           ? 'px-0'
           : 'px-4 sm:px-6 lg:px-8'
       }`}>
-        {/* Full-Bleed Ambient Backdrop for Editorial Front-Page Layouts: Smooth Eased Transition from Pure White at Masthead to Liturgical Advent Purple */}
+        {/* Full-Bleed Ambient Backdrop for Editorial Front-Page Layouts: Smooth Eased Transition from Pure White at Masthead to the Dark Purple of the Fourth Advent Candle */}
         {activeEstablishingImage.id === 'first-sunday-advent-main-story' && (
           <div
-            className="absolute inset-0 overflow-hidden pointer-events-none bg-[linear-gradient(180deg,#FFFFFF_0%,#FFFFFF_8%,#FCFAFD_16%,#F5EFFA_26%,#EAE0F4_38%,#D8C7EB_50%,#C2A8DF_64%,#A884CE_78%,#9167BD_90%,#7D51AC_100%)]"
+            className="absolute inset-0 overflow-hidden pointer-events-none bg-[linear-gradient(180deg,#FFFFFF_0%,#FFFFFF_8%,#F9F8FC_16%,#EEECF5_26%,#DBD6E8_38%,#BEB6D4_50%,#968AB7_62%,#695C8E_74%,#443967_84%,#2B254A_92%,#1D1B38_100%)]"
             aria-hidden="true"
           />
         )}
@@ -1602,20 +1602,20 @@ export default function App() {
                   className="w-full max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-8 pt-1 sm:pt-2 pointer-events-auto lg:flex-1 lg:min-h-0 lg:flex lg:flex-col"
                 >
                   {/* Quiet Institutional Motto & Daily Liturgical Ribbon */}
-                  <div className="shrink-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 pb-2.5 mb-3.5 border-b border-[#B69AD4]/45">
+                  <div className="shrink-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 pb-2.5 mb-3.5 border-b border-[#8F84B0]/45">
                     <div className="flex items-baseline flex-wrap gap-x-2">
-                      <span className="font-serif text-xs sm:text-sm text-[#1E132B] font-medium tracking-wide">
+                      <span className="font-serif text-xs sm:text-sm text-[#1A1730] font-medium tracking-wide">
                         {mottoText}
                       </span>
-                      <span className="font-serif text-xs sm:text-[13px] font-semibold text-[#5E348C] tracking-wide">
+                      <span className="font-serif text-xs sm:text-[13px] font-semibold text-[#362C5E] tracking-wide">
                         {mottoCitation}
                       </span>
                     </div>
-                    <span className="font-serif text-xs sm:text-[13px] font-semibold text-[#331F4A] sm:text-right">
+                    <span className="font-serif text-xs sm:text-[13px] font-semibold text-[#231E40] sm:text-right">
                       {liturgicalTitleParts.map((part, idx) => (
                         <React.Fragment key={`${part}-${idx}`}>
                           {idx > 0 && (
-                            <span className="mx-2 text-[#8361A8] font-normal select-none" aria-hidden="true">
+                            <span className="mx-2 text-[#6B618C] font-normal select-none" aria-hidden="true">
                               |
                             </span>
                           )}
@@ -1628,11 +1628,11 @@ export default function App() {
                   {/* 1 Expansive Main Story (~74%) + 3 Compact Small Stories (~26%) — Fills Full Viewport Cleanly */}
                   <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,2.75fr)_minmax(270px,1fr)] xl:grid-cols-[minmax(0,2.85fr)_minmax(295px,1fr)] gap-4 lg:gap-6 items-stretch">
                     {/* MAIN STORY — LARGE COMMANDING FEATURE (60% IMAGE / 40% TEXT FRAME) */}
-                    <article className="group rounded-xl overflow-hidden bg-white border border-[#C1AAD9] hover:border-[#6D3F9E]/70 shadow-[0_14px_40px_rgba(58,28,92,0.14)] transition-colors flex flex-col lg:h-full lg:min-h-0 lg:grid lg:grid-rows-[3fr_2fr]">
+                    <article className="group rounded-xl overflow-hidden bg-white border border-[#ACA4C7] hover:border-[#362C5E]/75 shadow-[0_14px_40px_rgba(24,22,50,0.22)] transition-colors flex flex-col lg:h-full lg:min-h-0 lg:grid lg:grid-rows-[3fr_2fr]">
                       <button
                         type="button"
                         onClick={openMainStory}
-                        className="relative w-full aspect-[16/10] lg:aspect-auto lg:h-full min-h-0 overflow-hidden bg-[#16121C] block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5B2E8A]"
+                        className="relative w-full aspect-[16/10] lg:aspect-auto lg:h-full min-h-0 overflow-hidden bg-[#141322] block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#362C5E]"
                         title={`Read "${featuredMastheadArticle.title}"`}
                       >
                         <img
@@ -1646,31 +1646,31 @@ export default function App() {
 
                       <div className="min-h-0 p-4 sm:p-5 lg:px-7 lg:py-5 xl:px-8 xl:py-6 flex flex-col justify-between gap-3 bg-white">
                         <div className="space-y-2 sm:space-y-2.5">
-                          <div className="font-cinzel text-[10.5px] font-bold tracking-[0.2em] uppercase text-[#5B2E8A]">
+                          <div className="font-cinzel text-[10.5px] font-bold tracking-[0.2em] uppercase text-[#362C5E]">
                             Main Story · {featuredMastheadArticle.sourceName}
                           </div>
 
                           <h2
                             onClick={openMainStory}
-                            className="font-serif text-xl sm:text-2xl lg:text-[32px] xl:text-[38px] font-bold text-[#1C1229] group-hover:text-[#542882] leading-[1.13] tracking-tight text-balance cursor-pointer transition-colors"
+                            className="font-serif text-xl sm:text-2xl lg:text-[32px] xl:text-[38px] font-bold text-[#18152C] group-hover:text-[#332959] leading-[1.13] tracking-tight text-balance cursor-pointer transition-colors"
                           >
                             {featuredMastheadArticle.title}
                           </h2>
 
-                          <p className="font-serif text-[14px] sm:text-[15px] xl:text-[16px] text-[#2E2438] leading-relaxed max-w-3xl">
+                          <p className="font-serif text-[14px] sm:text-[15px] xl:text-[16px] text-[#28243A] leading-relaxed max-w-3xl">
                             {featuredMastheadArticle.summary}
                           </p>
 
-                          <p className="font-serif italic text-xs sm:text-[13.5px] xl:text-[14.5px] text-[#524363] pt-0.5">
+                          <p className="font-serif italic text-xs sm:text-[13.5px] xl:text-[14.5px] text-[#4C4566] pt-0.5">
                             by {featuredMastheadArticle.author}
                           </p>
                         </div>
 
-                        <div className="pt-3 border-t border-purple-100 flex items-center justify-end gap-3">
+                        <div className="pt-3 border-t border-[#E6E2F0] flex items-center justify-end gap-3">
                           <button
                             type="button"
                             onClick={openMainStory}
-                            className="inline-flex items-center justify-center min-h-[38px] px-5 py-2 rounded-lg bg-[#5A2D87] hover:bg-[#47216D] text-[#FAF7FD] font-cinzel text-[11px] font-bold tracking-[0.14em] uppercase transition-colors shadow-xs cursor-pointer"
+                            className="inline-flex items-center justify-center min-h-[38px] px-5 py-2 rounded-lg bg-[#2B244D] hover:bg-[#1D1B38] text-[#F7F6FC] font-cinzel text-[11px] font-bold tracking-[0.14em] uppercase transition-colors shadow-xs cursor-pointer"
                             title="Read this full story in Catholic Articles"
                           >
                             Read Full Story
@@ -1682,10 +1682,10 @@ export default function App() {
                     {/* THREE OTHER STORIES — GENEROUS IMAGE & TITLE SPACE FILLING FULL VIEWPORT */}
                     <nav
                       aria-label="Featured Catholic Articles"
-                      className="rounded-xl bg-white/45 backdrop-blur-xs border border-[#C1AAD9] shadow-[0_14px_40px_rgba(58,28,92,0.12)] p-3.5 sm:p-4 flex flex-col gap-3 lg:h-full lg:min-h-0"
+                      className="rounded-xl bg-white/60 backdrop-blur-xs border border-[#ACA4C7] shadow-[0_14px_40px_rgba(24,22,50,0.2)] p-3.5 sm:p-4 flex flex-col gap-3 lg:h-full lg:min-h-0"
                     >
-                      <div className="shrink-0 flex items-baseline justify-between gap-2 pb-2 border-b border-[#C1AAD9]/80">
-                        <span className="font-cinzel text-[10px] font-bold tracking-[0.18em] uppercase text-[#5B2E8A]">
+                      <div className="shrink-0 flex items-baseline justify-between gap-2 pb-2 border-b border-[#ACA4C7]/80">
+                        <span className="font-cinzel text-[10px] font-bold tracking-[0.18em] uppercase text-[#2A234A]">
                           Other Articles
                         </span>
                       </div>
@@ -1710,10 +1710,10 @@ export default function App() {
                                 handleSelectTab('catholic-articles');
                               }}
                               title={`Read "${item.title}" in Catholic Articles (${item.sourceName})`}
-                              className="group w-full lg:flex-1 lg:min-h-0 text-left rounded-lg overflow-hidden bg-white border border-[#C2B3D4] hover:border-[#6D3F9E]/65 shadow-xs flex flex-col cursor-pointer transition-colors"
+                              className="group w-full lg:flex-1 lg:min-h-0 text-left rounded-lg overflow-hidden bg-white border border-[#B5AECB] hover:border-[#362C5E]/70 shadow-xs flex flex-col cursor-pointer transition-colors"
                             >
                               {/* Roomy Proportionally Scaled Image Above Title */}
-                              <div className="relative w-full aspect-[16/9] lg:aspect-auto lg:flex-1 lg:min-h-[96px] overflow-hidden bg-[#D2C6E0]">
+                              <div className="relative w-full aspect-[16/9] lg:aspect-auto lg:flex-1 lg:min-h-[96px] overflow-hidden bg-[#C7C1D9]">
                                 <img
                                   src={item.imageUrl || '/images/sunday-stories/advent-watch-for-him.jpg'}
                                   alt={item.title}
@@ -1725,13 +1725,13 @@ export default function App() {
 
                               {/* Spacious Story Headline & Metadata on Crisp White Background */}
                               <div className="min-w-0 shrink-0 flex flex-col gap-1 px-3 py-2.5 lg:px-3.5 lg:py-2.5 bg-white">
-                                <span className="font-cinzel text-[9px] font-bold tracking-[0.15em] uppercase text-[#5B2E8A] leading-tight">
+                                <span className="font-cinzel text-[9px] font-bold tracking-[0.15em] uppercase text-[#362C5E] leading-tight">
                                   {item.sourceName}
                                 </span>
-                                <h3 className="font-serif text-[13.5px] xl:text-[15px] font-bold text-[#1C1229] group-hover:text-[#542882] leading-[1.26] line-clamp-2 transition-colors">
+                                <h3 className="font-serif text-[13.5px] xl:text-[15px] font-bold text-[#18152C] group-hover:text-[#332959] leading-[1.26] line-clamp-2 transition-colors">
                                   {item.title}
                                 </h3>
-                                <span className="font-serif italic text-[11px] xl:text-[11.5px] text-[#524363] group-hover:text-[#2E2438] leading-tight transition-colors">
+                                <span className="font-serif italic text-[11px] xl:text-[11.5px] text-[#4C4566] group-hover:text-[#28243A] leading-tight transition-colors">
                                   {item.byline}
                                 </span>
                               </div>
