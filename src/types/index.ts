@@ -262,6 +262,8 @@ export interface CatholicPrayer {
   historicalContext?: string;
   usageTime?: string; // e.g. "Morning", "Evening", "Before Mass", "After Communion", "At 12 PM and 6 PM"
   indulgence?: PrayerIndulgenceInfo;
+  pdfUrl?: string;
+  pdfLabel?: string;
 }
 
 export interface NotificationPreference {

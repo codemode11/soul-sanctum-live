@@ -1987,150 +1987,144 @@ svg.sanctum-catholic-cinema-icon:hover .sanctum-cinema-inner-ring {
   }
 }
 
-/* Fio.fm Audio Icon: 5-bar sound equalizer that moves slowly for 3 seconds on hover, then settles into a calm horizontal line */
+/* Fio.fm Audio Icon: 7 sound-wave bars oscillate slowly on hover, then the same bars settle directly into a fish silhouette */
 @keyframes sanctumFioEqBar1 {
   0% {
     transform: scaleY(1);
-    opacity: 1;
+    fill: currentColor;
   }
   24% {
-    transform: scaleY(0.54);
-    opacity: 1;
+    transform: scaleY(0.55);
   }
   52% {
-    transform: scaleY(1.34);
-    opacity: 1;
+    transform: scaleY(1.42);
   }
-  74% {
-    transform: scaleY(0.72);
-    opacity: 1;
+  72% {
+    transform: scaleY(0.9);
   }
-  90% {
-    transform: scaleY(0.286);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(0.286);
-    opacity: 0;
+  92%, 100% {
+    transform: scaleY(1.84);
+    fill: #FDE047;
   }
 }
 
 @keyframes sanctumFioEqBar2 {
   0% {
     transform: scaleY(1);
-    opacity: 1;
+    fill: currentColor;
   }
   22% {
-    transform: scaleY(1.16);
-    opacity: 1;
+    transform: scaleY(1.22);
   }
   50% {
-    transform: scaleY(0.46);
-    opacity: 1;
+    transform: scaleY(0.48);
   }
-  74% {
-    transform: scaleY(0.84);
-    opacity: 1;
+  72% {
+    transform: scaleY(0.74);
   }
-  90% {
-    transform: scaleY(0.167);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(0.167);
-    opacity: 0;
+  92%, 100% {
+    transform: scaleY(0.23);
+    fill: #FDE047;
   }
 }
 
 @keyframes sanctumFioEqBar3 {
   0% {
     transform: scaleY(1);
-    opacity: 1;
+    fill: currentColor;
   }
   28% {
-    transform: scaleY(0.56);
-    opacity: 1;
+    transform: scaleY(0.58);
   }
   56% {
-    transform: scaleY(1.08);
-    opacity: 1;
+    transform: scaleY(1.12);
   }
-  76% {
-    transform: scaleY(0.64);
-    opacity: 1;
+  72% {
+    transform: scaleY(0.84);
   }
-  90% {
-    transform: scaleY(0.128);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(0.128);
-    opacity: 0;
+  92%, 100% {
+    transform: scaleY(0.67);
+    fill: #FDE047;
   }
 }
 
 @keyframes sanctumFioEqBar4 {
   0% {
     transform: scaleY(1);
-    opacity: 1;
+    fill: #FDE047;
   }
   26% {
-    transform: scaleY(0.5);
-    opacity: 1;
+    transform: scaleY(0.52);
   }
   54% {
-    transform: scaleY(1.16);
-    opacity: 1;
+    transform: scaleY(1.06);
   }
-  75% {
-    transform: scaleY(0.62);
-    opacity: 1;
+  72% {
+    transform: scaleY(0.76);
   }
-  90% {
-    transform: scaleY(0.167);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(0.167);
-    opacity: 0;
+  92%, 100% {
+    transform: scaleY(0.85);
+    fill: #FDE047;
   }
 }
 
 @keyframes sanctumFioEqBar5 {
   0% {
     transform: scaleY(1);
-    opacity: 1;
+    fill: currentColor;
   }
   20% {
-    transform: scaleY(1.32);
-    opacity: 1;
+    transform: scaleY(1.16);
   }
   48% {
     transform: scaleY(0.54);
-    opacity: 1;
   }
   72% {
-    transform: scaleY(1.12);
-    opacity: 1;
+    transform: scaleY(0.88);
   }
-  90% {
-    transform: scaleY(0.286);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(0.286);
-    opacity: 0;
+  92%, 100% {
+    transform: scaleY(0.97);
+    fill: #FDE047;
   }
 }
 
-@keyframes sanctumFioEqSettleLine {
-  0%, 82% {
-    opacity: 0;
-    transform: scaleX(0.18);
+@keyframes sanctumFioEqBar6 {
+  0% {
+    transform: scaleY(1);
+    fill: currentColor;
   }
-  94%, 100% {
-    opacity: 1;
-    transform: scaleX(1);
+  26% {
+    transform: scaleY(0.56);
+  }
+  54% {
+    transform: scaleY(1.24);
+  }
+  72% {
+    transform: scaleY(0.78);
+  }
+  92%, 100% {
+    transform: scaleY(0.86);
+    fill: #FDE047;
+  }
+}
+
+@keyframes sanctumFioEqBar7 {
+  0% {
+    transform: scaleY(1);
+    fill: currentColor;
+  }
+  22% {
+    transform: scaleY(1.36);
+  }
+  50% {
+    transform: scaleY(0.62);
+  }
+  72% {
+    transform: scaleY(0.92);
+  }
+  92%, 100% {
+    transform: scaleY(0.44);
+    fill: #FDE047;
   }
 }
 
@@ -2139,18 +2133,13 @@ svg.sanctum-catholic-cinema-icon:hover .sanctum-cinema-inner-ring {
   transform-origin: 12px 12px;
   transform: scaleY(1);
   opacity: 1;
-  will-change: transform, opacity;
-  transition: transform 0.35s ease-out, opacity 0.25s ease-out, fill 0.35s ease, filter 0.35s ease;
+  will-change: transform, fill, filter;
+  transition: transform 0.35s ease-out, fill 0.35s ease, filter 0.35s ease;
 }
 
-.sanctum-fio-eq-line {
-  transform-box: view-box;
-  transform-origin: 12px 12px;
-  transform: scaleX(0.18);
-  opacity: 0;
-  filter: drop-shadow(0 0 2.5px rgba(253, 224, 71, 0.65));
-  will-change: transform, opacity;
-  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+.group:hover .sanctum-fio-eq-icon .sanctum-fio-eq-bar,
+svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-bar {
+  filter: drop-shadow(0 0 2px rgba(253, 224, 71, 0.58));
 }
 
 .group:hover .sanctum-fio-eq-icon .sanctum-fio-eq-bar-1,
@@ -2161,21 +2150,16 @@ svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-bar-1 {
 .group:hover .sanctum-fio-eq-icon .sanctum-fio-eq-bar-2,
 svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-bar-2 {
   animation: sanctumFioEqBar2 3s ease-in-out 1 forwards;
-  fill: #FDE047;
-  opacity: 0.85;
 }
 
 .group:hover .sanctum-fio-eq-icon .sanctum-fio-eq-bar-3,
 svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-bar-3 {
   animation: sanctumFioEqBar3 3s ease-in-out 1 forwards;
-  filter: drop-shadow(0 0 2.5px rgba(253, 224, 71, 0.72));
 }
 
 .group:hover .sanctum-fio-eq-icon .sanctum-fio-eq-bar-4,
 svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-bar-4 {
   animation: sanctumFioEqBar4 3s ease-in-out 1 forwards;
-  fill: #FDE047;
-  opacity: 0.85;
 }
 
 .group:hover .sanctum-fio-eq-icon .sanctum-fio-eq-bar-5,
@@ -2183,9 +2167,14 @@ svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-bar-5 {
   animation: sanctumFioEqBar5 3s ease-in-out 1 forwards;
 }
 
-.group:hover .sanctum-fio-eq-icon .sanctum-fio-eq-line,
-svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-line {
-  animation: sanctumFioEqSettleLine 3s ease-in-out 1 forwards;
+.group:hover .sanctum-fio-eq-icon .sanctum-fio-eq-bar-6,
+svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-bar-6 {
+  animation: sanctumFioEqBar6 3s ease-in-out 1 forwards;
+}
+
+.group:hover .sanctum-fio-eq-icon .sanctum-fio-eq-bar-7,
+svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-bar-7 {
+  animation: sanctumFioEqBar7 3s ease-in-out 1 forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2194,7 +2183,8 @@ svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-line {
   .sanctum-fio-eq-bar-3,
   .sanctum-fio-eq-bar-4,
   .sanctum-fio-eq-bar-5,
-  .sanctum-fio-eq-line,
+  .sanctum-fio-eq-bar-6,
+  .sanctum-fio-eq-bar-7,
   .group:hover .sanctum-fio-eq-icon .sanctum-fio-eq-bar-1,
   svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-bar-1,
   .group:hover .sanctum-fio-eq-icon .sanctum-fio-eq-bar-2,
@@ -2205,16 +2195,15 @@ svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-line {
   svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-bar-4,
   .group:hover .sanctum-fio-eq-icon .sanctum-fio-eq-bar-5,
   svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-bar-5,
-  .group:hover .sanctum-fio-eq-icon .sanctum-fio-eq-line,
-  svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-line {
+  .group:hover .sanctum-fio-eq-icon .sanctum-fio-eq-bar-6,
+  svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-bar-6,
+  .group:hover .sanctum-fio-eq-icon .sanctum-fio-eq-bar-7,
+  svg.sanctum-fio-eq-icon:hover .sanctum-fio-eq-bar-7 {
     animation: none;
   }
   .sanctum-fio-eq-bar {
     transform: scaleY(1);
     opacity: 1;
-  }
-  .sanctum-fio-eq-line {
-    opacity: 0;
   }
 }
 
@@ -2862,4 +2851,270 @@ svg.sanctum-new-jerusalem-icon:hover .sanctum-new-jerusalem-horizon {
     opacity: 0.88;
   }
 }
+
+/* Spiritual Warfare Icon: Unarmored man stands firm, then pieces of the Armor of God slowly glide in and snap onto him */
+@keyframes sanctumWarfareGreavesSnap {
+  0%, 6% {
+    opacity: 0;
+    transform: translateY(4.2px) scale(0.92);
+    filter: drop-shadow(0 0 0 rgba(253, 224, 71, 0));
+  }
+  12% {
+    opacity: 0.9;
+    transform: translateY(1.8px) scale(0.97);
+    filter: drop-shadow(0 0 1.4px rgba(253, 224, 71, 0.45));
+  }
+  19% {
+    opacity: 1;
+    transform: translateY(-0.35px) scale(1.06);
+    filter: drop-shadow(0 0 3.2px rgba(253, 224, 71, 0.92));
+  }
+  23%, 100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+    filter: drop-shadow(0 0 1.8px rgba(253, 224, 71, 0.62));
+  }
+}
+
+@keyframes sanctumWarfareBeltSnap {
+  0%, 20% {
+    opacity: 0;
+    transform: scaleX(1.85);
+    filter: drop-shadow(0 0 0 rgba(253, 224, 71, 0));
+  }
+  26% {
+    opacity: 0.9;
+    transform: scaleX(1.32);
+    filter: drop-shadow(0 0 1.4px rgba(253, 224, 71, 0.45));
+  }
+  33% {
+    opacity: 1;
+    transform: scaleX(0.93);
+    filter: drop-shadow(0 0 3.2px rgba(253, 224, 71, 0.92));
+  }
+  37%, 100% {
+    opacity: 1;
+    transform: scaleX(1);
+    filter: drop-shadow(0 0 1.8px rgba(253, 224, 71, 0.62));
+  }
+}
+
+@keyframes sanctumWarfareBreastplateSnap {
+  0%, 34% {
+    opacity: 0;
+    transform: translateY(-2.4px) scale(1.26);
+    filter: drop-shadow(0 0 0 rgba(253, 224, 71, 0));
+  }
+  42% {
+    opacity: 0.92;
+    transform: translateY(-0.8px) scale(1.1);
+    filter: drop-shadow(0 0 1.5px rgba(253, 224, 71, 0.48));
+  }
+  49% {
+    opacity: 1;
+    transform: translateY(0.2px) scale(0.95);
+    filter: drop-shadow(0 0 3.4px rgba(253, 224, 71, 0.95));
+  }
+  53%, 100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+    filter: drop-shadow(0 0 2px rgba(253, 224, 71, 0.65));
+  }
+}
+
+@keyframes sanctumWarfareHelmetSnap {
+  0%, 50% {
+    opacity: 0;
+    transform: translateY(-5.2px) scale(0.94);
+    filter: drop-shadow(0 0 0 rgba(253, 224, 71, 0));
+  }
+  58% {
+    opacity: 0.92;
+    transform: translateY(-1.9px) scale(0.98);
+    filter: drop-shadow(0 0 1.6px rgba(253, 224, 71, 0.48));
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(0.35px) scale(1.06);
+    filter: drop-shadow(0 0 3.4px rgba(253, 224, 71, 0.95));
+  }
+  69%, 100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+    filter: drop-shadow(0 0 2px rgba(253, 224, 71, 0.68));
+  }
+}
+
+@keyframes sanctumWarfareShieldSnap {
+  0%, 66% {
+    opacity: 0;
+    transform: translateX(-5.0px) scale(0.88);
+    filter: drop-shadow(0 0 0 rgba(253, 224, 71, 0));
+  }
+  74% {
+    opacity: 0.92;
+    transform: translateX(-1.7px) scale(0.96);
+    filter: drop-shadow(0 0 1.6px rgba(253, 224, 71, 0.48));
+  }
+  80% {
+    opacity: 1;
+    transform: translateX(0.4px) scale(1.06);
+    filter: drop-shadow(0 0 3.4px rgba(253, 224, 71, 0.95));
+  }
+  84%, 100% {
+    opacity: 1;
+    transform: translateX(0px) scale(1);
+    filter: drop-shadow(0 0 2px rgba(253, 224, 71, 0.68));
+  }
+}
+
+@keyframes sanctumWarfareSwordSnap {
+  0%, 81% {
+    opacity: 0;
+    transform: translateX(5.0px) rotate(14deg) scale(0.9);
+    filter: drop-shadow(0 0 0 rgba(253, 224, 71, 0));
+  }
+  88% {
+    opacity: 0.92;
+    transform: translateX(1.6px) rotate(5deg) scale(0.97);
+    filter: drop-shadow(0 0 1.6px rgba(253, 224, 71, 0.52));
+  }
+  93% {
+    opacity: 1;
+    transform: translateX(-0.35px) rotate(-2deg) scale(1.06);
+    filter: drop-shadow(0 0 3.6px rgba(253, 224, 71, 0.96));
+  }
+  97%, 100% {
+    opacity: 1;
+    transform: translateX(0px) rotate(0deg) scale(1);
+    filter: drop-shadow(0 0 2.2px rgba(253, 224, 71, 0.72));
+  }
+}
+
+@keyframes sanctumWarfareAuraBloom {
+  0%, 91% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sanctum-warfare-aura {
+  transform-box: view-box;
+  transform-origin: 12px 12.2px;
+  opacity: 0;
+  transform: scale(0.72);
+  transition: opacity 0.35s ease-out, transform 0.35s ease-out;
+  will-change: transform, opacity;
+}
+
+.sanctum-warfare-piece {
+  transform-box: view-box;
+  opacity: 0;
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+  will-change: transform, opacity, filter;
+}
+
+.sanctum-warfare-greaves {
+  transform-origin: 12px 19.6px;
+  transform: translateY(4.2px) scale(0.92);
+}
+
+.sanctum-warfare-belt {
+  transform-origin: 12px 14.35px;
+  transform: scaleX(1.85);
+}
+
+.sanctum-warfare-breastplate {
+  transform-origin: 12px 11.1px;
+  transform: translateY(-2.4px) scale(1.26);
+}
+
+.sanctum-warfare-helmet {
+  transform-origin: 12px 5.2px;
+  transform: translateY(-5.2px) scale(0.94);
+}
+
+.sanctum-warfare-shield {
+  transform-origin: 5.6px 14.2px;
+  transform: translateX(-5.0px) scale(0.88);
+}
+
+.sanctum-warfare-sword {
+  transform-origin: 18.2px 13.4px;
+  transform: translateX(5.0px) rotate(14deg) scale(0.9);
+}
+
+.group:hover .sanctum-warfare-armor-icon .sanctum-warfare-greaves,
+svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-greaves {
+  animation: sanctumWarfareGreavesSnap 4.0s ease-out 1 forwards;
+}
+
+.group:hover .sanctum-warfare-armor-icon .sanctum-warfare-belt,
+svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-belt {
+  animation: sanctumWarfareBeltSnap 4.0s ease-out 1 forwards;
+}
+
+.group:hover .sanctum-warfare-armor-icon .sanctum-warfare-breastplate,
+svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-breastplate {
+  animation: sanctumWarfareBreastplateSnap 4.0s ease-out 1 forwards;
+}
+
+.group:hover .sanctum-warfare-armor-icon .sanctum-warfare-helmet,
+svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-helmet {
+  animation: sanctumWarfareHelmetSnap 4.0s ease-out 1 forwards;
+}
+
+.group:hover .sanctum-warfare-armor-icon .sanctum-warfare-shield,
+svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-shield {
+  animation: sanctumWarfareShieldSnap 4.0s ease-out 1 forwards;
+}
+
+.group:hover .sanctum-warfare-armor-icon .sanctum-warfare-sword,
+svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-sword {
+  animation: sanctumWarfareSwordSnap 4.0s ease-out 1 forwards;
+}
+
+.group:hover .sanctum-warfare-armor-icon .sanctum-warfare-aura,
+svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-aura {
+  animation: sanctumWarfareAuraBloom 4.0s ease-out 1 forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sanctum-warfare-piece,
+  .sanctum-warfare-aura,
+  .group:hover .sanctum-warfare-armor-icon .sanctum-warfare-greaves,
+  svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-greaves,
+  .group:hover .sanctum-warfare-armor-icon .sanctum-warfare-belt,
+  svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-belt,
+  .group:hover .sanctum-warfare-armor-icon .sanctum-warfare-breastplate,
+  svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-breastplate,
+  .group:hover .sanctum-warfare-armor-icon .sanctum-warfare-helmet,
+  svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-helmet,
+  .group:hover .sanctum-warfare-armor-icon .sanctum-warfare-shield,
+  svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-shield,
+  .group:hover .sanctum-warfare-armor-icon .sanctum-warfare-sword,
+  svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-sword,
+  .group:hover .sanctum-warfare-armor-icon .sanctum-warfare-aura,
+  svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-aura {
+    animation: none;
+  }
+  .sanctum-warfare-piece {
+    opacity: 0;
+  }
+  .group:hover .sanctum-warfare-armor-icon .sanctum-warfare-piece,
+  svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-piece {
+    opacity: 1;
+    transform: none;
+  }
+  .group:hover .sanctum-warfare-armor-icon .sanctum-warfare-aura,
+  svg.sanctum-warfare-armor-icon:hover .sanctum-warfare-aura {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 

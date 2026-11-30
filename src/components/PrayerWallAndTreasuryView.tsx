@@ -19,7 +19,9 @@ import {
   ScrollText,
   UserCheck,
   Settings,
-  ChevronDown
+  ChevronDown,
+  FileText,
+  Download
 } from 'lucide-react';
 import { CatholicPrayer, PrayerRequest, PrayerCategory } from '../types';
 import { CATHOLIC_PRAYERS_DATABASE } from '../data/prayers';
@@ -57,6 +59,7 @@ export const PrayerWallAndTreasuryView: React.FC<PrayerWallAndTreasuryViewProps>
   const [prayerSearch, setPrayerSearch] = useState('');
   const [selectedPrayerCategory, setSelectedPrayerCategory] = useState<string>('All');
   const [showIndulgenceGuide, setShowIndulgenceGuide] = useState(false);
+  const [showPrayerPdf, setShowPrayerPdf] = useState(false);
   const [isTreasurySettingsOpen, setIsTreasurySettingsOpen] = useState(false);
   const [copiedPrayerId, setCopiedPrayerId] = useState<string | null>(null);
   const [speakingPrayerId, setSpeakingPrayerId] = useState<string | null>(null);
@@ -94,6 +97,7 @@ export const PrayerWallAndTreasuryView: React.FC<PrayerWallAndTreasuryViewProps>
   }, [activeSection, speakingPrayerId]);
 
   React.useEffect(() => {
+    setShowPrayerPdf(false);
     if (speakingPrayerId && speakingPrayerId !== selectedPrayer.id) {
       SacredReader.stop();
       setSpeakingPrayerId(null);
@@ -198,11 +202,44 @@ export const PrayerWallAndTreasuryView: React.FC<PrayerWallAndTreasuryViewProps>
     bellSynth.playChurchBell(440, 3.0);
   };
 
+  const stripPrayerMarkup = (text: string) =>
+    text.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\*([^*]+)\*/g, '$1');
+
+  const renderFormattedPrayerText = (text: string) => {
+    const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+    return parts.map((part, idx) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        const inner = part.slice(2, -2);
+        const isMajorHeading = inner === inner.toUpperCase() && /[A-Z]/.test(inner);
+        return (
+          <strong
+            key={idx}
+            className={
+              isMajorHeading
+                ? 'font-cinzel font-bold text-[#4A2511] tracking-wide'
+                : 'font-bold text-[#4A2511]'
+            }
+          >
+            {inner}
+          </strong>
+        );
+      }
+      if (part.startsWith('*') && part.endsWith('*')) {
+        return (
+          <em key={idx} className="italic text-stone-600">
+            {part.slice(1, -1)}
+          </em>
+        );
+      }
+      return <React.Fragment key={idx}>{part}</React.Fragment>;
+    });
+  };
+
   const handleCopyPrayer = (prayer: CatholicPrayer) => {
     const text = `${prayer.title.toUpperCase()}
-${prayer.englishText}
+${stripPrayerMarkup(prayer.englishText)}
 
-${prayer.latinText ? `LATIN:\n${prayer.latinText}` : ''}`;
+${prayer.latinText ? `LATIN:\n${stripPrayerMarkup(prayer.latinText)}` : ''}`;
 
     navigator.clipboard.writeText(text);
     setCopiedPrayerId(prayer.id);
@@ -217,7 +254,7 @@ ${prayer.latinText ? `LATIN:\n${prayer.latinText}` : ''}`;
     if (speakingPrayerId) {
       SacredReader.unlockSharedAudio();
       SacredReader.speak(
-        selectedPrayer.englishText,
+        stripPrayerMarkup(selectedPrayer.englishText),
         () => setSpeakingPrayerId(null),
         undefined,
         undefined,
@@ -234,7 +271,7 @@ ${prayer.latinText ? `LATIN:\n${prayer.latinText}` : ''}`;
     } else {
       SacredReader.unlockSharedAudio();
       SacredReader.speak(
-        prayer.englishText,
+        stripPrayerMarkup(prayer.englishText),
         () => setSpeakingPrayerId(null),
         undefined,
         undefined,
@@ -268,7 +305,7 @@ ${prayer.latinText ? `LATIN:\n${prayer.latinText}` : ''}`;
         p.indulgence.summary.toLowerCase().includes(q) ||
         p.indulgence.grantReference.toLowerCase().includes(q)
       )) ||
-      p.englishText.toLowerCase().includes(q);
+      stripPrayerMarkup(p.englishText).toLowerCase().includes(q);
     return matchesCategory && matchesSearch;
   });
 
@@ -1044,35 +1081,74 @@ ${prayer.latinText ? `LATIN:\n${prayer.latinText}` : ''}`;
                 >
                   {copiedPrayerId === selectedPrayer.id ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
                 </button>
+
+                {selectedPrayer.pdfUrl && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setShowPrayerPdf((prev) => !prev)}
+                      className={`px-2.5 py-2 rounded-lg text-xs font-cinzel font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5 border ${
+                        showPrayerPdf
+                          ? 'bg-amber-900 text-amber-50 border-amber-900'
+                          : 'bg-stone-100 hover:bg-amber-50 text-stone-800 border-stone-300'
+                      }`}
+                      title={showPrayerPdf ? 'Show prayer text' : 'View original PDF document'}
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      <span>{showPrayerPdf ? 'Text View' : 'PDF'}</span>
+                    </button>
+
+                    <a
+                      href={selectedPrayer.pdfUrl}
+                      download
+                      className="p-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 transition-colors cursor-pointer inline-flex items-center justify-center"
+                      title={`Download ${selectedPrayer.pdfLabel || 'PDF'}`}
+                      aria-label={`Download ${selectedPrayer.pdfLabel || 'PDF'}`}
+                    >
+                      <Download className="w-4 h-4" />
+                    </a>
+                  </>
+                )}
               </div>
             </div>
 
-            {/* Prayer Content: English and Latin Side by Side if available */}
-            <div className={`grid ${selectedPrayer.latinText ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'} gap-6`}>
-              
-              {/* English */}
-              <div className="p-6 rounded-xl bg-[#FAF8F5] border border-stone-200/80 space-y-3">
-                <span className="font-cinzel text-xs font-bold uppercase tracking-wider text-amber-950 block">
-                  English Translation
-                </span>
-                <div className="font-serif-sacred text-stone-900 text-xl sm:text-2xl md:text-3xl leading-relaxed whitespace-pre-line">
-                  {selectedPrayer.englishText}
-                </div>
+            {/* Optional Embedded Original PDF Viewer */}
+            {selectedPrayer.pdfUrl && showPrayerPdf ? (
+              <div className="rounded-xl overflow-hidden border border-stone-200 bg-stone-50">
+                <iframe
+                  src={selectedPrayer.pdfUrl}
+                  title={selectedPrayer.pdfLabel || selectedPrayer.title}
+                  className="w-full h-[680px] sm:h-[780px] bg-white"
+                />
               </div>
-
-              {/* Latin */}
-              {selectedPrayer.latinText && (
+            ) : (
+              /* Prayer Content: English and Latin Side by Side if available */
+              <div className={`grid ${selectedPrayer.latinText ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'} gap-6`}>
+                
+                {/* English */}
                 <div className="p-6 rounded-xl bg-[#FAF8F5] border border-stone-200/80 space-y-3">
-                  <span className="font-cinzel text-xs font-bold uppercase tracking-wider text-stone-800 block">
-                    Textus Latinus (Lingua Sacra)
+                  <span className="font-cinzel text-xs font-bold uppercase tracking-wider text-amber-950 block">
+                    English Translation
                   </span>
-                  <div className="font-serif-sacred text-stone-800 text-xl sm:text-2xl md:text-3xl leading-relaxed whitespace-pre-line italic">
-                    {selectedPrayer.latinText}
+                  <div className="font-serif-sacred text-stone-900 text-xl sm:text-2xl md:text-3xl leading-relaxed whitespace-pre-line">
+                    {renderFormattedPrayerText(selectedPrayer.englishText)}
                   </div>
                 </div>
-              )}
 
-            </div>
+                {/* Latin */}
+                {selectedPrayer.latinText && (
+                  <div className="p-6 rounded-xl bg-[#FAF8F5] border border-stone-200/80 space-y-3">
+                    <span className="font-cinzel text-xs font-bold uppercase tracking-wider text-stone-800 block">
+                      Textus Latinus (Lingua Sacra)
+                    </span>
+                    <div className="font-serif-sacred text-stone-800 text-xl sm:text-2xl md:text-3xl leading-relaxed whitespace-pre-line italic">
+                      {renderFormattedPrayerText(selectedPrayer.latinText)}
+                    </div>
+                  </div>
+                )}
+
+              </div>
+            )}
 
             {/* Indulgence Grant Panel (Enchiridion Indulgentiarum) */}
             {selectedPrayer.indulgence && (

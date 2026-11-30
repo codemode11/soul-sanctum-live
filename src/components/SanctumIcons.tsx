@@ -2166,69 +2166,78 @@ export const CatholicBiblesBookIcon: React.FC<IconProps> = ({ className = 'w-5 h
 );
 
 /**
- * Fio.fm Catholic Audio Icon: Slowly moving 5-bar sacred sound equalizer
+ * Fio.fm Catholic Audio Icon: Slowly moving 7-bar sacred sound waves
+ * whose own waveform bars settle directly into the silhouette of a fish.
  */
 export const FioAudioNavIcon: React.FC<IconProps> = ({ className = 'w-5 h-5' }) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
     className={`${className} sanctum-fio-eq-icon overflow-visible`}
-    aria-label="Fio.fm Catholic Audio — Sound Equalizer"
+    aria-label="Fio.fm Catholic Audio — Sound Waves Forming a Fish"
   >
     <rect
-      x="3.4"
-      y="8.5"
-      width="2"
-      height="7"
-      rx="1"
+      x="2.35"
+      y="9"
+      width="1.6"
+      height="6"
+      rx="0.8"
       fill="currentColor"
       className="sanctum-fio-eq-bar sanctum-fio-eq-bar-1"
     />
     <rect
-      x="7.2"
-      y="6"
-      width="2"
-      height="12"
-      rx="1"
+      x="5.3"
+      y="7.2"
+      width="1.6"
+      height="9.6"
+      rx="0.8"
       fill="currentColor"
       className="sanctum-fio-eq-bar sanctum-fio-eq-bar-2"
     />
     <rect
-      x="11"
-      y="4.2"
-      width="2"
-      height="15.6"
-      rx="1"
-      fill="#FDE047"
+      x="8.25"
+      y="5.4"
+      width="1.6"
+      height="13.2"
+      rx="0.8"
+      fill="currentColor"
       className="sanctum-fio-eq-bar sanctum-fio-eq-bar-3"
     />
     <rect
-      x="14.8"
-      y="6"
-      width="2"
-      height="12"
-      rx="1"
-      fill="currentColor"
+      x="11.2"
+      y="4"
+      width="1.6"
+      height="16"
+      rx="0.8"
+      fill="#FDE047"
       className="sanctum-fio-eq-bar sanctum-fio-eq-bar-4"
     />
     <rect
-      x="18.6"
-      y="8.5"
-      width="2"
-      height="7"
-      rx="1"
+      x="14.15"
+      y="5.4"
+      width="1.6"
+      height="13.2"
+      rx="0.8"
       fill="currentColor"
       className="sanctum-fio-eq-bar sanctum-fio-eq-bar-5"
     />
-    {/* Horizontal line that the equalizer settles into after 3 seconds */}
     <rect
-      x="3.4"
-      y="11"
-      width="17.2"
-      height="2"
-      rx="1"
-      fill="#FDE047"
-      className="sanctum-fio-eq-line"
+      x="17.1"
+      y="7.2"
+      width="1.6"
+      height="9.6"
+      rx="0.8"
+      fill="currentColor"
+      className="sanctum-fio-eq-bar sanctum-fio-eq-bar-6"
+    />
+    <rect
+      x="20.05"
+      y="9"
+      width="1.6"
+      height="6"
+      rx="0.8"
+      fill="currentColor"
+      className="sanctum-fio-eq-bar sanctum-fio-eq-bar-7"
     />
   </svg>
 );
@@ -3035,34 +3044,144 @@ export const CatholicCinemaNavIcon: React.FC<IconProps> = ({ className = 'w-5 h-
 );
 
 /**
- * Catholic Warfare Icon: Sacred Kite Shield with Golden Latin Cross & Upright Archangel Sword
+ * Catholic Warfare Icon: An unarmored man stands firm, then the pieces of the
+ * Armor of God (greaves, belt, breastplate & pauldrons, helmet, shield, sword)
+ * slowly glide in and snap onto him on hover.
  */
 export const CatholicWarfareSwordShieldIcon: React.FC<IconProps> = ({ className = 'w-5 h-5' }) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.7"
+    strokeWidth="1.6"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className={`${className} overflow-visible`}
-    aria-label="Spiritual Warfare — Shield of Faith and Sword of the Spirit"
+    className={`${className} sanctum-warfare-armor-icon overflow-visible`}
+    aria-label="Spiritual Warfare — Putting on the Armor of God"
   >
-    {/* Upright Sword Blade & Pommel behind Shield */}
-    <line x1="12" y1="1.8" x2="12" y2="5.4" strokeWidth="1.65" />
-    <line x1="9.6" y1="3.7" x2="14.4" y2="3.7" strokeWidth="1.5" />
-    <line x1="12" y1="20.4" x2="12" y2="22.4" strokeWidth="1.6" />
-
-    {/* Sacred Kite Shield */}
-    <path
-      d="M12 4.8 L18.4 7.2 V12.3 C18.4 16.4 15.6 19.3 12 20.8 C8.4 19.3 5.6 16.4 5.6 12.3 V7.2 L12 4.8 Z"
-      fill="currentColor"
-      fillOpacity="0.1"
-      strokeWidth="1.75"
+    {/* Subtle Golden Aura once fully armored */}
+    <ellipse
+      className="sanctum-warfare-aura"
+      cx="12"
+      cy="12.2"
+      rx="8.4"
+      ry="9.6"
+      fill="#FDE047"
+      fillOpacity="0.16"
+      stroke="none"
     />
 
-    {/* Radiant Golden Cross Emblazoned on Shield */}
-    <line x1="12" y1="8.2" x2="12" y2="16.8" stroke="#FDE047" strokeWidth="1.85" />
-    <line x1="8.8" y1="11.3" x2="15.2" y2="11.3" stroke="#FDE047" strokeWidth="1.85" />
+    {/* Base Unarmored Man Standing Firm */}
+    <g className="sanctum-warfare-figure">
+      {/* Ground line */}
+      <line x1="7.2" y1="21.7" x2="16.8" y2="21.7" strokeWidth="1.2" strokeOpacity="0.42" />
+      {/* Head */}
+      <circle cx="12" cy="5.7" r="2.05" fill="currentColor" fillOpacity="0.1" strokeWidth="1.55" />
+      {/* Torso */}
+      <path
+        d="M9.5 8.8 C9.5 8.15 10.6 7.95 12 7.95 C13.4 7.95 14.5 8.15 14.5 8.8 L14.0 14.6 H10.0 Z"
+        fill="currentColor"
+        fillOpacity="0.09"
+        strokeWidth="1.55"
+      />
+      {/* Arms at sides */}
+      <path d="M9.4 9.0 L7.4 14.0" strokeWidth="1.5" />
+      <path d="M14.6 9.0 L16.6 14.0" strokeWidth="1.5" />
+      {/* Legs standing firm */}
+      <path d="M10.5 14.6 L9.7 21.1" strokeWidth="1.55" />
+      <path d="M13.5 14.6 L14.3 21.1" strokeWidth="1.55" />
+    </g>
+
+    {/* 1. Greaves / Shoes of Peace */}
+    <g className="sanctum-warfare-piece sanctum-warfare-greaves">
+      <path
+        d="M9.2 18.0 H10.7 L10.5 21.3 H8.7 Z"
+        stroke="#FDE047"
+        fill="#FDE047"
+        fillOpacity="0.28"
+        strokeWidth="1.2"
+      />
+      <path
+        d="M13.3 18.0 H14.8 L15.3 21.3 H13.5 Z"
+        stroke="#FDE047"
+        fill="#FDE047"
+        fillOpacity="0.28"
+        strokeWidth="1.2"
+      />
+    </g>
+
+    {/* 2. Belt of Truth */}
+    <g className="sanctum-warfare-piece sanctum-warfare-belt">
+      <path
+        d="M9.4 13.7 H14.6 V15.0 H9.4 Z"
+        stroke="#FDE047"
+        fill="#FDE047"
+        fillOpacity="0.26"
+        strokeWidth="1.2"
+      />
+      <rect
+        x="11.25"
+        y="13.45"
+        width="1.5"
+        height="1.75"
+        rx="0.25"
+        stroke="#FDE047"
+        fill="#FDE047"
+        fillOpacity="0.55"
+        strokeWidth="1.05"
+      />
+    </g>
+
+    {/* 3. Breastplate of Righteousness & Shoulder Pauldrons */}
+    <g className="sanctum-warfare-piece sanctum-warfare-breastplate">
+      <path
+        d="M9.1 8.3 H14.9 L14.4 13.3 L12 14.1 L9.6 13.3 Z"
+        stroke="#FDE047"
+        fill="#FDE047"
+        fillOpacity="0.26"
+        strokeWidth="1.35"
+      />
+      {/* Engraved Cross on Breastplate */}
+      <line x1="12" y1="9.4" x2="12" y2="12.7" stroke="#FDE047" strokeWidth="1.05" />
+      <line x1="10.75" y1="10.7" x2="13.25" y2="10.7" stroke="#FDE047" strokeWidth="1.05" />
+      {/* Left & Right Pauldrons */}
+      <path d="M7.9 9.8 C8.1 8.4 8.9 7.9 9.8 8.3" stroke="#FDE047" strokeWidth="1.7" />
+      <path d="M16.1 9.8 C15.9 8.4 15.1 7.9 14.2 8.3" stroke="#FDE047" strokeWidth="1.7" />
+    </g>
+
+    {/* 4. Helmet of Salvation */}
+    <g className="sanctum-warfare-piece sanctum-warfare-helmet">
+      <path
+        d="M9.5 6.4 C9.5 3.9 10.6 2.9 12 2.9 C13.4 2.9 14.5 3.9 14.5 6.4 L13.8 7.5 H10.2 Z"
+        stroke="#FDE047"
+        fill="#FDE047"
+        fillOpacity="0.28"
+        strokeWidth="1.35"
+      />
+      <line x1="12" y1="1.3" x2="12" y2="2.9" stroke="#FDE047" strokeWidth="1.65" />
+      <line x1="10.4" y1="5.5" x2="13.6" y2="5.5" stroke="#FDE047" strokeWidth="0.95" strokeOpacity="0.9" />
+      <line x1="12" y1="5.5" x2="12" y2="7.3" stroke="#FDE047" strokeWidth="0.95" strokeOpacity="0.9" />
+    </g>
+
+    {/* 5. Shield of Faith */}
+    <g className="sanctum-warfare-piece sanctum-warfare-shield">
+      <path
+        d="M5.6 10.3 L8.0 11.2 V14.4 C8.0 16.3 6.9 17.5 5.6 18.2 C4.3 17.5 3.2 16.3 3.2 14.4 V11.2 Z"
+        stroke="#FDE047"
+        fill="#FDE047"
+        fillOpacity="0.26"
+        strokeWidth="1.35"
+      />
+      <line x1="5.6" y1="12.1" x2="5.6" y2="16.1" stroke="#FDE047" strokeWidth="1.05" />
+      <line x1="4.4" y1="13.6" x2="6.8" y2="13.6" stroke="#FDE047" strokeWidth="1.05" />
+    </g>
+
+    {/* 6. Sword of the Spirit */}
+    <g className="sanctum-warfare-piece sanctum-warfare-sword">
+      <line x1="18.2" y1="13.2" x2="18.2" y2="6.1" stroke="#FDE047" strokeWidth="1.6" />
+      <line x1="16.4" y1="13.4" x2="20.0" y2="13.4" stroke="#FDE047" strokeWidth="1.5" />
+      <line x1="18.2" y1="13.4" x2="18.2" y2="15.9" stroke="#FDE047" strokeWidth="1.5" />
+    </g>
   </svg>
 );
+
