@@ -2097,7 +2097,7 @@ export default function App() {
               />
             )}
 
-            {/* Fio.fm Integrated Catholic Audio Player */}
+            {/* Fio.fm Official Catholic Audio Hub */}
             {activeTab === 'fio-audio' && (
               <FioAudioView
                 onStopSanctumAudio={() => {
@@ -2109,6 +2109,8 @@ export default function App() {
                   }
                   SacredReader.stop();
                 }}
+                onOpenRadio={() => handleSelectTab('catholic-radio')}
+                onOpenPodcasts={() => handleSelectTab('catholic-podcasts')}
               />
             )}
 
