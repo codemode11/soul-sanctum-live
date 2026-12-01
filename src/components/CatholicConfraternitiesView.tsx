@@ -220,79 +220,92 @@ export const CatholicConfraternitiesView: React.FC = () => {
   return (
     <div className="space-y-5 pb-12 animate-fadeIn">
       {/* =====================================================================
-          1. ARCHIVAL EDITORIAL HEADER
+          1. ARCHIVAL EDITORIAL HEADER — CONFRATERNITY OF THE HOLY ROSARY
          ===================================================================== */}
-      <header className="relative overflow-hidden rounded-xl border border-[#3B3028] bg-gradient-to-br from-[#1C1511] via-[#281E17] to-[#1A1318] px-5 sm:px-7 py-5 sm:py-6 shadow-[0_14px_38px_rgba(18,12,8,0.28)]">
-        {/* Subtle Architectural Emblem Lines on Right */}
-        <svg
-          viewBox="0 0 180 180"
-          fill="none"
+      <header className="sanctum-top-banner relative isolate overflow-hidden rounded-xl border border-[#3B3028] bg-[#1C1511] px-5 sm:px-6 pt-4 pb-4 min-h-[196px] sm:h-[212px] shadow-[0_14px_38px_rgba(18,12,8,0.28)] flex flex-col justify-between gap-2">
+        {/* Right-Side Candlelit Confraternity of the Holy Rosary Artwork (46% width) */}
+        <div
+          className="pointer-events-none select-none absolute inset-y-0 right-0 w-[42%] sm:w-[46%] overflow-hidden z-0 opacity-100"
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -right-6 -bottom-8 w-44 h-44 sm:w-52 sm:h-52 text-amber-300/[0.08]"
         >
-          <circle cx="90" cy="90" r="76" stroke="currentColor" strokeWidth="1.2" />
-          <circle cx="90" cy="90" r="56" stroke="currentColor" strokeWidth="0.9" strokeDasharray="3 4" />
-          <path d="M90 22 V158 M22 90 H158" stroke="currentColor" strokeWidth="1" />
-          <circle cx="62" cy="90" r="24" stroke="currentColor" strokeWidth="1.1" />
-          <circle cx="118" cy="90" r="24" stroke="currentColor" strokeWidth="1.1" />
-          <circle cx="90" cy="64" r="24" stroke="currentColor" strokeWidth="1.1" />
-        </svg>
+          <img
+            src="/assets/aistudio/CONFRATERNITY_OF_THE_HOLY_ROSARY_d9b7f2ac.png"
+            alt="Faithful women in veils praying the Holy Rosary together in a candlelit Gothic Catholic church"
+            decoding="async"
+            className="h-full w-full object-cover object-[72%_42%] brightness-[1.03] contrast-[1.04]"
+            style={{
+              maskImage:
+                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 7%, black 16%)',
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 7%, black 16%)',
+            }}
+          />
+        </div>
 
-        <div className="relative z-10 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-cinzel tracking-[0.18em] uppercase text-amber-300/90">
-            <span>Communion of Saints · Marian Associations</span>
-            <span className="tabular-nums text-stone-300/90">
-              {enrolledCount} of {CATHOLIC_CONFRATERNITIES.length} Enrolled
-            </span>
-          </div>
+        {/* Subtle warm espresso vignette along left/bottom for effortless legibility */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1C1511] via-[#1C1511]/88 via-52% to-transparent z-0"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1C1511]/30 via-transparent to-transparent z-0"
+          aria-hidden="true"
+        />
 
-          <div className="space-y-1.5 max-w-2xl">
-            <h1 className="font-cinzel text-2xl sm:text-[28px] font-bold text-[#FAF6EE] tracking-wide leading-tight text-balance">
-              Catholic Confraternities
-            </h1>
-            <p className="font-serif text-sm sm:text-[15px] text-stone-200/90 leading-relaxed">
-              Unite your prayers with the great spiritual families of the Church. Explore the Confraternities of the Holy Rosary, the Brown Scapular, the Miraculous Medal, and the Three Hail Marys—alongside their spiritual benefits, indulgences, and official enrollment steps.
-            </p>
-          </div>
+        <div className="relative z-10 w-[60%] sm:w-[56%] pr-2 sm:pr-4 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[10.5px] sm:text-[11px] font-cinzel font-semibold tracking-[0.16em] uppercase text-amber-300/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+          <span>Communion of Saints</span>
+          <span aria-hidden="true" className="text-amber-300/50">·</span>
+          <span className="tabular-nums text-stone-200/90">
+            {enrolledCount} of {CATHOLIC_CONFRATERNITIES.length} Enrolled
+          </span>
+        </div>
 
-          {/* Primary Workspace Mode Switcher */}
-          <div className="pt-2 flex flex-wrap items-center gap-2 border-t border-amber-200/15">
-            <button
-              type="button"
-              onClick={() => setWorkspaceMode('confraternities')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-cinzel font-bold tracking-wide transition-all cursor-pointer border ${
-                workspaceMode === 'confraternities'
-                  ? 'bg-amber-400 text-stone-950 border-amber-300 shadow-sm'
-                  : 'bg-white/[0.06] text-stone-200 border-amber-200/20 hover:bg-white/[0.12]'
-              }`}
-            >
-              The Four Confraternities
-            </button>
+        <div className="relative z-10 w-[60%] sm:w-[56%] pr-2 sm:pr-4 space-y-0.5">
+          <h1 className="font-cinzel text-xl sm:text-[26px] font-bold text-[#FAF6EE] tracking-wide leading-tight text-balance drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+            Catholic Confraternities
+          </h1>
+          <p className="font-serif text-[11.5px] sm:text-[13px] text-stone-200/95 leading-snug drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+            Unite your prayers with the great Marian spiritual families of the Church—Rosary, Brown Scapular, Miraculous Medal, and Three Hail Marys.
+          </p>
+        </div>
 
-            <button
-              type="button"
-              onClick={() => setWorkspaceMode('compare')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-cinzel font-bold tracking-wide transition-all cursor-pointer border ${
-                workspaceMode === 'compare'
-                  ? 'bg-amber-400 text-stone-950 border-amber-300 shadow-sm'
-                  : 'bg-white/[0.06] text-stone-200 border-amber-200/20 hover:bg-white/[0.12]'
-              }`}
-            >
-              Benefits Comparison Matrix
-            </button>
+        {/* Primary Workspace Mode Switcher */}
+        <div className="relative z-10 w-[62%] sm:w-[58%] pr-2 sm:pr-4 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pt-0.5">
+          <button
+            type="button"
+            onClick={() => setWorkspaceMode('confraternities')}
+            className={`h-8 px-3 rounded-lg text-[11px] sm:text-xs font-cinzel font-bold tracking-wide transition-all cursor-pointer border whitespace-nowrap shrink-0 backdrop-blur-xs ${
+              workspaceMode === 'confraternities'
+                ? 'bg-amber-400 text-stone-950 border-amber-300 shadow-sm'
+                : 'bg-[#1C1511]/80 text-stone-100 border-amber-400/35 hover:bg-[#2E1F16]'
+            }`}
+          >
+            Four Confraternities
+          </button>
 
-            <button
-              type="button"
-              onClick={() => setWorkspaceMode('principles')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-cinzel font-bold tracking-wide transition-all cursor-pointer border ${
-                workspaceMode === 'principles'
-                  ? 'bg-amber-400 text-stone-950 border-amber-300 shadow-sm'
-                  : 'bg-white/[0.06] text-stone-200 border-amber-200/20 hover:bg-white/[0.12]'
-              }`}
-            >
-              Canon Law & Indulgence Guide
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setWorkspaceMode('compare')}
+            className={`h-8 px-3 rounded-lg text-[11px] sm:text-xs font-cinzel font-bold tracking-wide transition-all cursor-pointer border whitespace-nowrap shrink-0 backdrop-blur-xs ${
+              workspaceMode === 'compare'
+                ? 'bg-amber-400 text-stone-950 border-amber-300 shadow-sm'
+                : 'bg-[#1C1511]/80 text-stone-100 border-amber-400/35 hover:bg-[#2E1F16]'
+            }`}
+          >
+            Compare Benefits
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setWorkspaceMode('principles')}
+            className={`h-8 px-3 rounded-lg text-[11px] sm:text-xs font-cinzel font-bold tracking-wide transition-all cursor-pointer border whitespace-nowrap shrink-0 backdrop-blur-xs ${
+              workspaceMode === 'principles'
+                ? 'bg-amber-400 text-stone-950 border-amber-300 shadow-sm'
+                : 'bg-[#1C1511]/80 text-stone-100 border-amber-400/35 hover:bg-[#2E1F16]'
+            }`}
+          >
+            Canon Law &amp; Indulgences
+          </button>
         </div>
       </header>
 

@@ -21,6 +21,7 @@ import {
   Heart,
   BookMarked,
 } from 'lucide-react';
+import warfareKnightSanctuaryImg from '../assets/images/warfare_knight_85deg_low_shield_1796131945495.jpg';
 import {
   ARMOR_OF_GOD_PIECES,
   WARFARE_PRAYERS,
@@ -417,17 +418,16 @@ export const CatholicWarfareView: React.FC = () => {
          ===================================================================== */}
       <div className="bg-white/55 backdrop-blur-xl backdrop-saturate-150 rounded-xl shadow-md border border-white/70 ring-1 ring-inset ring-white/40 relative z-20">
         <header className="sanctum-top-banner relative overflow-hidden px-5 pt-4 pb-4 sm:px-6 min-h-[196px] sm:h-[212px] rounded-xl bg-[#1B1511] border border-amber-800/35 text-[#FBF7F0] flex flex-col justify-between">
-          {/* Right 40%: Kneeling Christian Warrior at Sunrise */}
+          {/* Right 44%: Kneeling Armored Knight in Candlelit Gothic Cathedral Sanctuary */}
           <div
-            className="pointer-events-none select-none absolute inset-y-0 right-0 w-[40%] overflow-hidden z-0 flex justify-end opacity-100"
+            className="pointer-events-none select-none absolute inset-y-0 right-0 w-[42%] sm:w-[44%] overflow-hidden z-0 opacity-100"
             aria-hidden="true"
           >
             <img
-              src="/assets/aistudio/image_068f5251.png"
-              alt="Medieval Christian knight in engraved dark armor kneeling in prayer with bowed helmet against an upright greatsword at sunrise"
+              src={warfareKnightSanctuaryImg}
+              alt="Battle-worn medieval warrior in steel armor kneeling in prayer upon his greatsword with a long cross-emblazoned kite shield strapped across his back inside a candlelit Gothic stone cathedral sanctuary"
               decoding="async"
-              referrerPolicy="no-referrer"
-              className="h-full w-full sm:w-auto max-w-none object-cover sm:object-contain object-center brightness-[1.02] contrast-[1.03]"
+              className="h-full w-full object-cover object-[56%_42%] brightness-[1.03] contrast-[1.04]"
               style={{
                 maskImage:
                   'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 8%, black 18%)',

@@ -513,12 +513,8 @@ export const CatholicBiblesView: React.FC = () => {
 
           <div className="relative z-20 flex flex-col justify-between gap-2 w-[60%] pr-3 sm:pr-5 my-auto">
             <div className="space-y-1">
-              {/* Line 1: Scripture Kicker & Active Book/Chapter/Translation */}
+              {/* Line 1: Active Book/Chapter/Translation */}
               <div className="flex items-center gap-2 flex-nowrap overflow-hidden">
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-xs text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap shrink-0 bg-amber-400 text-amber-950 shadow-xs">
-                  <BookOpen className="w-3 h-3 text-amber-950" />
-                  <span>Sacred Scripture</span>
-                </span>
                 <span className="text-xs sm:text-sm text-stone-200 font-serif truncate drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
                   {selectedBook.traditionalName} • Ch. {selectedChapter} • {activePrimaryTranslationMeta.shortName}
                 </span>
