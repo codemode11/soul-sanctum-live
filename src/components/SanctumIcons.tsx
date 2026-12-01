@@ -3331,6 +3331,99 @@ export const CatholicConfraternitiesIcon: React.FC<IconProps> = ({ className = "
   </svg>
 );
 
+// 41. Doctors of the Church — Illuminated Theological Tome, Scholar's Quill & Star of Wisdom
+// Default: open doctoral codex crowned by a fine cross-star of wisdom and a poised quill.
+// On hover: the wisdom sunburst shines warmly once as the quill glides gently across the page.
+export const CatholicDoctorsIcon: React.FC<IconProps> = ({ className = "w-5 h-5" }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={`${className} sanctum-doctors-icon overflow-visible`}
+    aria-hidden="true"
+  >
+    {/* Radiant halo & wisdom rays above the open tome */}
+    <circle
+      className="sanctum-doctors-halo"
+      cx="11.5"
+      cy="5.2"
+      r="4.2"
+      fill="#FDE047"
+      fillOpacity="0.2"
+      stroke="none"
+    />
+    <g className="sanctum-doctors-star">
+      <line x1="11.5" y1="2.1" x2="11.5" y2="7.5" strokeWidth="1.35" />
+      <line x1="8.9" y1="4.8" x2="14.1" y2="4.8" strokeWidth="1.35" />
+      <line x1="9.7" y1="3.1" x2="10.4" y2="3.8" strokeWidth="1.0" />
+      <line x1="13.3" y1="3.1" x2="12.6" y2="3.8" strokeWidth="1.0" />
+      <line x1="9.7" y1="6.5" x2="10.4" y2="5.8" strokeWidth="1.0" />
+      <line x1="13.3" y1="6.5" x2="12.6" y2="5.8" strokeWidth="1.0" />
+    </g>
+
+    {/* Open Illuminated Codex */}
+    <g className="sanctum-doctors-tome">
+      <path
+        d="M2.6 10.6 C5.4 9.7 8.8 10.0 11.5 11.7 C14.2 10.0 17.6 9.7 20.4 10.6 V19.6 C17.6 18.7 14.2 19.0 11.5 20.6 C8.8 19.0 5.4 18.7 2.6 19.6 Z"
+        fill="currentColor"
+        fillOpacity="0.08"
+        strokeWidth="1.55"
+      />
+      <line x1="11.5" y1="11.7" x2="11.5" y2="20.6" strokeWidth="1.35" />
+      {/* Manuscript lines on left page */}
+      <line x1="5.0" y1="13.3" x2="9.1" y2="13.9" strokeWidth="1.05" strokeOpacity="0.8" />
+      <line x1="5.0" y1="15.8" x2="9.1" y2="16.4" strokeWidth="1.05" strokeOpacity="0.8" />
+      {/* Manuscript line on right page */}
+      <line x1="13.9" y1="16.4" x2="17.8" y2="15.8" strokeWidth="1.05" strokeOpacity="0.75" />
+    </g>
+
+    {/* Scholar's Quill Pen poised over the right folio */}
+    <g className="sanctum-doctors-quill">
+      <path
+        d="M14.2 14.4 L17.3 9.2 C18.8 7.0 20.8 6.1 21.8 6.3 C21.5 8.1 20.4 10.4 18.6 12.1 L15.5 14.1 Z"
+        fill="currentColor"
+        fillOpacity="0.16"
+        strokeWidth="1.35"
+      />
+      <line x1="13.7" y1="15.0" x2="14.5" y2="14.1" strokeWidth="1.35" />
+    </g>
+  </svg>
+);
+
+// 42. Papal & Episcopal Mitre — Pointed Roman Mitre with Cross Band & Infulae Lappets
+export const PapalMitreIcon: React.FC<IconProps> = ({ className = "w-4 h-4" }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.65"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    {/* Two traditional infulae (lappets) hanging from the back of the mitre */}
+    <path d="M8.4 17.6 L6.6 21.4" strokeWidth="1.5" />
+    <path d="M15.6 17.6 L17.4 21.4" strokeWidth="1.5" />
+    {/* Pointed Roman mitre body */}
+    <path
+      d="M12 2.4 C15.4 4.8 17.6 8.4 17.8 13.6 L17.8 17.6 H6.2 L6.2 13.6 C6.4 8.4 8.6 4.8 12 2.4 Z"
+      fill="currentColor"
+      fillOpacity="0.12"
+    />
+    {/* Horizontal circulus (lower ornamental band) */}
+    <line x1="6.2" y1="14.4" x2="17.8" y2="14.4" strokeWidth="1.4" />
+    {/* Vertical titulus & cross on the face of the mitre */}
+    <line x1="12" y1="5.8" x2="12" y2="14.4" strokeWidth="1.4" />
+    <line x1="9.6" y1="9.6" x2="14.4" y2="9.6" strokeWidth="1.4" />
+  </svg>
+);
+
+
+
 
 
 

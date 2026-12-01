@@ -65,7 +65,8 @@ Landing disguised as a jewel merchant, Father Campion traversed England by night
     patronage: ['Epilepsy sufferers', 'Mental illness and headaches', 'Single laywomen'],
     symbols: ['Pillar and scourge', 'Palm branch', 'Herb branch (healing plants)'],
     liturgicalColor: 'red',
-    wikiSlug: 'Bibiana',
+    wikiSlug: 'Bibiana_of_Rome',
+    imageUrl: '/images/saints/saint-bibiana.jpg',
     butlerReference: "Butler's Lives of the Saints, Vol. XII — December 2",
     biography: `From Butler's Lives of the Saints (December 2): Saint Bibiana was the daughter of Flavian, a Christian Roman prefect, and his devout wife Dafrosa. During the persecution renewed under Emperor Julian the Apostate, her father was branded and exiled to die for the Faith, her mother was beheaded, and her sister Demetria expired while confessing Christ before the magistrate Apronianus.
 

@@ -150,6 +150,11 @@ export const SEO_METADATA_BY_TAB: Record<ActiveTab, TabSeoMetadata> = {
     description:
       'Explore 2,000 years of Catholic Apologetics from the Early Church to the present day: 32 major heresies and controversies, how the Councils and Popes resolved them, Great Catholic Apologists, Scripture, and Catechism references.',
   },
+  'doctors-of-the-church': {
+    title: 'Doctors of the Church – All 38 Universal Teachers (1298–2025) | Soul Sanctum',
+    description:
+      'Explore all 38 official Doctors of the Catholic Church—from St. Gregory the Great and St. Thomas Aquinas to St. Thérèse of Lisieux, St. Irenaeus, and St. John Henry Newman (2025)—with their titles, biographies, proclaiming Popes, papal decrees, and contributions.',
+  },
   novenas: {
     title: 'Catholic Novena Tracker – 9-Day Prayers | Soul Sanctum',
     description:

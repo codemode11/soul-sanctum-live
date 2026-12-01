@@ -3436,6 +3436,96 @@ svg.sanctum-confraternities-icon:hover .sanctum-medal-emblem circle {
   }
 }
 
+/* ============================================================================
+   41. DOCTORS OF THE CHURCH ICON — ILLUMINATED CODEX, QUILL & STAR OF WISDOM
+   ============================================================================ */
+.sanctum-doctors-icon .sanctum-doctors-halo {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 11.5px 5.2px;
+  transform: scale(0.7);
+  transition: opacity 0.45s ease;
+}
+
+.sanctum-doctors-icon .sanctum-doctors-star {
+  transform-box: view-box;
+  transform-origin: 11.5px 4.8px;
+  transition: stroke 0.4s ease, filter 0.4s ease;
+}
+
+.sanctum-doctors-icon .sanctum-doctors-quill {
+  transform-box: view-box;
+  transform-origin: 14px 14.5px;
+  transition: stroke 0.4s ease, fill 0.4s ease;
+}
+
+@keyframes sanctumDoctorsWisdomBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+}
+
+@keyframes sanctumDoctorsQuillWriteOnce {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  30% {
+    transform: translate(1.2px, -0.4px) rotate(-6deg);
+  }
+  65% {
+    transform: translate(2.0px, -0.15px) rotate(-3deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+.group:hover .sanctum-doctors-icon .sanctum-doctors-halo,
+svg.sanctum-doctors-icon:hover .sanctum-doctors-halo {
+  animation: sanctumDoctorsWisdomBloom 1.5s ease-out 1 forwards;
+}
+
+.group:hover .sanctum-doctors-icon .sanctum-doctors-star line,
+svg.sanctum-doctors-icon:hover .sanctum-doctors-star line {
+  stroke: #FEF08A;
+  filter: drop-shadow(0 0 2.5px rgba(254, 240, 138, 0.95));
+}
+
+.group:hover .sanctum-doctors-icon .sanctum-doctors-quill,
+svg.sanctum-doctors-icon:hover .sanctum-doctors-quill {
+  animation: sanctumDoctorsQuillWriteOnce 1.35s cubic-bezier(0.42, 0, 0.2, 1) 1 forwards;
+}
+
+.group:hover .sanctum-doctors-icon .sanctum-doctors-tome path,
+svg.sanctum-doctors-icon:hover .sanctum-doctors-tome path {
+  stroke: #FDE047;
+  fill: #FDE047;
+  fill-opacity: 0.14;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .sanctum-doctors-icon .sanctum-doctors-halo,
+  svg.sanctum-doctors-icon:hover .sanctum-doctors-halo {
+    animation: none;
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  .group:hover .sanctum-doctors-icon .sanctum-doctors-quill,
+  svg.sanctum-doctors-icon:hover .sanctum-doctors-quill {
+    animation: none;
+  }
+}
+
+
 
 
 

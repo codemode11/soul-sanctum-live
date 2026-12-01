@@ -39,6 +39,7 @@ import { CatholicProphecyView } from './components/CatholicProphecyView';
 import { CatholicWarfareView } from './components/CatholicWarfareView';
 import { CatholicApologeticsView } from './components/CatholicApologeticsView';
 import { CatholicConfraternitiesView } from './components/CatholicConfraternitiesView';
+import { DoctorsOfTheChurchView } from './components/DoctorsOfTheChurchView';
 import { SpiritualBooksReaderView } from './components/SpiritualBooksReaderView';
 import Hls from 'hls.js';
 import { CatholicPodcastsView } from './components/CatholicPodcastsView';
@@ -2000,6 +2001,7 @@ export default function App() {
                 onOpenMobile={() => setIsMobileMenuOpen(true)}
                 onCloseMobile={() => setIsMobileMenuOpen(false)}
                 onOpenAdoration={() => setIsAdorationOpen(true)}
+                onOpenAngelus={() => setIsAngelusOpen(true)}
                 scrollIndexToTopSignal={indexScrollToTopSignal}
               />
             </div>
@@ -2213,6 +2215,9 @@ export default function App() {
 
             {/* Catholic Apologetics — Heresies, Controversies & Magisterial Resolutions */}
             {activeTab === 'apologetics' && <CatholicApologeticsView />}
+
+            {/* Doctors of the Church — All 38 Universal Teachers (1298–2025) */}
+            {activeTab === 'doctors-of-the-church' && <DoctorsOfTheChurchView />}
 
             {/* 11. Novena Tracker */}
             {activeTab === 'novenas' && (

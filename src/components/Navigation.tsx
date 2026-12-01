@@ -67,8 +67,11 @@ import {
   CatholicCinemaNavIcon,
   CatholicWarfareSwordShieldIcon,
   CatholicApologeticsIcon,
-  CatholicConfraternitiesIcon
+  CatholicConfraternitiesIcon,
+  CatholicDoctorsIcon
 } from './SanctumIcons';
+import { ScriptureStopwatch, useScriptureStopwatch } from './ScriptureStopwatch';
+import { SettingsFeatureSearch, type SettingsUtilityTarget } from './SettingsFeatureSearch';
 
 export type ActiveTab = 
   | 'readings'
@@ -99,6 +102,7 @@ export type ActiveTab =
   | 'catholic-prophecy'
   | 'catholic-warfare'
   | 'apologetics'
+  | 'doctors-of-the-church'
   | 'novenas'
   | 'confraternities'
   | 'calendar'
@@ -205,6 +209,7 @@ interface NavigationProps {
   onOpenMobile?: () => void;
   onCloseMobile?: () => void;
   onOpenAdoration?: () => void;
+  onOpenAngelus?: () => void;
   isAndroidPreviewMode?: boolean;
   isFullScreen?: boolean;
   scrollIndexToTopSignal?: number;
@@ -230,6 +235,7 @@ export const Navigation: React.FC<NavigationProps> = ({
   onOpenMobile,
   onCloseMobile,
   onOpenAdoration,
+  onOpenAngelus,
   isAndroidPreviewMode = false,
   isFullScreen = false,
   scrollIndexToTopSignal = 0
@@ -243,6 +249,15 @@ export const Navigation: React.FC<NavigationProps> = ({
   const [isDraggingSlider, setIsDraggingSlider] = useState<boolean>(false);
   const [desktopMaxHeightPx, setDesktopMaxHeightPx] = useState<number | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
+  const [highlightedUtility, setHighlightedUtility] = useState<SettingsUtilityTarget | null>(null);
+  const scriptureStopwatch = useScriptureStopwatch();
+
+  const handleFocusSettingsUtility = useCallback((target: SettingsUtilityTarget) => {
+    setHighlightedUtility(target);
+    window.setTimeout(() => {
+      setHighlightedUtility((current) => (current === target ? null : current));
+    }, 1600);
+  }, []);
 
   const activeBgColorOption =
     FROSTED_BG_COLORS.find((c) => c.id === bgColor) || FROSTED_BG_COLORS[1];
@@ -675,6 +690,13 @@ export const Navigation: React.FC<NavigationProps> = ({
       tag: 'Defense', 
       subtext: 'Heresies, Councils & Magisterial Resolutions (33 AD–Present)' 
     },
+    {
+      id: 'doctors-of-the-church',
+      label: 'Doctors of the Church',
+      icon: CatholicDoctorsIcon,
+      tag: '38 Doctors',
+      subtext: 'Titles, Biographies, Proclaiming Popes & Contributions (1298–2025)'
+    },
     { 
       id: 'catholic-glossary', 
       label: 'Catholic Glossary', 
@@ -807,16 +829,30 @@ export const Navigation: React.FC<NavigationProps> = ({
           <button
             type="button"
             onClick={() => setIsSettingsOpen((prev) => !prev)}
-            className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+            className={`relative p-1.5 rounded-lg transition-colors cursor-pointer ${
               isSettingsOpen
                 ? 'bg-[#FFD700]/20 text-[#FFD700] ring-1 ring-[#FFD700]/50'
                 : 'text-stone-300 hover:text-[#FFD700] hover:bg-white/10'
             }`}
-            title="Index Settings (Background & Notifications)"
+            title={
+              scriptureStopwatch.isRunning
+                ? `Settings — Scripture Stopwatch running (${scriptureStopwatch.formattedTime})`
+                : scriptureStopwatch.hasReachedGoal
+                  ? `Settings — 30+ min Scripture read today (${scriptureStopwatch.formattedTime})`
+                  : 'Index Settings (Background, Scripture Stopwatch & Notifications)'
+            }
             aria-label="Toggle Settings"
             aria-expanded={isSettingsOpen}
           >
             <Settings className={`w-4 h-4 text-[#FFD700] transition-transform duration-200 ${isSettingsOpen ? 'rotate-45' : ''}`} />
+            {!isSettingsOpen && (scriptureStopwatch.isRunning || scriptureStopwatch.hasReachedGoal) && (
+              <span
+                className={`absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-white ring-1 ring-stone-950 ${
+                  scriptureStopwatch.isRunning ? 'animate-pulse' : ''
+                }`}
+                aria-hidden="true"
+              />
+            )}
           </button>
           <button
             type="button"
@@ -837,7 +873,7 @@ export const Navigation: React.FC<NavigationProps> = ({
         </div>
       </div>
 
-      {/* Collapsible Settings Panel: Background Colors (Light to Dark) & Notifications */}
+      {/* Collapsible Settings Panel: Feature Search, Background Colors, Scripture Stopwatch & Notifications */}
       {isSettingsOpen && (
         <div className="rounded-xl bg-white/[0.06] border border-[#D4AF37]/30 p-3 space-y-3 text-stone-100">
           <div className="flex items-center justify-between">
@@ -854,9 +890,26 @@ export const Navigation: React.FC<NavigationProps> = ({
             </button>
           </div>
 
+          {/* Search Every Feature in Soul Sanctum */}
+          <SettingsFeatureSearch
+            navItems={navItems}
+            activeTab={activeTab}
+            onSelectTab={onSelectTab}
+            onOpenNotifications={onOpenNotifications}
+            onOpenAdoration={onOpenAdoration}
+            onOpenAngelus={onOpenAngelus}
+            onFocusSettingsUtility={handleFocusSettingsUtility}
+            onCloseSettings={() => setIsSettingsOpen(false)}
+            onCloseMobile={onCloseMobile}
+          />
+
           {/* Background Color Selector (Light to Dark) */}
           {onSelectBgColor && (
-            <div className="space-y-2">
+            <div
+              className={`space-y-2 pt-2 border-t border-white/10 rounded-lg transition-all duration-300 ${
+                highlightedUtility === 'background' ? 'ring-1 ring-white/80 bg-white/10 p-2 -mx-1' : ''
+              }`}
+            >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-medium text-stone-300">Background</span>
                 <span className="text-[11px] font-serif text-amber-200/95 truncate">
@@ -893,6 +946,15 @@ export const Navigation: React.FC<NavigationProps> = ({
               </div>
             </div>
           )}
+
+          {/* Sacred Scripture Daily 30-Minute Reading Stopwatch */}
+          <div
+            className={`pt-2 border-t border-white/10 rounded-lg transition-all duration-300 ${
+              highlightedUtility === 'stopwatch' ? 'ring-1 ring-white/80 p-1 -mx-1' : ''
+            }`}
+          >
+            <ScriptureStopwatch controller={scriptureStopwatch} />
+          </div>
 
           {/* Notifications Trigger */}
           <div className="pt-2 border-t border-white/10">
