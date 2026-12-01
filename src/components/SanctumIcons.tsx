@@ -3185,62 +3185,59 @@ export const CatholicWarfareSwordShieldIcon: React.FC<IconProps> = ({ className 
   </svg>
 );
 
-// 39. Catholic Apologetics — Pillar & Scales of Truth (1 Tim 3:15; 1 Pet 3:15)
-// On hover: the scales weigh controversy and settle into level orthodoxy while the Cross of Truth illuminates in gold.
+// 39. Catholic Apologetics — Shield of Faith with Slowly Glowing Outline & Radiant Cross
+// On hover: the shield outline slowly glows in warm gold while the central cross shines brightly and slowly with radiating light.
 export const CatholicApologeticsIcon: React.FC<IconProps> = ({ className = "w-5 h-5" }) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.6"
+    strokeWidth="1.65"
     strokeLinecap="round"
     strokeLinejoin="round"
     className={`${className} sanctum-apologetics-icon overflow-visible`}
     aria-hidden="true"
   >
-    {/* Subtle golden truth aura behind the Cross */}
+    {/* Soft radiant halo behind the central Cross */}
     <circle
-      className="sanctum-apologetics-aura"
+      className="sanctum-apologetics-cross-halo"
       cx="12"
-      cy="5.2"
-      r="4.2"
-      fill="#FDE047"
-      fillOpacity="0.22"
+      cy="10.7"
+      r="4.4"
+      fill="#FEF08A"
+      fillOpacity="0.34"
       stroke="none"
     />
 
-    {/* Central Pillar & Pedestal ("pillar and bulwark of the truth") */}
-    <line x1="12" y1="7.4" x2="12" y2="19.6" />
-    <path d="M8.4 20.6 H15.6" strokeWidth="1.75" />
-    <path d="M9.6 19.3 L12 18.2 L14.4 19.3" strokeWidth="1.35" />
+    {/* Subtle golden glow layer tracing the shield outline */}
+    <path
+      className="sanctum-apologetics-shield-glow"
+      d="M12 2.4 L19.6 5.4 V11.4 C19.6 16.4 16.2 20.1 12 21.8 C7.8 20.1 4.4 16.4 4.4 11.4 V5.4 Z"
+      stroke="#FDE047"
+      strokeWidth="2.2"
+      fill="none"
+    />
 
-    {/* Cross Finial atop the Pillar */}
-    <g className="sanctum-apologetics-cross">
-      <line x1="12" y1="2.2" x2="12" y2="7.2" strokeWidth="1.75" />
-      <line x1="9.9" y1="4.4" x2="14.1" y2="4.4" strokeWidth="1.75" />
+    {/* Primary crisp shield outline */}
+    <path
+      className="sanctum-apologetics-shield-outline"
+      d="M12 2.4 L19.6 5.4 V11.4 C19.6 16.4 16.2 20.1 12 21.8 C7.8 20.1 4.4 16.4 4.4 11.4 V5.4 Z"
+      fill="currentColor"
+      fillOpacity="0.06"
+    />
+
+    {/* Delicate shining diagonal rays from the center of the Cross */}
+    <g className="sanctum-apologetics-cross-rays" stroke="#FEF9C3" strokeWidth="1.05">
+      <line x1="9.7" y1="8.4" x2="8.5" y2="7.2" />
+      <line x1="14.3" y1="8.4" x2="15.5" y2="7.2" />
+      <line x1="9.7" y1="13.0" x2="8.5" y2="14.2" />
+      <line x1="14.3" y1="13.0" x2="15.5" y2="14.2" />
     </g>
 
-    {/* Weighing Beam & Hanging Pans — oscillate and settle into level balance on hover */}
-    <g className="sanctum-apologetics-beam">
-      <line x1="4.5" y1="8.2" x2="19.5" y2="8.2" strokeWidth="1.6" />
-      {/* Left cords & pan */}
-      <path d="M5.4 8.2 L3.5 13.4 H7.3 Z" strokeWidth="1.25" />
-      <path
-        className="sanctum-apologetics-pan"
-        d="M3.1 13.4 C3.4 15.1 4.4 15.9 5.4 15.9 C6.4 15.9 7.4 15.1 7.7 13.4 Z"
-        fill="currentColor"
-        fillOpacity="0.12"
-        strokeWidth="1.35"
-      />
-      {/* Right cords & pan */}
-      <path d="M18.6 8.2 L16.7 13.4 H20.5 Z" strokeWidth="1.25" />
-      <path
-        className="sanctum-apologetics-pan"
-        d="M16.3 13.4 C16.6 15.1 17.6 15.9 18.6 15.9 C19.6 15.9 20.6 15.1 20.9 13.4 Z"
-        fill="currentColor"
-        fillOpacity="0.12"
-        strokeWidth="1.35"
-      />
+    {/* Central Cross shining brightly but slowly */}
+    <g className="sanctum-apologetics-cross">
+      <line x1="12" y1="6.6" x2="12" y2="17.2" strokeWidth="1.9" />
+      <line x1="8.1" y1="10.7" x2="15.9" y2="10.7" strokeWidth="1.9" />
     </g>
   </svg>
 );
