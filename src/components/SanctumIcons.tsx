@@ -3242,60 +3242,96 @@ export const CatholicApologeticsIcon: React.FC<IconProps> = ({ className = "w-5 
   </svg>
 );
 
-// 40. Catholic Confraternities — Interlocking Rings of Communion crowned with the Cross
-// On hover: the linked rings gently draw into golden unity beneath the illuminated Cross.
+// 40. Catholic Confraternities — The Miraculous Medal Radiating Graces
+// Default: crisp oval Miraculous Medal with bail loop, Marian "M" & Cross, and the Two Hearts.
+// On hover: the medal turns gracefully once into warm gold as rays of grace stream outward.
 export const CatholicConfraternitiesIcon: React.FC<IconProps> = ({ className = "w-5 h-5" }) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.6"
+    strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
     className={`${className} sanctum-confraternities-icon overflow-visible`}
     aria-hidden="true"
   >
-    {/* Soft golden communion glow behind the crest */}
-    <circle
-      className="sanctum-confraternities-aura"
+    {/* Soft radiant golden aura behind the medal */}
+    <ellipse
+      className="sanctum-medal-aura"
       cx="12"
-      cy="12.5"
-      r="7.4"
+      cy="13.1"
+      rx="8.2"
+      ry="9.6"
       fill="#FDE047"
       fillOpacity="0.18"
       stroke="none"
     />
 
-    {/* Crowning Cross */}
-    <g className="sanctum-confraternities-cross">
-      <line x1="12" y1="2.2" x2="12" y2="7.2" strokeWidth="1.75" />
-      <line x1="9.8" y1="4.4" x2="14.2" y2="4.4" strokeWidth="1.75" />
+    {/* Rays of Grace streaming outward from the Miraculous Medal */}
+    <g className="sanctum-medal-rays" stroke="#FEF08A" strokeWidth="1.15">
+      {/* Left rays */}
+      <line x1="4.7" y1="10.2" x2="2.2" y2="9.1" />
+      <line x1="4.4" y1="13.5" x2="1.7" y2="14.0" />
+      <line x1="5.2" y1="16.9" x2="2.6" y2="18.6" />
+      {/* Right rays */}
+      <line x1="19.3" y1="10.2" x2="21.8" y2="9.1" />
+      <line x1="19.6" y1="13.5" x2="22.3" y2="14.0" />
+      <line x1="18.8" y1="16.9" x2="21.4" y2="18.6" />
     </g>
 
-    {/* Three Interlocking Rings of Spiritual Brotherhood (Communion of Saints) */}
-    <circle
-      className="sanctum-confraternities-ring sanctum-confraternities-ring-top"
-      cx="12"
-      cy="11.1"
-      r="3.8"
-      strokeWidth="1.55"
-    />
-    <circle
-      className="sanctum-confraternities-ring sanctum-confraternities-ring-left"
-      cx="8.6"
-      cy="15.8"
-      r="3.8"
-      strokeWidth="1.55"
-    />
-    <circle
-      className="sanctum-confraternities-ring sanctum-confraternities-ring-right"
-      cx="15.4"
-      cy="15.8"
-      r="3.8"
-      strokeWidth="1.55"
-    />
+    {/* Turning Miraculous Medal Body */}
+    <g className="sanctum-medal-body">
+      {/* Top suspension bail ring */}
+      <circle
+        className="sanctum-medal-rim"
+        cx="12"
+        cy="2.7"
+        r="1.15"
+        strokeWidth="1.35"
+      />
+
+      {/* Outer oval Miraculous Medal silhouette */}
+      <ellipse
+        className="sanctum-medal-oval"
+        cx="12"
+        cy="13.2"
+        rx="6.5"
+        ry="8.9"
+        fill="currentColor"
+        fillOpacity="0.08"
+        strokeWidth="1.6"
+      />
+
+      {/* Fine inner engraved oval ring */}
+      <ellipse
+        className="sanctum-medal-inner"
+        cx="12"
+        cy="13.2"
+        rx="4.9"
+        ry="7.2"
+        strokeWidth="0.75"
+        strokeOpacity="0.6"
+      />
+
+      {/* Iconic Marian Cross rising above the bar */}
+      <g className="sanctum-medal-emblem">
+        <line x1="12" y1="7.1" x2="12" y2="11.5" strokeWidth="1.35" />
+        <line x1="10.3" y1="8.7" x2="13.7" y2="8.7" strokeWidth="1.35" />
+        <line x1="9.3" y1="11.5" x2="14.7" y2="11.5" strokeWidth="1.15" />
+
+        {/* Graceful Marian "M" */}
+        <path d="M9.1 16.4 V12.8 L12 15.1 L14.9 12.8 V16.4" strokeWidth="1.35" />
+
+        {/* Two Sacred Hearts (Jesus & Mary) subtly beneath the M */}
+        <circle cx="10.5" cy="18.2" r="0.65" fill="currentColor" stroke="none" />
+        <circle cx="13.5" cy="18.2" r="0.65" fill="currentColor" stroke="none" />
+      </g>
+    </g>
   </svg>
 );
+
+
 
 
 
