@@ -155,6 +155,11 @@ export const SEO_METADATA_BY_TAB: Record<ActiveTab, TabSeoMetadata> = {
     description:
       'Pray and track nine-day Catholic novenas with daily intentions, traditional prayers, and progress reminders on Soul Sanctum.',
   },
+  confraternities: {
+    title: 'Catholic Confraternities – Rosary, Brown Scapular, Miraculous Medal & Three Hail Marys | Soul Sanctum',
+    description:
+      'Explore the Confraternity of the Most Holy Rosary, Brown Scapular, Miraculous Medal, and Three Hail Marys—with spiritual benefits of membership, plenary indulgences, enrollment steps, and personal tracking on Soul Sanctum.',
+  },
   calendar: {
     title: 'Catholic Liturgical Calendar & Feast Days | Soul Sanctum',
     description:

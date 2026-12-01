@@ -66,7 +66,8 @@ import {
   CatholicRadioNavIcon,
   CatholicCinemaNavIcon,
   CatholicWarfareSwordShieldIcon,
-  CatholicApologeticsIcon
+  CatholicApologeticsIcon,
+  CatholicConfraternitiesIcon
 } from './SanctumIcons';
 
 export type ActiveTab = 
@@ -99,6 +100,7 @@ export type ActiveTab =
   | 'catholic-warfare'
   | 'apologetics'
   | 'novenas'
+  | 'confraternities'
   | 'calendar'
   | 'church-history'
   | 'councils'
@@ -371,26 +373,88 @@ export const Navigation: React.FC<NavigationProps> = ({
   };
 
   const lastScrollTopSignalRef = useRef<number>(scrollIndexToTopSignal);
+  const sidebarGlideRafRef = useRef<number | null>(null);
 
   useLayoutEffect(() => {
     const sidebar = sidebarRef.current;
+
+    const cancelSidebarGlide = () => {
+      if (sidebarGlideRafRef.current !== null && typeof window !== 'undefined') {
+        window.cancelAnimationFrame(sidebarGlideRafRef.current);
+        sidebarGlideRafRef.current = null;
+      }
+    };
+
     if (scrollIndexToTopSignal !== lastScrollTopSignalRef.current) {
       lastScrollTopSignalRef.current = scrollIndexToTopSignal;
-      scrollPosRef.current = 0;
-      setScrollProgress(0);
-      if (sidebar) {
+      cancelSidebarGlide();
+
+      if (!sidebar || typeof window === 'undefined') {
+        scrollPosRef.current = 0;
+        setScrollProgress(0);
+        return;
+      }
+
+      const startTop = sidebar.scrollTop;
+      const prefersReducedMotion =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (startTop <= 2 || prefersReducedMotion) {
         sidebar.scrollTop = 0;
+        scrollPosRef.current = 0;
         updateProgressFromElement(sidebar);
+        return;
       }
-      if (typeof window !== 'undefined') {
-        window.requestAnimationFrame(() => {
-          if (sidebarRef.current && scrollPosRef.current === 0) {
-            sidebarRef.current.scrollTop = 0;
-            updateProgressFromElement(sidebarRef.current);
-          }
-        });
-      }
-      return;
+
+      const durationMs = Math.min(980, Math.max(520, 440 + startTop * 0.48));
+      const startTime = performance.now();
+
+      const interruptOnUserInput = () => {
+        cancelSidebarGlide();
+        sidebar.removeEventListener('wheel', interruptOnUserInput);
+        sidebar.removeEventListener('touchstart', interruptOnUserInput);
+        sidebar.removeEventListener('pointerdown', interruptOnUserInput);
+      };
+
+      sidebar.addEventListener('wheel', interruptOnUserInput, { passive: true });
+      sidebar.addEventListener('touchstart', interruptOnUserInput, { passive: true });
+      sidebar.addEventListener('pointerdown', interruptOnUserInput, { passive: true });
+
+      const step = (now: number) => {
+        const el = sidebarRef.current;
+        if (!el) {
+          sidebarGlideRafRef.current = null;
+          return;
+        }
+        const elapsed = now - startTime;
+        const t = Math.min(1, Math.max(0, elapsed / durationMs));
+        const eased = t * t * t * (t * (6 * t - 15) + 10);
+        const nextTop = startTop * (1 - eased);
+        el.scrollTop = nextTop;
+        scrollPosRef.current = nextTop;
+        updateProgressFromElement(el);
+
+        if (t < 1) {
+          sidebarGlideRafRef.current = window.requestAnimationFrame(step);
+        } else {
+          el.scrollTop = 0;
+          scrollPosRef.current = 0;
+          updateProgressFromElement(el);
+          sidebarGlideRafRef.current = null;
+          el.removeEventListener('wheel', interruptOnUserInput);
+          el.removeEventListener('touchstart', interruptOnUserInput);
+          el.removeEventListener('pointerdown', interruptOnUserInput);
+        }
+      };
+
+      sidebarGlideRafRef.current = window.requestAnimationFrame(step);
+      return () => {
+        cancelSidebarGlide();
+        sidebar.removeEventListener('wheel', interruptOnUserInput);
+        sidebar.removeEventListener('touchstart', interruptOnUserInput);
+        sidebar.removeEventListener('pointerdown', interruptOnUserInput);
+      };
     }
 
     if (sidebar && scrollPosRef.current > 0) {
@@ -630,6 +694,13 @@ export const Navigation: React.FC<NavigationProps> = ({
       label: 'Novena Tracker', 
       icon: NovenaHands9Icon, 
       subtext: '9-Day Petitions and Intentions' 
+    },
+    { 
+      id: 'confraternities', 
+      label: 'Confraternities', 
+      icon: CatholicConfraternitiesIcon, 
+      tag: 'Marian', 
+      subtext: 'Rosary, Brown Scapular, Miraculous Medal & Three Hail Marys' 
     },
     { 
       id: 'sacred-art', 

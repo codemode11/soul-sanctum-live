@@ -174,43 +174,62 @@ export const CatholicApologeticsView: React.FC = () => {
   return (
     <div className="space-y-4 sm:space-y-5 pb-12">
       {/* =====================================================================
-          1. ARCHIVAL EDITORIAL HEADER
+          1. ARCHIVAL EDITORIAL HEADER — RAPHAEL'S LA DISPUTA DEL SACRAMENTO
          ===================================================================== */}
-      <header className="relative overflow-hidden rounded-xl border border-[#3B3028] bg-gradient-to-br from-[#1C1613] via-[#271D17] to-[#171219] px-5 sm:px-7 py-5 sm:py-6 shadow-[0_14px_38px_rgba(18,12,8,0.28)]">
-        {/* Subtle Decorative Architectural Line Crest on Right */}
-        <svg
-          viewBox="0 0 180 180"
-          fill="none"
+      <header className="sanctum-top-banner relative isolate overflow-hidden rounded-xl border border-[#3B3028] bg-[#1C1511] px-5 sm:px-6 pt-4 pb-4 min-h-[196px] sm:h-[212px] shadow-[0_14px_38px_rgba(18,12,8,0.28)] flex flex-col justify-between gap-2">
+        {/* Right-Side Raphael Fresco: La Disputa del Sacramento (44% width) */}
+        <div
+          className="pointer-events-none select-none absolute inset-y-0 right-0 w-[42%] sm:w-[45%] overflow-hidden z-0 opacity-100"
           aria-hidden="true"
-          className="pointer-events-none hidden sm:block absolute -right-4 top-1/2 -translate-y-1/2 w-44 h-44 text-amber-200/[0.08]"
         >
-          <circle cx="90" cy="90" r="76" stroke="currentColor" strokeWidth="1.2" />
-          <circle cx="90" cy="90" r="58" stroke="currentColor" strokeWidth="0.9" strokeDasharray="4 4" />
-          <path d="M90 22 V158 M48 64 L132 116 M132 64 L48 116" stroke="currentColor" strokeWidth="1.4" />
-          <path d="M90 22 C110 22 118 35 118 46 C118 58 109 68 90 68" stroke="currentColor" strokeWidth="1.4" />
-        </svg>
+          <img
+            src="/assets/aistudio/LA_DISPUTA_06228f36.png"
+            alt="Raphael, Disputation of the Holy Sacrament (La Disputa, 1509–1510), Vatican Apostolic Palace"
+            decoding="async"
+            className="h-full w-full object-cover object-[center_44%] brightness-[1.03] contrast-[1.04]"
+            style={{
+              maskImage:
+                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 7%, black 16%)',
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 7%, black 16%)',
+            }}
+          />
+        </div>
 
-        <div className="relative z-10 max-w-3xl space-y-2">
-          <p className="font-cinzel text-[11.5px] sm:text-xs font-bold tracking-[0.18em] uppercase text-amber-300/90">
+        {/* Subtle warm espresso vignette along left/bottom for effortless legibility */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1C1511] via-[#1C1511]/88 via-52% to-transparent z-0"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1C1511]/30 via-transparent to-transparent z-0"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 w-[60%] sm:w-[57%] pr-2 sm:pr-4">
+          <p className="font-cinzel text-[10.5px] sm:text-[11.5px] font-bold tracking-[0.18em] uppercase text-amber-300/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
             Apologia Catholica · 1 Peter 3:15
           </p>
-          <h1 className="font-serif text-[26px] sm:text-[32px] md:text-[36px] font-bold text-amber-50 leading-tight text-balance">
+        </div>
+
+        <div className="relative z-10 w-[60%] sm:w-[57%] pr-2 sm:pr-4 space-y-1">
+          <h1 className="font-serif text-[22px] sm:text-[28px] md:text-[31px] font-bold text-amber-50 leading-tight text-balance drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
             Catholic Apologetics
           </h1>
-          <p className="font-serif text-sm sm:text-[15.5px] text-stone-200/90 leading-relaxed max-w-2xl">
+          <p className="font-serif text-[12px] sm:text-[13.5px] text-stone-200/95 leading-snug drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
             {toCurvedQuotes(
-              'Two millennia of theological controversies, heresies, and Magisterial resolutions — from the Council of Jerusalem (49 AD) through the Great Ecumenical Councils to the present day.'
+              'Two millennia of theological controversies, heresies, and Magisterial resolutions — from the Council of Jerusalem (49 AD) to the present day.'
             )}
           </p>
+        </div>
 
-          {/* Clean Unboxed Archival Metadata Line */}
-          <div className="pt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-serif text-amber-200/80 tabular-nums">
-            <span>6 Historical Eras</span>
-            <span aria-hidden="true">·</span>
-            <span>{APOLOGETICS_CONTROVERSIES.length} Major Controversies Resolved</span>
-            <span aria-hidden="true">·</span>
-            <span>Scripture, Councils &amp; Catechism Citations</span>
-          </div>
+        {/* Clean Unboxed Archival Metadata Line */}
+        <div className="relative z-10 w-[60%] sm:w-[57%] pr-2 sm:pr-4 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-serif text-amber-200/85 tabular-nums drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+          <span>6 Historical Eras</span>
+          <span aria-hidden="true">·</span>
+          <span>{APOLOGETICS_CONTROVERSIES.length} Controversies Resolved</span>
+          <span aria-hidden="true" className="hidden sm:inline">·</span>
+          <span className="hidden sm:inline">Scripture, Councils &amp; Catechism</span>
         </div>
       </header>
 

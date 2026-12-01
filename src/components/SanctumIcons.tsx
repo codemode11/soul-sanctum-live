@@ -3245,4 +3245,60 @@ export const CatholicApologeticsIcon: React.FC<IconProps> = ({ className = "w-5 
   </svg>
 );
 
+// 40. Catholic Confraternities — Interlocking Rings of Communion crowned with the Cross
+// On hover: the linked rings gently draw into golden unity beneath the illuminated Cross.
+export const CatholicConfraternitiesIcon: React.FC<IconProps> = ({ className = "w-5 h-5" }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={`${className} sanctum-confraternities-icon overflow-visible`}
+    aria-hidden="true"
+  >
+    {/* Soft golden communion glow behind the crest */}
+    <circle
+      className="sanctum-confraternities-aura"
+      cx="12"
+      cy="12.5"
+      r="7.4"
+      fill="#FDE047"
+      fillOpacity="0.18"
+      stroke="none"
+    />
+
+    {/* Crowning Cross */}
+    <g className="sanctum-confraternities-cross">
+      <line x1="12" y1="2.2" x2="12" y2="7.2" strokeWidth="1.75" />
+      <line x1="9.8" y1="4.4" x2="14.2" y2="4.4" strokeWidth="1.75" />
+    </g>
+
+    {/* Three Interlocking Rings of Spiritual Brotherhood (Communion of Saints) */}
+    <circle
+      className="sanctum-confraternities-ring sanctum-confraternities-ring-top"
+      cx="12"
+      cy="11.1"
+      r="3.8"
+      strokeWidth="1.55"
+    />
+    <circle
+      className="sanctum-confraternities-ring sanctum-confraternities-ring-left"
+      cx="8.6"
+      cy="15.8"
+      r="3.8"
+      strokeWidth="1.55"
+    />
+    <circle
+      className="sanctum-confraternities-ring sanctum-confraternities-ring-right"
+      cx="15.4"
+      cy="15.8"
+      r="3.8"
+      strokeWidth="1.55"
+    />
+  </svg>
+);
+
+
 

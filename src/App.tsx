@@ -38,6 +38,7 @@ import { MarianApparitionsView } from './components/MarianApparitionsView';
 import { CatholicProphecyView } from './components/CatholicProphecyView';
 import { CatholicWarfareView } from './components/CatholicWarfareView';
 import { CatholicApologeticsView } from './components/CatholicApologeticsView';
+import { CatholicConfraternitiesView } from './components/CatholicConfraternitiesView';
 import { SpiritualBooksReaderView } from './components/SpiritualBooksReaderView';
 import Hls from 'hls.js';
 import { CatholicPodcastsView } from './components/CatholicPodcastsView';
@@ -214,6 +215,9 @@ export default function App() {
   const [iconStyleConfig] = useState<IconStyleConfig>(getSavedIconStyle);
   const [selectedArtId, setSelectedArtId] = useState<string | undefined>(undefined);
   const [indexScrollToTopSignal, setIndexScrollToTopSignal] = useState<number>(0);
+  const [isDivineOfficeParallaxEntering, setIsDivineOfficeParallaxEntering] = useState<boolean>(false);
+  const divineOfficeParallaxTimerRef = React.useRef<number | null>(null);
+  const lastDivineOfficeShortcutTsRef = React.useRef<number>(0);
   const [activeEstablishingImageId, setActiveEstablishingImageId] = useState<string>(() => {
     try {
       const stored = localStorage.getItem('sanctum_establishing_image_v9');
@@ -845,6 +849,10 @@ export default function App() {
       window.clearTimeout(programmaticSnapResetTimerRef.current);
       programmaticSnapResetTimerRef.current = null;
     }
+    if (divineOfficeParallaxTimerRef.current !== null) {
+      window.clearTimeout(divineOfficeParallaxTimerRef.current);
+      divineOfficeParallaxTimerRef.current = null;
+    }
     if (nativeSmoothScrollCleanupRef.current) {
       const cleanup = nativeSmoothScrollCleanupRef.current;
       nativeSmoothScrollCleanupRef.current = null;
@@ -1006,7 +1014,15 @@ export default function App() {
     glideWindowToY(0, durationMs);
   }, [glideWindowToY]);
 
-  const goToDivineOfficeImmediately = React.useCallback(() => {
+  const glideToDivineOffice = React.useCallback(() => {
+    if (typeof window !== 'undefined') {
+      const now = Date.now();
+      if (now - lastDivineOfficeShortcutTsRef.current < 140) {
+        return;
+      }
+      lastDivineOfficeShortcutTsRef.current = now;
+    }
+
     cancelGridGlide();
     setIsAdorationOpen(false);
     setIsMobileMenuOpen(false);
@@ -1014,6 +1030,18 @@ export default function App() {
     setIndexScrollToTopSignal((prev) => prev + 1);
 
     if (typeof window !== 'undefined') {
+      if (divineOfficeParallaxTimerRef.current !== null) {
+        window.clearTimeout(divineOfficeParallaxTimerRef.current);
+      }
+      setIsDivineOfficeParallaxEntering(false);
+      window.requestAnimationFrame(() => {
+        setIsDivineOfficeParallaxEntering(true);
+        divineOfficeParallaxTimerRef.current = window.setTimeout(() => {
+          setIsDivineOfficeParallaxEntering(false);
+          divineOfficeParallaxTimerRef.current = null;
+        }, 900);
+      });
+
       if (window.location.pathname !== '/' && !window.location.pathname.startsWith('/dashboard')) {
         try {
           window.history.replaceState({ inAppTab: 'divine-office' }, '', '/');
@@ -1022,27 +1050,17 @@ export default function App() {
         }
       }
 
-      const jumpNow = () => {
+      // Wait one animation frame for Divine Office layout to mount, then perform
+      // an unhurried, C2-continuous parallax glide into the exact Index/Banner grid line.
+      window.requestAnimationFrame(() => {
         const targetY = getGridSnapTargetY();
         if (targetY === null) return;
-        const roundedY = Math.round(targetY);
-        isProgrammaticSnapRef.current = true;
-        window.scrollTo({ top: roundedY, behavior: 'auto' });
-        lastSettledScrollYRef.current = roundedY;
-        if (programmaticSnapResetTimerRef.current !== null) {
-          window.clearTimeout(programmaticSnapResetTimerRef.current);
-        }
-        programmaticSnapResetTimerRef.current = window.setTimeout(() => {
-          isProgrammaticSnapRef.current = false;
-          lastSettledScrollYRef.current = window.scrollY;
-          programmaticSnapResetTimerRef.current = null;
-        }, 60);
-      };
-
-      jumpNow();
-      window.requestAnimationFrame(jumpNow);
+        const distance = Math.abs(targetY - window.scrollY);
+        const durationMs = Math.min(1850, Math.max(1050, 960 + distance * 0.48));
+        glideWindowToY(targetY, durationMs);
+      });
     }
-  }, [cancelGridGlide, getGridSnapTargetY]);
+  }, [cancelGridGlide, getGridSnapTargetY, glideWindowToY]);
 
   const handleHomepageCtrlClick = React.useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
@@ -1060,10 +1078,10 @@ export default function App() {
 
       e.preventDefault();
       e.stopPropagation();
-      goToDivineOfficeImmediately();
+      glideToDivineOffice();
     },
     [
-      goToDivineOfficeImmediately,
+      glideToDivineOffice,
       isAdorationOpen,
       isAngelusOpen,
       isCebuParishesOpen,
@@ -1089,7 +1107,7 @@ export default function App() {
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
-      // Trigger on the background around and inside the Index (outside actual buttons, links, inputs, and main content)
+      // Trigger on the background margins around and inside the Index (outside buttons, links, inputs, and main content)
       if (
         target.closest(
           'main, footer, button, a, input, textarea, select, label, audio, video, iframe, [role="button"], [role="radio"], [role="dialog"], [aria-modal="true"]'
@@ -1100,10 +1118,10 @@ export default function App() {
 
       e.preventDefault();
       e.stopPropagation();
-      goToDivineOfficeImmediately();
+      glideToDivineOffice();
     },
     [
-      goToDivineOfficeImmediately,
+      glideToDivineOffice,
       isAdorationOpen,
       isAngelusOpen,
       isCebuParishesOpen,
@@ -1948,7 +1966,7 @@ export default function App() {
           )}
         </div>
 
-        {/* Main Body Layout (clicking empty margins while reading/praying gradually reveals the Masthead & Main Story; Ctrl+click on Index background jumps immediately to Divine Office) */}
+        {/* Main Body Layout (clicking empty margins while reading/praying gradually reveals the Masthead & Main Story; Ctrl+click on Index background margins smoothly parallax-glides to Divine Office) */}
         <div
           onClick={handleMainBodyMarginClick}
           onClickCapture={handleIndexBackgroundCtrlClick}
@@ -2032,7 +2050,17 @@ export default function App() {
             {activeTab === 'catholic-ai' && <CatholicAIAssistantView />}
 
             {/* 4. Divine Office (Liturgy of the Hours) */}
-            {activeTab === 'divine-office' && <DivineOfficeView currentDateStr={currentDateStr} />}
+            {activeTab === 'divine-office' && (
+              <div
+                className={
+                  isDivineOfficeParallaxEntering
+                    ? 'sanctum-divine-office-parallax-enter'
+                    : undefined
+                }
+              >
+                <DivineOfficeView currentDateStr={currentDateStr} />
+              </div>
+            )}
 
             {/* Catholic Bibles (73-Book In-App Bibles & Modern Catholic Translations) */}
             {activeTab === 'catholic-bibles' && <CatholicBiblesView />}
@@ -2190,6 +2218,9 @@ export default function App() {
             {activeTab === 'novenas' && (
               <NovenaTrackerView currentDateStr={currentDateStr} />
             )}
+
+            {/* Catholic Confraternities — Rosary, Brown Scapular, Miraculous Medal & Three Hail Marys */}
+            {activeTab === 'confraternities' && <CatholicConfraternitiesView />}
 
             {/* 12. Church Calendar */}
             {activeTab === 'calendar' && (

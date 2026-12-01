@@ -3195,5 +3195,92 @@ svg.sanctum-apologetics-icon:hover .sanctum-apologetics-pan {
   }
 }
 
+/* ============================================================================
+   Divine Office Ctrl+Click Smooth Parallax Arrival Animation
+   ============================================================================ */
+@keyframes sanctumDivineOfficeParallaxIn {
+  0% {
+    opacity: 0.45;
+    transform: translate3d(0, 26px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.sanctum-divine-office-parallax-enter {
+  animation: sanctumDivineOfficeParallaxIn 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sanctum-divine-office-parallax-enter {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   Catholic Confraternities — Interlocking Rings of Communion Hover Animation
+   ============================================================================ */
+.sanctum-confraternities-icon .sanctum-confraternities-aura {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.76);
+  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+}
+
+.sanctum-confraternities-icon .sanctum-confraternities-ring {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+}
+
+.sanctum-confraternities-icon .sanctum-confraternities-cross line {
+  transition: stroke 0.35s ease, filter 0.35s ease;
+}
+
+.group:hover .sanctum-confraternities-icon .sanctum-confraternities-aura,
+svg.sanctum-confraternities-icon:hover .sanctum-confraternities-aura {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.group:hover .sanctum-confraternities-icon .sanctum-confraternities-cross line,
+svg.sanctum-confraternities-icon:hover .sanctum-confraternities-cross line {
+  stroke: #FDE047;
+  filter: drop-shadow(0 0 2.5px rgba(253, 224, 71, 0.72));
+}
+
+.group:hover .sanctum-confraternities-icon .sanctum-confraternities-ring-top,
+svg.sanctum-confraternities-icon:hover .sanctum-confraternities-ring-top {
+  stroke: #FDE047;
+  transform: translateY(0.55px);
+}
+
+.group:hover .sanctum-confraternities-icon .sanctum-confraternities-ring-left,
+svg.sanctum-confraternities-icon:hover .sanctum-confraternities-ring-left {
+  stroke: #FDE047;
+  transform: translate(0.55px, -0.35px);
+}
+
+.group:hover .sanctum-confraternities-icon .sanctum-confraternities-ring-right,
+svg.sanctum-confraternities-icon:hover .sanctum-confraternities-ring-right {
+  stroke: #FDE047;
+  transform: translate(-0.55px, -0.35px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .sanctum-confraternities-icon .sanctum-confraternities-ring-top,
+  svg.sanctum-confraternities-icon:hover .sanctum-confraternities-ring-top,
+  .group:hover .sanctum-confraternities-icon .sanctum-confraternities-ring-left,
+  svg.sanctum-confraternities-icon:hover .sanctum-confraternities-ring-left,
+  .group:hover .sanctum-confraternities-icon .sanctum-confraternities-ring-right,
+  svg.sanctum-confraternities-icon:hover .sanctum-confraternities-ring-right {
+    transform: none;
+  }
+}
+
+
+
 
 
