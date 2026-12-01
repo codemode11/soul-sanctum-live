@@ -265,52 +265,48 @@ export const DoctorsOfTheChurchView: React.FC = () => {
       {/* =====================================================================
           1. ARCHIVAL EDITORIAL HEADER — DOCTORES ECCLESIAE UNIVERSALIS
          ===================================================================== */}
-      <header className="sanctum-top-banner relative isolate overflow-hidden rounded-xl border border-[#3B3028] bg-[#1C1511] px-5 sm:px-6 pt-4 pb-4 min-h-[196px] sm:h-[212px] shadow-[0_14px_38px_rgba(18,12,8,0.28)] flex flex-col justify-between gap-2">
-        {/* Right-Side Doctors of the Church Painting (St. Jerome, St. Thomas Aquinas, St. Teresa of Ávila, St. Anthony of Padua, St. John Henry Newman, St. Hildegard of Bingen) */}
+      <header className="sanctum-top-banner relative isolate overflow-hidden rounded-xl border border-[#3B3028] bg-gradient-to-r from-[#1C1511] via-[#19120E] to-[#130E0A] px-5 sm:px-6 pt-4 pb-4 min-h-[204px] sm:h-[228px] shadow-[0_14px_38px_rgba(18,12,8,0.28)] flex flex-col justify-between gap-2">
+        {/* Right-Side Full Uncropped Doctors of the Church Painting (all 6 Doctors fully visible: St. Jerome through St. Hildegard, full head & halo of St. John Henry Newman) */}
         <div
-          className="pointer-events-none select-none absolute inset-y-0 right-0 w-[46%] sm:w-[52%] overflow-hidden z-0 opacity-100"
+          className="pointer-events-none select-none absolute inset-y-0 right-0 flex items-center justify-end z-0 opacity-100"
           aria-hidden="true"
         >
           <img
             src="/assets/aistudio/DOCTORS_OF_THE_CHURCH_626e581b.jpg"
             alt="Doctors of the Church gathered with their sacred works: St. Jerome, St. Thomas Aquinas, St. Teresa of Ávila, St. Anthony of Padua, St. John Henry Newman, and St. Hildegard of Bingen"
             decoding="async"
-            className="h-full w-full object-cover object-[50%_18%] brightness-[1.03] contrast-[1.04]"
+            className="h-full w-auto max-w-none object-contain object-right brightness-[1.04] contrast-[1.03]"
             style={{
               maskImage:
-                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.8) 8%, black 18%)',
+                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.88) 4%, black 9%)',
               WebkitMaskImage:
-                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.8) 8%, black 18%)',
+                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.88) 4%, black 9%)',
             }}
           />
         </div>
 
-        {/* Espresso vignette keeping left typography effortless to read */}
+        {/* Left-only subtle espresso gradient so text stays crisp on narrow screens without veiling St. Jerome */}
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1C1511] via-[#1C1511]/88 via-48% to-transparent z-0"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1C1511]/30 via-transparent to-transparent z-0"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1C1511] via-[#1C1511]/95 via-48% sm:via-54% to-transparent to-64% sm:to-62% z-0"
           aria-hidden="true"
         />
 
-        <div className="relative z-10 w-[60%] sm:w-[56%] pr-2 sm:pr-4 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[10.5px] sm:text-[11px] font-cinzel font-semibold tracking-[0.16em] uppercase text-amber-300/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+        <div className="relative z-10 max-w-[54%] sm:max-w-[56%] pr-2 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[10.5px] sm:text-[11px] font-cinzel font-semibold tracking-[0.16em] uppercase text-amber-300/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
           <span>Doctores Ecclesiae</span>
           <span aria-hidden="true" className="text-amber-300/50">·</span>
           <span className="tabular-nums text-stone-200/90">38 Universal Teachers · 1298–2025</span>
         </div>
 
-        <div className="relative z-10 w-[62%] sm:w-[57%] pr-2 sm:pr-4 space-y-1">
+        <div className="relative z-10 max-w-[54%] sm:max-w-[56%] pr-2 space-y-1.5">
           <h1 className="font-cinzel text-2xl sm:text-[28px] lg:text-[31px] font-bold tracking-[0.04em] text-[#FFF8E7] leading-[1.12] drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
             Doctors of the Church
           </h1>
-          <p className="font-serif text-xs sm:text-[13.5px] text-stone-200/95 leading-snug max-w-xl drop-shadow-[0_1px_5px_rgba(0,0,0,0.9)]">
+          <p className="font-serif text-xs sm:text-[13.5px] text-stone-200/95 leading-snug max-w-lg drop-shadow-[0_1px_5px_rgba(0,0,0,0.9)]">
             Titles, biographies, papal decrees, and enduring contributions of all 38 Saints declared universal teachers of the Catholic Faith—through St. John Henry Newman (2025).
           </p>
         </div>
 
-        <div className="relative z-10 w-[62%] sm:w-[58%] flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-amber-200/90 font-serif">
+        <div className="relative z-10 max-w-[54%] sm:max-w-[56%] flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-amber-200/90 font-serif">
           <span className="inline-flex items-center gap-1">
             <PapalMitreIcon className="w-3.5 h-3.5 text-amber-300 shrink-0" />
             <span>20 Proclaiming Popes</span>
