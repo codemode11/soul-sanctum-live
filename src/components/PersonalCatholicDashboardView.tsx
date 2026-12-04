@@ -24,12 +24,25 @@ import {
   ChevronRight,
   ExternalLink,
   RefreshCw,
-  Pin
+  Pin,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import { MassReading, LiturgicalColor } from '../types';
 import { getLiturgicalMonth, LITURGICAL_COLORS_INFO } from '../data/liturgicalCalendar';
 import { SacredReader } from '../utils/speech';
 import { bellSynth } from '../utils/audioSynth';
+import {
+  SCRIPTURE_DAILY_GOAL_MS,
+  SCRIPTURE_HISTORY_DAYS,
+  SCRIPTURE_HISTORY_EVENT,
+  SCRIPTURE_HISTORY_STORAGE_KEY,
+  ScriptureHistoryMap,
+  getLocalDateKey,
+  readScriptureHistoryMap,
+  saveDayScriptureElapsedMs,
+  buildConsecutive31DaySummary,
+} from '../utils/scriptureStopwatchHistory';
 
 interface PersonalCatholicDashboardViewProps {
   currentDateStr: string;
@@ -701,11 +714,20 @@ export const PersonalCatholicDashboardView: React.FC<PersonalCatholicDashboardVi
   };
 
   /* --------------------------------------------------------------------------
-     4. BUILT-IN 30+ MINUTE SCRIPTURE READING STOPWATCH STATE
+     4. BUILT-IN 30+ MINUTE SCRIPTURE READING STOPWATCH STATE (31-DAY HISTORY)
      -------------------------------------------------------------------------- */
   const THIRTY_MINUTES_SECONDS = 1800; // 30 * 60
+  const todayLocalKey = getLocalDateKey();
+  const [scriptureHistoryMap, setScriptureHistoryMap] = useState<ScriptureHistoryMap>(() =>
+    readScriptureHistoryMap()
+  );
+  const [showDashboard31DayLog, setShowDashboard31DayLog] = useState<boolean>(true);
   const [stopwatchSeconds, setStopwatchSeconds] = useState<number>(() => {
     try {
+      const historyMs = readScriptureHistoryMap()[currentDateStr];
+      if (typeof historyMs === 'number' && historyMs > 0) {
+        return Math.floor(historyMs / 1000);
+      }
       const saved = localStorage.getItem(`sanctum_scripture_stopwatch_${currentDateStr}`);
       return saved ? parseInt(saved, 10) || 0 : 0;
     } catch {
@@ -724,6 +746,31 @@ export const PersonalCatholicDashboardView: React.FC<PersonalCatholicDashboardVi
   });
   const chimedThirtyMinRef = useRef(false);
 
+  // Reload stopwatch seconds when switching selected date or receiving cross-widget sync
+  useEffect(() => {
+    const syncHistory = () => {
+      const fresh = readScriptureHistoryMap();
+      setScriptureHistoryMap(fresh);
+      if (!isStopwatchRunning) {
+        const storedMs = fresh[currentDateStr] ?? 0;
+        const storedSecs = Math.floor(storedMs / 1000);
+        setStopwatchSeconds(storedSecs);
+        chimedThirtyMinRef.current = storedSecs > THIRTY_MINUTES_SECONDS;
+      }
+    };
+    syncHistory();
+
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === SCRIPTURE_HISTORY_STORAGE_KEY) syncHistory();
+    };
+    window.addEventListener('storage', onStorage);
+    window.addEventListener(SCRIPTURE_HISTORY_EVENT, syncHistory);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener(SCRIPTURE_HISTORY_EVENT, syncHistory);
+    };
+  }, [currentDateStr, isStopwatchRunning]);
+
   useEffect(() => {
     if (!isStopwatchRunning) return;
     const timer = setInterval(() => {
@@ -731,6 +778,8 @@ export const PersonalCatholicDashboardView: React.FC<PersonalCatholicDashboardVi
         const next = prev + 1;
         try {
           localStorage.setItem(`sanctum_scripture_stopwatch_${currentDateStr}`, String(next));
+          const updatedMap = saveDayScriptureElapsedMs(currentDateStr, next * 1000);
+          setScriptureHistoryMap(updatedMap);
         } catch {
           // ignore
         }
@@ -743,6 +792,15 @@ export const PersonalCatholicDashboardView: React.FC<PersonalCatholicDashboardVi
     }, 1000);
     return () => clearInterval(timer);
   }, [isStopwatchRunning, currentDateStr]);
+
+  const dashboard31DaySummary = useMemo(
+    () =>
+      buildConsecutive31DaySummary(
+        scriptureHistoryMap,
+        currentDateStr === todayLocalKey ? stopwatchSeconds * 1000 : undefined
+      ),
+    [scriptureHistoryMap, currentDateStr, todayLocalKey, stopwatchSeconds]
+  );
 
   const formatStopwatch = (totalSecs: number) => {
     const hrs = Math.floor(totalSecs / 3600);
@@ -1227,6 +1285,8 @@ export const PersonalCatholicDashboardView: React.FC<PersonalCatholicDashboardVi
                     chimedThirtyMinRef.current = false;
                     try {
                       localStorage.setItem(`sanctum_scripture_stopwatch_${currentDateStr}`, '0');
+                      const updatedMap = saveDayScriptureElapsedMs(currentDateStr, 0);
+                      setScriptureHistoryMap(updatedMap);
                     } catch {
                       // ignore
                     }
@@ -1258,6 +1318,99 @@ export const PersonalCatholicDashboardView: React.FC<PersonalCatholicDashboardVi
                   className="flex-1 px-3 py-1.5 rounded-lg bg-white border border-[#BFA287] text-sm font-serif text-[#24140B]"
                 />
               </div>
+            </div>
+
+            {/* 31-Consecutive-Day Scripture Reading History */}
+            <div className="pt-3 border-t border-[#C8AD8D] space-y-2.5">
+              <button
+                type="button"
+                onClick={() => setShowDashboard31DayLog((open) => !open)}
+                aria-expanded={showDashboard31DayLog}
+                className="w-full flex items-center justify-between gap-2 text-left cursor-pointer"
+              >
+                <span className="flex items-center gap-1.5 text-xs font-cinzel font-bold uppercase text-[#5D371F]">
+                  <CalendarIcon className="w-3.5 h-3.5 text-[#6B3E1E]" />
+                  <span>{SCRIPTURE_HISTORY_DAYS}-Day Consecutive Scripture Log</span>
+                </span>
+                <span className="flex items-center gap-2 text-xs font-serif text-[#5D371F] tabular-nums">
+                  <span>
+                    {dashboard31DaySummary.daysWithReading}/{SCRIPTURE_HISTORY_DAYS} days ·{' '}
+                    {dashboard31DaySummary.daysReachedGoal} goal{dashboard31DaySummary.daysReachedGoal === 1 ? '' : 's'} ·{' '}
+                    {dashboard31DaySummary.formattedTotal31Day}
+                  </span>
+                  {showDashboard31DayLog ? (
+                    <ChevronUp className="w-4 h-4 text-[#6B3E1E]" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-[#6B3E1E]" />
+                  )}
+                </span>
+              </button>
+
+              {showDashboard31DayLog && (
+                <div className="space-y-2">
+                  {/* 31-Day Visual Activity Bar Strip */}
+                  <div className="p-2.5 rounded-lg bg-white/80 border border-[#D8C3AC] space-y-1">
+                    <div
+                      className="flex items-end gap-[2px] h-8"
+                      role="img"
+                      aria-label="31-day consecutive Scripture reading chart"
+                    >
+                      {dashboard31DaySummary.daysChronological.map((day) => {
+                        const pct = Math.min(100, Math.round((day.elapsedMs / SCRIPTURE_DAILY_GOAL_MS) * 100));
+                        const h = day.elapsedMs > 0 ? Math.max(18, pct) : 10;
+                        return (
+                          <div
+                            key={day.dateKey}
+                            title={`${day.fullDateLabel} — ${day.formattedTime}`}
+                            className={`flex-1 rounded-[2px] transition-all ${
+                              day.reachedGoal
+                                ? 'bg-emerald-700'
+                                : day.elapsedMs > 0
+                                  ? 'bg-[#8B5A2B]'
+                                  : 'bg-[#D8C3AC]/70'
+                            } ${day.isToday ? 'ring-1 ring-[#341D10]' : ''}`}
+                            style={{ height: `${h}%` }}
+                          />
+                        );
+                      })}
+                    </div>
+                    <div className="flex items-center justify-between text-[10px] font-serif text-[#6B3E1E]/80 tabular-nums">
+                      <span>{dashboard31DaySummary.daysChronological[0]?.shortDateLabel}</span>
+                      <span>31 consecutive days</span>
+                      <span>{dashboard31DaySummary.daysChronological[dashboard31DaySummary.daysChronological.length - 1]?.shortDateLabel}</span>
+                    </div>
+                  </div>
+
+                  {/* Scrollable 31-Day Date & Duration Table */}
+                  <div className="max-h-48 overflow-y-auto pr-1 space-y-1">
+                    {dashboard31DaySummary.days.map((day) => (
+                      <div
+                        key={day.dateKey}
+                        className={`flex items-center justify-between text-xs font-serif px-3 py-1.5 rounded-lg border tabular-nums ${
+                          day.isToday
+                            ? 'bg-[#FAF4ED] border-[#8B5A2B] font-semibold text-[#24140B]'
+                            : day.elapsedMs > 0
+                              ? 'bg-white border-[#D8C3AC] text-[#24140B]'
+                              : 'bg-white/55 border-[#E2D2C0] text-[#7A5B43]'
+                        }`}
+                      >
+                        <span className="truncate">
+                          {day.fullDateLabel}
+                          {day.isToday ? ' (Today)' : ''}
+                        </span>
+                        <span className="font-mono font-bold shrink-0 ml-2 flex items-center gap-1.5">
+                          <span className={day.reachedGoal ? 'text-emerald-800' : day.elapsedMs > 0 ? 'text-[#6B3E1E]' : 'text-[#A0846C]'}>
+                            {day.formattedTime}
+                          </span>
+                          {day.reachedGoal && (
+                            <span className="text-[10px] font-cinzel text-emerald-700">✦ 30m+</span>
+                          )}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Logged Sessions */}

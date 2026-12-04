@@ -76,6 +76,1615 @@ app.get('/api/catholic-radio/directory', handleCatholicRadioDirectory);
 app.get('/api/catholic-cinema/archive', handleCatholicCinemaArchiveSearch);
 app.get('/api/catholic-cinema/resolve/:identifier', handleCatholicCinemaResolve);
 
+// Standalone Facebook Reel screening & download endpoints (kept outside the Soul Sanctum UI)
+app.get('/downloads/fatima-1917-facebook-reel.mp4', (req, res) => {
+  const candidates = [
+    path.resolve(__dirname, 'public', 'downloads', 'fatima-1917-facebook-reel.mp4'),
+    path.resolve(__dirname, 'dist', 'downloads', 'fatima-1917-facebook-reel.mp4'),
+  ];
+  const mp4Path = candidates.find((p) => fs.existsSync(p));
+  if (!mp4Path) {
+    res.status(404).type('text/plain').send('Reel video file is currently rendering. Please refresh in a moment.');
+    return;
+  }
+  res.setHeader('Content-Type', 'video/mp4');
+  if (req.query.download === '1') {
+    res.setHeader('Content-Disposition', 'attachment; filename="fatima-1917-facebook-reel.mp4"');
+  }
+  res.sendFile(mp4Path);
+});
+
+app.get('/fatima-reel', (_req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fátima 1917 — Facebook Documentary Reel</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0c0a09;
+      color: #f6f0e4;
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e2c17a;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.25;
+      text-align: center;
+      color: #fbf7ef;
+    }
+    .sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: #c7bfb3;
+      text-align: center;
+      line-height: 1.45;
+    }
+    .frame {
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(226, 193, 122, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+    .actions {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-primary {
+      background: #f4efe6;
+      color: #0c0a09;
+    }
+    .btn-secondary {
+      background: #1c1917;
+      color: #f4efe6;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .caption-box {
+      width: 100%;
+      max-width: 390px;
+      background: #14110f;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #dfd8cc;
+    }
+    .caption-label {
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e2c17a;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Facebook Reel • 9:16 Vertical MP4 • 1080×1920</div>
+    <h1>Fátima, 1917: The Day the Sun Danced</h1>
+    <p class="sub">One continuous narrated miniature documentary covering the apparitions, the Miracle of the Sun, Lisbon’s next-day newspapers (<em>O Século</em> &amp; <em>O Dia</em>), Mary’s revelation as <strong>the Lady of the Rosary</strong>, and the Message of Fátima in large letters.</p>
+    <div class="frame">
+      <video controls playsinline preload="metadata" src="/downloads/fatima-1917-facebook-reel.mp4?v=2"></video>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="/downloads/fatima-1917-facebook-reel.mp4?download=1&amp;v=2" download="fatima-1917-facebook-reel.mp4">Download MP4 for Facebook Reels</a>
+      <button class="btn btn-secondary" id="copyBtn" type="button">Copy Facebook Reel Caption &amp; Hashtags</button>
+    </div>
+    <div class="caption-box">
+      <div class="caption-label">Ready-to-Paste Facebook Caption</div>
+      <div id="captionText">On October 13, 1917, 70,000 people—including skeptical journalists from Lisbon’s secular press—watched the sun dance over Fátima, Portugal. The next publishing day, anti-clerical daily O Século ran the stunned headline: "Astonishing Things! How the Sun Danced at Noon in Fátima!"
+
+That same day, Mary revealed who she was: "I am the Lady of the Rosary."
+
+Her Message of Fátima rests on three urgent requests:
+1. PENANCE — Amend our lives, stop offending God Who is already so much offended, fulfill our daily duties faithfully, and offer sacrifices for sinners.
+2. PRAYER — Pray the Rosary every day, meditating on the mysteries of Christ, as heaven’s weapon for world peace.
+3. DEVOTION TO THE IMMACULATE HEART OF MARY — Console her thorn-pierced Heart through the Five First Saturdays of reparation and consecration, trusting her promise: "In the end, My Immaculate Heart will triumph."
+
+#OurLadyOfTheRosary #OurLadyOfFatima #Fatima1917 #MiracleOfTheSun #MessageOfFatima #OSeculo #CatholicReels #Rosary #ImmaculateHeart</div>
+    </div>
+  </div>
+  <script>
+    document.getElementById('copyBtn').addEventListener('click', function () {
+      const txt = document.getElementById('captionText').innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        this.textContent = 'Copied Caption to Clipboard!';
+        setTimeout(() => { this.textContent = 'Copy Facebook Reel Caption & Hashtags'; }, 2400);
+      });
+    });
+  </script>
+</body>
+</html>`);
+});
+
+// Standalone YouTube Premiere Documentary screening & download endpoints (kept outside the Soul Sanctum UI)
+app.get('/downloads/our-lady-of-fatima-youtube-documentary.mp4', (req, res) => {
+  const candidates = [
+    path.resolve(__dirname, 'public', 'downloads', 'our-lady-of-fatima-youtube-documentary.mp4'),
+    path.resolve(__dirname, 'dist', 'downloads', 'our-lady-of-fatima-youtube-documentary.mp4'),
+  ];
+  const mp4Path = candidates.find((p) => fs.existsSync(p));
+  if (!mp4Path) {
+    res.status(404).type('text/plain').send('YouTube documentary is still rendering. Please refresh in a moment.');
+    return;
+  }
+
+  const stat = fs.statSync(mp4Path);
+  const fileSize = stat.size;
+
+  if (req.query.download === '1') {
+    res.setHeader('Content-Type', 'video/mp4');
+    res.setHeader('Content-Disposition', 'attachment; filename="Soul-Sanctum-Our-Lady-of-Fatima-Documentary-1080p.mp4"');
+    res.setHeader('Content-Length', String(fileSize));
+    res.setHeader('Cache-Control', 'no-cache');
+    fs.createReadStream(mp4Path).pipe(res);
+    return;
+  }
+
+  const range = req.headers.range;
+  res.setHeader('Accept-Ranges', 'bytes');
+  res.setHeader('Content-Type', 'video/mp4');
+  res.setHeader('Cache-Control', 'no-cache');
+
+  if (range) {
+    const match = /bytes=(\d*)-(\d*)/.exec(range);
+    if (!match) {
+      res.status(416).setHeader('Content-Range', `bytes */${fileSize}`).end();
+      return;
+    }
+    const start = match[1] ? parseInt(match[1], 10) : 0;
+    const maxChunk = 2 * 1024 * 1024; // 2 MiB chunks keep every 206 response instant & well under Cloud Run limits
+    const requestedEnd = match[2] ? parseInt(match[2], 10) : Math.min(start + maxChunk - 1, fileSize - 1);
+    const end = Math.min(requestedEnd, start + maxChunk - 1, fileSize - 1);
+
+    if (Number.isNaN(start) || Number.isNaN(end) || start >= fileSize || start > end) {
+      res.status(416).setHeader('Content-Range', `bytes */${fileSize}`).end();
+      return;
+    }
+
+    const chunkSize = end - start + 1;
+    res.writeHead(206, {
+      'Content-Range': `bytes ${start}-${end}/${fileSize}`,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': chunkSize,
+      'Content-Type': 'video/mp4',
+      'Cache-Control': 'no-cache',
+    });
+    fs.createReadStream(mp4Path, { start, end }).pipe(res);
+    return;
+  }
+
+  res.writeHead(200, {
+    'Content-Length': fileSize,
+    'Content-Type': 'video/mp4',
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'no-cache',
+  });
+  fs.createReadStream(mp4Path).pipe(res);
+});
+
+app.get('/downloads/our-lady-of-fatima-youtube-thumbnail.jpg', (req, res) => {
+  const candidates = [
+    path.resolve(__dirname, 'public', 'downloads', 'our-lady-of-fatima-youtube-thumbnail.jpg'),
+    path.resolve(__dirname, 'dist', 'downloads', 'our-lady-of-fatima-youtube-thumbnail.jpg'),
+  ];
+  const jpgPath = candidates.find((p) => fs.existsSync(p));
+  if (!jpgPath) {
+    res.status(404).type('text/plain').send('YouTube thumbnail is still rendering.');
+    return;
+  }
+  res.setHeader('Content-Type', 'image/jpeg');
+  if (req.query.download === '1') {
+    res.setHeader('Content-Disposition', 'attachment; filename="Soul-Sanctum-Our-Lady-of-Fatima-Thumbnail-1280x720.jpg"');
+  }
+  res.sendFile(jpgPath);
+});
+
+app.get('/fatima-youtube', (_req, res) => {
+  const metaPath = [
+    path.resolve(__dirname, 'public', 'downloads', 'our-lady-of-fatima-youtube-meta.json'),
+    path.resolve(__dirname, 'dist', 'downloads', 'our-lady-of-fatima-youtube-meta.json'),
+  ].find((p) => fs.existsSync(p));
+
+  let chaptersText = `0:00 Historical Context — Europe & Portugal, 1917
+0:36 The Angel of Peace (1916)
+1:06 The Lady More Brilliant Than the Sun (May–August 1917)
+1:55 The First Secret — The Vision of Hell
+2:32 The Second Secret & The Concern About Russia
+3:42 The Third Secret — The Bishop Dressed in White
+4:38 "I Am the Lady of the Rosary" & The Miracle of the Sun
+5:32 The Portuguese Press the Next Day (O Século & O Dia)
+6:04 The Five Prayers of Fátima
+7:24 The Message of Fátima & Promise of Triumph`;
+
+  if (metaPath) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(metaPath, 'utf-8'));
+      if (parsed && typeof parsed.chaptersText === 'string') {
+        chaptersText = parsed.chaptersText;
+      }
+    } catch {
+      // keep default chapters
+    }
+  }
+
+  const ytTitle = 'Our Lady of Fátima (1917): The Three Secrets, Russia, the Five Prayers & the Triumph | Soul Sanctum Premiere Documentary';
+  const ytDescription = `Soul Sanctum’s premiere historical documentary explores the extraordinary 1916–1917 apparitions of Our Lady of Fátima in Portugal—from the wartime crisis of Europe and the Angel of Peace, to Our Lady’s exact words, the Three Secrets of Fátima, her urgent warning and promise concerning Russia, the Miracle of the Dancing Sun reported by Lisbon’s secular press (O Século & O Dia), and all Five Prayers of Fátima.
+
+CHAPTERS:
+${chaptersText}
+
+THE FIVE PRAYERS OF FÁTIMA:
+1. The Pardon Prayer (Angel of Peace, Spring 1916):
+"My God, I believe, I adore, I hope and I love Thee! I ask pardon of Thee for those who do not believe, do not adore, do not hope and do not love Thee."
+
+2. The Angel’s Eucharistic Prayer (Autumn 1916):
+"Most Holy Trinity, Father, Son and Holy Spirit, I adore Thee profoundly, and I offer Thee the most precious Body, Blood, Soul and Divinity of Jesus Christ, present in all the tabernacles of the world, in reparation for the outrages, sacrileges and indifference by which He Himself is offended. And, through the infinite merits of His most Sacred Heart, and the Immaculate Heart of Mary, I beg of Thee the conversion of poor sinners."
+
+3. The Decade Prayer / Fátima Prayer (July 13, 1917):
+"O my Jesus, forgive us our sins, save us from the fires of hell, lead all souls to Heaven, especially those most in need of Thy mercy."
+
+4. The Sacrifice Prayer (July 13, 1917):
+"O Jesus, it is for love of Thee, for the conversion of sinners, and in reparation for the sins committed against the Immaculate Heart of Mary."
+
+5. The Eucharistic Adoration Prayer (May 13, 1917):
+"O Most Holy Trinity, I adore Thee! My God, my God, I love Thee in the Most Blessed Sacrament!"
+
+Our Lady of the Rosary, pray for us.
+
+#OurLadyOfFatima #Fatima1917 #ThreeSecretsOfFatima #FivePrayersOfFatima #MiracleOfTheSun #OurLadyOfTheRosary #ImmaculateHeartOfMary #CatholicDocumentary #SoulSanctum`;
+
+  const esc = (s: string) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Soul Sanctum Premiere YouTube Documentary — Our Lady of Fátima (1917)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0c0a09;
+      color: #f6f0e4;
+      font-family: Georgia, "Times New Roman", serif;
+      padding: 28px 18px 56px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .header { text-align: center; }
+    .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #e2c17a;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+      color: #fbf7ef;
+    }
+    .sub {
+      margin: 0 auto;
+      max-width: 720px;
+      font-size: 14.5px;
+      color: #cfc7ba;
+      line-height: 1.5;
+    }
+    .player {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(226, 193, 122, 0.35);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.78);
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #000;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 780px) {
+      .grid { grid-template-columns: 1.2fr 0.8fr; }
+    }
+    .card {
+      background: #14110f;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #e2c17a;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: #f4efe6; color: #0c0a09; }
+    .btn-gold { background: #e2c17a; color: #0c0a09; }
+    .btn-secondary {
+      background: #1f1b18;
+      color: #f4efe6;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(226, 193, 122, 0.3);
+      display: block;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: Georgia, serif;
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: #e3dcd0;
+      max-height: 310px;
+      overflow-y: auto;
+      background: #0c0a09;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="eyebrow">Soul Sanctum Premiere • YouTube Widescreen 16:9 Full HD (1920×1080)</div>
+      <h1>Our Lady of Fátima (1917): The Three Secrets, Russia &amp; the Five Prayers</h1>
+      <p class="sub">Complete historical documentary with enhanced symphonic sacred score (strings, felt piano, cathedral organ, rainstorm &amp; sanctuary bells), authoritative narration, all Three Secrets, the Five Prayers of Fátima, and Our Lady’s message.</p>
+    </div>
+
+    <div class="player">
+      <video controls playsinline preload="metadata" poster="/downloads/our-lady-of-fatima-youtube-thumbnail.jpg">
+        <source src="/downloads/our-lady-of-fatima-youtube-documentary.mp4?v=3" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/downloads/our-lady-of-fatima-youtube-documentary.mp4?download=1&amp;v=3" download="Soul-Sanctum-Our-Lady-of-Fatima-Documentary-1080p.mp4">Download YouTube Video MP4 (1920×1080 • 26 MB)</a>
+      <a class="btn btn-gold" href="/downloads/our-lady-of-fatima-youtube-thumbnail.jpg?download=1" download="Soul-Sanctum-Our-Lady-of-Fatima-Thumbnail-1280x720.jpg">Download YouTube Thumbnail (1280×720)</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="label">YouTube Title &amp; Description (With Clickable Chapters)</div>
+        <pre id="ytTitle">${esc(ytTitle)}</pre>
+        <div class="btn-row">
+          <button class="btn btn-secondary" type="button" onclick="copyEl('ytTitle', this, 'Copy YouTube Title')">Copy YouTube Title</button>
+          <button class="btn btn-secondary" type="button" onclick="copyEl('ytDesc', this, 'Copy Description & Chapters')">Copy Description &amp; Chapters</button>
+        </div>
+        <pre id="ytDesc">${esc(ytDescription)}</pre>
+      </div>
+      <div class="card">
+        <div class="label">Custom YouTube Thumbnail (16:9 HD)</div>
+        <img class="thumb" src="/downloads/our-lady-of-fatima-youtube-thumbnail.jpg" alt="Soul Sanctum Our Lady of Fatima YouTube Thumbnail" />
+        <p style="margin:0;font-size:12.5px;color:#c7bfb3;line-height:1.5;">Upload the MP4 and this 1280×720 thumbnail directly in YouTube Studio. Paste the description above so YouTube automatically creates clickable timeline chapters for all 10 sections.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    function copyEl(id, btn, resetLabel) {
+      const txt = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = resetLabel; }, 2200);
+      });
+    }
+  </script>
+</body>
+</html>`);
+});
+
+// Standalone Lanciano Eucharistic Miracle Documentary Reel endpoints (kept outside the Soul Sanctum UI)
+app.get('/downloads/lanciano-eucharistic-miracle-reel.mp4', (req, res) => {
+  const candidates = [
+    path.resolve(__dirname, 'public', 'downloads', 'lanciano-eucharistic-miracle-reel.mp4'),
+    path.resolve(__dirname, 'dist', 'downloads', 'lanciano-eucharistic-miracle-reel.mp4'),
+  ];
+  const mp4Path = candidates.find((p) => fs.existsSync(p));
+  if (!mp4Path) {
+    res.status(404).type('text/plain').send('Lanciano documentary reel is still rendering. Please refresh in a moment.');
+    return;
+  }
+
+  const stat = fs.statSync(mp4Path);
+  const fileSize = stat.size;
+
+  if (req.query.download === '1') {
+    res.setHeader('Content-Type', 'video/mp4');
+    res.setHeader('Content-Disposition', 'attachment; filename="Soul-Sanctum-Lanciano-Eucharistic-Miracle-Reel.mp4"');
+    res.setHeader('Content-Length', String(fileSize));
+    res.setHeader('Cache-Control', 'no-cache');
+    fs.createReadStream(mp4Path).pipe(res);
+    return;
+  }
+
+  const range = req.headers.range;
+  res.setHeader('Accept-Ranges', 'bytes');
+  res.setHeader('Content-Type', 'video/mp4');
+  res.setHeader('Cache-Control', 'no-cache');
+
+  if (range) {
+    const match = /bytes=(\d*)-(\d*)/.exec(range);
+    if (!match) {
+      res.status(416).setHeader('Content-Range', `bytes */${fileSize}`).end();
+      return;
+    }
+    const start = match[1] ? parseInt(match[1], 10) : 0;
+    const maxChunk = 2 * 1024 * 1024;
+    const requestedEnd = match[2] ? parseInt(match[2], 10) : Math.min(start + maxChunk - 1, fileSize - 1);
+    const end = Math.min(requestedEnd, start + maxChunk - 1, fileSize - 1);
+    if (Number.isNaN(start) || Number.isNaN(end) || start >= fileSize || start > end) {
+      res.status(416).setHeader('Content-Range', `bytes */${fileSize}`).end();
+      return;
+    }
+    const chunkSize = end - start + 1;
+    res.writeHead(206, {
+      'Content-Range': `bytes ${start}-${end}/${fileSize}`,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': chunkSize,
+      'Content-Type': 'video/mp4',
+      'Cache-Control': 'no-cache',
+    });
+    fs.createReadStream(mp4Path, { start, end }).pipe(res);
+    return;
+  }
+
+  res.writeHead(200, {
+    'Content-Length': fileSize,
+    'Content-Type': 'video/mp4',
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'no-cache',
+  });
+  fs.createReadStream(mp4Path).pipe(res);
+});
+
+app.get('/downloads/lanciano-eucharistic-miracle-poster.jpg', (req, res) => {
+  const candidates = [
+    path.resolve(__dirname, 'public', 'downloads', 'lanciano-eucharistic-miracle-poster.jpg'),
+    path.resolve(__dirname, 'dist', 'downloads', 'lanciano-eucharistic-miracle-poster.jpg'),
+  ];
+  const jpgPath = candidates.find((p) => fs.existsSync(p));
+  if (!jpgPath) {
+    res.status(404).type('text/plain').send('Lanciano reel cover is still rendering.');
+    return;
+  }
+  res.setHeader('Content-Type', 'image/jpeg');
+  if (req.query.download === '1') {
+    res.setHeader('Content-Disposition', 'attachment; filename="Soul-Sanctum-Lanciano-Reel-Cover.jpg"');
+  }
+  res.sendFile(jpgPath);
+});
+
+app.get('/lanciano-reel', (_req, res) => {
+  const reelCaption = `The Eucharistic Miracle of Lanciano (c. 750 A.D.) — History, Science & Faith
+
+In the 8th century, a Basilian monk in Lanciano, Italy, who struggled with doubts about the Real Presence witnessed the consecrated Host become visible human flesh and the wine become visible blood, coagulating into five uneven globules.
+
+Preserved for over 1,250 years in the Church of San Francesco, the relics were examined in 1970–1971 by Prof. Odoardo Linoli (Hospital of Arezzo) and Prof. Ruggero Bertelli (University of Siena), who published their findings in Quaderni Sclavo di Diagnostica (1971):
+1. Genuine human cardiac tissue (myocardium, endocardium & vagus nerve from the left ventricle)
+2. Human blood group AB with protein & mineral fractions matching fresh blood
+3. Zero chemical preservatives detected
+4. No sign of artificial anatomical fabrication
+
+Yet Catholic faith rests not on visible miracles, but on the words of Christ Himself—and His beatitude to Thomas:
+“Blessed are those who have not seen and yet believe.” (John 20:29)
+
+#EucharisticMiracle #Lanciano #LinoliReport #RealPresence #CatholicDocumentary #Transubstantiation #John2029 #SoulSanctum`;
+
+  const esc = (s: string) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Eucharistic Miracle of Lanciano — Soul Sanctum Documentary Reel</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #091321;
+      color: #f6f0e4;
+      font-family: Georgia, "Times New Roman", serif;
+      padding: 28px 18px 56px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+    @media (min-width: 780px) {
+      .wrap { grid-template-columns: 380px 1fr; }
+    }
+    .player {
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(230, 198, 126, 0.42);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72);
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #000;
+    }
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e6c67e;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+      color: #fbf7ef;
+    }
+    .sub {
+      margin: 0;
+      font-size: 14.5px;
+      color: #cfd7e3;
+      line-height: 1.55;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: #f4efe6; color: #091321; }
+    .btn-gold { background: #e6c67e; color: #091321; }
+    .btn-secondary {
+      background: #12233b;
+      color: #f4efe6;
+      border: 1px solid rgba(230, 198, 126, 0.35);
+    }
+    .card {
+      background: #0f1d31;
+      border: 1px solid rgba(230, 198, 126, 0.22);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #e6c67e;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: Georgia, serif;
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: #e3dcd0;
+      max-height: 300px;
+      overflow-y: auto;
+      background: #091321;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="player">
+      <video controls playsinline preload="metadata" poster="/downloads/lanciano-eucharistic-miracle-poster.jpg">
+        <source src="/downloads/lanciano-eucharistic-miracle-reel.mp4?v=3" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="side">
+      <div class="eyebrow">Soul Sanctum Documentary Reel • Vertical 9:16 HD (1080×1920)</div>
+      <h1>The Eucharistic Miracle of Lanciano (c. 750 A.D.)</h1>
+      <p class="sub">Documentary narrative covering the 8th-century Basilian monk in Lanciano, 1,250 years of preservation (featuring the authentic reliquary photograph), the 1574 Archbishop Rodríguez inquiry, the 1970–1971 Linoli–Bertelli medical report, transubstantiation, and Christ’s beatitude in John 20:29.</p>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/downloads/lanciano-eucharistic-miracle-reel.mp4?download=1&amp;v=3" download="Soul-Sanctum-Lanciano-Eucharistic-Miracle-Reel.mp4">Download Reel MP4 (1080×1920 • 11.4 MB)</a>
+        <a class="btn btn-gold" href="/downloads/lanciano-eucharistic-miracle-poster.jpg?download=1" download="Soul-Sanctum-Lanciano-Reel-Cover.jpg">Download Cover Image</a>
+      </div>
+
+      <div class="card">
+        <div class="label">Ready-to-Post Reel Caption &amp; Hashtags</div>
+        <pre id="reelCap">${esc(reelCaption)}</pre>
+        <div class="btn-row">
+          <button class="btn btn-secondary" type="button" onclick="copyCap(this)">Copy Caption &amp; Hashtags</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function copyCap(btn) {
+      const txt = document.getElementById('reelCap').innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Caption & Hashtags'; }, 2200);
+      });
+    }
+  </script>
+</body>
+</html>`);
+});
+
+// Standalone Battle of Lepanto Documentary Reel endpoints (kept outside the Soul Sanctum UI)
+app.get('/downloads/battle-of-lepanto-reel.mp4', (req, res) => {
+  const candidates = [
+    path.resolve(__dirname, 'public', 'downloads', 'battle-of-lepanto-reel.mp4'),
+    path.resolve(__dirname, 'dist', 'downloads', 'battle-of-lepanto-reel.mp4'),
+  ];
+  const mp4Path = candidates.find((p) => fs.existsSync(p));
+  if (!mp4Path) {
+    res.status(404).type('text/plain').send('Battle of Lepanto documentary reel is still rendering. Please refresh in a moment.');
+    return;
+  }
+
+  const stat = fs.statSync(mp4Path);
+  const fileSize = stat.size;
+
+  if (req.query.download === '1') {
+    res.setHeader('Content-Type', 'video/mp4');
+    res.setHeader('Content-Disposition', 'attachment; filename="Soul-Sanctum-Battle-of-Lepanto-Reel.mp4"');
+    res.setHeader('Content-Length', String(fileSize));
+    res.setHeader('Cache-Control', 'no-cache');
+    fs.createReadStream(mp4Path).pipe(res);
+    return;
+  }
+
+  const range = req.headers.range;
+  res.setHeader('Accept-Ranges', 'bytes');
+  res.setHeader('Content-Type', 'video/mp4');
+  res.setHeader('Cache-Control', 'no-cache');
+
+  if (range) {
+    const match = /bytes=(\d*)-(\d*)/.exec(range);
+    if (!match) {
+      res.status(416).setHeader('Content-Range', `bytes */${fileSize}`).end();
+      return;
+    }
+    const start = match[1] ? parseInt(match[1], 10) : 0;
+    const maxChunk = 2 * 1024 * 1024;
+    const requestedEnd = match[2] ? parseInt(match[2], 10) : Math.min(start + maxChunk - 1, fileSize - 1);
+    const end = Math.min(requestedEnd, start + maxChunk - 1, fileSize - 1);
+    if (Number.isNaN(start) || Number.isNaN(end) || start >= fileSize || start > end) {
+      res.status(416).setHeader('Content-Range', `bytes */${fileSize}`).end();
+      return;
+    }
+    const chunkSize = end - start + 1;
+    res.writeHead(206, {
+      'Content-Range': `bytes ${start}-${end}/${fileSize}`,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': chunkSize,
+      'Content-Type': 'video/mp4',
+      'Cache-Control': 'no-cache',
+    });
+    fs.createReadStream(mp4Path, { start, end }).pipe(res);
+    return;
+  }
+
+  res.writeHead(200, {
+    'Content-Length': fileSize,
+    'Content-Type': 'video/mp4',
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'no-cache',
+  });
+  fs.createReadStream(mp4Path).pipe(res);
+});
+
+app.get('/downloads/battle-of-lepanto-poster.jpg', (req, res) => {
+  const candidates = [
+    path.resolve(__dirname, 'public', 'downloads', 'battle-of-lepanto-poster.jpg'),
+    path.resolve(__dirname, 'dist', 'downloads', 'battle-of-lepanto-poster.jpg'),
+  ];
+  const jpgPath = candidates.find((p) => fs.existsSync(p));
+  if (!jpgPath) {
+    res.status(404).type('text/plain').send('Battle of Lepanto reel cover is still rendering.');
+    return;
+  }
+  res.setHeader('Content-Type', 'image/jpeg');
+  if (req.query.download === '1') {
+    res.setHeader('Content-Disposition', 'attachment; filename="Soul-Sanctum-Battle-of-Lepanto-Cover.jpg"');
+  }
+  res.sendFile(jpgPath);
+});
+
+app.get('/lepanto-reel', (_req, res) => {
+  const reelCaption = `The Battle of Lepanto (October 7, 1571) — Outnumbered at Sea, Victorious Through the Rosary
+
+In the autumn of 1571, the Ottoman armada—roughly 274 warships and 90,000 men—sailed west after the fall of Cyprus, poised to dominate the Mediterranean and strike at the heart of Christendom.
+
+Outnumbered and outmaneuvered, the fragile Holy League assembled ~212 ships (including six Venetian galleasses) under 24-year-old Don John of Austria. Knowing steel alone would not suffice, Pope St. Pius V called every Rosary Confraternity in Europe to fast, process, and storm Heaven with the Holy Rosary.
+
+At Messina, every Catholic sailor went to confession, received Holy Communion, unchained Christian galley slaves, and received a blessed rosary. On the morning of October 7, facing unfavorable winds, Don John hoisted the blue banner of the Crucified Christ and knelt with the entire fleet in prayer.
+
+At midday, the wind reversed 180 degrees—driving the Holy League forward and blinding the enemy line with cannon smoke. Within four hours, nearly 200 Ottoman ships were captured or sunk, and over 12,000 Christian galley slaves were freed.
+
+Hundreds of miles away in Rome, Pope St. Pius V paused mid-meeting, gazed out the window, and announced the victory—instituting the Feast of Our Lady of Victory, today celebrated every October 7 as the Feast of Our Lady of the Rosary.
+
+In the Doge’s Palace, the Venetian Senate inscribed the truth for all ages:
+“Non virtus, non arma, non duces, sed Maria Rosarii victores nos fecit.”
+(“Not valor, nor arms, nor leaders, but Mary of the Rosary made us victorious.”)
+
+#BattleOfLepanto #OurLadyOfTheRosary #HolyRosary #PopeStPiusV #CatholicHistory #DonJohnOfAustria #October7 #SoulSanctum`;
+
+  const esc = (s: string) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Battle of Lepanto (1571) — Soul Sanctum Documentary Reel</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #091321;
+      color: #f6f0e4;
+      font-family: Georgia, "Times New Roman", serif;
+      padding: 28px 18px 56px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+    @media (min-width: 780px) {
+      .wrap { grid-template-columns: 380px 1fr; }
+    }
+    .player {
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(230, 198, 126, 0.42);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72);
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #000;
+    }
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e6c67e;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+      color: #fbf7ef;
+    }
+    .sub {
+      margin: 0;
+      font-size: 14.5px;
+      color: #cfd7e3;
+      line-height: 1.55;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: #f4efe6; color: #091321; }
+    .btn-gold { background: #e6c67e; color: #091321; }
+    .btn-secondary {
+      background: #12233b;
+      color: #f4efe6;
+      border: 1px solid rgba(230, 198, 126, 0.35);
+    }
+    .card {
+      background: #0f1d31;
+      border: 1px solid rgba(230, 198, 126, 0.22);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #e6c67e;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: Georgia, serif;
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: #e3dcd0;
+      max-height: 300px;
+      overflow-y: auto;
+      background: #091321;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="player">
+      <video controls playsinline preload="metadata" poster="/downloads/battle-of-lepanto-poster.jpg?v=2">
+        <source src="/downloads/battle-of-lepanto-reel.mp4?v=4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="side">
+      <div class="eyebrow">Soul Sanctum Documentary Reel • Vertical 9:16 HD (1080×1920)</div>
+      <h1>The Battle of Lepanto (October 7, 1571)</h1>
+      <p class="sub">Historical documentary with British narration and a 6-movement maritime orchestral score—tracing the outnumbered Holy League, Pope St. Pius V’s Rosary crusade, Don John of Austria kneeling with the fleet, the miraculous noon wind shift, the liberation of over 12,000 Christian slaves, and the Feast of Our Lady of the Rosary.</p>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/downloads/battle-of-lepanto-reel.mp4?download=1&amp;v=4" download="Soul-Sanctum-Battle-of-Lepanto-Reel.mp4">Download Reel MP4 (1080×1920 • 3m 25s • 19.6 MB)</a>
+        <a class="btn btn-gold" href="/downloads/battle-of-lepanto-poster.jpg?download=1&amp;v=2" download="Soul-Sanctum-Battle-of-Lepanto-Cover.jpg">Download Cover Image</a>
+      </div>
+
+      <div class="card">
+        <div class="label">Ready-to-Post Reel Caption &amp; Hashtags</div>
+        <pre id="reelCap">${esc(reelCaption)}</pre>
+        <div class="btn-row">
+          <button class="btn btn-secondary" type="button" onclick="copyCap(this)">Copy Caption &amp; Hashtags</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function copyCap(btn) {
+      const txt = document.getElementById('reelCap').innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Caption & Hashtags'; }, 2200);
+      });
+    }
+  </script>
+</body>
+</html>`);
+});
+
+// Standalone Divine Mercy & St. Faustina Documentary Reel endpoints (kept outside the Soul Sanctum UI)
+app.get('/downloads/divine-mercy-reel.mp4', (req, res) => {
+  const candidates = [
+    path.resolve(__dirname, 'public', 'downloads', 'divine-mercy-reel.mp4'),
+    path.resolve(__dirname, 'dist', 'downloads', 'divine-mercy-reel.mp4'),
+  ];
+  const mp4Path = candidates.find((p) => fs.existsSync(p));
+  if (!mp4Path) {
+    res.status(404).type('text/plain').send('Divine Mercy documentary reel is still rendering. Please refresh in a moment.');
+    return;
+  }
+
+  const stat = fs.statSync(mp4Path);
+  const fileSize = stat.size;
+
+  if (req.query.download === '1') {
+    res.setHeader('Content-Type', 'video/mp4');
+    res.setHeader('Content-Disposition', 'attachment; filename="Soul-Sanctum-Divine-Mercy-St-Faustina-Reel.mp4"');
+    res.setHeader('Content-Length', String(fileSize));
+    res.setHeader('Cache-Control', 'no-cache');
+    fs.createReadStream(mp4Path).pipe(res);
+    return;
+  }
+
+  const range = req.headers.range;
+  res.setHeader('Accept-Ranges', 'bytes');
+  res.setHeader('Content-Type', 'video/mp4');
+  res.setHeader('Cache-Control', 'no-cache');
+
+  if (range) {
+    const match = /bytes=(\d*)-(\d*)/.exec(range);
+    if (!match) {
+      res.status(416).setHeader('Content-Range', `bytes */${fileSize}`).end();
+      return;
+    }
+    const start = match[1] ? parseInt(match[1], 10) : 0;
+    const maxChunk = 2 * 1024 * 1024;
+    const requestedEnd = match[2] ? parseInt(match[2], 10) : Math.min(start + maxChunk - 1, fileSize - 1);
+    const end = Math.min(requestedEnd, start + maxChunk - 1, fileSize - 1);
+    if (Number.isNaN(start) || Number.isNaN(end) || start >= fileSize || start > end) {
+      res.status(416).setHeader('Content-Range', `bytes */${fileSize}`).end();
+      return;
+    }
+    const chunkSize = end - start + 1;
+    res.writeHead(206, {
+      'Content-Range': `bytes ${start}-${end}/${fileSize}`,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': chunkSize,
+      'Content-Type': 'video/mp4',
+      'Cache-Control': 'no-cache',
+    });
+    fs.createReadStream(mp4Path, { start, end }).pipe(res);
+    return;
+  }
+
+  res.writeHead(200, {
+    'Content-Length': fileSize,
+    'Content-Type': 'video/mp4',
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'no-cache',
+  });
+  fs.createReadStream(mp4Path).pipe(res);
+});
+
+app.get('/downloads/divine-mercy-poster.jpg', (req, res) => {
+  const candidates = [
+    path.resolve(__dirname, 'public', 'downloads', 'divine-mercy-poster.jpg'),
+    path.resolve(__dirname, 'dist', 'downloads', 'divine-mercy-poster.jpg'),
+  ];
+  const jpgPath = candidates.find((p) => fs.existsSync(p));
+  if (!jpgPath) {
+    res.status(404).type('text/plain').send('Divine Mercy reel cover is still rendering.');
+    return;
+  }
+  res.setHeader('Content-Type', 'image/jpeg');
+  if (req.query.download === '1') {
+    res.setHeader('Content-Disposition', 'attachment; filename="Soul-Sanctum-Divine-Mercy-Cover.jpg"');
+  }
+  res.sendFile(jpgPath);
+});
+
+app.get('/divine-mercy-reel', (_req, res) => {
+  const reelCaption = `The Devotion to the Divine Mercy — St. Faustina Kowalska & "Divine Mercy in My Soul"
+
+On the evening of February 22, 1931, in a humble convent cell in Płock, Poland, the Risen Jesus appeared to Sister Maria Faustina Kowalska (1905–1938), clothed in white with two radiant rays streaming from His Heart:
+• Pale ray: the Water that makes souls righteous
+• Red ray: the Blood that is the life of souls (Diary 47, 299)
+
+Guided by her confessor, Blessed Michał Sopoćko, she filled six notebooks—over 1,800 numbered entries—known as "Divine Mercy in My Soul."
+
+The Three Great Pillars of the Devotion to the Divine Mercy:
+1. The Chaplet of the Divine Mercy (Diary 476) — Prayed on ordinary Rosary beads: “Eternal Father, I offer You the Body and Blood, Soul and Divinity of Your dearly beloved Son…” and “For the sake of His sorrowful Passion, have mercy on us and on the whole world.”
+2. The Three O’Clock Prayer / Hour of Great Mercy (Diary 1319–1320) — “You expired, Jesus, but the source of life gushed forth for souls… O Blood and Water, which gushed forth from the Heart of Jesus as a fount of mercy for us, I trust in You.”
+3. The Feast of the Divine Mercy (Diary 699) — Celebrated on the Second Sunday of Easter after the Nine-Day Novena from Good Friday: “The soul that will go to Confession and receive Holy Communion shall obtain complete forgiveness of sins and punishment.”
+
+Prophetic Entries in St. Faustina’s Diary:
+• Diary 1588 & 1146: “Before the Day of Justice, I am sending the Day of Mercy… Before I come as a just Judge, I first open wide the door of My mercy.”
+• Diary 1732: “From Poland will come forth the spark that will prepare the world for My final coming.”
+• Diary 378: She foresaw when this work would appear “as though utterly undone. And then God will act with great power.”
+
+Banned in 1959 over flawed translations yet kept alive by Polish exiles and the Marian Fathers in Stockbridge, the devotion was cleared by Archbishop Karol Wojtyła and lifted by the Vatican on April 15, 1978. As Pope John Paul II, he canonized St. Faustina on April 30, 2000, established Divine Mercy Sunday for the universal Church, and died on its vigil, April 2, 2005.
+
+“Let no soul fear to draw near to Me, even though its sins be as scarlet.” (Diary 699)
+Jesus, I trust in You.
+
+#DivineMercy #StFaustina #DivineMercyChaplet #ThreeOClockPrayer #DivineMercySunday #DivineMercyInMySoul #JesusITrustInYou #SoulSanctum`;
+
+  const esc = (s: string) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Divine Mercy &amp; St. Faustina Kowalska — Soul Sanctum Documentary Reel</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #091321;
+      color: #f6f0e4;
+      font-family: Georgia, "Times New Roman", serif;
+      padding: 28px 18px 56px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+    @media (min-width: 780px) {
+      .wrap { grid-template-columns: 380px 1fr; }
+    }
+    .player {
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(230, 198, 126, 0.42);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72);
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #000;
+    }
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e6c67e;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+      color: #fbf7ef;
+    }
+    .sub {
+      margin: 0;
+      font-size: 14.5px;
+      color: #cfd7e3;
+      line-height: 1.55;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: #f4efe6; color: #091321; }
+    .btn-gold { background: #e6c67e; color: #091321; }
+    .btn-secondary {
+      background: #12233b;
+      color: #f4efe6;
+      border: 1px solid rgba(230, 198, 126, 0.35);
+    }
+    .card {
+      background: #0f1d31;
+      border: 1px solid rgba(230, 198, 126, 0.22);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #e6c67e;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: Georgia, serif;
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: #e3dcd0;
+      max-height: 300px;
+      overflow-y: auto;
+      background: #091321;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="player">
+      <video controls playsinline preload="metadata" poster="/downloads/divine-mercy-poster.jpg?v=5">
+        <source src="/downloads/divine-mercy-reel.mp4?v=5" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="side">
+      <div class="eyebrow">Soul Sanctum Documentary Reel • Vertical 9:16 HD (1080×1920)</div>
+      <h1>The Divine Mercy &amp; St. Faustina Kowalska</h1>
+      <p class="sub">Documentary narrative with British narration and an original sacred orchestral score—opening with St. Faustina in communion with Jesus in Płock (1931), unfolding <em>Divine Mercy in My Soul</em>, the <strong>Chaplet of the Divine Mercy</strong>, the <strong>Three O’Clock Prayer</strong> (said at the Hour of Great Mercy), the <strong>Feast of the Divine Mercy</strong>, her prophetic Diary entries (378, 1146, 1588 &amp; 1732), the 20-year Vatican ban, St. John Paul II, and the devotion’s global spread.</p>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/downloads/divine-mercy-reel.mp4?download=1&amp;v=5" download="Soul-Sanctum-Divine-Mercy-St-Faustina-Reel.mp4">Download Reel MP4 (1080×1920 • 4m 32s • 24.1 MB)</a>
+        <a class="btn btn-gold" href="/downloads/divine-mercy-poster.jpg?download=1&amp;v=5" download="Soul-Sanctum-Divine-Mercy-Cover.jpg">Download Cover Image</a>
+      </div>
+
+      <div class="card">
+        <div class="label">Ready-to-Post Reel Caption &amp; Hashtags</div>
+        <pre id="reelCap">${esc(reelCaption)}</pre>
+        <div class="btn-row">
+          <button class="btn btn-secondary" type="button" onclick="copyCap(this)">Copy Caption &amp; Hashtags</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function copyCap(btn) {
+      const txt = document.getElementById('reelCap').innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Caption & Hashtags'; }, 2200);
+      });
+    }
+  </script>
+</body>
+</html>`);
+});
+
+// Helper for standalone vertical infographic news reel endpoints (kept strictly outside the Soul Sanctum UI)
+function registerStandaloneReelRoutes(cfg: {
+  slug: string;
+  mp4Name: string;
+  posterName: string;
+  downloadFilename: string;
+  posterDownloadFilename: string;
+  pageTitle: string;
+  eyebrow: string;
+  heading: string;
+  summaryHtml: string;
+  mp4Label: string;
+  caption: string;
+  ver?: number;
+}) {
+  const v = cfg.ver ?? 1;
+  app.get(`/downloads/${cfg.mp4Name}`, (req, res) => {
+    const candidates = [
+      path.resolve(__dirname, 'public', 'downloads', cfg.mp4Name),
+      path.resolve(__dirname, 'dist', 'downloads', cfg.mp4Name),
+    ];
+    const mp4Path = candidates.find((p) => fs.existsSync(p));
+    if (!mp4Path) {
+      res.status(404).type('text/plain').send('Reel is still rendering. Please refresh in a moment.');
+      return;
+    }
+    const fileSize = fs.statSync(mp4Path).size;
+    if (req.query.download === '1') {
+      res.setHeader('Content-Type', 'video/mp4');
+      res.setHeader('Content-Disposition', `attachment; filename="${cfg.downloadFilename}"`);
+      res.setHeader('Content-Length', String(fileSize));
+      res.setHeader('Cache-Control', 'no-cache');
+      fs.createReadStream(mp4Path).pipe(res);
+      return;
+    }
+    const range = req.headers.range;
+    res.setHeader('Accept-Ranges', 'bytes');
+    res.setHeader('Content-Type', 'video/mp4');
+    res.setHeader('Cache-Control', 'no-cache');
+    if (range) {
+      const match = /bytes=(\d*)-(\d*)/.exec(range);
+      if (!match) {
+        res.status(416).setHeader('Content-Range', `bytes */${fileSize}`).end();
+        return;
+      }
+      const start = match[1] ? parseInt(match[1], 10) : 0;
+      const maxChunk = 2 * 1024 * 1024;
+      const requestedEnd = match[2] ? parseInt(match[2], 10) : Math.min(start + maxChunk - 1, fileSize - 1);
+      const end = Math.min(requestedEnd, start + maxChunk - 1, fileSize - 1);
+      if (Number.isNaN(start) || Number.isNaN(end) || start >= fileSize || start > end) {
+        res.status(416).setHeader('Content-Range', `bytes */${fileSize}`).end();
+        return;
+      }
+      res.writeHead(206, {
+        'Content-Range': `bytes ${start}-${end}/${fileSize}`,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': end - start + 1,
+        'Content-Type': 'video/mp4',
+        'Cache-Control': 'no-cache',
+      });
+      fs.createReadStream(mp4Path, { start, end }).pipe(res);
+      return;
+    }
+    res.writeHead(200, {
+      'Content-Length': fileSize,
+      'Content-Type': 'video/mp4',
+      'Accept-Ranges': 'bytes',
+      'Cache-Control': 'no-cache',
+    });
+    fs.createReadStream(mp4Path).pipe(res);
+  });
+
+  app.get(`/downloads/${cfg.posterName}`, (req, res) => {
+    const candidates = [
+      path.resolve(__dirname, 'public', 'downloads', cfg.posterName),
+      path.resolve(__dirname, 'dist', 'downloads', cfg.posterName),
+    ];
+    const jpgPath = candidates.find((p) => fs.existsSync(p));
+    if (!jpgPath) {
+      res.status(404).type('text/plain').send('Reel cover is still rendering.');
+      return;
+    }
+    res.setHeader('Content-Type', 'image/jpeg');
+    if (req.query.download === '1') {
+      res.setHeader('Content-Disposition', `attachment; filename="${cfg.posterDownloadFilename}"`);
+    }
+    res.sendFile(jpgPath);
+  });
+
+  app.get(`/${cfg.slug}`, (_req, res) => {
+    const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>${esc(cfg.pageTitle)}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #091321; color: #f6f0e4; font-family: Georgia, "Times New Roman", serif; padding: 28px 18px 56px; }
+    .wrap { width: 100%; max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 26px; align-items: start; }
+    @media (min-width: 780px) { .wrap { grid-template-columns: 380px 1fr; } }
+    .player { width: 100%; max-width: 380px; margin: 0 auto; aspect-ratio: 9 / 16; background: #000; border-radius: 16px; overflow: hidden; border: 1px solid rgba(230, 198, 126, 0.42); box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72); }
+    video { width: 100%; height: 100%; display: block; background: #000; }
+    .side { display: flex; flex-direction: column; gap: 16px; }
+    .eyebrow { font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; color: #e6c67e; }
+    h1 { margin: 0; font-size: 28px; line-height: 1.2; color: #fbf7ef; }
+    .sub { margin: 0; font-size: 14.5px; color: #cfd7e3; line-height: 1.55; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 9px; font-family: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; border: none; }
+    .btn-primary { background: #f4efe6; color: #091321; }
+    .btn-gold { background: #e6c67e; color: #091321; }
+    .btn-secondary { background: #12233b; color: #f4efe6; border: 1px solid rgba(230, 198, 126, 0.35); }
+    .card { background: #0f1d31; border: 1px solid rgba(230, 198, 126, 0.22); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #e6c67e; }
+    pre { margin: 0; white-space: pre-wrap; font-family: Georgia, serif; font-size: 12.8px; line-height: 1.55; color: #e3dcd0; max-height: 300px; overflow-y: auto; background: #091321; padding: 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="player">
+      <video controls playsinline preload="metadata" poster="/downloads/${cfg.posterName}?v=${v}">
+        <source src="/downloads/${cfg.mp4Name}?v=${v}" type="video/mp4" />
+      </video>
+    </div>
+    <div class="side">
+      <div class="eyebrow">${esc(cfg.eyebrow)}</div>
+      <h1>${esc(cfg.heading)}</h1>
+      <p class="sub">${cfg.summaryHtml}</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/downloads/${cfg.mp4Name}?download=1&amp;v=${v}" download="${cfg.downloadFilename}">${esc(cfg.mp4Label)}</a>
+        <a class="btn btn-gold" href="/downloads/${cfg.posterName}?download=1&amp;v=${v}" download="${cfg.posterDownloadFilename}">Download Cover Image</a>
+      </div>
+      <div class="card">
+        <div class="label">Ready-to-Post Reel Caption &amp; Hashtags</div>
+        <pre id="reelCap">${esc(cfg.caption)}</pre>
+        <div class="btn-row">
+          <button class="btn btn-secondary" type="button" onclick="copyCap(this)">Copy Caption &amp; Hashtags</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function copyCap(btn) {
+      navigator.clipboard.writeText(document.getElementById('reelCap').innerText).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Caption & Hashtags'; }, 2200);
+      });
+    }
+  </script>
+</body>
+</html>`);
+  });
+}
+
+registerStandaloneReelRoutes({
+  slug: 'camino-santiago-reel',
+  mp4Name: 'camino-santiago-reel.mp4',
+  posterName: 'camino-santiago-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Camino-de-Santiago-2026-Record-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Camino-de-Santiago-2026-Cover.jpg',
+  pageTitle: 'Camino de Santiago 2026 All-Time Record — Soul Sanctum News Infographic Reel',
+  eyebrow: 'Soul Sanctum Short News Infographic • Vertical 9:16 HD (1080×1920)',
+  heading: 'Camino de Santiago Breaks Record: 570,730 Pilgrims in 2026',
+  summaryHtml: 'Photo-integrated large-typography infographic news reel covering the <strong>570,730</strong> all-time Camino de Santiago pilgrim record (+8%+ YoY), historical context on <strong>what the Camino de Santiago is</strong> and why it stands alongside Jerusalem and Rome as one of Christendom’s three great pilgrimages, international vs. Spanish breakdown (<strong>351,779</strong> vs. <strong>218,951</strong>), top nations (U.S., Italy, Germany, rising South Korea &amp; Taiwan), peak month September (<strong>9,122</strong>), top routes, and the upcoming <strong>2027 Compostelan Holy Year</strong> &amp; plenary indulgence.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 01s • 15.4 MB)',
+  ver: 3,
+  caption: `Camino de Santiago Breaks All-Time Record in 2026: 570,730 Pilgrims!
+
+Between Jan. 1 and Nov. 29, 2026, a record 570,730 pilgrims reached the tomb of St. James in Compostela — up more than 8% over last year, according to the Pilgrim’s Office.
+
+By the Numbers:
+• 351,779 foreign pilgrims (62%) vs. 218,951 Spanish pilgrims (38%)
+• Top foreign nations: United States (51,760), Italy (44,275), Germany (24,431) — with rising growth from South Korea & Taiwan
+• Peak month: September (9,122)
+• Most popular routes: #1 Camino Francés (French Way), #2 Camino Portugués, #3 Portugués Coastal
+
+Looking Ahead — 2027 Compostelan Holy Year:
+Opening Dec. 31, 2026 with the Holy Door of Santiago Cathedral (celebrated whenever St. James’s feast on July 25 falls on a Sunday). Pilgrims visiting the Apostle’s tomb may obtain a plenary indulgence with Confession, Holy Communion, and prayer for the Holy Father’s intentions.
+
+Source: EWTN News / Pilgrim’s Office of Santiago (Dec. 2, 2026)
+
+#CaminoDeSantiago #WayOfStJames #Compostela #HolyYear2027 #CatholicNews #Pilgrimage #SoulSanctum`,
+});
+
+registerStandaloneReelRoutes({
+  slug: 'australia-mass-reel',
+  mp4Name: 'australia-mass-reel.mp4',
+  posterName: 'australia-mass-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Australia-Mass-Attendance-2026-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Australia-Mass-Attendance-2026-Cover.jpg',
+  pageTitle: 'Australia Mass Attendance Surges Almost One-Third — Soul Sanctum Infographic Reel',
+  eyebrow: 'Soul Sanctum Data Infographic Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'Mass Attendance in Australia Up Almost One-Third Since 2021',
+  summaryHtml: 'Photo-integrated animated motion-infographic reel featuring Australian cathedrals, Archbishop Timothy Costelloe, and parish communities alongside the 2026 National Count of Attendance: <strong>554,400</strong> average weekend worshippers (+137,000+ since 2021), growth across Melbourne (+29%), Sydney (+32%), Brisbane (+42%), Sale (+59%), and soaring Eastern Catholic communities (Maronite +70%+, Syro-Malabar +139%), plus gender, age-under-50 growth, and 2028 census context.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 07s • 20.4 MB)',
+  ver: 3,
+  caption: `Mass Attendance in Australia Surges Almost One-Third Since 2021!
+
+According to the Australian Catholic Bishops Conference’s 2026 National Count of Attendance (released Dec. 2, 2026), almost 554,400 people attended Mass on an average weekend — up over 137,000 from 417,349 in 2021 (+32.8%).
+
+Key Highlights:
+• Major Archdioceses: Melbourne (+29%), Sydney (+32%), Brisbane (+42%)
+• Fastest-Growing Dioceses: Maitland-Newcastle (+35%), Wollongong (+46%), Parramatta (+54%), Sale (+59%)
+• Eastern Catholic Boom: Maronite Diocese of St. Maroun (+70%+), Syro-Malabar Eparchy of St. Thomas the Apostle (+139%)
+• Demographics: Women 56%, Men 44% — and every age group under 50 grew since 2021
+
+Source: EWTN News / Australian Catholic Bishops Conference (Dec. 2, 2026)
+
+#CatholicAustralia #SundayMass #Eucharist #CatholicNews #ACBC #SoulSanctum`,
+});
+
+registerStandaloneReelRoutes({
+  slug: 'medjugorje-reel',
+  mp4Name: 'medjugorje-reel.mp4',
+  posterName: 'medjugorje-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Our-Lady-of-Medjugorje-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Our-Lady-of-Medjugorje-Cover.jpg',
+  pageTitle: 'Our Lady of Medjugorje — Queen of Peace, Ten Secrets & Vatican Nihil Obstat',
+  eyebrow: 'Soul Sanctum Documentary Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'Our Lady of Medjugorje: The Queen of Peace & the Vatican Nihil Obstat',
+  summaryHtml: 'Realistic documentary reel in the style of Our Lady of Fatima—beginning on June 24, 1981 on Podbrdo, unfolding Mary’s core messages (the Five Stones of prayer, fasting, Scripture, Confession, and the Eucharist), the <strong>Ten Secrets</strong> to be revealed three days before each unfolds, her prophetic warnings and promise that <em>“What I began in Fatima, I will complete in Medjugorje”</em>, the 40+ million pilgrims and dramatic conversions at the Confessional of the World, and the Vatican’s historic Sept. 19, 2024 <strong>Nihil Obstat</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 3m 26s • 20.3 MB)',
+  ver: 1,
+  caption: `Our Lady of Medjugorje: The Queen of Peace, the Ten Secrets & the Vatican Nihil Obstat
+
+On June 24, 1981, six young villagers on Apparition Hill (Podbrdo) beheld Our Lady as Gospa — the Queen of Peace.
+
+In this documentary reel:
+• Mary’s Messages & the Five Stones: daily Rosary with the heart, Wednesday & Friday bread-and-water fasting, daily Scripture, monthly Confession, and the Holy Eucharist
+• The Ten Secrets: entrusted to Fr. Petar Ljubičić ten days prior and revealed publicly three days before each event occurs (with the Third Secret leaving a permanent visible sign on Apparition Hill)
+• Prophetic Messages: Our Lady’s warnings for our age and her words, “What I began in Fatima, I will complete in Medjugorje. My Heart will triumph.”
+• Conversions & Fruits: 40+ million pilgrims drawn to the Confessional of the World, dramatic returns to the Sacraments, healed families, and hundreds of vocations
+• Vatican Nihil Obstat (Sept. 19, 2024): The Dicastery for the Doctrine of the Faith’s Note “The Queen of Peace,” approved by Pope Francis, granting the highest positive discernment under new Vatican norms and authorizing public devotion.
+
+Queen of Peace, pray for us!
+
+#OurLadyOfMedjugorje #QueenOfPeace #Medjugorje #NihilObstat #Fatima #CatholicChurch #SoulSanctum`,
+});
+
+registerStandaloneReelRoutes({
+  slug: 'doctors-of-the-church-reel',
+  mp4Name: 'doctors-of-the-church-reel.mp4',
+  posterName: 'doctors-of-the-church-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Doctors-of-the-Church-38-Saints-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Doctors-of-the-Church-Cover.jpg',
+  pageTitle: 'The 38 Doctors of the Church — Titles, Proclaiming Popes, Contributions & Quotes',
+  eyebrow: 'Soul Sanctum Documentary Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'The 38 Doctors of the Church: Titles, Popes, Contributions & Quotes',
+  summaryHtml: 'Narrated vertical documentary presenting all <strong>38 Doctors of the Church</strong>—from St. Gregory the Great and St. Thomas Aquinas to St. Hildegard of Bingen, St. Thérèse of Lisieux, St. Irenaeus of Lyon, and <strong>St. John Henry Newman</strong> (proclaimed Nov. 1, 2025 by Pope Leo XIV)—featuring classical artistic renditions, specific titles, proclaiming popes, major contributions to the Catholic Church, and one quotation from each Doctor.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 11m 31s • 26.1 MB)',
+  ver: 2,
+  caption: `The 38 Doctors of the Church: Titles, Proclaiming Popes, Contributions & Quotations
+
+A Doctor of the Church (from Latin docere, "to teach") is a canonized saint recognized by a Pope or Ecumenical Council for eminent holiness, orthodox doctrine, and universal teaching of lasting benefit to the entire Church.
+
+Featured across East and West — all 38 Doctors in one documentary reel:
+• Classic titles (Doctor Angelicus, Doctor Gratiae, Doctor Seraphicus, Doctor Mellifluus, Doctor of Unity, Co-Patron of Catholic Education, and more)
+• Exact proclaiming Pope & year (from Boniface VIII in 1298 to Pope Francis proclaiming St. Irenaeus in 2022 and Pope Leo XIV proclaiming St. John Henry Newman on Nov. 1, 2025)
+• Each Doctor's defining contribution to Catholic theology, Scripture, liturgy, and spirituality
+• One memorable quotation from every single Doctor, paired with popular classical artwork
+
+All you holy Doctors of the Church, pray for us!
+
+#DoctorsOfTheChurch #CatholicSaints #ThomasAquinas #Augustine #JohnHenryNewman #ThereseOfLisieux #HildegardOfBingen #ChurchHistory #CatholicTheology #SoulSanctum`,
+});
+
+registerStandaloneReelRoutes({
+  slug: 'padre-pio-reel',
+  mp4Name: 'padre-pio-reel.mp4',
+  posterName: 'padre-pio-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-St-Padre-Pio-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-St-Padre-Pio-Cover.jpg',
+  pageTitle: 'St. Padre Pio of Pietrelcina — Fifty Years Bearing the Wounds of Christ',
+  eyebrow: 'Soul Sanctum Documentary Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'St. Padre Pio of Pietrelcina: Fifty Years of the Wounds of Christ',
+  summaryHtml: 'Narrated historical documentary combining authentic archival photographs and cinematic scenes—tracing St. Padre Pio’s life from Pietrelcina to San Giovanni Rotondo, receiving the <strong>stigmata on Sept. 20, 1918</strong> and bearing Christ’s five wounds for <strong>fifty years</strong>, his nightly battles against <strong>spiritual enemies</strong>, his devotion to the <strong>Holy Rosary as “the weapon for our times,”</strong> 10–14 hours daily in the confessional, his hospital <em>Casa Sollievo della Sofferenza</em>, and his worldwide spiritual influence through Prayer Groups and St. John Paul II.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 4m 16s • 18.4 MB)',
+  ver: 3,
+  caption: `St. Padre Pio of Pietrelcina (1887–1968): Fifty Years Bearing the Wounds of Christ
+
+On September 20, 1918, while kneeling before the choir crucifix after Mass in San Giovanni Rotondo, the humble Capuchin friar Padre Pio received the visible stigmata—bearing the bleeding wounds of Christ on his hands, feet, and side for fifty years until they vanished without a scar shortly before his death on September 23, 1968.
+
+Highlights of his extraordinary witness:
+• Fifty Years of the Stigmata — Examined by independent physicians Drs. Luigi Romanelli & Giorgio Festa; open, bleeding, yet free of infection for half a century
+• Visited by Spiritual Enemies — Endured violent nightly demonic assaults documented in his letters to Fr. Agostino and witnessed by brother friars, standing firm in humility, prayer, and the Cross
+• The Holy Rosary — Prayed dozens of Rosaries daily, declaring: “Love the Madonna and pray the Rosary, for her Rosary is the weapon against the evils of the world today.”
+• A Holy Man of Mercy — Spent 10–14 hours a day in the confessional reading hearts, and founded Casa Sollievo della Sofferenza (“Home for the Relief of Suffering”) in 1956
+• Global Spiritual Influence — Founded worldwide Prayer Groups, heard the confession of young Fr. Karol Wojtyła in 1947, and was canonized by Pope John Paul II on June 16, 2002
+
+“Pray, hope, and don’t worry. Worry is useless. God is merciful and will hear your prayer.” — St. Padre Pio
+
+#PadrePio #StPadrePio #Stigmata #HolyRosary #SanGiovanniRotondo #CatholicSaints #PrayHopeAndDontWorry #SoulSanctum`,
+});
+
 app.get('/api/catholic-ai/health', (_req, res) => {
   res.json({
     status: 'ok',
