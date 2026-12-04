@@ -1685,6 +1685,587 @@ Highlights of his extraordinary witness:
 #PadrePio #StPadrePio #Stigmata #HolyRosary #SanGiovanniRotondo #CatholicSaints #PrayHopeAndDontWorry #SoulSanctum`,
 });
 
+registerStandaloneReelRoutes({
+  slug: 'incorruptibles-reel',
+  mp4Name: 'incorruptibles-reel.mp4',
+  posterName: 'incorruptibles-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-The-Incorruptibles-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-The-Incorruptibles-Cover.jpg',
+  pageTitle: 'The Incorruptibles — Saints Whose Bodies Resisted Decay',
+  eyebrow: 'Soul Sanctum Documentary Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Incorruptibles: Saints Who Resisted Decay',
+  summaryHtml: 'Narrated vertical documentary exploring the Catholic tradition of <strong>incorruptibility</strong>—saints and blesseds whose bodies resisted ordinary decomposition without artificial embalming. Featuring authentic shrine photography and historical portraits of <strong>St. Cecilia</strong> (exhumed 1599, carved by Stefano Maderno), <strong>St. Bernadette Soubirous</strong> (Nevers), <strong>St. John Vianney</strong> (Ars-sur-Formans), <strong>St. Padre Pio</strong> (San Giovanni Rotondo), and <strong>St. Catherine Labouré</strong> (Rue du Bac, Paris), alongside the Church’s careful distinction between medical preservation, wax or silicone masks, and the theological hope of the Resurrection.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 4m 52s • 19.1 MB)',
+  ver: 1,
+  caption: `The Incorruptibles: Saints Who Resisted Decay
+
+In Christian tradition—especially Catholicism—incorruptibility describes the remarkable preservation of the bodies of saints or blesseds that resist normal decomposition after death without artificial embalming.
+
+Featured in this documentary reel:
+• St. Cecilia (d. c. 230) — First recorded incorrupt saint; exhumed in 1599 beneath Santa Cecilia in Trastevere, where Stefano Maderno sculpted her exact posture in marble
+• St. Bernadette Soubirous (1844–1879) — Exhumed in 1909, 1919, and 1925 and found remarkably preserved without embalming; rests in Nevers with thin wax coverings over darkened skin
+• St. John Vianney (1786–1859) — The Curé of Ars, exhumed intact 45 years after death in 1904; venerated with a delicate wax mask in Ars-sur-Formans
+• St. Padre Pio (1887–1968) — Exhumed March 2, 2008; noted for the preservation of his hands and beard alongside crypt moisture wear, displayed with a lifelike silicone mask in San Giovanni Rotondo
+• St. Catherine Labouré (1806–1876) — Exhumed over 50 years after death in 1933; rests on the Rue du Bac in Paris, joined in memory by St. Rita of Cascia and St. Francis Xavier
+• Faith & Science — Sworn medical examinations, transparent distinction of wax/silicone masks, and the Church’s teaching that incorruption is never required for sainthood
+
+“What is sown is perishable; what is raised is imperishable.” — 1 Corinthians 15:42
+
+#TheIncorruptibles #IncorruptSaints #StCecilia #StBernadette #StJohnVianney #PadrePio #StCatherineLaboure #CatholicTradition #CatholicSaints #SoulSanctum`,
+});
+
+registerStandaloneReelRoutes({
+  slug: 'stigmatists-reel',
+  mp4Name: 'stigmatists-reel.mp4',
+  posterName: 'stigmatists-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-The-Stigmatists-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-The-Stigmatists-Cover.jpg',
+  pageTitle: 'The Stigmatists — Saints Who Bore the Wounds of Christ',
+  eyebrow: 'Soul Sanctum Documentary Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Stigmatists: Saints Who Bore the Wounds of Christ',
+  summaryHtml: 'Narrated vertical documentary exploring the Catholic mystical tradition of the <strong>stigmata</strong>—saints who bore the visible or invisible wounds of the crucified Christ. Featuring classical museum masterpieces and authentic historical photographs of <strong>St. Francis of Assisi</strong> (Mount La Verna, 1224), <strong>St. Catherine of Siena</strong> (invisible stigmata, Pisa 1375), <strong>St. Rita of Cascia</strong> (thorn wound on her forehead), <strong>St. Gemma Galgani</strong> (weekly stigmata, Lucca 1899), <strong>St. Padre Pio</strong> (fifty years, 1918–1968), <strong>St. Veronica Giuliani</strong>, <strong>St. Faustina Kowalska</strong>, and <strong>Bl. Anne Catherine Emmerich</strong>, alongside the Church’s careful medical and theological discernment.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 4m 43s • 16.9 MB)',
+  ver: 1,
+  caption: `The Stigmatists: Saints Who Bore the Wounds of Christ
+
+“I bear on my body the marks of Jesus.” — Galatians 6:17
+
+Across eight centuries of Catholic history, a solemn company of saints have borne upon their own bodies the visible or invisible wounds of the crucified Lord—known as the stigmata.
+
+Featured in this documentary reel:
+• St. Francis of Assisi (1181–1226) — First recorded stigmatist in Christian history, receiving the five wounds atop Mount La Verna in September 1224 after a vision of a six-winged Seraph
+• St. Catherine of Siena (1347–1380) — Doctor of the Church who received invisible stigmata in Pisa in 1375, humbly praying the marks remain hidden from human praise
+• St. Rita of Cascia (1381–1457) — Pierced on the forehead by a thorn from Christ’s crown around 1442, bearing that painful open wound for fifteen years
+• St. Gemma Galgani (1878–1903) — The Flower of Passion in Lucca, receiving weekly bleeding stigmata every Thursday evening through Friday afternoon starting in 1899
+• St. Padre Pio of Pietrelcina (1887–1968) — First canonized priest to bear visible stigmata, examined by independent physicians and bleeding freely for fifty years (1918–1968)
+• Across Centuries — St. Veronica Giuliani, St. Faustina Kowalska (invisible stigmata), and Bl. Anne Catherine Emmerich
+• Church Discernment — Strict medical and psychological examination, and the truth that holiness is measured solely by heroic humility and love of God
+
+“I have been crucified with Christ; it is no longer I who live, but Christ who lives in me.” — Galatians 2:20
+
+#TheStigmatists #Stigmata #StFrancisOfAssisi #StCatherineOfSiena #StRitaOfCascia #StGemmaGalgani #PadrePio #StFaustina #CatholicMystics #CatholicSaints #SoulSanctum`,
+});
+
+registerStandaloneReelRoutes({
+  slug: 'confraternities-reel',
+  mp4Name: 'confraternities-reel.mp4',
+  posterName: 'confraternities-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Catholic-Confraternities-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Catholic-Confraternities-Cover.jpg',
+  pageTitle: 'Catholic Confraternities — Treasures of Grace & Spiritual Brotherhood',
+  eyebrow: 'Soul Sanctum Documentary Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'Catholic Confraternities: Spiritual Benefits & Sacred Fellowships',
+  summaryHtml: 'Narrated vertical documentary exploring the Church’s centuries-old treasury of <strong>Catholic Confraternities</strong> and their spiritual benefits—shared Masses, papal indulgences, and union with historic religious orders. Featuring classical sacred art for the <strong>Confraternity of the Holy Rosary</strong>, the <strong>Confraternity of the Brown Scapular</strong>, the <strong>Confraternity of the Miraculous Medal</strong>, the <strong>Archconfraternity of the Three Hail Marys</strong>, the <strong>Archconfraternity of the Holy Face</strong>, and the <strong>Confraternity of the Holy Name</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 5m 03s • 18.7 MB)',
+  ver: 2,
+  caption: `Catholic Confraternities: Treasures of Grace & Spiritual Brotherhood
+
+“Where two or three are gathered in my name, there am I in the midst of them.” — Matthew 18:20
+
+Enrollment in a Catholic confraternity is free, does not bind under pain of sin, and unites your daily prayers with the Masses, indulgences, and merits of religious orders and millions of faithful around the world.
+
+Six historic confraternities featured in this documentary reel:
+• Confraternity of the Most Holy Rosary (Dominican, 1475) — Pray 15 mysteries weekly; share in all prayers, Masses, and merits of the Dominican Order worldwide plus plenary indulgences
+• Confraternity of the Brown Scapular (Carmelite, 1251) — Investiture and faithful wearing of Our Lady of Mount Carmel’s habit; spiritual affiliation with the Carmelite family, maternal protection in life and death, and the Sabbatine Privilege
+• Association / Confraternity of the Miraculous Medal (Vincentian, 1830) — Wear the blessed medal with trust and pray “O Mary, conceived without sin...”; continual share in Vincentian Masses, novenas, and abundant graces promised by Our Lady
+• Archconfraternity of the Three Hail Marys (Pope Benedict XV, 1921) — Pray Three Hail Marys morning and evening honoring the Father’s Power, Son’s Wisdom, and Holy Spirit’s Mercy; praised by saints for purity and final perseverance
+• Archconfraternity of the Holy Face (Tours, Pope Leo XIII, 1885) — Pray the Golden Arrow and acts of reparation for blasphemy and profaned Sundays; spiritual kinship with St. Thérèse of the Child Jesus and the Holy Face
+• Confraternity of the Most Holy Name of Jesus (Lyons 1274 / Pope Pius IV 1564) — Dominican fellowship devoted to revering the Name of Jesus, renouncing profane speech, and strengthening parish and family faith
+
+“Bear one another’s burdens, and so fulfill the law of Christ.” — Galatians 6:2
+
+#CatholicConfraternities #HolyRosary #BrownScapular #MiraculousMedal #ThreeHailMarys #HolyFaceOfJesus #HolyNameSociety #CatholicDevotions #CatholicTradition #SoulSanctum`,
+});
+
+registerStandaloneReelRoutes({
+  slug: 'divine-mercy-chaplet-reel',
+  mp4Name: 'divine-mercy-chaplet-reel.mp4',
+  posterName: 'divine-mercy-chaplet-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Chaplet-of-Divine-Mercy-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Chaplet-of-Divine-Mercy-Cover.jpg',
+  pageTitle: 'The Chaplet of the Divine Mercy — Vision, Prayer & 14 Promises of Jesus',
+  eyebrow: 'Soul Sanctum Documentary Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Chaplet of the Divine Mercy: Origin, How to Pray & 14 Promises',
+  summaryHtml: 'Narrated vertical documentary recounting <strong>St. Faustina Kowalska’s</strong> 1935 vision in Vilnius of the chastising angel stayed by prayer (<em>Diary</em>, 474–476), the step-by-step instructions Our Lord gave for praying the <strong>Chaplet of the Divine Mercy</strong> on ordinary Rosary beads, the <strong>3:00 PM Hour of Great Mercy</strong>, and all <strong>14 Promises of Jesus</strong> recorded in <em>Divine Mercy in My Soul</em>. Featuring authentic sacred art including Eugeniusz Kazimirowski’s original 1934 Vilnius painting, Adolf Hyła’s Łagiewniki image, Rembrandt’s <em>Return of the Prodigal Son</em>, and Diego Velázquez’s <em>Christ Crucified</em>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 4m 39s • 14.9 MB)',
+  ver: 1,
+  caption: `The Chaplet of the Divine Mercy: Origin, How to Pray & 14 Promises of Jesus
+
+“Through this chaplet you will obtain everything, if what you ask for is compatible with My will.” — Jesus to St. Faustina Kowalska (Diary, 1731)
+
+In September 1935 in Vilnius, St. Faustina beheld an angel sent by God to chastise a city. Seeing the Holy Trinity and hearing interior words of pleading mercy, she prayed—and the angel became powerless to strike (Diary, 474–476). The very next day, Jesus taught her how to pray the Chaplet on ordinary Rosary beads:
+
+How to Pray the Chaplet (Diary, 476):
+• Opening: One Our Father, one Hail Mary, and the Apostles’ Creed
+• On the Our Father beads: “Eternal Father, I offer You the Body and Blood, Soul and Divinity of Your dearly beloved Son, Our Lord Jesus Christ, in atonement for our sins and those of the whole world.”
+• On the ten Hail Mary beads: “For the sake of His sorrowful Passion, have mercy on us and on the whole world.”
+• Closing (3 times): “Holy God, Holy Mighty One, Holy Immortal One, have mercy on us and on the whole world.”
+
+All 14 Promises of Jesus in St. Faustina’s Diary:
+1. Veneration of the Divine Mercy Image — The soul will not perish; victory over enemies here on earth and at death (Diary, 48)
+2. Rays of Blood & Water — Shield souls from wrath; complete remission on the Feast of Mercy (Diary, 299–300)
+3. Feast of Mercy (First Sunday after Easter) — Confession and Holy Communion obtain complete forgiveness of sins and punishment (Diary, 699)
+4. Mercy at the Hour of Death — Whoever recites the Chaplet receives great mercy at death (Diary, 687)
+5. Last Hope of Sinners — Even the most hardened sinner who recites it once receives grace from infinite mercy (Diary, 687)
+6. Embraced in Life and Death — Souls who pray it are embraced by mercy throughout life and at death (Diary, 754)
+7. Merciful Savior, Not Judge — For souls who spread the honor of His mercy (Diary, 1075)
+8. Prayer for Conversion of Sinners — Always heard and answered (Diary, 1397)
+9. Mercy Greater Than All Sin — Greater than your sins and those of the entire world (Diary, 1485)
+10. Wondrous Power for Priests — Anointed words that touch hearts when proclaiming mercy (Diary, 1521)
+11. Obtain Everything Compatible with God’s Will — Granted through this Chaplet (Diary, 1731)
+12. Peace for Hardened Sinners — Souls filled with peace and a happy hour of death (Diary, 1541)
+13. Prayed Beside the Dying — Jesus stands between the Father and the dying soul as Merciful Savior, not just Judge (Diary, 1541)
+14. The 3:00 PM Hour of Great Mercy — Immerse yourself in His Passion; nothing is refused when asked in virtue of His Passion (Diary, 1320)
+
+Jesus, I trust in You.
+
+#DivineMercy #DivineMercyChaplet #StFaustina #JesusITrustInYou #HourOfMercy #DivineMercySunday #CatholicPrayer #CatholicTradition #SoulSanctum`,
+});
+
+registerStandaloneReelRoutes({
+  slug: 'eucharist-history-reel',
+  mp4Name: 'eucharist-history-reel.mp4',
+  posterName: 'eucharist-history-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-The-Holy-Eucharist-History-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-The-Holy-Eucharist-Cover.jpg',
+  pageTitle: 'The Holy Eucharist — Source & Summit of Christian Life',
+  eyebrow: 'Soul Sanctum Documentary Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Holy Eucharist: Source & Summit, John 6, Transubstantiation & History',
+  summaryHtml: 'Narrated vertical documentary tracing the complete biblical and historical story of the <strong>Holy Eucharist</strong>—proclaimed by Vatican II (<em>Lumen Gentium</em> 11) as the <strong>source and summit of the Christian life</strong>. Journey from the <strong>Old Testament foreshadowings</strong> (Tree of Life, Abel’s Blood, Melchizedek, the Passover Lamb, Manna, Bread of the Presence, Isaiah’s Altar Coal, Bethlehem, and the <em>Todah</em> meal), through <strong>John 6 (the Bread of Life Discourse)</strong> and <strong>Christ’s Institution at the Last Supper</strong>, to Emmaus, the <em>Didache</em> (79 AD), the Church Fathers, <strong>Transubstantiation</strong> (Fourth Lateran Council 1215), the <strong>Miracle of Lanciano</strong>, Corpus Christi, the Council of Trent, St. Pius X, Vatican II, and modern Eucharistic Renewal. Illustrated with classical museum masterpieces by Rubens, Dieric Bouts, Murillo, Leonardo da Vinci, Caravaggio, and Raphael.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 8m 18s • 22.9 MB)',
+  ver: 4,
+  caption: `The Holy Eucharist: Source & Summit of the Christian Life
+
+“I am the living bread that came down from heaven; whoever eats this bread will live forever.” — John 6:51
+
+From the wound of Eden to the Wedding Feast of the Lamb, the Holy Eucharist stands at the very heart of God’s plan to reunite humanity with Himself:
+
+• Old Testament Foreshadowings — The Tree of Life (Gen 2:9), Abel’s Blood (Gen 4:10; Heb 12:24), Melchizedek’s bread and wine (Gen 14:18), the First Passover Lamb (Ex 12), Manna from Heaven (Ex 16), Covenant Blood (Ex 24), the Bread of the Presence (Ex 25), Elisha’s loaves, Psalm 23, Isaiah’s glowing altar coal (Is 6), Bethlehem (“House of Bread”), Ezekiel’s scroll, and the Levitical Todah (“thanksgiving”) sacrifice
+• John 6 — The Bread of Life Discourse — After taking, blessing, breaking, and giving loaves to 5,000, Jesus teaches literally: “Unless you eat the flesh of the Son of Man and drink his blood, you have no life in you” (Jn 6:53–54). When crowds recoil and walk away, He does not retreat into metaphor.
+• Institution at the Last Supper — On Holy Thursday during Passover, Jesus transforms bread and wine into His Body and Blood of the New Covenant, commanding: “Do this in remembrance of Me” (Mt 26:26–28; Lk 22:19).
+• Apostolic & Patristic Witness — Recognized in the breaking of bread at Emmaus (Lk 24), celebrated house-to-house (Acts 2:46) and by St. Paul (1 Cor 11), preserved in the Didache (79 AD) and confessed unanimously by St. Ignatius of Antioch (107 AD), St. Justin Martyr (150 AD), and St. Athanasius (315 AD).
+• Transubstantiation & Lanciano — Formalized at the Fourth Lateran Council (1215): the outward appearances (accidents) of bread and wine remain, while their entire inner reality (substance) is truly, really, and substantially changed into the Body, Blood, Soul, and Divinity of Christ—confirmed visibly in the Miracle of Lanciano (c. 700 AD).
+• Across the Ages to Today — Feast of Corpus Christi (1264, St. Thomas Aquinas), Council of Trent (1545–1563), Roman Catechism (1566), St. Peter Julian Eymard, St. Pius X (daily Communion, 1905), Vatican II’s Lumen Gentium 11 (“source and summit of the Christian life”), and today’s Eucharistic Revival.
+
+“I am with you always, until the end of the age.” — Matthew 28:20
+
+#TheEucharist #HolyEucharist #RealPresence #Transubstantiation #BreadOfLife #John6 #SourceAndSummit #LastSupper #CorpusChristi #CatholicChurch #CatholicHistory #SoulSanctum`,
+});
+
+app.get('/soul-sanctum-logos', (_req, res) => {
+  const variations = [
+    {
+      num: 'I',
+      slug: 'variation-1-roman-lapidary',
+      name: 'Roman Lapidary',
+      font: 'Cinzel Small Caps • Flared Latin Cross',
+      desc: 'Monumental Roman basilica small caps with a sculpted, gently flared Latin cross whose crossbar aligns seamlessly with the small-cap capline and rises gracefully above the capital S.',
+    },
+    {
+      num: 'II',
+      slug: 'variation-2-cathedral-stacked',
+      name: 'Cathedral Stacked',
+      font: 'Cormorant Garamond • Stepped Calvary Cross',
+      desc: 'Two-tier editorial crest with flanked SOUL above SANCTUM, featuring a slender gilded cross resting on a subtle two-step Calvary base.',
+    },
+    {
+      num: 'III',
+      slug: 'variation-3-monastic-illuminated',
+      name: 'Monastic Illuminated',
+      font: 'EB Garamond • Trefoil Cross Bottony',
+      desc: 'Classical Renaissance scriptorium small caps pairing alabaster ivory SOUL with antique gold SANCTUM and a Trinitarian trefoil-budded Cross Bottony.',
+    },
+    {
+      num: 'IV',
+      slug: 'variation-4-sanctuary-monstrance',
+      name: 'Sanctuary Monstrance',
+      font: 'Cinzel Medium • Radiant Cross-T & Double Cartouche',
+      desc: 'Wide-tracked small caps framed in a double-hairline sanctuary cartouche with four delicate diagonal glory rays radiating from the cross intersection.',
+    },
+    {
+      num: 'V',
+      slug: 'variation-5-modern-minimal',
+      name: 'Modern Sacred Minimal',
+      font: 'Marcellus Small Caps • Luminous Gold Cross',
+      desc: 'Airy contemporary wordmark in alabaster ivory accented by a crisp golden-ratio Roman cross and subtle gold interpunct—razor-sharp at both mobile header and banner sizes.',
+    },
+  ];
+
+  const cardsHtml = variations
+    .map(
+      (v) => `
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <span class="eyebrow">Variation ${v.num} • ${v.font}</span>
+          <h2>${v.name}</h2>
+        </div>
+        <div class="theme-pills" role="group" aria-label="Preview background">
+          <button class="pill active" onclick="setCardMode('${v.slug}','dark',this)">Dark Sanctuary</button>
+          <button class="pill" onclick="setCardMode('${v.slug}','parchment',this)">Warm Parchment</button>
+        </div>
+      </div>
+      <div class="preview-box" id="box-${v.slug}">
+        <img id="img-${v.slug}" src="/downloads/logos/${v.slug}-dark-card.png?v=3" alt="Soul Sanctum Logo Variation ${v.num}: ${v.name}" loading="lazy" />
+      </div>
+      <p class="desc">${v.desc}</p>
+      <div class="actions">
+        <a class="btn primary" href="/downloads/logos/${v.slug}-gold-transparent.png?v=3" download="Soul-Sanctum-${v.slug}-Gold-Transparent.png">Download Gold PNG (Transparent)</a>
+        <a class="btn" href="/downloads/logos/${v.slug}-light-transparent.png?v=3" download="Soul-Sanctum-${v.slug}-Espresso-Transparent.png">Download Dark-Ink PNG (Transparent)</a>
+        <a class="btn" href="/downloads/logos/${v.slug}-dark-card.png?v=3" download="Soul-Sanctum-${v.slug}-Dark-Card.png">Dark Card PNG</a>
+        <a class="btn" href="/downloads/logos/${v.slug}-parchment-card.png?v=3" download="Soul-Sanctum-${v.slug}-Parchment-Card.png">Parchment Card PNG</a>
+      </div>
+    </article>`
+    )
+    .join('\n');
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soul Sanctum — Five Cross-T Wordmark Variations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #0f0b08; --card: #18120d; --border: #2e2319; --gold: #dfc075; --text: #f3ece0; --muted: #b7a892; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.55; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 20px 72px; }
+    header { text-align: center; margin-bottom: 36px; border-bottom: 1px solid var(--border); padding-bottom: 28px; }
+    .top-eye { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 10px; }
+    h1 { font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 38px); font-weight: 600; margin: 0 0 12px; color: #f8efd9; letter-spacing: 0.04em; }
+    header p { color: var(--muted); max-width: 680px; margin: 0 auto 20px; font-size: 15px; }
+    .global-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 28px; }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 4px; }
+    h2 { font-family: 'Cinzel', serif; font-size: 22px; margin: 0; color: #f7eed9; font-weight: 600; }
+    .preview-box { border-radius: 12px; overflow: hidden; border: 1px solid #2b2016; background: #0d0906; }
+    .preview-box img { width: 100%; height: auto; display: block; }
+    .desc { color: var(--muted); font-size: 14px; margin: 14px 0 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 500; border: 1px solid #3c2e20; color: var(--text); background: #211912; transition: all .15s; cursor: pointer; }
+    .btn:hover { border-color: var(--gold); color: #fff; }
+    .btn.primary { background: linear-gradient(135deg, #d7b25f, #a97c29); color: #16100a; border-color: transparent; font-weight: 600; }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .theme-pills { display: inline-flex; background: #110c08; border: 1px solid #2e2319; border-radius: 999px; padding: 3px; gap: 3px; }
+    .pill { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 500; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .pill.active { background: #2d2116; color: var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="top-eye">Soul Sanctum Brand Identity Study</span>
+      <h1>Five Cross-Integrated Wordmark Variations</h1>
+      <p>Each design sets <strong>SOUL SANCTUM</strong> in true small caps so the sacred cross replaces the letter <strong>“T”</strong> in <em>SANCTUM</em>—aligning the crossbar with the small-cap top line for effortless readability while the vertical stem rises gracefully above.</p>
+      <div class="global-bar">
+        <button class="btn" onclick="setAllMode('dark')">Preview All on Dark Sanctuary</button>
+        <button class="btn" onclick="setAllMode('parchment')">Preview All on Warm Parchment</button>
+        <a class="btn primary" href="/downloads/logos/soul-sanctum-5-variations-sheet.png?v=3" download="Soul-Sanctum-All-5-Logo-Variations.png">Download All-5 Comparison Sheet (PNG)</a>
+      </div>
+    </header>
+    ${cardsHtml}
+  </div>
+  <script>
+    function setCardMode(slug, mode, btn) {
+      const img = document.getElementById('img-' + slug);
+      img.src = '/downloads/logos/' + slug + '-' + (mode === 'dark' ? 'dark-card' : 'parchment-card') + '.png?v=3';
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function setAllMode(mode) {
+      document.querySelectorAll('.card').forEach(card => {
+        const pills = card.querySelectorAll('.pill');
+        const target = mode === 'dark' ? pills[0] : pills[1];
+        if (target) target.click();
+      });
+    }
+  </script>
+</body>
+</html>`);
+});
+
+app.get('/roman-lapidary-logos', (_req, res) => {
+  const variations = [
+    {
+      num: 'I',
+      slug: 'lapidary-1-imperial-basilica',
+      name: 'Imperial Basilica',
+      font: 'Cinzel Small Caps • Pure Chiseled Short-Beam Cross',
+      desc: 'Classic Roman basilica small caps with a sculpted, gently flared Latin cross whose short upper beam aligns cleanly with the capital S cap height, accented by a fine chiseled bevel highlight and hairline diamond rule.',
+    },
+    {
+      num: 'II',
+      slug: 'lapidary-2-vatican-filigree',
+      name: 'Vatican Filigree',
+      font: 'Cinzel Small Caps • Goldsmith C-Volute Cross & Filigree Divider',
+      desc: 'Refined Roman lapidary wordmark enriched with delicate goldsmith C-volute filigree scrolls and tiny pearl buds cradling the cross intersection, paired with a symmetrical S-scroll filigree divider beneath.',
+    },
+    {
+      num: 'III',
+      slug: 'lapidary-3-baroque-filigree',
+      name: 'Baroque Filigree Crest',
+      font: 'Cinzel Small Caps • Pierced Lace Cross & Twin Filigree Borders',
+      desc: 'Ornate reliquary-inspired lapidary crest featuring a pierced inner-engraved short cross with pearl finials and filigree aureole, framed between mirrored upper and lower baroque scrollwork borders.',
+    },
+    {
+      num: 'IV',
+      slug: 'lapidary-4-cathedral-inscription',
+      name: 'Cathedral Inscription',
+      font: 'Cinzel Bold Small Caps • Stepped Altar Plinth & Portal Rules',
+      desc: 'Monumental stone-carved weight in Cinzel Bold with a two-step altar plinth at the foot of the short-beam cross, anchored between twin parallel Roman architectural rules with square corner stops.',
+    },
+    {
+      num: 'V',
+      slug: 'lapidary-5-twotone-sanctuary',
+      name: 'Two-Tone Sanctuary',
+      font: 'Cinzel Small Caps • Alabaster Ivory Letters & Burnished Gold Cross',
+      desc: 'Regal two-tone lapidary contrast setting SOUL and SANC/UM in warm alabaster ivory (or deep espresso on parchment) so the short-beam gold cross with its subtle diamond glory medallion shines as the sacred centerpiece.',
+    },
+  ];
+
+  const cardsHtml = variations
+    .map(
+      (v) => `
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <span class="eyebrow">Roman Lapidary ${v.num} • ${v.font}</span>
+          <h2>${v.name}</h2>
+        </div>
+        <div class="theme-pills" role="group" aria-label="Preview background">
+          <button class="pill active" onclick="setCardMode('${v.slug}','dark',this)">Dark Sanctuary</button>
+          <button class="pill" onclick="setCardMode('${v.slug}','parchment',this)">Warm Parchment</button>
+        </div>
+      </div>
+      <div class="preview-box">
+        <img id="img-${v.slug}" src="/downloads/logos/${v.slug}-dark-card.png?v=5" alt="Soul Sanctum Roman Lapidary ${v.num}: ${v.name}" loading="lazy" />
+      </div>
+      <p class="desc">${v.desc}</p>
+      <div class="actions">
+        <a class="btn primary" href="/downloads/logos/${v.slug}-gold-transparent.png?v=5" download="Soul-Sanctum-${v.slug}-Gold-Transparent.png">Download Gold PNG (Transparent)</a>
+        <a class="btn" href="/downloads/logos/${v.slug}-light-transparent.png?v=5" download="Soul-Sanctum-${v.slug}-Espresso-Transparent.png">Download Dark-Ink PNG (Transparent)</a>
+        <a class="btn" href="/downloads/logos/${v.slug}-dark-card.png?v=5" download="Soul-Sanctum-${v.slug}-Dark-Card.png">Dark Card PNG</a>
+        <a class="btn" href="/downloads/logos/${v.slug}-parchment-card.png?v=5" download="Soul-Sanctum-${v.slug}-Parchment-Card.png">Parchment Card PNG</a>
+      </div>
+    </article>`
+    )
+    .join('\n');
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soul Sanctum — Five Roman Lapidary Variations (Short Cross &amp; Filigree)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #0f0b08; --card: #18120d; --border: #2e2319; --gold: #dfc075; --text: #f3ece0; --muted: #b7a892; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.55; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 20px 72px; }
+    header { text-align: center; margin-bottom: 36px; border-bottom: 1px solid var(--border); padding-bottom: 28px; }
+    .top-eye { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 10px; }
+    h1 { font-family: 'Cinzel', serif; font-size: clamp(25px, 4vw, 37px); font-weight: 600; margin: 0 0 12px; color: #f8efd9; letter-spacing: 0.04em; }
+    header p { color: var(--muted); max-width: 700px; margin: 0 auto 20px; font-size: 15px; }
+    .global-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 28px; }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 4px; }
+    h2 { font-family: 'Cinzel', serif; font-size: 22px; margin: 0; color: #f7eed9; font-weight: 600; }
+    .preview-box { border-radius: 12px; overflow: hidden; border: 1px solid #2b2016; background: #0d0906; }
+    .preview-box img { width: 100%; height: auto; display: block; }
+    .desc { color: var(--muted); font-size: 14px; margin: 14px 0 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 500; border: 1px solid #3c2e20; color: var(--text); background: #211912; transition: all .15s; cursor: pointer; }
+    .btn:hover { border-color: var(--gold); color: #fff; }
+    .btn.primary { background: linear-gradient(135deg, #d7b25f, #a97c29); color: #16100a; border-color: transparent; font-weight: 600; }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .theme-pills { display: inline-flex; background: #110c08; border: 1px solid #2e2319; border-radius: 999px; padding: 3px; gap: 3px; }
+    .pill { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 500; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .pill.active { background: #2d2116; color: var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="top-eye">Soul Sanctum • Roman Lapidary Collection</span>
+      <h1>Five Roman Lapidary Variations</h1>
+      <p>Five refined expressions of the <strong>Roman Lapidary</strong> small-caps wordmark with a shortened upper cross beam aligned cleanly to the capital <strong>S</strong> cap height—including two goldsmith <strong>filigree</strong> editions.</p>
+      <div class="global-bar">
+        <button class="btn" onclick="setAllMode('dark')">Preview All on Dark Sanctuary</button>
+        <button class="btn" onclick="setAllMode('parchment')">Preview All on Warm Parchment</button>
+        <a class="btn primary" href="/downloads/logos/roman-lapidary-5-variations-sheet.png?v=5" download="Soul-Sanctum-Roman-Lapidary-5-Variations.png">Download All-5 Comparison Sheet (PNG)</a>
+      </div>
+    </header>
+    ${cardsHtml}
+  </div>
+  <script>
+    function setCardMode(slug, mode, btn) {
+      const img = document.getElementById('img-' + slug);
+      img.src = '/downloads/logos/' + slug + '-' + (mode === 'dark' ? 'dark-card' : 'parchment-card') + '.png?v=5';
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function setAllMode(mode) {
+      document.querySelectorAll('.card').forEach(card => {
+        const pills = card.querySelectorAll('.pill');
+        const target = mode === 'dark' ? pills[0] : pills[1];
+        if (target) target.click();
+      });
+    }
+  </script>
+</body>
+</html>`);
+});
+
+app.get('/small-caps-logos', (_req, res) => {
+  const variations = [
+    {
+      num: 'I',
+      slug: 'smallcaps-1-trajan-imperial',
+      name: 'Trajan Imperial',
+      font: 'Cinzel Medium • Airy Wide-Tracked Monumental Small Caps',
+      desc: 'Stately wide-tracked Cinzel proportions with tall monumental capitals paired with crisp 68% small caps and a capline-aligned, symmetrically flared Cross-T over a fine diamond rule.',
+    },
+    {
+      num: 'II',
+      slug: 'smallcaps-2-garamond-breviary',
+      name: 'Garamond Breviary',
+      font: 'EB Garamond • Classic Vatican Missal & Breviary Small Caps',
+      desc: 'Warm Renaissance book-title proportions in EB Garamond—the enduring typeface of Catholic missals and breviaries—with harmonious small-cap rhythm and a weight-matched flared Cross-T.',
+    },
+    {
+      num: 'III',
+      slug: 'smallcaps-3-cormorant-cathedral',
+      name: 'Cormorant Cathedral',
+      font: 'Cormorant Garamond • High-Contrast Sculpted Editorial Small Caps',
+      desc: 'Tall, aristocratic high-contrast serif proportions in Cormorant Garamond with refined razor-crisp terminals framed between delicate upper and lower architectural hairline rules.',
+    },
+    {
+      num: 'IV',
+      slug: 'smallcaps-4-baskerville-abbey',
+      name: 'Baskerville Abbey',
+      font: 'Libre Baskerville • Stately Ecclesiastical Print Small Caps',
+      desc: 'Dignified 18th-century ecclesiastical print typography in Libre Baskerville—generous open bowls, sturdy authority, and effortless legibility even at compact header sizes.',
+    },
+    {
+      num: 'V',
+      slug: 'smallcaps-5-crimson-missal',
+      name: 'Crimson Missal',
+      font: 'Crimson Pro • Two-Tone Alabaster Ivory & Burnished Gold Cross-T',
+      desc: 'Soul Sanctum’s own liturgical reading serif in crisp modern small caps—contrasting luminous alabaster ivory letters (or deep espresso on parchment) against a warm antique gold Cross-T.',
+    },
+  ];
+
+  const cardsHtml = variations
+    .map(
+      (v) => `
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <span class="eyebrow">Small Caps ${v.num} • ${v.font}</span>
+          <h2>${v.name}</h2>
+        </div>
+        <div class="theme-pills" role="group" aria-label="Preview background">
+          <button class="pill active" onclick="setCardMode('${v.slug}','dark',this)">Dark Sanctuary</button>
+          <button class="pill" onclick="setCardMode('${v.slug}','parchment',this)">Warm Parchment</button>
+        </div>
+      </div>
+      <div class="preview-box">
+        <img id="img-${v.slug}" src="/downloads/logos/${v.slug}-dark-card.png?v=1" alt="Soul Sanctum Small Caps ${v.num}: ${v.name}" loading="lazy" />
+      </div>
+      <p class="desc">${v.desc}</p>
+      <div class="actions">
+        <a class="btn primary" href="/downloads/logos/${v.slug}-gold-transparent.png?v=1" download="Soul-Sanctum-${v.slug}-Gold-Transparent.png">Download Gold PNG (Transparent)</a>
+        <a class="btn" href="/downloads/logos/${v.slug}-light-transparent.png?v=1" download="Soul-Sanctum-${v.slug}-Espresso-Transparent.png">Download Dark-Ink PNG (Transparent)</a>
+        <a class="btn" href="/downloads/logos/${v.slug}-dark-card.png?v=1" download="Soul-Sanctum-${v.slug}-Dark-Card.png">Dark Card PNG</a>
+        <a class="btn" href="/downloads/logos/${v.slug}-parchment-card.png?v=1" download="Soul-Sanctum-${v.slug}-Parchment-Card.png">Parchment Card PNG</a>
+      </div>
+    </article>`
+    )
+    .join('\n');
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soul Sanctum — Five Small-Caps Serif Wordmark Variations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #0f0b08; --card: #18120d; --border: #2e2319; --gold: #dfc075; --text: #f3ece0; --muted: #b7a892; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.55; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 20px 72px; }
+    header { text-align: center; margin-bottom: 36px; border-bottom: 1px solid var(--border); padding-bottom: 28px; }
+    .top-eye { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 10px; }
+    h1 { font-family: 'Cinzel', serif; font-size: clamp(25px, 4vw, 37px); font-weight: 600; margin: 0 0 12px; color: #f8efd9; letter-spacing: 0.04em; }
+    header p { color: var(--muted); max-width: 720px; margin: 0 auto 20px; font-size: 15px; }
+    .global-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 28px; }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 4px; }
+    h2 { font-family: 'Cinzel', serif; font-size: 22px; margin: 0; color: #f7eed9; font-weight: 600; }
+    .preview-box { border-radius: 12px; overflow: hidden; border: 1px solid #2b2016; background: #0d0906; }
+    .preview-box img { width: 100%; height: auto; display: block; }
+    .desc { color: var(--muted); font-size: 14px; margin: 14px 0 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 500; border: 1px solid #3c2e20; color: var(--text); background: #211912; transition: all .15s; cursor: pointer; }
+    .btn:hover { border-color: var(--gold); color: #fff; }
+    .btn.primary { background: linear-gradient(135deg, #d7b25f, #a97c29); color: #16100a; border-color: transparent; font-weight: 600; }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .theme-pills { display: inline-flex; background: #110c08; border: 1px solid #2e2319; border-radius: 999px; padding: 3px; gap: 3px; }
+    .pill { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 500; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .pill.active { background: #2d2116; color: var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="top-eye">Soul Sanctum • Classical Small-Caps Collection</span>
+      <h1>Five Small-Caps Serif Variations</h1>
+      <p>Five distinct liturgical serif interpretations of <strong>Soul Sanctum</strong> in true small caps—each custom-tailored with the matched-weight, capline-aligned flared <strong>Cross-T</strong> calibrated to every typeface’s exact stem weight and proportions.</p>
+      <div class="global-bar">
+        <button class="btn" onclick="setAllMode('dark')">Preview All on Dark Sanctuary</button>
+        <button class="btn" onclick="setAllMode('parchment')">Preview All on Warm Parchment</button>
+        <a class="btn primary" href="/downloads/logos/soul-sanctum-smallcaps-5-sheet.png?v=1" download="Soul-Sanctum-Small-Caps-5-Variations.png">Download All-5 Comparison Sheet (PNG)</a>
+      </div>
+    </header>
+    ${cardsHtml}
+  </div>
+  <script>
+    function setCardMode(slug, mode, btn) {
+      const img = document.getElementById('img-' + slug);
+      img.src = '/downloads/logos/' + slug + '-' + (mode === 'dark' ? 'dark-card' : 'parchment-card') + '.png?v=1';
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function setAllMode(mode) {
+      document.querySelectorAll('.card').forEach(card => {
+        const pills = card.querySelectorAll('.pill');
+        const target = mode === 'dark' ? pills[0] : pills[1];
+        if (target) target.click();
+      });
+    }
+  </script>
+</body>
+</html>`);
+});
+
 app.get('/api/catholic-ai/health', (_req, res) => {
   res.json({
     status: 'ok',
