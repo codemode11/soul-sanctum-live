@@ -1677,7 +1677,7 @@ export default function App() {
                             {featuredMastheadArticle.title}
                           </h2>
 
-                          <p className="font-serif text-[14px] sm:text-[15px] xl:text-[16px] text-[#28243A] leading-relaxed max-w-3xl">
+                          <p className="font-serif text-[14px] sm:text-[14.5px] lg:text-[clamp(11.5px,1.08vw,15.5px)] text-[#28243A] leading-relaxed lg:whitespace-nowrap">
                             {featuredMastheadArticle.summary}
                           </p>
 
