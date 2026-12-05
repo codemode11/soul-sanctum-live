@@ -1190,6 +1190,181 @@ At this the Jews answered and said to him, "What sign can you show us for doing 
       title: 'The Mother and Head of All Churches and the Living Temple of Christ',
       content: `Today the universal Church celebrates the Dedication of the Archbasilica of the Most Holy Savior and Saints John the Baptist and the Evangelist at the Lateran—consecrated by Pope St. Sylvester I on November 9, 324 as the Cathedral of the Bishop of Rome and inscribed "Omnium Urbis et Orbis Ecclesiarum Mater et Caput" ("Mother and Head of All the Churches of the City and the World"). As St. Caesarius of Arles reminds us, while we honor the visible sanctuary of stone from which the sacramental waters of Baptism and the Eucharist flow (Ezekiel 47), we ourselves are the living temples of the Holy Spirit (1 Corinthians 3:16) whom Christ cleanses by His zeal.`
     }
+  },
+
+  // Saturday of the First Week of Advent (Dec 5, 2026) / St. Sabas
+  '2026-12-05': {
+    id: 'reading-2026-12-05',
+    date: '2026-12-05',
+    liturgicalDay: 'Saturday of the First Week of Advent / Optional Memorial of St. Sabas, Abbot',
+    liturgicalSeason: 'Advent (Year I / Cycle B)',
+    liturgicalColor: 'violet',
+    liturgicalRank: 'Optional Memorial',
+    firstReading: {
+      citation: 'Isaiah 30:19-21, 23-26',
+      theme: 'He will be your Teacher; "This is the way; walk in it."',
+      text: `Thus says the Lord GOD, the Holy One of Israel:
+O people of Zion, who dwell in Jerusalem, no more will you weep; he will be gracious to you when you cry out, as soon as he hears he will answer you. The Lord will give you the bread you need and the water for which you thirst. No longer will your Teacher hide himself, but with your own eyes you shall see your Teacher, while from behind, a voice shall sound in your ears: "This is the way; walk in it," when you would turn to the right or to the left.
+
+He will give rain for the seed that you sow in the ground, and the wheat that the soil produces will be rich and abundant. On that day your cattle will graze in spacious meadows; the oxen and the asses that till the ground will eat silage tossed to them with shovel and pitchfork. Upon every high mountain and lofty hill there will be streams of running water. On the day of the great slaughter, when the towers fall, the light of the moon will be like that of the sun and the light of the sun will be seven times greater like the light of seven days. On the day the LORD binds up the wounds of his people, he will heal the bruises left by his blows.`
+    },
+    responsorialPsalm: {
+      citation: 'Psalm 147:1-2, 3-4, 5-6',
+      antiphon: 'Blessed are all who wait for the Lord.',
+      verses: [
+        'Praise the LORD, for he is good; sing praise to our God, for he is gracious; it is fitting to praise him. The LORD rebuilds Jerusalem; the dispersed of Israel he gathers.',
+        'He heals the brokenhearted and binds up their wounds. He tells the number of the stars; he calls each by name.',
+        'Great is our Lord and mighty in power: to his wisdom there is no limit. The LORD sustains the lowly; the wicked he casts to the ground.'
+      ]
+    },
+    alleluia: {
+      verse: 'The LORD is our judge, our lawgiver, our king; he it is who will save us.'
+    },
+    gospel: {
+      citation: 'Matthew 9:35—10:1, 5a, 6-8',
+      text: `Jesus went around to all the towns and villages, teaching in their synagogues, proclaiming the gospel of the kingdom, and curing every disease and illness. At the sight of the crowds, his heart was moved with pity for them because they were troubled and abandoned, like sheep without a shepherd. Then he said to his disciples, "The harvest is abundant but the laborers are few; so ask the master of the harvest to send out laborers for his harvest."
+
+Then he summoned his twelve disciples and gave them authority over unclean spirits to drive them out and to cure every disease and every illness. Jesus sent out these twelve after instructing them thus, "Go to the lost sheep of the house of Israel. As you go, make this proclamation: 'The kingdom of heaven is at hand.' Cure the sick, raise the dead, cleanse lepers, drive out demons. Without cost you have received; without cost you are to give."`
+    },
+    reflection: {
+      author: 'St. John Chrysostom and St. Sabas',
+      title: 'The Compassion of the Good Shepherd and the Harvest of Grace',
+      content: `As the first week of Advent draws to a close, the prophet Isaiah consoles Zion: no longer will our Divine Teacher hide Himself; when we cry out in prayer, He answers and whispers to our conscience, "This is the way; walk in it." In the Gospel, Jesus looks upon weary humanity with tender compassion—like sheep without a shepherd—and sends forth His Apostles to heal, cleanse, and announce that the Kingdom of Heaven is at hand. Receiving His mercy freely, we are called in Advent to give freely to those who suffer.`
+    }
+  },
+
+  // Second Sunday of Advent (Dec 6, 2026 — Cycle B)
+  '2026-12-06': {
+    id: 'reading-2026-12-06',
+    date: '2026-12-06',
+    liturgicalDay: 'SECOND SUNDAY OF ADVENT (Commemoration: St. Nicholas of Myra)',
+    liturgicalSeason: 'Advent (Cycle B / Year I)',
+    liturgicalColor: 'violet',
+    liturgicalRank: 'Sunday',
+    holyDayOfObligation: true,
+    firstReading: {
+      citation: 'Isaiah 40:1-5, 9-11',
+      theme: 'Prepare the way of the Lord! Make straight in the wasteland a highway for our God',
+      text: `Comfort, give comfort to my people,
+says your God.
+Speak tenderly to Jerusalem, and proclaim to her
+that her service is at an end,
+her guilt is expiated;
+indeed, she has received from the hand of the LORD
+double for all her sins.
+
+A voice cries out:
+In the desert prepare the way of the LORD!
+Make straight in the wasteland a highway for our God!
+Every valley shall be filled in,
+every mountain and hill shall be made low;
+the rugged land shall be made a plain,
+the rough country, a broad valley.
+Then the glory of the LORD shall be revealed,
+and all people shall see it together;
+for the mouth of the LORD has spoken.
+
+Go up on to a high mountain,
+Zion, herald of glad tidings;
+cry out at the top of your voice,
+Jerusalem, herald of good news!
+Fear not to cry out
+and say to the cities of Judah:
+Here is your God!
+Here comes with power
+the Lord GOD,
+who rules by his strong arm;
+here is his reward with him,
+his recompense before him.
+Like a shepherd he feeds his flock;
+in his arms he gathers the lambs,
+carrying them in his bosom,
+and leading the ewes with care.`
+    },
+    responsorialPsalm: {
+      citation: 'Psalm 85:9-10, 11-12, 13-14',
+      antiphon: 'Lord, let us see your kindness, and grant us your salvation.',
+      verses: [
+        'I will hear what God proclaims; the LORD—for he proclaims peace to his people. Near indeed is his salvation to those who fear him, glory dwelling in our land.',
+        'Kindness and truth shall meet; justice and peace shall kiss. Truth shall spring out of the earth, and justice shall look down from heaven.',
+        'The LORD himself will give his benefits; our land shall yield its increase. Justice shall walk before him, and prepare the way of his steps.'
+      ]
+    },
+    secondReading: {
+      citation: '2 Peter 3:8-14',
+      theme: 'We await new heavens and a new earth in which righteousness dwells',
+      text: `Beloved:
+Do not ignore this one fact, beloved, that with the Lord one day is like a thousand years and a thousand years like one day. The Lord does not delay his promise, as some regard "delay," but he is patient with you, not wishing that any should perish but that all should come to repentance.
+
+But the day of the Lord will come like a thief, and then the heavens will pass away with a mighty roar and the elements will be dissolved by fire, and the earth and everything done on it will be found out.
+
+Since everything is to be dissolved in this way, what sort of persons ought you to be, conducting yourselves in holiness and devotion, waiting for and hastening the coming of the day of God, because of which the heavens will be dissolved in flames and the elements will melt by fire. But according to his promise we await new heavens and a new earth in which righteousness dwells. Therefore, beloved, since you await these things, be eager to be found without spot or blemish before him, at peace.`
+    },
+    alleluia: {
+      verse: 'Prepare the way of the Lord, make straight his paths: all flesh shall see the salvation of God.'
+    },
+    gospel: {
+      citation: 'Mark 1:1-8',
+      text: `The beginning of the gospel of Jesus Christ the Son of God.
+
+As it is written in Isaiah the prophet:
+Behold, I am sending my messenger ahead of you;
+he will prepare your way.
+A voice of one crying out in the desert:
+"Prepare the way of the Lord,
+make straight his paths."
+
+John the Baptist appeared in the desert proclaiming a baptism of repentance for the forgiveness of sins. People of the whole Judean countryside and all the inhabitants of Jerusalem were going out to him and were being baptized by him in the Jordan River as they acknowledged their sins.
+
+John was clothed in camel's hair, with a leather belt around his waist. He fed on locusts and wild honey. And this is what he proclaimed: "One mightier than I is coming after me. I am not worthy to stoop and loosen the thongs of his sandals. I have baptized you with water; he will baptize you with the Holy Spirit."`
+    },
+    reflection: {
+      author: 'Pope St. Gregory the Great and St. Bede the Venerable',
+      title: 'Prepare a Way for the Lord!',
+      content: `On this Second Sunday of Advent, as the second purple candle shines beside the first, Isaiah and Saint John the Baptist summon the entire Church: "Prepare the way of the Lord, make straight his paths!" As Pope St. Gregory the Great teaches, we prepare the Lord's highway in our souls by leveling the mountains of pride through humility, filling the valleys of spiritual sloth with fervent charity and good works, and turning sincerely to sacramental repentance so that Christ may baptize us anew with the Holy Spirit.`
+    }
+  },
+
+  // Monday of the Second Week of Advent / St. Ambrose (Dec 7, 2026)
+  '2026-12-07': {
+    id: 'reading-2026-12-07',
+    date: '2026-12-07',
+    liturgicalDay: 'Monday of the Second Week of Advent / Memorial of St. Ambrose, Bishop and Doctor of the Church',
+    liturgicalSeason: 'Advent (Year I / Cycle B)',
+    liturgicalColor: 'white',
+    liturgicalRank: 'Memorial',
+    firstReading: {
+      citation: 'Isaiah 35:1-10',
+      theme: 'Be strong, fear not! Here is your God; He comes to save you',
+      text: `The desert and the parched land will exult; the steppe will rejoice and bloom. They will bloom with abundant flowers, and rejoice with joyful song. The glory of Lebanon will be given to them, the splendor of Carmel and Sharon; they will see the glory of the LORD, the splendor of our God.
+
+Strengthen the hands that are feeble, make firm the knees that are weak, say to those whose hearts are frightened: Be strong, fear not! Here is your God, he comes with vindication; with divine recompense he comes to save you. Then will the eyes of the blind be opened, the ears of the deaf be cleared; then will the lame leap like a stag, then the tongue of the mute will sing. Streams will burst forth in the desert, and rivers in the steppe. The burning sands will become pools, and the thirsty ground, springs of water.
+
+A highway will be there, called the holy way; no one unclean may pass over it, nor fools go astray on it. Those whom the LORD has ransomed will return and enter Zion singing, crowned with everlasting joy; they will meet with joy and gladness, sorrow and mourning will flee.`
+    },
+    responsorialPsalm: {
+      citation: 'Psalm 85:9ab and 10, 11-12, 13-14',
+      antiphon: 'Behold, our God will come to save us.',
+      verses: [
+        'I will hear what God proclaims; the LORD—for he proclaims peace to his people. Near indeed is his salvation to those who fear him, glory dwelling in our land.',
+        'Kindness and truth shall meet; justice and peace shall kiss. Truth shall spring out of the earth, and justice shall look down from heaven.',
+        'The LORD himself will give his benefits; our land shall yield its increase. Justice shall walk before him, and prepare the way of his steps.'
+      ]
+    },
+    alleluia: {
+      verse: 'Behold, the king will come, the Lord of the earth, and he himself will lift the yoke of our captivity.'
+    },
+    gospel: {
+      citation: 'Luke 5:17-26',
+      text: `One day as Jesus was teaching, Pharisees and teachers of the law, who had come from every village of Galilee and Judea and Jerusalem, were sitting there, and the power of the Lord was with him for healing. And some men brought on a stretcher a man who was paralyzed; they were trying to bring him in and set him in his presence. But not finding a way to bring him in because of the crowd, they went up on the roof and lowered him on the stretcher through the tiles into the middle in front of Jesus.
+
+When Jesus saw their faith, he said, "As for you, your sins are forgiven." Then the scribes and Pharisees began to ask themselves, "Who is this who speaks blasphemies? Who but God alone can forgive sins?" Jesus knew their thoughts and said to them in reply, "What are you thinking in your hearts? Which is easier, to say, 'Your sins are forgiven,' or to say, 'Rise and walk'? But that you may know that the Son of Man has authority on earth to forgive sins"—he said to the one who was paralyzed, "I say to you, rise, pick up your stretcher, and go home." He stood up immediately before them, picked up what he had been lying on, and went home, glorifying God. Then astonishment seized them all and they glorified God, and, struck with awe, they said, "We have seen incredible things today."`
+    },
+    reflection: {
+      author: 'St. Ambrose of Milan',
+      title: 'The Power of Intercessory Faith and Divine Absolution',
+      content: `On the Memorial of St. Ambrose of Milan, the Gospel sets before us the paralyzed man lowered through the roof by the persevering charity of his friends. Jesus first heals the deeper paralysis of the soul—"Your sins are forgiven"—and then heals the body as visible proof of His divine authority. Like St. Ambrose, who brought Augustine to the waters of Baptism through patient prayer and preaching, let us bring the spiritually weary to Christ in Confession and the Eucharist.`
+    }
   }
 };
 

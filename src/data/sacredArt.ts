@@ -16,13 +16,13 @@ export interface NiepokalanowHighResImage {
 export const NIEPOKALANOW_HIGH_RES_IMAGES: NiepokalanowHighResImage[] = [
   {
     id: 'first-sunday-advent-main-story',
-    title: 'Watch as Advent Begins',
-    shortLabel: '0. First Sunday of Advent — Wreath',
+    title: 'Prepare a Way for the Lord!',
+    shortLabel: '0. Second Sunday of Advent — Wreath (Two Lit Candles)',
     resolution: 'High-Res Masthead Photograph',
-    imageUrl: '/images/sunday-stories/advent-main-story.jpg',
-    description: 'The first purple candle of the Advent wreath—the Candle of Hope—shines in the quiet darkness as the Church begins a new liturgical year awaiting the coming of Christ.',
-    attributionText: 'First Sunday of Advent — Cycle B',
-    attributionUrl: 'https://www.ncregister.com/features/112926-sunday-guide',
+    imageUrl: '/images/sunday-stories/advent-main-story.jpg?v=2',
+    description: 'Two purple candles of the Advent wreath—Hope and Peace—shine in the quiet darkness as the Church celebrates the Second Sunday of Advent awaiting the coming of Christ.',
+    attributionText: 'Second Sunday of Advent — Cycle B',
+    attributionUrl: 'https://avosa.org/news/lord-s-day-reflection-prepare-a-way-for-the-lord',
     objectPosition: '50% 50%'
   },
   {

@@ -44,8 +44,6 @@ export const CommentaryView: React.FC<CommentaryViewProps> = ({
     []
   );
 
-  const [selectedMonth, setSelectedMonth] = useState<string>('November');
-
   // Match initial commentary to today's reading date or dynamic Gospel commentary
   const initialCommentary = React.useMemo(() => {
     if (currentReading?.date) {
@@ -56,6 +54,8 @@ export const CommentaryView: React.FC<CommentaryViewProps> = ({
     }
     return ninetyTwoCommentaries[0];
   }, [currentReading, ninetyTwoCommentaries]);
+
+  const [selectedMonth, setSelectedMonth] = useState<string>(() => initialCommentary?.monthName || 'December');
 
   const [selectedCommentary, setSelectedCommentary] = useState<BibleCommentary>(initialCommentary);
   const [copied, setCopied] = useState(false);

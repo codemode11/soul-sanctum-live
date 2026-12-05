@@ -1852,6 +1852,64 @@ From the wound of Eden to the Wedding Feast of the Lamb, the Holy Eucharist stan
 #TheEucharist #HolyEucharist #RealPresence #Transubstantiation #BreadOfLife #John6 #SourceAndSummit #LastSupper #CorpusChristi #CatholicChurch #CatholicHistory #SoulSanctum`,
 });
 
+registerStandaloneReelRoutes({
+  slug: 'st-charbel-reel',
+  mp4Name: 'st-charbel-reel.mp4',
+  posterName: 'st-charbel-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Saint-Charbel-Documentary-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Saint-Charbel-Cover.jpg',
+  pageTitle: 'Saint Charbel Makhlouf — Life, Virtues, Downcast Gaze & 30,000 Miracles',
+  eyebrow: 'Soul Sanctum Documentary Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'Saint Charbel Makhlouf: The Silent Hermit of Lebanon',
+  summaryHtml: 'Two-minute narrated vertical documentary set to <strong>J. S. Bach’s <em>Air on the G String</em></strong> (orchestral strings), exploring the extraordinary life and heavenly intercession of <strong>Saint Charbel Makhlouf</strong> (1828–1898), Maronite monk and hermit of Annaya, Lebanon. Discover <strong>why he always kept his eyes lowered</strong> in heroic custody of the eyes, the story behind his <strong>miraculous 1950 photograph</strong>, his 23 years of silent fasting, manual labor, and Eucharistic adoration—including the famous <strong>lamp filled with water that burned like oil</strong>—the <strong>45 nights of supernatural light</strong> above his grave, <strong>67 years of incorruption and fragrant healing oil</strong>, over <strong>30,000 documented miracles</strong> (including Nouhad El Shami’s 1993 cure), and the saints who formed or revered him: <strong>St. Nimatullah Al-Hardini</strong>, <strong>St. Rafka</strong>, <strong>St. Pope Paul VI</strong>, and <strong>St. Pope John Paul II</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 06s • 8.4 MB)',
+  ver: 2,
+  caption: `Saint Charbel Makhlouf: The Silent Hermit of Lebanon (1828–1898)
+
+“He looked down on earth so he could gaze forever upon heaven.”
+
+Born Youssef Makhlouf in Bekaa Kafra—the highest mountain village of Lebanon—Saint Charbel slipped away at 23 to join the Lebanese Maronite Order at the Monastery of Saint Maron in Annaya, later spending 23 years in total silence at the Hermitage of Saints Peter and Paul.
+
+• Why He Always Looked Down — St. Charbel practiced heroic custody of the eyes, keeping his gaze fixed on the ground—or lifted only to the altar—so nothing earthly would distract his heart from God. He never sat for a photograph in life; his famous face with downcast eyes appeared mysteriously in a 1950 pilgrim photo taken outside his tomb.
+• Virtues & Spirituality — One meal a day, three hours of sleep on a stone floor, tireless manual work, and hours on his knees before the Blessed Sacrament. One night, when playful servants filled his oil lamp with water, St. Charbel struck a match in serene obedience—and the water burned steadily with a clear flame.
+• Christmas Eve & Afterlife Wonders — Struck by a stroke while elevating the Sacred Host on December 16, 1898, he died on Christmas Eve. For 45 nights, a brilliant light blazed over his tomb. Exhumed four months later, his body was completely incorrupt and exuded a fragrant healing oil and blood for 67 years.
+• Over 30,000 Miracles — Recorded at Annaya across faiths and continents, including Nouhad El Shami (1993), whose paralyzed carotid arteries were healed overnight with two visible surgical scars after St. Charbel appeared to her in a dream.
+• Saints Who Revered Him — Formed as a novice by St. Nimatullah Al-Hardini; contemporary of St. Rafka; canonized by St. Pope Paul VI (1977), who called him an “admirable flower of sanctity”; and deeply venerated by St. Pope John Paul II, who prayed to him for Lebanon and the universal Church.
+
+Saint Charbel, silent friend of the Eucharist, pray for us.
+
+#SaintCharbel #StCharbel #CharbelMakhlouf #Annaya #Lebanon #Maronite #CatholicSaints #Miracles #Eucharist #CatholicDocumentary #SoulSanctum`,
+});
+
+registerStandaloneReelRoutes({
+  slug: 'st-gemma-galgani-reel',
+  mp4Name: 'st-gemma-galgani-reel.mp4',
+  posterName: 'st-gemma-galgani-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Saint-Gemma-Galgani-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Saint-Gemma-Galgani-Cover.jpg',
+  pageTitle: 'Saint Gemma Galgani — Flower of Lucca, Visits from Jesus, Spiritual Warfare & Miracles',
+  eyebrow: 'Soul Sanctum Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'Saint Gemma Galgani: The Flower of Lucca & Mystic of the Passion',
+  summaryHtml: 'A narrated vertical historical biography set to <strong>J.S. Bach’s <em>Cello Suite No. 1 in G Major, BWV 1007 — IV. Sarabande</em></strong> (solo cello), examining the documented life of <strong>Saint Gemma Galgani</strong> (1878–1903) of Lucca, Tuscany. Drawing on accounts from physicians, confessors, and canonized contemporaries, it traces her childhood trials and 1899 healing through <strong>St. Gabriel of Our Lady of Sorrows</strong>, her weekly <strong>stigmata and ecstasies beginning June 8, 1899</strong>, the letters carried by her visible <strong>Guardian Angel</strong> to Venerable Father Germano, the <strong>demonic assaults and scorched diary pages</strong> still preserved today, her death on <strong>Holy Saturday 1903</strong> at age 25, her miraculously enlarged heart, the Passionist monastery built in Lucca two years later, and the saints who revered her—including <strong>St. Padre Pio</strong>, <strong>St. Gabriel</strong>, and <strong>St. Maximilian Kolbe</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 29s • 13.0 MB)',
+  ver: 5,
+  caption: `Saint Gemma Galgani: Historical Biography (1878–1903)
+
+“If you really want to love Jesus, first learn to suffer, for suffering teaches you to love.” — St. Gemma Galgani
+
+On Holy Saturday, April 11, 1903, a twenty-five-year-old Italian laywoman named Gemma Galgani died in Lucca, Tuscany. Over the final four years of her life, physicians, confessors, and future canonized saints documented extraordinary events inside her bedroom: visible wounds mirroring Christ’s Passion, unexplained physical assaults, and quiet, verifiable sanctity.
+
+• Early Sorrow & 1899 Healing — Born in 1878, Gemma lost her mother at seven and her father at nineteen, left caring for seven siblings in poverty. Dying of spinal meningitis in 1899, doctors gave her hours to live—until she prayed a novena to St. Gabriel of Our Lady of Sorrows and rose from bed completely cured.
+• Visits from Jesus & the Stigmata — Refused convent admission due to fragile health, Gemma lived with the Giannini family in radical humility and obedience. On June 8, 1899, she received the stigmata; every Thursday evening until Friday afternoon, Jesus visited her in ecstasy as she bore His bleeding wounds for hardened sinners.
+• Guardian Angel & Spiritual Combat — Gemma spoke daily with her Guardian Angel, who even carried and mailed letters to her spiritual director, Venerable Father Germano. Furious over the souls she won back, the devil physically struck her and scorched pages of her diary—marks still preserved today.
+• Revered by Saints — St. Padre Pio wept while reading her biography and invoked her as his sister in the stigmata. St. Maximilian Kolbe admired her Marian consecration, while St. Gabriel of Our Lady of Sorrows guided her toward Passionist spirituality.
+• Holy Saturday 1903 & Legacy — Offering herself as a victim soul, Gemma died on Holy Saturday, April 11, 1903, at twenty-five. Physicians found her heart miraculously enlarged; two years later, the Passionist monastery she had prophesied rose in Lucca, countless cures followed her death, and Pope Pius XII canonized her in 1940.
+
+Saint Gemma Galgani, Flower of Lucca and daughter of the Passion, pray for us.
+
+#SaintGemma #StGemmaGalgani #FlowerOfLucca #Passionist #Stigmata #PadrePio #GuardianAngel #SpiritualWarfare #CatholicSaints #SoulSanctum`,
+});
+
 app.get('/soul-sanctum-logos', (_req, res) => {
   const variations = [
     {
@@ -5071,13 +5129,36 @@ if ('serviceWorker' in navigator) {
       res.send(unregisterSwClientJs);
     });
 
-    // In dev, mount Vite middlewares so SPA and all existing Vite plugins (Vatican News, RSS, etc.) run smoothly
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true, ws: false, hmr: false },
-      appType: 'spa',
+    // In dev, bind port 3000 immediately while initializing Vite middlewares asynchronously
+    // and excluding large media downloads from chokidar watching so cold starts never time out.
+    const vitePromise = import('vite').then(({ createServer: createViteServer }) =>
+      createViteServer({
+        server: {
+          middlewareMode: true,
+          ws: false,
+          hmr: false,
+          watch: {
+            ignored: [
+              '**/public/downloads/**',
+              '**/dist/**',
+              '**/node_modules/**',
+              '**/.git/**',
+            ],
+          },
+        },
+        appType: 'spa',
+      })
+    );
+
+    vitePromise.catch((err) => {
+      console.error('Failed to initialize Vite dev middleware:', err);
     });
-    app.use(vite.middlewares);
+
+    app.use((req, res, next) => {
+      vitePromise
+        .then((vite) => vite.middlewares(req, res, next))
+        .catch((err) => next(err));
+    });
   } else {
     // In production, serve static build output (Express 5 compatible fallback)
     const distPath = path.resolve(__dirname, 'dist');

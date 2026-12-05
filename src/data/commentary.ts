@@ -2,6 +2,82 @@ import { BibleCommentary, MassReading } from '../types';
 import { getMassReadingsForDate } from './massReadings';
 
 export const BIBLE_COMMENTARIES_DATABASE: BibleCommentary[] = [
+  // Second Sunday of Advent (Cycle B — Dec 6, 2026): Mark 1:1-8
+  {
+    id: 'comm-mark-1-1-8-advent-2-catena',
+    scriptureReference: 'Mark 1:1-8',
+    scriptureText: '"The beginning of the gospel of Jesus Christ the Son of God. As it is written in Isaiah the prophet: Behold, I am sending my messenger ahead of you; he will prepare your way. A voice of one crying out in the desert: Prepare the way of the Lord, make straight his paths. John the Baptist appeared in the desert proclaiming a baptism of repentance for the forgiveness of sins..."',
+    sourceName: 'Bible Commentary',
+    sourceEra: 'Patristic Exegesis, Post-Tridentine Commentary & Vatican Synthesis',
+    author: 'Pope St. Gregory the Great (591 AD) with Catena Aurea Fathers, Cornelius à Lapide, S.J. and Vatican Magisterium',
+    commentaryText: `HOMILY OF POPE ST. GREGORY THE GREAT (591 AD — HOMILY 20 ON THE GOSPELS: PREPARE A WAY FOR THE LORD): Dearly beloved brethren, hear how the Precursor of our Redeemer prepares the road before the coming of the Eternal King! John the Baptist lifts his voice in the wilderness crying: "Prepare the way of the Lord, make straight his paths." Whoever preaches true faith and works of righteousness prepares a road by which the Lord enters the heart of the hearer, so that the power of grace may follow and the light of truth may shine where sin once cast its shadow.
+
+Let us examine, then, how the paths of the Lord are made straight within our own souls. What are the "mountains and hills" that Isaiah bids us bring low? They are every proud thought, every stubborn refusal to forgive, every boastful self-reliance that lifts itself up against the humility of Christ. And what are the "valleys" that must be filled in? They are the cold hollows of spiritual sloth, neglect of prayer, and indifference toward the poor. When humility levels the mountain of pride and charity fills the valley of indifference, the rugged wilderness of human life becomes a smooth highway for our God!
+
+Notice too the dress and food of the Precursor: John wore rough camel's hair with a leather girdle about his loins, and ate locusts and wild honey. He did not preach penance clad in soft purple robes, but lived what he preached! Let us therefore enter this Second Week of Advent with sincere contrition, confessing our sins with humility, that He who is mightier than all prophets may baptize our hearts anew in the fire of the Holy Spirit.
+
+ST. JEROME: Observe why Saint Mark begins his Gospel immediately with the prophecies of Malachi and Isaiah: he proves that the New Testament is not opposed to the Old, but is its living fulfillment. The "Voice" (John the Baptist) precedes the "Word" (Jesus Christ), just as the spoken sound carries the inner word of the speaker into the ears of listeners.
+
+ST. JOHN CHRYSOSTOM: John appeared in the desert outside Jerusalem to show that the old temple formalities could not heal the soul without interior conversion. By summoning Judea and Jerusalem out into the wilderness to confess their sins, he taught men to acknowledge their spiritual poverty before welcoming the Divine Physician.
+
+ST. CYRIL OF ALEXANDRIA: Why did John say, "I am not worthy to stoop and loosen the thongs of his sandals"? Because in the ancient Law, loosening the sandal signified taking possession of the Bride. John confesses that he is not the Bridegroom, nor worthy even to unbind the mystery of the Incarnation—Christ alone is the Bridegroom of the Church, uniting divinity and humanity in His own Person!
+
+ST. AUGUSTINE OF HIPPO: John baptized with water unto repentance, which could signify cleansing yet could not of itself remit guilt; Christ baptizes with the Holy Spirit, actually washing away sin from the depths of the conscience and pouring divine charity into the reborn soul.
+
+THE VENERABLE BEDE: "The beginning of the gospel of Jesus Christ the Son of God." Matthew begins from Christ's royal genealogy, Luke from the priesthood of Zechariah, John from the eternal generation of the Word; Mark, the evangelist of action and swift proclamation, begins directly with the prophetic herald standing at the Jordan, showing that conversion of life is always the true beginning of the Gospel in every believer.
+
+BLESSED THEOPHYLACT: Notice that the people came out to John "acknowledging their sins"—not boasting of their merits. In the spiritual life, no crooked path can ever be straightened while a soul conceals its faults behind excuses; humble confession opens the gate for grace.
+
+CORNELIUS À LAPIDE, S.J.: "Prepare the way of the Lord." Cornelius à Lapide notes the royal custom of Eastern monarchs who sent pioneers ahead to level roads across mountain passes and ravines before a royal progress. Spiritually, faith opens the road, hope smooths away discouragement, and active charity paves the King's highway into the sanctuary of the soul. Furthermore, John's camel-hair garment—symbol of mortification—and leather girdle—symbol of chastity and mastery over death—stand as a perpetual mirror of Christian self-denial during Advent.
+
+VATICAN MAGISTERIUM (CCC 523–524 & BENEDICT XVI): As the Catechism teaches, Saint John the Baptist is the Lord's immediate forerunner, completing the cycle of prophets and inaugurating the Gospel. By celebrating Advent, the Church makes present this ancient expectancy of the Messiah, calling the faithful to prepare straight paths through Sacramental Reconciliation, vigilance in prayer, and works of mercy.`,
+    practicalApplication: 'Take quiet time today to examine where pride, impatience, or unforgiveness has left a crooked path in your heart. Prepare for Christmas by going to Sacramental Confession and extending concrete peace to someone in your family or community.'
+  },
+
+  // Saturday of the First Week of Advent (Dec 5, 2026): Matthew 9:35—10:1, 5a, 6-8
+  {
+    id: 'comm-matthew-9-35-10-8-catena',
+    scriptureReference: 'Matthew 9:35—10:1, 5a, 6-8',
+    scriptureText: '"Jesus went around to all the towns and villages, teaching in their synagogues, proclaiming the gospel of the kingdom, and curing every disease and illness. At the sight of the crowds, his heart was moved with pity for them because they were troubled and abandoned, like sheep without a shepherd. Then he said to his disciples, \'The harvest is abundant but the laborers are few; so ask the master of the harvest to send out laborers for his harvest.\'..."',
+    sourceName: 'Bible Commentary',
+    sourceEra: 'Patristic Exegesis, Post-Tridentine Commentary & Vatican Synthesis',
+    author: 'St. John Chrysostom (c. 390 AD) with Catena Aurea Fathers, Cornelius à Lapide, S.J. and Vatican Magisterium',
+    commentaryText: `HOMILY OF ST. JOHN CHRYSOSTOM (c. 390 AD — HOMILY 32 ON MATTHEW): Behold the boundless humility and tireless zeal of our Savior! He did not remain seated in a royal palace waiting for the sick to climb to Him; He walked through every town and village, teaching in their synagogues and healing every infirmity of body and soul. When He looked upon the multitudes, His Sacred Heart was moved with visceral compassion, seeing them harassed and scattered like sheep without a shepherd.
+
+Observe the remedy He commands: He does not tell the disciples first to complain against wicked rulers, nor to seize political power, but to pray! "Ask the master of the harvest to send out laborers for his harvest." Before Christ sends the Twelve forth, He teaches us that apostolic fruitfulness is born from supplication. And look at the charter He places upon their mission: "Without cost you have received; without cost you are to give." Every spiritual gift, every grace of healing, every word of sound doctrine comes purely from the free bounty of God; therefore no servant of the Gospel may ever turn ministry into merchandise!
+
+ST. JEROME: Jesus calls the multitude "troubled and abandoned" because the scribes and Pharisees burdened them with heavy human traditions while withholding the tender bread of God's Word and mercy. Christ Himself becomes both the Good Shepherd seeking the lost sheep and the Lord of the Harvest raising up apostolic laborers.
+
+ST. HILARY OF POITIERS: Notice the sequence of Christ's ministry: first He teaches and heals, then He prays, and then He imparts His own divine authority over unclean spirits to the Twelve—signifying that those whom He sends out act not by human strength, but by the power of His Presence.
+
+THE VENERABLE BEDE: Every Christian baptized into the Body of Christ shares in this call to pray for holy priests, religious, and missionaries—that the Church may never lack faithful shepherds to gather the scattered flock and bind up the wounded.
+
+CORNELIUS À LAPIDE, S.J.: "The harvest is abundant." Lapide observes that souls everywhere hunger for truth and consolation, even when blinded by error. Note too the evangelical poverty enjoined upon the Apostles: "Freely have you received, freely give"—a golden rule condemning all simony and avarice and inspiring apostolic generosity throughout the ages.
+
+VATICAN MAGISTERIUM (CCC 858–860 & VATICAN II PRESBYTERORUM ORDINIS): Christ continues His compassionate care as Good Shepherd through the ministry of the Apostles and their successors. As Vatican II teaches, the entire Church is missionary by nature and shares in praying fervently for vocations to the priesthood and consecrated life.`,
+    practicalApplication: 'Offer a dedicated prayer today—such as a Hail Mary or Rosary decade—for priests, seminarians, and missionaries, and perform one hidden act of kindness freely without expecting praise or return.'
+  },
+
+  // Monday of the Second Week of Advent / St. Ambrose (Dec 7, 2026): Luke 5:17-26
+  {
+    id: 'comm-luke-5-17-26-catena',
+    scriptureReference: 'Luke 5:17-26',
+    scriptureText: '"But not finding a way to bring him in because of the crowd, they went up on the roof and lowered him on the stretcher through the tiles into the middle in front of Jesus. When Jesus saw their faith, he said, \'As for you, your sins are forgiven.\'..."',
+    sourceName: 'Bible Commentary',
+    sourceEra: 'Patristic Exegesis, Post-Tridentine Commentary & Vatican Synthesis',
+    author: 'St. Ambrose of Milan (c. 388 AD) with Catena Aurea Fathers, Cornelius à Lapide, S.J. and Vatican Magisterium',
+    commentaryText: `EXPOSITION OF ST. AMBROSE OF MILAN (c. 388 AD — EXPOSITION OF THE GOSPEL OF LUKE): How great is the Lord, who because of the faith of one group forgives the sins of another! When the bearers climbed to the roof and lowered the paralyzed man before Jesus, Our Lord looked upon their faith and healed both soul and body. Notice that He heals the soul first: "Your sins are forgiven." For bodily paralysis is often an image of the deeper paralysis of sin, which deprives the will of vigor to walk in God's commandments.
+
+ST. CYRIL OF ALEXANDRIA: The scribes murmured in their hearts, asking, "Who can forgive sins but God alone?" Truly, only God can forgive sins—and by forgiving sins with sovereign authority and immediately commanding the paralytic to rise and walk, Christ proved unmistakably that He Himself is God made man!
+
+THE VENERABLE BEDE: Mystically, the crowded house that blocked the doorway represents the carnal multitude of worldly distractions and sins that keep a weak soul from approaching Christ. The four bearers signify the four cardinal virtues—prudence, justice, fortitude, and temperance—or the fellowship of the Church carrying a brother in intercessory prayer above earthly obstacles until he rests directly at the feet of Jesus.
+
+CORNELIUS À LAPIDE, S.J.: "I say to you, rise, pick up your stretcher, and go home." Lapide explains that the stretcher which once carried the helpless sick man now becomes the trophy carried upon his shoulders—demonstrating that in Christ's grace, past weaknesses become occasions of thanksgiving and public witness to God's mercy.
+
+VATICAN MAGISTERIUM (CCC 1441–1442): Only God forgives sins. Because Jesus is the Son of God, He exercised this divine power during His earthly ministry and entrusted it to His Apostles—continuing today in the Sacrament of Penance and Reconciliation.`,
+    practicalApplication: 'Intercede by name today for someone who feels spiritually paralyzed or far from the Church, and let nothing crowd out your own return to the Lord in prayer and Confession.'
+  },
+
   // Friday of the Twenty-Ninth Week in Ordinary Time: Luke 12:54-59
   {
     id: 'comm-luke-12-54-59-signs-of-time-catena',

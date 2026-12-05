@@ -15,6 +15,63 @@ export interface DailySaintHomily {
 }
 
 export const DAILY_SAINT_HOMILIES_DATABASE: DailySaintHomily[] = [
+  // Second Sunday of Advent (Cycle B — Dec 6, 2026): Mark 1:1-8
+  {
+    id: 'homily-mark-1-1-8-gregory',
+    scriptureReference: 'Mark 1:1-8',
+    saintName: 'Pope St. Gregory the Great',
+    doctorTitle: 'Doctor of the Church',
+    workTitle: 'Homiliae in Evangelia, Homily 20',
+    yearDelivered: '591 AD',
+    homilyTitle: 'On Preparing the Highway of the Lord in the Desert of the Heart',
+    homilyAttribution: 'Pope St. Gregory the Great, Doctor of the Church (Homiliae in Evangelia, Homily 20, delivered at Rome, 591 AD)',
+    homilyHeading: 'On Preparing the Highway of the Lord in the Desert of the Heart\nPope St. Gregory the Great, Doctor of the Church (Homiliae in Evangelia, Homily 20, delivered at Rome, 591 AD)',
+    paragraphs: [
+      'Hear, my beloved brethren, the trumpet call that resounds across the Christian world as the Precursor of the Redeemer lifts his voice in the wilderness: "Prepare the way of the Lord, make straight his paths!" Whoever preaches true faith and works of righteousness prepares a road by which the Lord Jesus enters the heart of the believer, so that where the desert of sin once stretched barren and pathless, the presence of the Savior may bloom with peace.',
+      'Consider what those words of Isaiah and Saint John the Baptist mean for our daily lives: "Every valley shall be filled in, and every mountain and hill shall be brought low; the crooked shall be made straight, and the rough ways smooth." What is a valley if not the downcast humility of a weak and discouraged soul, or the hollow emptiness left by neglected prayer and neglected mercy? And what is a mountain if not the haughtiness of human pride? When a proud man lowers himself in contrite confession before God, the mountain is brought low; when a lukewarm soul rises to fervent charity and works of almsgiving, the valley is filled in!',
+      'Notice finally the humility of John the Baptist before the coming Messiah: clad in rough camel’s hair, dining on locusts and wild honey, he declared before all Jerusalem: "One mightier than I is coming after me. I am not worthy to stoop and loosen the thongs of his sandals. I have baptized you with water; he will baptize you with the Holy Spirit." While the second candle of Advent shines quietly before us, let us wash our hearts in genuine repentance so that Christ Himself may kindle the fire of the Holy Spirit within our souls.'
+    ],
+    spiritualApplication: 'Prepare a straight path for Christ today by naming one obstacle of pride or lingering resentment in prayer, seeking Sacramental Confession, and practicing quiet charity toward someone in need.'
+  },
+
+  // Saturday of the First Week of Advent (Dec 5, 2026): Matthew 9:35—10:1, 5a, 6-8
+  {
+    id: 'homily-matthew-9-35-chrysostom',
+    scriptureReference: 'Matthew 9:35—10:1, 5a, 6-8',
+    saintName: 'St. John Chrysostom',
+    doctorTitle: 'Doctor of the Church',
+    workTitle: 'Homilies on the Gospel of St. Matthew, Homily 32',
+    yearDelivered: 'c. 390 AD',
+    homilyTitle: 'On the Shepherd’s Pity and Laborers for the Abundant Harvest',
+    homilyAttribution: 'St. John Chrysostom, Doctor of the Church (Homilies on St. Matthew, Homily 32, delivered at Antioch, c. 390 AD)',
+    homilyHeading: 'On the Shepherd’s Pity and Laborers for the Abundant Harvest\nSt. John Chrysostom, Doctor of the Church (Homilies on St. Matthew, Homily 32, delivered at Antioch, c. 390 AD)',
+    paragraphs: [
+      'Behold, dearly beloved, how Our Lord Jesus Christ reveals the tender depths of His Sacred Heart! He did not remain in one city waiting for the sick to find Him; He traversed every town and village, teaching in the synagogues and healing every disease and infirmity. And when He looked upon the vast crowds pressing around Him, His heart was moved with compassion because they were troubled and abandoned, like sheep without a shepherd.',
+      'What did the Divine Shepherd command His disciples to do in face of such immense human sorrow? First, He commanded them to pray: "The harvest is abundant but the laborers are few; so ask the master of the harvest to send out laborers for his harvest." Before every external labor of charity or evangelization, the Church must first kneel and implore the Heavenly Father to raise up holy shepherds after His own Heart!',
+      'Then He called the Twelve by name and entrusted them with His own healing power, adding one unforgettable golden rule: "Without cost you have received; without cost you are to give." Everything we have—our faith, our forgiveness, our daily bread, our time—is a free gift of divine love. Let us imitate both the Master’s pity for every weary soul we meet and His generous, selfless charity.'
+    ],
+    spiritualApplication: 'Pray intentionally today for holy priests, religious, and missionaries, and offer a generous act of service freely without seeking recognition.'
+  },
+
+  // Monday of the Second Week of Advent / St. Ambrose (Dec 7, 2026): Luke 5:17-26
+  {
+    id: 'homily-luke-5-17-26-ambrose',
+    scriptureReference: 'Luke 5:17-26',
+    saintName: 'St. Ambrose of Milan',
+    doctorTitle: 'Doctor of the Church',
+    workTitle: 'Expositio Evangelii secundum Lucam, Book V',
+    yearDelivered: 'c. 388 AD',
+    homilyTitle: 'On the Paralytic Lowered Through the Roof and the Forgiveness of Sins',
+    homilyAttribution: 'St. Ambrose of Milan, Doctor of the Church (Exposition of the Gospel of St. Luke, delivered at Milan, c. 388 AD)',
+    homilyHeading: 'On the Paralytic Lowered Through the Roof and the Forgiveness of Sins\nSt. Ambrose of Milan, Doctor of the Church (Exposition of the Gospel of St. Luke, delivered at Milan, c. 388 AD)',
+    paragraphs: [
+      'Great and wondrous is the mercy of Our Lord Jesus Christ, who because of the persevering faith of companions heals the stricken soul and body of their friend! When the crowd blocked every doorway, those loving bearers climbed to the roof, opened the tiles, and lowered the paralyzed man right into the middle before Jesus.',
+      'See what the Divine Physician cures first: before loosening the man’s limbs, He loosens the invisible chains of his conscience, declaring, "As for you, your sins are forgiven." And when the scribes murmured within their hearts that God alone can forgive sins, the Creator of Heaven and Earth answered both with word and miracle: commanding the paralytic to rise, pick up his stretcher, and walk home glorifying God, He revealed Himself openly as God incarnate.',
+      'May we also become faithful bearers of our brothers and sisters in prayer—never deterred by the crowds of worldly discouragement, but lifting every weary soul up to the mercy of Christ, who forgives our iniquities and restores strength to our steps.'
+    ],
+    spiritualApplication: 'Pray today for a friend or family member who feels weighed down spiritually, and seek Christ’s own healing mercy in the Sacrament of Reconciliation.'
+  },
+
   // Tuesday of the Thirtieth Week in Ordinary Time (Oct 27, 2026): Luke 13:18-21
   {
     id: 'homily-luke-13-18-21-bede',

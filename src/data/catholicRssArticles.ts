@@ -222,46 +222,46 @@ export interface HeroRightArticleConfig {
 
 export const HERO_RIGHT_ARTICLES: HeroRightArticleConfig[] = [
   {
-    id: 'hero-spc-watch-for-him-advent',
+    id: 'spc-straighten-the-path-advent-2',
     sourceId: 'st-paul-center',
     sourceName: 'St. Paul Center',
-    title: 'Watch for Him: Scott Hahn Reflects on the First Sunday of Advent',
+    title: 'Straighten the Path: Scott Hahn Reflects on the Second Sunday of Advent',
     author: 'Dr. Scott Hahn',
-    byline: 'By Dr. Scott Hahn',
-    link: 'https://stpaulcenter.com/posts/watch-for-him-scott-hahn-reflects-on-the-first-sunday-of-advent',
-    publishedDate: 'November 28, 2026',
-    readTime: '4 min read',
-    summary: 'The new Church year begins with a plea for God’s visitation as Dr. Scott Hahn reflects on Isaiah, Psalm 80, First Corinthians, and Mark’s Gospel.',
-    imageUrl: '/images/sunday-stories/advent-watch-for-him.jpg',
+    byline: 'by Dr. Scott Hahn',
+    link: 'https://stpaulcenter.com/posts/straighten-the-path-scott-hahn-reflects-on-the-second-sunday-of-advent',
+    publishedDate: 'December 5, 2026',
+    readTime: '5 min read',
+    summary: 'As John the Baptist cries out in the wilderness, Dr. Scott Hahn traces how Isaiah 40, Psalm 85, Second Peter, and Mark’s Gospel summon us to prepare a straight highway for our coming King.',
+    imageUrl: '/images/sunday-stories/straighten-path-advent.jpg',
     imagePosition: 'object-center',
     isLead: true
   },
   {
-    id: 'hero-ewtn-pope-leo-faith-must-become-charity',
+    id: 'ewtn-nobel-laureates-pope-leo-ai',
     sourceId: 'ewtn-news',
     sourceName: 'EWTN News',
-    title: 'Pope Leo XIV at Roman Shrine: ‘Faith Must Become Charity’',
-    author: 'Antonio Tarallo',
-    byline: 'by Antonio Tarallo',
-    link: 'https://www.ewtnnews.com/vatican/pope-leo-xiv-faith-must-become-charity',
-    publishedDate: 'November 27, 2026',
+    title: 'Nobel laureates meet Pope Leo XIV to discuss AI’s impact on world peace',
+    author: 'Ishmael Adibuah',
+    byline: 'by Ishmael Adibuah',
+    link: 'https://www.ewtnnews.com/vatican/nobel-laureates-meet-pope-leo-xiv-to-discuss-ai-impact-on-world-peace',
+    publishedDate: 'December 4, 2026',
     readTime: '5 min read',
-    summary: 'During Mass at the Roman church and shrine of Sant’Andrea delle Fratte, Pope Leo XIV urged the faithful to serve the poor, the elderly, and the overlooked.',
-    imageUrl: '/images/sunday-stories/pope-leo-roman-shrine.jpg',
+    summary: 'Addressing delegates of the 20th World Summit of Nobel Peace Laureates in the Vatican’s Clementine Hall, Pope Leo XIV urged moral vigilance so artificial intelligence serves human dignity and genuine peace.',
+    imageUrl: '/assets/aistudio/NOBEL_LAUREATES_MEET_POPE_LEO_XIV_TO_DISCUSS_AI_S_IMPACT_ON_WORLD_PEACE_24b823db.webp',
     imagePosition: 'object-bottom'
   },
   {
-    id: 'hero-wof-guide-to-the-proverbial-life',
-    sourceId: 'word-on-fire',
-    sourceName: 'Word on Fire',
-    title: 'A Guide to the Proverbial Life',
-    author: 'Henry T. Edmondson III',
-    byline: 'by Henry T. Edmondson III',
-    link: 'https://www.wordonfire.org/articles/a-guide-to-the-proverbial-life/',
-    publishedDate: 'November 19, 2026',
-    readTime: '8 min read',
-    summary: 'The best way to read the Book of Proverbs is one proverb at a time, followed by quiet reflection and meditation on timeless biblical wisdom.',
-    imageUrl: '/images/sunday-stories/guide-proverbial-life.jpg',
+    id: 'ewtn-vatican-approves-us-english-bible-mass',
+    sourceId: 'ewtn-news',
+    sourceName: 'EWTN News',
+    title: 'Vatican approves U.S. bishops’ new English Bible translation for Mass',
+    author: 'Tyler Arnold',
+    byline: 'by Tyler Arnold',
+    link: 'https://www.ewtnnews.com/church-in-the-us/vatican-approves-us-bishops-new-english-bible-translation-for-mass',
+    publishedDate: 'December 4, 2026',
+    readTime: '4 min read',
+    summary: 'The Dicastery for Divine Worship and the Discipline of the Sacraments has confirmed the U.S. bishops’ updated English biblical translation for liturgical proclamation in the Lectionary for Mass.',
+    imageUrl: '/assets/aistudio/CATHOLIC_AMERICAN_BIBLE_0520e461.webp',
     imagePosition: 'object-center'
   }
 ];
@@ -311,6 +311,49 @@ export function matchesRequestedCatholicArticle(
 
   const lowerTitle = normalizeMatchText(article.title || '');
   const normLink = normalizeMatchUrl(article.link || '');
+
+  if (
+    requestedId === 'lords-day-prepare-way-for-lord' ||
+    requestedId.includes('prepare-way-for-lord')
+  ) {
+    return (
+      article.id === 'lords-day-prepare-way-for-lord' ||
+      lowerTitle.includes('prepare a way for the lord')
+    );
+  }
+
+  if (
+    requestedId === 'spc-straighten-the-path-advent-2' ||
+    requestedId.includes('straighten-the-path')
+  ) {
+    return (
+      article.id === 'spc-straighten-the-path-advent-2' ||
+      normLink.includes('straighten-the-path') ||
+      lowerTitle.includes('straighten the path')
+    );
+  }
+
+  if (
+    requestedId === 'ewtn-nobel-laureates-pope-leo-ai' ||
+    requestedId.includes('nobel-laureates-meet-pope-leo')
+  ) {
+    return (
+      article.id === 'ewtn-nobel-laureates-pope-leo-ai' ||
+      normLink.includes('nobel-laureates-meet-pope-leo') ||
+      lowerTitle.includes('nobel laureates meet pope leo')
+    );
+  }
+
+  if (
+    requestedId === 'ewtn-vatican-approves-us-english-bible-mass' ||
+    requestedId.includes('vatican-approves-us-bishops-new-english-bible')
+  ) {
+    return (
+      article.id === 'ewtn-vatican-approves-us-english-bible-mass' ||
+      normLink.includes('vatican-approves-us-bishops') ||
+      lowerTitle.includes('vatican approves u s bishops new english bible')
+    );
+  }
 
   if (
     requestedId === 'ncregister-watch-as-advent-begins' ||
@@ -840,7 +883,109 @@ When humanity forgets that its existence, reason, and relational capacity are gi
     categories: ['Theology', 'Magisterium', 'St. Augustine', 'University of Notre Dame'],
     isFullContentLoaded: true
   },
-  // National Catholic Register — Featured Main Story
+  // Second Sunday of Advent — Featured Main Story (Lord's Day Reflection)
+  {
+    id: 'lords-day-prepare-way-for-lord',
+    sourceId: 'catholic-exchange',
+    sourceName: 'Lord’s Day Reflection',
+    title: 'Prepare a Way for the Lord!',
+    author: 'Fr. Luke Gregory, OFM',
+    publishedDate: 'December 6, 2026',
+    readTime: '5 min read',
+    summary: 'As the Church celebrates the Second Sunday of Advent, Fr. Luke Gregory, OFM, reflects on the theme: “Prepare a way for the Lord!”',
+    content: `As the Church celebrates the Second Sunday of Advent, lighting the second candle on the Advent wreath alongside the first, the sacred liturgy lifts our gaze from the anxieties of our present hour to the urgent, joyful summons spoken through the Prophet Isaiah and Saint John the Baptist: “Prepare a way for the Lord!”
+
+Throughout the Holy Land and across every parish of the universal Church, the voice crying out in the wilderness invites us not merely to rearrange our calendars for December, but to examine the terrain of our own hearts. In the Gospel of Saint Mark, we are brought at once to the threshold of salvation: “The beginning of the gospel of Jesus Christ, the Son of God.” Before Christ enters publicly into our midst, the Precursor calls us to make straight His paths, lowering the high mountains of pride and self-sufficiency and filling in the valleys of spiritual indifference, resentment, and fear.
+
+Consider the tender consolation proclaimed by Isaiah in today’s First Reading: “Comfort, give comfort to my people, says your God. Speak tenderly to Jerusalem, and proclaim to her that her service is at an end, her guilt is expiated.” God does not approach His wounded world with harsh contempt, nor does He leave humanity abandoned in the desert of sin. Rather, like a shepherd gathering the lambs in His arms and carrying them in His bosom, the Lord draws near to bind up what is broken and to restore peace where division has reigned.
+
+Yet true preparation requires honesty and conversion. Saint John the Baptist preaches a baptism of repentance for the forgiveness of sins, reminding us that the crooked paths of our daily habits—impatience in the home, harsh speech, grudges kept alive, neglect of prayer and of the poor—cannot simply be covered over with seasonal sentiment. Advent calls us to step into the sacrament of reconciliation, to ask forgiveness where we have wounded others, and to extend mercy generously where others have wounded us.
+
+As Saint Peter reminds us in the Second Reading, the patience of the Lord is not slowness, but mercy—giving each of us time to repent and to be found “without spot or blemish before him, at peace,” awaiting new heavens and a new earth in which righteousness dwells. Every small act of fidelity, every quiet hour before the Blessed Sacrament, and every concrete gesture of charity toward those who suffer becomes a stone laid smooth along the Lord’s highway.
+
+May the glow of two Advent candles burning together awaken within every home and sanctuary a renewed longing for peace. Clear away the clutter that crowds out the silent voice of grace, walk humbly in truth, and prepare a welcoming way for the Lord Jesus, who comes to bring His light into our darkness.`,
+    link: 'https://avosa.org/news/lord-s-day-reflection-prepare-a-way-for-the-lord',
+    imageUrl: '/images/sunday-stories/advent-main-story.jpg?v=2',
+    categories: ['Second Sunday of Advent', 'Lord’s Day Reflection', 'Gospel of Mark', 'Advent'],
+    isFullContentLoaded: true
+  },
+  // Hero Right Story 1 — St. Paul Center (Dr. Scott Hahn)
+  {
+    id: 'spc-straighten-the-path-advent-2',
+    sourceId: 'st-paul-center',
+    sourceName: 'St. Paul Center',
+    title: 'Straighten the Path: Scott Hahn Reflects on the Second Sunday of Advent',
+    author: 'Dr. Scott Hahn',
+    publishedDate: 'December 5, 2026',
+    readTime: '5 min read',
+    summary: 'As John the Baptist cries out in the wilderness, Dr. Scott Hahn traces how Isaiah 40, Psalm 85, Second Peter, and Mark’s Gospel summon us to prepare a straight highway for our coming King.',
+    content: `Our readings on this Second Sunday of Advent are filled with the urgency and hope of a New Exodus. God comes to bring comfort to His people, to gather His scattered flock like a tender shepherd, and to lead them home along a highway made straight across the wilderness.
+
+In the First Reading from Isaiah 40, the prophet addresses a people who have endured exile and sorrow: “Comfort, give comfort to my people, says your God.” In the ancient Near East, before a royal king traveled to visit a distant province, heralds were dispatched ahead of him to command the inhabitants to clear boulders, level hills, fill in washed-out ravines, and prepare a straight, smooth road for the sovereign’s approach. Isaiah takes this royal imagery and elevates it into a prophecy of redemption: every soul and every nation is summoned to prepare a highway for the glory of the Lord.
+
+Saint Mark opens his Gospel (Mark 1:1-8) by showing that this ancient prophecy reaches its fulfillment in the ministry of John the Baptist. Combining the words of Exodus, Malachi, and Isaiah, the Evangelist presents John as the promised messenger sent ahead of the Messiah—standing in the very wilderness near the Jordan where Israel first entered the Promised Land. Clad in camel’s hair like Elijah, John calls the people back to the desert to renew their covenant through repentance and confession of sins.
+
+Why the wilderness? Because in the biblical story, the desert is the place where false securities fall away and Israel learns again to depend completely upon God’s word and mercy. As Psalm 85 sings today, when the people turn back to the Lord with contrite hearts, “kindness and truth shall meet; justice and peace shall kiss.”
+
+In the Second Reading, Saint Peter lifts our eyes from the first coming of Christ to His glorious return at the end of time. The Lord delays His final judgment not out of forgetfulness, but out of fatherly patience, desiring that no one should perish and that all might come to repentance. While the heavens and earth of this passing age await renewal, Christians are called to live in holiness and devotion, hastening the coming of the “new heavens and a new earth in which righteousness dwells.”
+
+How, then, do we straighten the path this week? We begin in the confessional and at the altar. John reminds us that he baptizes only with water, whereas Jesus—the One mightier than he—baptizes with the Holy Spirit. When we acknowledge our sins honestly and invite Christ to reign as King over our thoughts, families, and daily choices, the valleys of discouragement are lifted up, the mountains of pride are brought low, and the glory of the Lord is revealed in us.`,
+    link: 'https://stpaulcenter.com/posts/straighten-the-path-scott-hahn-reflects-on-the-second-sunday-of-advent',
+    imageUrl: '/images/sunday-stories/straighten-path-advent.jpg',
+    categories: ['Second Sunday of Advent', 'Scott Hahn', 'Gospel of Mark', 'Biblical Theology'],
+    isFullContentLoaded: true
+  },
+  // Hero Right Story 2 — EWTN News (Ishmael Adibuah)
+  {
+    id: 'ewtn-nobel-laureates-pope-leo-ai',
+    sourceId: 'ewtn-news',
+    sourceName: 'EWTN News',
+    title: 'Nobel laureates meet Pope Leo XIV to discuss AI’s impact on world peace',
+    author: 'Ishmael Adibuah',
+    publishedDate: 'December 4, 2026',
+    readTime: '5 min read',
+    summary: 'Addressing delegates of the 20th World Summit of Nobel Peace Laureates in the Vatican’s Clementine Hall, Pope Leo XIV urged moral vigilance so artificial intelligence serves human dignity and genuine peace.',
+    content: `VATICAN CITY — Pope Leo XIV welcomed delegates and recipients participating in the 20th World Summit of Nobel Peace Laureates to the Apostolic Palace’s Clementine Hall this week for a wide-ranging dialogue on artificial intelligence, disarmament, and the moral foundations of global peace.
+
+Centered on the summit’s theme examining AI’s accelerating impact on international security and human solidarity, the papal audience brought together peace advocates, scientists, civil leaders, and human rights campaigners at a moment when algorithmic decision-making and autonomous systems increasingly shape modern warfare and public discourse.
+
+Speaking directly to the laureates, the Holy Father cautioned against allowing rapid technological innovation to outpace ethical accountability. While recognizing that computational tools can assist medical research, humanitarian logistics, and education, Pope Leo XIV warned that delegating lethal judgment or social governance to unaccountable algorithms undermines human conscience and threatens fragile peace agreements around the world.
+
+Quoting his encyclical Magnifica Humanitas, the Pope reminded the assembly that true progress can never be measured solely by technical efficiency or computational speed. Every invention of human genius must remain ordered to the truth of the human person, created in the image of God and endowed with an inviolable moral responsibility that no machine can replicate or replace.
+
+The Holy Father specifically appealed for binding international ethical guardrails on lethal autonomous weapons systems and called upon technologists, educators, and lawmakers to ensure that artificial intelligence defends the dignity of the vulnerable rather than widening economic division or manipulating public trust.
+
+Participants noted that the Clementine Hall meeting reinforced the growing partnership between the Holy See’s Pontifical Academies and global peace initiatives, emphasizing that authentic peace in a digital century requires not only smarter machines, but wiser, merciful human hearts committed to the common good.`,
+    link: 'https://www.ewtnnews.com/vatican/nobel-laureates-meet-pope-leo-xiv-to-discuss-ai-impact-on-world-peace',
+    imageUrl: '/assets/aistudio/NOBEL_LAUREATES_MEET_POPE_LEO_XIV_TO_DISCUSS_AI_S_IMPACT_ON_WORLD_PEACE_24b823db.webp',
+    categories: ['Vatican', 'Pope Leo XIV', 'Artificial Intelligence', 'World Peace'],
+    isFullContentLoaded: true
+  },
+  // Hero Right Story 3 — EWTN News (Tyler Arnold)
+  {
+    id: 'ewtn-vatican-approves-us-english-bible-mass',
+    sourceId: 'ewtn-news',
+    sourceName: 'EWTN News',
+    title: 'Vatican approves U.S. bishops’ new English Bible translation for Mass',
+    author: 'Tyler Arnold',
+    publishedDate: 'December 4, 2026',
+    readTime: '4 min read',
+    summary: 'The Dicastery for Divine Worship and the Discipline of the Sacraments has confirmed the U.S. bishops’ updated English biblical translation for liturgical proclamation in the Lectionary for Mass.',
+    content: `WASHINGTON — The Vatican has granted formal confirmation to the U.S. Conference of Catholic Bishops’ updated English translation of Sacred Scripture prepared for liturgical proclamation at Mass, marking a major milestone after years of scholarly, pastoral, and canonical collaboration.
+
+Following final review by the Dicastery for Divine Worship and the Discipline of the Sacraments in accordance with the liturgical norms of the Holy See, the confirmed text paves the way for the publication of a newly revised Lectionary for Mass for use across dioceses in the United States.
+
+Developed by biblical scholars, linguists, and bishop-members of the USCCB’s Committee on Divine Worship and Subcommittee on the Translation of Scripture Texts, the project sought to pair faithful fidelity to the original Hebrew, Aramaic, and Greek manuscripts—as well as the Nova Vulgata—with clear, reverent, and proclaimable English cadence suited for reading aloud from the parish ambo.
+
+Church leaders noted that the revised Lectionary translation refines key Old and New Testament passages, clarifies doctrinal accuracy, and preserves memorability for the faithful listening in the pews every Sunday and weekday. Responsorial psalms and Gospel pericopes underwent extensive oral testing to ensure natural rhythm for lectors, deacons, priests, and congregations.
+
+Bishops and liturgical publishers will now coordinate a multi-year preparation schedule—including catechetical resources for parishes and printing of new ritual editions—before the mandatory implementation date is announced for U.S. parishes, allowing clergy and faithful alike to enter more deeply into the Word of God proclaimed in the Sacred Liturgy.`,
+    link: 'https://www.ewtnnews.com/church-in-the-us/vatican-approves-us-bishops-new-english-bible-translation-for-mass',
+    imageUrl: '/assets/aistudio/CATHOLIC_AMERICAN_BIBLE_0520e461.webp',
+    categories: ['Church in the U.S.', 'Sacred Liturgy', 'Vatican', 'Sacred Scripture'],
+    isFullContentLoaded: true
+  },
+  // National Catholic Register — Archive Feature
   {
     id: 'ncregister-watch-as-advent-begins',
     sourceId: 'ncregister',

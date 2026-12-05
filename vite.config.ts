@@ -2080,6 +2080,14 @@ export default defineConfig(() => {
     server: {
       ws: false as const,
       hmr: false as const,
+      watch: {
+        ignored: [
+          '**/public/downloads/**',
+          '**/dist/**',
+          '**/node_modules/**',
+          '**/.git/**',
+        ],
+      },
       headers: {
         'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
         'Pragma': 'no-cache',

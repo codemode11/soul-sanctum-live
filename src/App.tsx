@@ -482,7 +482,7 @@ export default function App() {
   const [activeCatholicArticleId, setActiveCatholicArticleId] = useState<string | null>(null);
   const [activeCatholicArticleConfig, setActiveCatholicArticleConfig] = useState<HeroRightArticleConfig | null>(null);
   const [featuredMastheadArticle] = useState<CatholicArticleItem>(
-    () => CURATED_CATHOLIC_ARTICLES.find(a => a.id === 'ncregister-watch-as-advent-begins') || CURATED_CATHOLIC_ARTICLES[0]
+    () => CURATED_CATHOLIC_ARTICLES.find(a => a.id === 'lords-day-prepare-way-for-lord') || CURATED_CATHOLIC_ARTICLES[0]
   );
 
   // Audio state for Catholic Podcasts
@@ -1656,7 +1656,7 @@ export default function App() {
                         title={`Read "${featuredMastheadArticle.title}"`}
                       >
                         <img
-                          src={featuredMastheadArticle.imageUrl || '/images/sunday-stories/advent-main-story.jpg'}
+                          src={featuredMastheadArticle.imageUrl || '/images/sunday-stories/advent-main-story.jpg?v=2'}
                           alt={featuredMastheadArticle.title}
                           decoding="async"
                           referrerPolicy="no-referrer"
