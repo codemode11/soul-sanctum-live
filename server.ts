@@ -1419,8 +1419,16 @@ function registerStandaloneReelRoutes(cfg: {
       res.setHeader('Content-Type', 'video/mp4');
       res.setHeader('Content-Disposition', `attachment; filename="${cfg.downloadFilename}"`);
       res.setHeader('Content-Length', String(fileSize));
+      res.setHeader('Accept-Ranges', 'bytes');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
       res.setHeader('Cache-Control', 'no-cache');
-      fs.createReadStream(mp4Path).pipe(res);
+      if (req.method === 'HEAD') {
+        res.status(200).end();
+        return;
+      }
+      const stream = fs.createReadStream(mp4Path);
+      req.on('close', () => stream.destroy());
+      stream.pipe(res);
       return;
     }
     const range = req.headers.range;
@@ -1908,6 +1916,277 @@ On Holy Saturday, April 11, 1903, a twenty-five-year-old Italian laywoman named 
 Saint Gemma Galgani, Flower of Lucca and daughter of the Passion, pray for us.
 
 #SaintGemma #StGemmaGalgani #FlowerOfLucca #Passionist #Stigmata #PadrePio #GuardianAngel #SpiritualWarfare #CatholicSaints #SoulSanctum`,
+});
+
+registerStandaloneReelRoutes({
+  slug: 'insight-and-inspiration-reel',
+  mp4Name: 'insight-and-inspiration-reel.mp4',
+  posterName: 'insight-and-inspiration-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Insight-and-Inspiration-Colossians-3-1-2.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Insight-and-Inspiration-Cover.jpg',
+  pageTitle: 'Insight and Inspiration — Seek the Things That Are Above (Colossians 3:1–2)',
+  eyebrow: 'Soul Sanctum Scripture Meditation Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'Insight and Inspiration: Seek the Things That Are Above',
+  summaryHtml: 'Thirty-second narrated Scripture meditation reel from the <strong>Insight and Inspiration</strong> series, pairing St. Paul’s exhortation in <strong>Colossians 3:1–2 (English Standard Version)</strong> with <strong>Raphael’s <em>The Transfiguration</em> (1520)</strong> and <strong>J.S. Bach’s <em>Air on the G String</em> (BWV 1068)</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 0m 30s • 8.8 MB)',
+  ver: 1,
+  caption: `Insight and Inspiration — Seek the Things That Are Above
+
+Colossians 3:1–2 (English Standard Version)
+
+“If then you have been raised with Christ, seek the things that are above, where Christ is, seated at the right hand of God. Set your minds on things that are above, not on things that are on earth.”
+
+Artwork: Raphael — The Transfiguration (1516–1520), Vatican Museums
+Music: J.S. Bach — Air on the G String (BWV 1068)
+
+#InsightAndInspiration #Colossians3 #SeekTheThingsAbove #ScriptureMeditation #BibleVerse #ESV #SacredArt #Raphael #SoulSanctum`,
+});
+
+app.get('/insight-and-inspiration', (_req, res) => {
+  res.redirect(302, '/insight-and-inspiration-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'psalm-23-the-lord-is-my-shepherd-reel',
+  mp4Name: 'psalm-23-the-lord-is-my-shepherd-reel.mp4',
+  posterName: 'psalm-23-the-lord-is-my-shepherd-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Insight-and-Inspiration-Psalm-23.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Insight-and-Inspiration-Psalm-23-Cover.jpg',
+  pageTitle: 'Insight and Inspiration — The Lord Is My Shepherd (Psalm 23)',
+  eyebrow: 'Soul Sanctum Scripture Meditation Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'Insight and Inspiration: The Lord Is My Shepherd',
+  summaryHtml: 'Calm, unhurried narrated Scripture meditation reel from the <strong>Insight and Inspiration</strong> series, pairing <strong>Psalm 23 (New American Bible Revised Edition)</strong> with a Baroque chiaroscuro painting of <strong>Christ the Good Shepherd</strong> in the style of Caravaggio and Bouguereau and warm <strong>ambient strings and pads</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 0m 40s • 11.5 MB)',
+  ver: 3,
+  caption: `Insight and Inspiration — The Lord Is My Shepherd
+
+Psalm 23 (New American Bible Revised Edition)
+
+The LORD is my shepherd;
+I shall not want.
+In verdant pastures he gives me repose.
+Beside restful waters he leads me;
+he refreshes my soul.
+He guides me in right paths
+for his name’s sake.
+You spread the table before me
+in the sight of my foes;
+you anoint my head with oil;
+my cup overflows.
+Only goodness and kindness follow me all the days of my life;
+and I shall dwell in the house of the LORD for years to come.
+
+Music: Warm Ambient Strings & Pads (Audio Earth)
+
+#InsightAndInspiration #Psalm23 #TheLordIsMyShepherd #GoodShepherd #ScriptureMeditation #NABRE #SacredArt #SoulSanctum`,
+});
+
+app.get('/psalm-23-reel', (_req, res) => {
+  res.redirect(302, '/psalm-23-the-lord-is-my-shepherd-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'rejoice-always-reel',
+  mp4Name: 'rejoice-always-reel.mp4',
+  posterName: 'rejoice-always-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Insight-and-Inspiration-Rejoice-Always.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Insight-and-Inspiration-Rejoice-Always-Cover.jpg',
+  pageTitle: 'Insight and Inspiration — Rejoice Always (1 Thessalonians 5:16–18)',
+  eyebrow: 'Soul Sanctum Scripture Meditation Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'Insight and Inspiration: Rejoice Always',
+  summaryHtml: 'Thirty-second narrated Scripture meditation reel from the <strong>Insight and Inspiration</strong> series, pairing <strong>1 Thessalonians 5:16–18 (English Standard Version)</strong> with a warm, sunlit portrait of joyful prayer with the rosary and lush <strong>ambient strings and pads</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 0m 30s • 8.3 MB)',
+  ver: 3,
+  caption: `Insight and Inspiration — Rejoice Always
+
+1 Thessalonians 5:16–18 (English Standard Version)
+
+“Rejoice always, pray without ceasing, give thanks in all circumstances; for this is the will of God in Christ Jesus for you.”
+
+Music: Warm Ambient Strings & Pads (Audio Earth)
+
+#InsightAndInspiration #RejoiceAlways #1Thessalonians5 #ScriptureMeditation #ESV #Prayer #Thanksgiving #SoulSanctum`,
+});
+
+app.get('/rejoice-always', (_req, res) => {
+  res.redirect(302, '/rejoice-always-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'soul-sanctum-reel',
+  mp4Name: 'soul-sanctum-reel.mp4',
+  posterName: 'soul-sanctum-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Website-Showcase-3-Minute-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Website-Showcase-Cover.jpg',
+  pageTitle: 'Soul Sanctum — Three-Minute Website Showcase Reel',
+  eyebrow: 'Soul Sanctum Showcase Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'Soul Sanctum: Your Daily Catholic Sanctuary Online',
+  summaryHtml: 'Three-minute narrated tour of the <strong>Soul Sanctum</strong> website making the case for dropping by every day—spotlighting the daily editorial broadsheet homepage, responsive mobile thumb dock, all six sanctuary hero banners, and all 40 integrated liturgical, scriptural, devotional, media, doctrinal, and community tools, set to Vivaldi’s <strong>Spring (Allegro)</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 3m 00s • 18.2 MB)',
+  ver: 1,
+  caption: `Soul Sanctum — Your Daily Catholic Sanctuary Online
+
+Why drop by Soul Sanctum every single day? Because your faith deserves a calm, unified, ad-free home rooted in Christ—updated every day with the Liturgy, Scripture, Sacred Art, and the living pulse of the Church.
+
+Featured on Tour:
+• Daily Editorial Broadsheet Homepage & Mobile Thumb Dock
+• All 6 Sanctuary Hero Banners (Advent Edition, Christ the King, Our Lady & Blessed Sacrament Monstrance, Pope Leo XIV, Faith & Science, Niepokalanów Altar)
+• Daily Liturgy & Study: Divine Office (8 Hours), Mass Readings, Cornelius à Lapide & Catena Aurea Commentary, 5 73-Book Catholic Bibles, Flashcards
+• Prayer Arsenal: Saint of the Day, Rosary, Divine Mercy Chaplet, Stations of the Cross, Treasury of Prayers, Novena Tracker, Angelus & Perpetual Adoration, Confraternities, Church Calendar
+• Live Media: Holy Mass Live, Catholic Radio, Fio.fm Audio, Podcasts, Cinema, Vatican News, 15 RSS News Feeds & Catholic Social
+• Doctrine & History: Catechism, Magisterium AI (28,000+ docs), Catholic AI Assistant, Apologetics, 38 Doctors, 21 Ecumenical Councils, Spiritual Classics, Quotations & Glossary
+• Wonders & Community: Eucharistic Miracles, Marian Apparitions, Prophecy, Spiritual Warfare, Sacred Art Gallery, 14 Virtual Pilgrimages, Nearby Church Finder, Prayer Requests, In Memoriam, 27-Point Spiritual Checklist, 30-Min Stopwatch & 8 Frosted Themes
+
+Music: Antonio Vivaldi — The Four Seasons: Spring (RV 269, I. Allegro), The Modena Chamber Orchestra
+
+#SoulSanctum #CatholicWebsite #DailyLiturgy #PrayWithoutCeasing #CatholicDevotion #MassReadings #HolyBible #Rosary #SacredArt`,
+});
+
+app.get('/soul-sanctum', (_req, res) => {
+  res.redirect(302, '/soul-sanctum-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'what-god-has-prepared-reel',
+  mp4Name: 'what-god-has-prepared-reel.mp4',
+  posterName: 'what-god-has-prepared-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Insight-and-Inspiration-What-God-Has-Prepared.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Insight-and-Inspiration-What-God-Has-Prepared-Cover.jpg',
+  pageTitle: 'Insight and Inspiration — What God Has Prepared (1 Corinthians 2:9)',
+  eyebrow: 'Soul Sanctum Scripture Meditation Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'Insight and Inspiration: What God Has Prepared',
+  summaryHtml: 'Thirty-second narrated Scripture meditation reel from the <strong>Insight and Inspiration</strong> series, pairing <strong>1 Corinthians 2:9 (New Living Translation)</strong> with a luminous sacred painting of heavenly glory parting the clouds above a sanctuary terrace and warm <strong>ambient strings and pads</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 0m 30s • 5.0 MB)',
+  ver: 2,
+  caption: `Insight and Inspiration — What God Has Prepared
+
+1 Corinthians 2:9 (New Living Translation)
+
+“No eye has seen. No ear has heard. And no mind has imagined what God has prepared for those who love him.”
+
+Music: Warm Ambient Strings & Pads (Audio Earth)
+
+#InsightAndInspiration #WhatGodHasPrepared #1Corinthians29 #ScriptureMeditation #NLT #HeavenlyHope #SacredArt #SoulSanctum`,
+});
+
+app.get('/what-god-has-prepared', (_req, res) => {
+  res.redirect(302, '/what-god-has-prepared-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'all-things-work-for-good-reel',
+  mp4Name: 'all-things-work-for-good-reel.mp4',
+  posterName: 'all-things-work-for-good-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Insight-and-Inspiration-Romans-8-28-30.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Insight-and-Inspiration-Romans-8-28-30-Cover.jpg',
+  pageTitle: 'Insight and Inspiration — All Things Work for Good for Those Who Love God (Romans 8:28–30)',
+  eyebrow: 'Soul Sanctum Scripture Meditation Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'Insight and Inspiration: All Things Work for Good for Those Who Love God',
+  summaryHtml: 'Thirty-second narrated Scripture meditation reel from the <strong>Insight and Inspiration</strong> series, pairing <strong>Romans 8:28–30 (New American Bible Revised Edition)</strong> with a luminous oil painting of golden sunbeams breaking through storm clouds over a sunlit pilgrim valley and warm <strong>ambient strings and pads</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 0m 30s • 5.7 MB)',
+  ver: 2,
+  caption: `Insight and Inspiration — All Things Work for Good for Those Who Love God
+
+Romans 8:28–30 (New American Bible Revised Edition)
+
+We know that all things work for good for those who love God, who are called according to his purpose.
+For those he foreknew he also predestined to be conformed to the image of his Son, so that he might be the firstborn among many brothers.
+And those he predestined he also called; and those he called he also justified; and those he justified he also glorified.
+
+Music: Warm Ambient Strings & Pads (Audio Earth)
+
+#InsightAndInspiration #AllThingsWorkForGood #Romans828 #ScriptureMeditation #NABRE #SacredArt #SoulSanctum`,
+});
+
+app.get('/all-things-work-for-good', (_req, res) => {
+  res.redirect(302, '/all-things-work-for-good-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'our-lady-of-guadalupe-reel',
+  mp4Name: 'our-lady-of-guadalupe-reel.mp4',
+  posterName: 'our-lady-of-guadalupe-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Our-Lady-of-Guadalupe-Documentary-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Our-Lady-of-Guadalupe-Cover.jpg',
+  pageTitle: 'Our Lady of Guadalupe (1531) — St. Juan Diego, Castilian Roses & the Miraculous Tilma',
+  eyebrow: 'Soul Sanctum Documentary Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'Our Lady of Guadalupe: Tepeyac, St. Juan Diego & the Miraculous Tilma',
+  summaryHtml: 'Four-minute narrated historical documentary set to <strong>Aaron Neville’s “Ave Maria,”</strong> recounting the December 9–12, 1531 apparitions of <strong>Our Lady of Guadalupe</strong> on Tepeyac Hill, illustrated exclusively with authentic archival photography and Mexican colonial paintings—tracing <strong>St. Juan Diego</strong> (Cuauhtlatoatzin), Bishop <strong>Fray Juan de Zumárraga’s</strong> initial reluctance, <strong>Juan Bernardino’s</strong> healing, Mary’s gift of winter <strong>Castilian roses</strong>, the unfolding of the <strong>1531 tilma</strong>, Nahuatl symbolism, scientific studies, the <strong>1791 acid spill</strong> and <strong>1921 dynamite bombing</strong>, and the canonization of St. Juan Diego.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 4m 00s • 19.8 MB)',
+  ver: 2,
+  caption: `Our Lady of Guadalupe (December 9–12, 1531)
+
+“Am I not here, I who am your Mother?” — Nican Mopohua
+
+Ten years after the fall of Tenochtitlan, the Blessed Virgin Mary appeared on Tepeyac Hill outside Mexico City to St. Juan Diego (Cuauhtlatoatzin), sending him to Franciscan Bishop-elect Fray Juan de Zumárraga. After the bishop’s initial hesitation and demand for a heavenly sign—amid Juan Diego’s grief over his dying uncle, Juan Bernardino—Our Lady sent him to the frozen summit of Tepeyac to gather dew-covered Castilian roses.
+
+When Juan Diego unfolded his rough maguey-fiber tilma on December 12, the winter roses spilled across the floor—leaving behind the living image of Santa María de Guadalupe (Coatlaxopeuh). Within seven years, nine million Indigenous Mexicans embraced Christ. Nearly five centuries later, surviving nitric acid (1791) and a dynamite bombing beneath the altar (1921), the original tilma remains venerated by nearly twenty million pilgrims each year in Mexico City.
+
+Music: Ave Maria — Aaron Neville
+
+#OurLadyOfGuadalupe #JuanDiego #Tepeyac #Tilma #CastilianRoses #NicanMopohua #MexicoCity #CatholicHistory #VirginMary #AveMaria #AaronNeville #SoulSanctum`,
+});
+
+app.get('/our-lady-of-guadalupe', (_req, res) => {
+  res.redirect(302, '/our-lady-of-guadalupe-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'beatific-vision-reel',
+  mp4Name: 'beatific-vision-reel.mp4',
+  posterName: 'beatific-vision-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Catholic-Glossary-Beatific-Vision.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Catholic-Glossary-Beatific-Vision-Cover.jpg',
+  pageTitle: 'Beatific Vision — Soul Sanctum Catholic Glossary Reel',
+  eyebrow: 'Soul Sanctum Catholic Glossary • Vertical 9:16 HD (1080×1920)',
+  heading: 'Catholic Glossary: Beatific Vision',
+  summaryHtml: 'Two-minute dictionary-edition reel from the <strong>Soul Sanctum Catholic Glossary</strong>, designed on archival encyclopedia paper in classic serif lexicon typography and set to <strong>J.S. Bach’s Prelude No. 1 in C Major (BWV 846)</strong>—exploring <strong>Beatific Vision</strong> (<em>visio beatifica</em>), immediate vs. mediate knowledge of God, the <em>lumen gloriae</em>, Scriptural &amp; magisterial witnesses, and the verbatim <strong>Catholic Encyclopedia</strong> entry by Edward Pace.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 00s • 14.1 MB)',
+  ver: 2,
+  caption: `Catholic Glossary — Beatific Vision (/ˌbiː.əˈtɪf.ɪk ˈvɪʒ.ən/)
+
+“The immediate knowledge of God which the angelic spirits and the souls of the just enjoy in Heaven. It is called ‘vision’ to distinguish it from the mediate knowledge of God which the human mind may attain in the present life. And since in beholding God face to face the created intelligence finds perfect happiness, the vision is termed ‘beatific’.”
+
+Source: Edward Pace, “Beatific Vision,” in The Catholic Encyclopedia: An International Work of Reference on the Constitution, Doctrine, Discipline, and History of the Catholic Church, ed. Charles G. Herbermann et al. (New York: The Encyclopedia Press; The Universal Knowledge Foundation, 1907–1913).
+
+Scripture & Dogma: 1 Corinthians 13:12 · 1 John 3:2 · Matthew 5:8 · Benedictus Deus (1336) · CCC 1023–1028, 1720
+
+Music: J.S. Bach — Well-Tempered Clavier, Book I: Prelude No. 1 in C Major (BWV 846), performed by Kimiko Ishizaka (CC0)
+
+#CatholicGlossary #BeatificVision #CatholicTheology #CatholicEncyclopedia #Catechism #Heaven #EternalLife #SoulSanctum`,
+});
+
+app.get('/beatific-vision', (_req, res) => {
+  res.redirect(302, '/beatific-vision-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'ex-opere-operato-reel',
+  mp4Name: 'ex-opere-operato-reel.mp4',
+  posterName: 'ex-opere-operato-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Catholic-Glossary-Ex-Opere-Operato.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Catholic-Glossary-Ex-Opere-Operato-Cover.jpg',
+  pageTitle: 'Ex Opere Operato — Soul Sanctum Catholic Glossary Reel',
+  eyebrow: 'Soul Sanctum Catholic Glossary • Vertical 9:16 HD (1080×1920)',
+  heading: 'Catholic Glossary: Ex Opere Operato',
+  summaryHtml: 'Two-minute dictionary-edition reel from the <strong>Soul Sanctum Catholic Glossary</strong>, designed on archival encyclopedia paper in classic serif lexicon typography and set to <strong>J.S. Bach’s Goldberg Variations (BWV 988: Aria)</strong>—exploring <strong>ex opere operato</strong> (“by the work done”), Christ as the true Principal Minister of every sacrament, St. Augustine’s refutation of Donatism, the Council of Trent (1547), <em>ex opere operantis</em>, Scriptural foundations, and Joseph Quinn’s entry in <strong>The Modern Catholic Encyclopedia</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 00s • 14.4 MB)',
+  ver: 2,
+  caption: `Catholic Glossary — Ex Opere Operato (/ɛks ˈɒp.ə.reɪ ˌɒp.əˈrɑː.toʊ/)
+
+(Lat., “by the work done”) A theological term which means that sacraments have their efficacy from Christ whose actions they are, and not from the qualities of the ministers of those sacraments.
+— Joseph Quinn, in Michael Glazier and Monika K. Hellwig, The Modern Catholic Encyclopedia (Collegeville, MN: Liturgical Press, 2004), 285.
+
+Literal Root: “By the very fact of the action’s being performed” (Latin: ex + opere + operato).
+Cross-References: CCC 1127–1128 · Council of Trent, Session VII, Canons 8 & 12 (1547) · St. Augustine, In Jo. Ev. Tract. VI, 7 · 2 Timothy 1:6 · 1 Thessalonians 2:13
+
+Music: J.S. Bach — Goldberg Variations, BWV 988: 01. Aria, performed by Kimiko Ishizaka (CC0)
+
+#CatholicGlossary #ExOpereOperato #Sacraments #CatholicTheology #CouncilOfTrent #Catechism #CCC1128 #SoulSanctum`,
+});
+
+app.get('/ex-opere-operato', (_req, res) => {
+  res.redirect(302, '/ex-opere-operato-reel');
 });
 
 app.get('/soul-sanctum-logos', (_req, res) => {

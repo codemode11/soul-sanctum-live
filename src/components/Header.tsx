@@ -96,10 +96,10 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Website Masthead */}
       <div className={`relative z-10 w-full mx-auto flex flex-col ${
         isLightEditorialMasthead
-          ? 'max-w-[1420px] py-2 sm:py-2.5 lg:py-2 px-4 sm:px-6 lg:px-8 flex-initial'
+          ? 'max-w-[1420px] pt-5 pb-1.5 sm:pt-7 sm:pb-2 lg:pt-8 lg:pb-1.5 px-4 sm:px-6 lg:px-8 flex-initial'
           : isEditorialMasthead
-            ? 'max-w-[1440px] py-2.5 sm:pt-5 sm:pb-3 lg:pt-7 lg:pb-5 xl:pt-8 px-3.5 sm:px-6 lg:px-10 xl:px-14 flex-initial'
-            : 'max-w-7xl pt-6 pb-2.5 sm:pt-9 sm:pb-6 md:pt-10 md:pb-7 px-5 sm:px-10 md:px-12 lg:px-14 flex-1 sm:flex-initial'
+            ? 'max-w-[1440px] pt-5 pb-2.5 sm:pt-7 sm:pb-3 lg:pt-9 lg:pb-5 xl:pt-10 px-3.5 sm:px-6 lg:px-10 xl:px-14 flex-initial'
+            : 'max-w-7xl pt-8 pb-2.5 sm:pt-11 sm:pb-6 md:pt-12 md:pb-7 px-5 sm:px-10 md:px-12 lg:px-14 flex-1 sm:flex-initial'
       }`}>
         {layoutVariant === 'solemn-centered' ? (
           /* =====================================================================
@@ -150,11 +150,11 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <span className="sr-only">Soul Sanctum</span>
                   <img
-                    src="/images/soul-sanctum-masthead-gold.png?v=3"
+                    src="/images/soul-sanctum-masthead-gold.png?v=4"
                     alt="Soul Sanctum"
                     width={1415}
-                    height={208}
-                    className="h-[36px] sm:h-[52px] md:h-[62px] w-auto max-w-[90vw] object-contain [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]"
+                    height={152}
+                    className="h-[28px] sm:h-[40px] md:h-[48px] w-auto max-w-[90vw] object-contain [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]"
                     draggable={false}
                   />
                 </h1>
@@ -194,11 +194,11 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <span className="sr-only">Soul Sanctum</span>
                   <img
-                    src="/images/soul-sanctum-masthead-gold.png?v=3"
+                    src="/images/soul-sanctum-masthead-gold.png?v=4"
                     alt="Soul Sanctum"
                     width={1415}
-                    height={208}
-                    className="h-[30px] sm:h-[38px] md:h-[44px] w-auto max-w-[72vw] object-contain [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_3px_10px_rgba(0,0,0,0.75))]"
+                    height={152}
+                    className="h-[24px] sm:h-[30px] md:h-[34px] w-auto max-w-[72vw] object-contain [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_3px_10px_rgba(0,0,0,0.75))]"
                     draggable={false}
                   />
                 </h1>
@@ -274,19 +274,19 @@ export const Header: React.FC<HeaderProps> = ({
                       <img
                         src={
                           isLightEditorialMasthead
-                            ? '/images/soul-sanctum-masthead-light.png?v=3'
-                            : '/images/soul-sanctum-masthead-gold.png?v=3'
+                            ? '/images/soul-sanctum-masthead-light.png?v=4'
+                            : '/images/soul-sanctum-masthead-gold.png?v=4'
                         }
                         alt="Soul Sanctum"
                         width={1415}
-                        height={208}
+                        height={152}
                         draggable={false}
                         className={`w-auto object-contain object-left ${
                           isLightEditorialMasthead
-                            ? 'h-[26px] sm:h-[32px] lg:h-[38px] xl:h-[42px] max-w-[54vw] sm:max-w-[300px] xl:max-w-[330px]'
+                            ? 'h-[22px] sm:h-[26px] lg:h-[31px] xl:h-[34px] max-w-[54vw] sm:max-w-[300px] xl:max-w-[330px]'
                             : isEditorialMasthead
-                              ? 'h-[28px] sm:h-[38px] lg:h-[44px] xl:h-[50px] max-w-[56vw] sm:max-w-[340px] xl:max-w-[390px] [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_4px_12px_rgba(0,0,0,0.78))]'
-                              : 'h-[34px] sm:h-[46px] md:h-[54px] lg:h-[60px] max-w-[68vw] sm:max-w-[380px] md:max-w-[440px] [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]'
+                              ? 'h-[24px] sm:h-[30px] lg:h-[36px] xl:h-[40px] max-w-[56vw] sm:max-w-[340px] xl:max-w-[390px] [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_4px_12px_rgba(0,0,0,0.78))]'
+                              : 'h-[28px] sm:h-[36px] md:h-[42px] lg:h-[46px] max-w-[68vw] sm:max-w-[380px] md:max-w-[440px] [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]'
                         }`}
                       />
                     </h1>
