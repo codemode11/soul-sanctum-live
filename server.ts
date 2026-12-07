@@ -2294,6 +2294,43 @@ app.get('/revelation-reel', (_req, res) => {
   res.redirect(302, '/book-of-revelation-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'our-lady-of-lourdes-reel',
+  mp4Name: 'our-lady-of-lourdes-reel.mp4',
+  posterName: 'our-lady-of-lourdes-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Our-Lady-of-Lourdes-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Our-Lady-of-Lourdes-Cover.jpg',
+  pageTitle: 'Our Lady of Lourdes — Sacred History Documentary Reel | Soul Sanctum',
+  eyebrow: 'Soul Sanctum Sacred History Documentary • Vertical 9:16 HD (1080×1920)',
+  heading: 'Our Lady of Lourdes & the Immaculate Conception',
+  summaryHtml: 'Three-minute illustrated documentary chronicling the <strong>1858 apparitions of Our Lady of Lourdes</strong> to <strong>St. Bernadette Soubirous</strong> at the Grotto of Massabielle, the miraculous healing spring, her March 25 revelation—<em>“I am the Immaculate Conception”</em>—and how her words confirmed <strong>Pope Pius IX’s 1854 dogmatic definition (<em>Ineffabilis Deus</em>)</strong>, followed by the papal honors, universal feast (Pope St. Pius X), and canonization of St. Bernadette (Pope Pius XI).',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 3m 00s • 24.6 MB)',
+  ver: 2,
+  caption: `Our Lady of Lourdes — St. Bernadette Soubirous, the Immaculate Conception & the Witness of the Popes
+
+In the winter of 1858, at the rocky Grotto of Massabielle in the French Pyrenees, Heaven stooped down to speak through a poor, unlettered fourteen-year-old girl—St. Bernadette Soubirous.
+
+In this 3-minute Sacred History Documentary:
+• February 11, 1858: First apparition beside the Gave de Pau—a radiant Lady in white with a sky-blue sash, golden roses upon her feet, and a Rosary over her arm
+• Eighteen Apparitions & the Miraculous Spring (Feb–Jul 1858): A Gospel call to Rosary, penance, and prayer for sinners, and a crystal-clear healing spring linked to over 70 Church-recognized miracles
+• March 25, 1858 (Feast of the Annunciation): Speaking in local Bigourdan Occitan dialect (“Que soy era Immaculada Councepciou”), Our Lady reveals: “I am the Immaculate Conception.”
+• Dogma & Papal Action (1854–1933): Four years earlier, on December 8, 1854, Pope Pius IX had solemnly defined the dogma of the Immaculate Conception in Ineffabilis Deus. At Lourdes, the Mother of God confirmed the Pope’s infallible decree. Following canonical approval in 1862, Pope Pius IX honored Lourdes as a Minor Basilica (1874) and authorized her coronation (1876); Pope St. Pius X extended the Feast of Our Lady of Lourdes (Feb 11) to the universal Church (1907); and Pope Pius XI canonized St. Bernadette on December 8, 1933.
+
+“O Mary, conceived without sin, pray for us who have recourse to thee.”
+
+Music: Pachelbel’s Canon in D (United States Air Force Band Strolling Strings, Public Domain)
+
+#OurLadyOfLourdes #StBernadette #ImmaculateConception #IneffabilisDeus #PopePiusIX #CatholicHistory #MarianApparitions #Lourdes #Massabielle #SoulSanctum`,
+});
+
+app.get('/our-lady-of-lourdes', (_req, res) => {
+  res.redirect(302, '/our-lady-of-lourdes-reel');
+});
+
+app.get('/lourdes-reel', (_req, res) => {
+  res.redirect(302, '/our-lady-of-lourdes-reel');
+});
+
 app.get('/soul-sanctum-logos', (_req, res) => {
   const variations = [
     {

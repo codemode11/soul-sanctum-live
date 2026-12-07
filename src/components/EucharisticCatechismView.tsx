@@ -22,7 +22,7 @@ import {
   Copy,
   Check
 } from 'lucide-react';
-import lancianoMonstranceImg from '../assets/images/eucharistic_miracles_banner_1796648559554.jpg';
+import lancianoMonstranceImg from '../assets/images/lanciano_monstrance_centered_1796669562966.jpg';
 
 interface EucharisticCatechismViewProps {
   initialSection?: 'john6' | 'miracles' | 'transubstantiation';
@@ -762,24 +762,18 @@ SOUL SANCTUM`;
     <div className="max-w-5xl mx-auto space-y-5 pb-12">
       
       {/* Top Banner — Standardized 60/40 Split with Eucharistic Miracle of Lanciano Reliquary */}
-      <div
-        className="sanctum-top-banner relative isolate px-5 pt-4 pb-4 sm:px-6 min-h-[196px] sm:h-[212px] rounded-xl text-[#F9F6F0] shadow-md border border-slate-700/80 overflow-hidden flex flex-col justify-center"
-        style={{
-          background:
-            'linear-gradient(100deg, #0B1526 0%, #091322 36%, #020815 58%, #000512 100%)',
-        }}
-      >
-        {/* Right-Side Eucharistic Miracle of Lanciano Reliquary (exact 40% width) */}
+      <div className="sanctum-top-banner relative isolate px-5 pt-4 pb-4 sm:px-6 min-h-[196px] sm:h-[212px] rounded-xl bg-[#0F172A] text-[#F9F6F0] shadow-md border border-slate-700/80 overflow-hidden flex flex-col justify-center">
+        {/* Right-Side Eucharistic Miracle of Lanciano Sanctuary Artwork (exact 40% width) */}
         <div
           className="pointer-events-none select-none absolute inset-y-0 right-0 w-[40%] overflow-hidden opacity-100"
           aria-hidden="true"
         >
           <img
             src={lancianoMonstranceImg}
-            alt="Reliquary of the Eucharistic Miracle of Lanciano in the sanctuary"
+            alt="Reliquary of the Eucharistic Miracle of Lanciano in the candlelit Romanesque sanctuary"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover object-[68%_46%] brightness-[1.04] contrast-[1.04]"
+            className="h-full w-full object-cover object-center brightness-[1.03] contrast-[1.03]"
             style={{
               maskImage:
                 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 5%, black 12%)',
@@ -789,9 +783,9 @@ SOUL SANCTUM`;
           />
         </div>
 
-        {/* Subtle bottom sanctuary feathering */}
+        {/* Subtle bottom slate feathering */}
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000512]/25 via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F172A]/25 via-transparent to-transparent"
           aria-hidden="true"
         />
 
