@@ -2021,10 +2021,11 @@ registerStandaloneReelRoutes({
   pageTitle: 'Soul Sanctum — Three-Minute Website Showcase Reel',
   eyebrow: 'Soul Sanctum Showcase Reel • Vertical 9:16 HD (1080×1920)',
   heading: 'Soul Sanctum: Your Daily Catholic Sanctuary Online',
-  summaryHtml: 'Three-minute narrated tour of the <strong>Soul Sanctum</strong> website making the case for dropping by every day—spotlighting the daily editorial broadsheet homepage, responsive mobile thumb dock, all six sanctuary hero banners, and all 40 integrated liturgical, scriptural, devotional, media, doctrinal, and community tools, set to Vivaldi’s <strong>Spring (Allegro)</strong>.',
-  mp4Label: 'Download Reel MP4 (1080×1920 • 3m 00s • 18.2 MB)',
-  ver: 1,
+  summaryHtml: 'Three-minute narrated tour of the <strong>Soul Sanctum</strong> website (<strong>https://soul-sanctum.vercel.app</strong>) making the case for dropping by every day—spotlighting the daily editorial broadsheet homepage, responsive mobile thumb dock, all six sanctuary hero banners, and all 40 integrated liturgical, scriptural, devotional, media, doctrinal, and community tools, set to Vivaldi’s <strong>Spring (Allegro)</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 3m 00s • 16.1 MB)',
+  ver: 2,
   caption: `Soul Sanctum — Your Daily Catholic Sanctuary Online
+Visit: https://soul-sanctum.vercel.app
 
 Why drop by Soul Sanctum every single day? Because your faith deserves a calm, unified, ad-free home rooted in Christ—updated every day with the Liturgy, Scripture, Sacred Art, and the living pulse of the Church.
 
@@ -2036,6 +2037,8 @@ Featured on Tour:
 • Live Media: Holy Mass Live, Catholic Radio, Fio.fm Audio, Podcasts, Cinema, Vatican News, 15 RSS News Feeds & Catholic Social
 • Doctrine & History: Catechism, Magisterium AI (28,000+ docs), Catholic AI Assistant, Apologetics, 38 Doctors, 21 Ecumenical Councils, Spiritual Classics, Quotations & Glossary
 • Wonders & Community: Eucharistic Miracles, Marian Apparitions, Prophecy, Spiritual Warfare, Sacred Art Gallery, 14 Virtual Pilgrimages, Nearby Church Finder, Prayer Requests, In Memoriam, 27-Point Spiritual Checklist, 30-Min Stopwatch & 8 Frosted Themes
+
+Visit today: https://soul-sanctum.vercel.app
 
 Music: Antonio Vivaldi — The Four Seasons: Spring (RV 269, I. Allegro), The Modena Chamber Orchestra
 
@@ -2187,6 +2190,72 @@ Music: J.S. Bach — Goldberg Variations, BWV 988: 01. Aria, performed by Kimiko
 
 app.get('/ex-opere-operato', (_req, res) => {
   res.redirect(302, '/ex-opere-operato-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'immaculate-conception-reel',
+  mp4Name: 'immaculate-conception-reel.mp4',
+  posterName: 'immaculate-conception-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Catholic-Glossary-Immaculate-Conception.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Catholic-Glossary-Immaculate-Conception-Cover.jpg',
+  pageTitle: 'Immaculate Conception — Soul Sanctum Catholic Glossary Reel',
+  eyebrow: 'Soul Sanctum Catholic Glossary • Vertical 9:16 HD (1080×1920)',
+  heading: 'Catholic Glossary: Immaculate Conception',
+  summaryHtml: 'Archival dictionary-edition reel from the <strong>Soul Sanctum Catholic Glossary</strong>, set on warm encyclopedia paper in classic serif lexicon typography to <strong>J.S. Bach’s Prelude No. 4 in C-sharp minor (BWV 849, Kimiko Ishizaka CC0)</strong>—defining the <strong>Immaculate Conception</strong> from <strong>The Modern Catholic Encyclopedia</strong> (Glazier &amp; Hellwig, p. 395), <strong>Pope Pius IX’s</strong> 1854 bull <em>Ineffabilis Deus</em>, <strong>St. Anselm</strong> (Hitchcock, p. 165) and <strong>Bl. John Duns Scotus</strong>, distinguishing Mary’s conception (Dec. 8) from Jesus’ Annunciation (Mar. 25), Lourdes (1858), and the <strong>Solemnity of December 8</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 50s • 11.2 MB)',
+  ver: 2,
+  caption: `Catholic Glossary — Immaculate Conception (/ɪˈmæk.jʊ.lət kənˈsɛp.ʃən/)
+
+“The Immaculate Conception is the belief that Mary, the mother of Jesus, was graced by God in such a way that she was preserved from sin from the first moment of her existence. ‘Immaculate’ thus refers to the absence of sin or stain, and ‘Conception’ refers to Mary’s very beginning.”
+— Michael Glazier and Monika K. Hellwig, The Modern Catholic Encyclopedia (Collegeville, MN: Liturgical Press, 2004), 395.
+
+Dogmatic Definition (Dec. 8, 1854): Blessed Pope Pius IX, Ineffabilis Deus — preserved free from all stain of original sin in view of the merits of Jesus Christ the Savior of the human race.
+Historical Witness: “Anselm, the greatest theologian of the eleventh century, taught the doctrine of the Immaculate Conception.” — James Hitchcock, History of the Catholic Church (Ignatius Press, 2012), 165.
+Liturgical Feast: Celebrated on December 8 as a Solemnity (CCC 490–493 · Gen 3:15 · Luke 1:28 · Lourdes 1858).
+
+Music: J.S. Bach — Well-Tempered Clavier, Book I: Prelude No. 4 in C-sharp minor (BWV 849), performed by Kimiko Ishizaka (CC0)
+
+#CatholicGlossary #ImmaculateConception #IneffabilisDeus #MarianDogma #Catechism #December8 #BlessedVirginMary #SoulSanctum`,
+});
+
+app.get('/immaculate-conception', (_req, res) => {
+  res.redirect(302, '/immaculate-conception-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'st-john-paul-the-great-reel',
+  mp4Name: 'st-john-paul-the-great-reel.mp4',
+  posterName: 'st-john-paul-the-great-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-St-John-Paul-the-Great-Documentary-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-St-John-Paul-the-Great-Cover.jpg',
+  pageTitle: 'St. John Paul the Great (1920–2005) — Documentary Reel | Soul Sanctum',
+  eyebrow: 'Soul Sanctum Documentary Reel • Vertical 9:16 HD (1080×1920)',
+  heading: 'St. John Paul the Great: The Pilgrim Pope of Mercy & Forgiveness',
+  summaryHtml: 'Four-minute narrated historical documentary set to <strong>J.S. Bach’s “Air on the G String” (United States Air Force Strings)</strong> and illustrated exclusively with authentic archival photography—exploring why the world hails Karol “Lolek” Wojtyła as <strong>St. John Paul the Great</strong>, his <strong>129 countries visited</strong>, <strong>14 encyclicals</strong>, <strong>1,338 beatifications &amp; 482 canonizations</strong>, his role in ending Communism and championing <strong>Drop the Debt</strong>, his heroic choice to forgive assassin <strong>Mehmet Ali Ağca</strong> and seek pardon at Jerusalem’s <strong>Western Wall</strong>, his promotion of <strong>Divine Mercy</strong> and canonization of <strong>St. Faustina</strong>, and his final homecoming on the eve of Divine Mercy Sunday.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 5m 33s • 26.0 MB)',
+  ver: 4,
+  caption: `St. John Paul the Great (1920–2005)
+The Pilgrim Pope Who Forgave His Assassin, Shook Empires, and Led Humanity Across the Threshold of Hope
+
+Why the world calls Karol “Lolek” Wojtyła “the Great”:
+• 129 countries visited across 104 international journeys (+146 visits in Italy; 725,000+ miles)
+• 14 papal encyclicals, the 1992 Catechism of the Catholic Church & Theology of the Body
+• 1,338 persons beatified & 482 canonized — more than five centuries of predecessors combined
+• Helped end Communism in Eastern Europe peacefully & championed Jubilee 2000’s “Drop the Debt”
+• Chose forgiveness: forgave and befriended his assassin Mehmet Ali Ağca in Rebibbia Prison (1983), and sought pardon on the Day of Pardon and at Jerusalem’s Western Wall (2000)
+• Apostle of Divine Mercy: helped lift the 1959 ban (1978), wrote Dives in Misericordia (1980), canonized St. Faustina as the first saint of the new millennium (2000), instituted Divine Mercy Sunday worldwide, and passed into eternal life on the eve of Divine Mercy Sunday (April 2, 2005)
+
+Inspired by “Light of Lolek” • Music: J.S. Bach — Air on the G String (United States Air Force Strings, Public Domain)
+
+#StJohnPaulII #JohnPaulTheGreat #LightOfLolek #DivineMercy #StFaustina #CatholicHistory #PilgrimPope #Forgiveness #TotusTuus #SoulSanctum`,
+});
+
+app.get('/st-john-paul-the-great', (_req, res) => {
+  res.redirect(302, '/st-john-paul-the-great-reel');
+});
+
+app.get('/john-paul-the-great', (_req, res) => {
+  res.redirect(302, '/st-john-paul-the-great-reel');
 });
 
 app.get('/soul-sanctum-logos', (_req, res) => {
