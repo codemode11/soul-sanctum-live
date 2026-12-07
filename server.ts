@@ -2258,6 +2258,42 @@ app.get('/john-paul-the-great', (_req, res) => {
   res.redirect(302, '/st-john-paul-the-great-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'book-of-revelation-reel',
+  mp4Name: 'book-of-revelation-reel.mp4',
+  posterName: 'book-of-revelation-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Book-of-Revelation-Highlights-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Book-of-Revelation-Cover.jpg',
+  pageTitle: 'The Book of Revelation — Sacred Scripture Documentary Reel | Soul Sanctum',
+  eyebrow: 'Soul Sanctum Sacred Scripture Documentary • Vertical 9:16 HD (1080×1920)',
+  heading: 'Highlights of the Book of Revelation',
+  summaryHtml: 'Unhurried 6¾-minute illustrated documentary exploring the <strong>Book of Revelation (Apokalypsis)</strong> with dignified British baritone narration and triumphant orchestral strings &amp; pads—covering its <strong>first-century Patmos context (c. AD 95)</strong> and Seven Churches of Asia Minor, its <strong>tripartite literary genre</strong> (apocalyptic, prophetic, liturgical epistle), a <strong>22-chapter spiral summary</strong>, <strong>sacred biblical numerology</strong> (3, 4, 7, 12, 144,000, 1,000, 3½, and 666), and its <strong>relevance today</strong> in Sunday liturgical worship and Christian hope.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 6m 44s • 107.2 MB)',
+  ver: 2,
+  caption: `The Book of Revelation — Highlights, Context, Genre, Numerology & Relevance Today
+
+“Apokalypsis” does not mean catastrophe — it means an unveiling: pulling back the curtain of heaven to reveal that Jesus Christ, the Lamb who was slain, already reigns from the eternal throne.
+
+In this Sacred Scripture Documentary:
+• Historical Context (c. AD 95): St. John’s exile on Patmos under Emperor Domitian and the circular letter to the Seven Churches of Asia Minor (Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia, Laodicea)
+• Literary Genre: Apocalyptic (500+ Old Testament allusions), Prophetic call to fidelity, and Liturgical Epistle read aloud on the Lord’s Day (Rev 1:3, 1:10)
+• 22-Chapter Spiral Summary: Heaven’s Throne Room & Slain Lamb (Ch. 4–5) · Seals, Trumpets & Prayers of the Saints (Ch. 6–11) · Woman Clothed with the Sun & St. Michael (Ch. 12) · Fall of Babylon & Marriage Supper of the Lamb (Ch. 15–19) · New Jerusalem (Ch. 21–22)
+• Sacred Numerology: 3 (Trinity), 4 (Creation), 7 (Covenant Fullness), 12 & 144,000 (Universal Church), 1,000 (Church Age, CCC §676), 3½ / 42 Months (Bounded Trial), and 666 (Triply Incomplete Tyranny / Nero Caesar)
+• Relevance Today: Rejecting modern “Babylon” and lukewarmness while entering Heaven’s throne room every Sunday at Mass. Amen. Maranatha — Come, Lord Jesus! (Rev 22:20)
+
+Music: Pachelbel’s Canon in D (Arranged for Orchestral Strings & Pads — United States Air Force Band Strolling Strings, Public Domain)
+
+#BookOfRevelation #Apocalypse #SacredScripture #CatholicBible #Patmos #SevenChurches #LambOfGod #SacredNumerology #NewJerusalem #Maranatha #SoulSanctum`,
+});
+
+app.get('/book-of-revelation', (_req, res) => {
+  res.redirect(302, '/book-of-revelation-reel');
+});
+
+app.get('/revelation-reel', (_req, res) => {
+  res.redirect(302, '/book-of-revelation-reel');
+});
+
 app.get('/soul-sanctum-logos', (_req, res) => {
   const variations = [
     {

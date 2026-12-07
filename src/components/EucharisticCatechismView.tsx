@@ -761,17 +761,17 @@ SOUL SANCTUM`;
   return (
     <div className="max-w-5xl mx-auto space-y-5 pb-12">
       
-      {/* Top Banner — Eucharistic Miracles with Lanciano Reliquary */}
+      {/* Top Banner — Standardized 60/40 Split with Eucharistic Miracle of Lanciano Reliquary */}
       <div
         className="sanctum-top-banner relative isolate px-5 pt-4 pb-4 sm:px-6 min-h-[196px] sm:h-[212px] rounded-xl text-[#F9F6F0] shadow-md border border-slate-700/80 overflow-hidden flex flex-col justify-center"
         style={{
           background:
-            'linear-gradient(100deg, #0B1526 0%, #0A1527 36%, #050C18 64%, #030812 100%)',
+            'linear-gradient(100deg, #0B1526 0%, #091322 36%, #020815 58%, #000512 100%)',
         }}
       >
-        {/* Right-aligned Eucharistic Miracle of Lanciano Reliquary (full untruncated reliquary in candlelit sanctuary) */}
+        {/* Right-Side Eucharistic Miracle of Lanciano Reliquary (exact 40% width) */}
         <div
-          className="pointer-events-none select-none absolute inset-y-0 right-0 w-[40%] sm:w-[48%] overflow-hidden z-0 opacity-100"
+          className="pointer-events-none select-none absolute inset-y-0 right-0 w-[40%] overflow-hidden opacity-100"
           aria-hidden="true"
         >
           <img
@@ -779,28 +779,34 @@ SOUL SANCTUM`;
             alt="Reliquary of the Eucharistic Miracle of Lanciano in the sanctuary"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover object-[69%_52%] sm:object-contain sm:object-right brightness-[1.05] contrast-[1.03]"
+            className="h-full w-full object-cover object-[68%_46%] brightness-[1.04] contrast-[1.04]"
             style={{
               maskImage:
-                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 14%, black 34%)',
+                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 5%, black 12%)',
               WebkitMaskImage:
-                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 14%, black 34%)',
+                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 5%, black 12%)',
             }}
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030812]/25 via-transparent to-transparent" />
         </div>
 
-        <div className="relative z-10 space-y-1 w-[60%] sm:w-[58%] pr-3 sm:pr-5">
+        {/* Subtle bottom sanctuary feathering */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000512]/25 via-transparent to-transparent"
+          aria-hidden="true"
+        />
+
+        {/* Left 60%: Title & Magisterial Quote */}
+        <div className="relative z-10 space-y-1 my-auto w-[60%] pr-3 sm:pr-5">
           <div className="flex items-center gap-1.5">
-            <span className="leading-tight font-cinzel text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-wider text-[#DFD5C3] flex items-center gap-1.5">
+            <span className="leading-tight font-cinzel text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#DFD5C3] flex items-center gap-1.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
               <Sparkles className="w-3 h-3 text-[#EAE2D3] shrink-0" />
-              <span>Sacramentum Caritatis • Source and Summit of Catholic Faith</span>
+              <span>Sacramentum Caritatis · Source and Summit of Catholic Faith</span>
             </span>
           </div>
-          <h3 className="font-cinzel text-[15px] sm:text-xl font-bold text-[#FBF9F5] tracking-wide leading-snug">
+          <h3 className="font-cinzel text-[15.5px] sm:text-xl font-bold text-[#FBF9F5] tracking-wide leading-snug text-balance drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
             Catechism on the Eucharist and Miracles Approved by the Vatican
           </h3>
-          <p className="text-[10.5px] sm:text-[11.5px] text-[#EAE2D3] font-serif max-w-3xl leading-[1.32]">
+          <p className="text-[10.5px] sm:text-xs text-[#EAE2D3] font-serif leading-[1.34] drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
             &ldquo;The Eucharist is the heart and the summit of the Church&apos;s life, for in it Christ associates his Church and all her members with his sacrifice of praise and thanksgiving offered once for all on the cross to his Father.&rdquo; (CCC 1407)
           </p>
         </div>
