@@ -25,6 +25,7 @@ import { SacredArtView } from './components/SacredArtView';
 import { SacredMusicView } from './components/SacredMusicView';
 import { CatholicTermView } from './components/CatholicTermView';
 import { CatholicNewsView } from './components/CatholicNewsView';
+import { FaithflixView } from './components/FaithflixView';
 import { CatholicArticlesView } from './components/CatholicArticlesView';
 import { CatholicSocialView } from './components/CatholicSocialView';
 import { PrayerWallAndTreasuryView } from './components/PrayerWallAndTreasuryView';
@@ -2167,6 +2168,21 @@ export default function App() {
                   onSelectDate={(newDate) => setCurrentDateStr(newDate)}
                 />
               </div>
+            )}
+
+            {/* Faithflix — Published Soul Sanctum Catholic Reels */}
+            {activeTab === 'faithflix' && (
+              <FaithflixView
+                onPlaybackStart={() => {
+                  if (isPlayingPodcast) {
+                    handlePausePodcast();
+                  }
+                  if (radioStatus === 'playing' || radioStatus === 'connecting') {
+                    handlePauseRadio();
+                  }
+                  SacredReader.stop();
+                }}
+              />
             )}
 
             {/* Catholic Articles (15 Catholic RSS Feeds) */}

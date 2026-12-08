@@ -1524,11 +1524,14 @@ function registerStandaloneReelRoutes(cfg: {
       </video>
     </div>
     <div class="side">
+      <a href="/" style="display:inline-flex;align-items:center;text-decoration:none;width:fit-content;" title="Return to Soul Sanctum">
+        <img src="/images/soul-sanctum-masthead-gold.png?v=4" alt="Soul Sanctum" style="height:28px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.8));" />
+      </a>
       <div class="eyebrow">${esc(cfg.eyebrow)}</div>
       <h1>${esc(cfg.heading)}</h1>
       <p class="sub">${cfg.summaryHtml}</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="/downloads/${cfg.mp4Name}?download=1&amp;v=${v}" download="${cfg.downloadFilename}">${esc(cfg.mp4Label)}</a>
+        <a class="btn btn-primary" href="/downloads/${cfg.mp4Name}?download=1&amp;v=${v}" download="${cfg.downloadFilename}" data-stream-url="/downloads/${cfg.mp4Name}?v=${v}" data-filename="${cfg.downloadFilename}" onclick="return downloadReel(event, this)">${esc(cfg.mp4Label)}</a>
         <a class="btn btn-gold" href="/downloads/${cfg.posterName}?download=1&amp;v=${v}" download="${cfg.posterDownloadFilename}">Download Cover Image</a>
       </div>
       <div class="card">
@@ -1546,6 +1549,59 @@ function registerStandaloneReelRoutes(cfg: {
         btn.textContent = 'Copied!';
         setTimeout(() => { btn.textContent = 'Copy Caption & Hashtags'; }, 2200);
       });
+    }
+    async function downloadReel(event, link) {
+      if (event && (event.metaKey || event.ctrlKey || event.shiftKey)) return true;
+      if (link.dataset.downloading === '1') {
+        if (event) event.preventDefault();
+        return false;
+      }
+      if (event) event.preventDefault();
+      const origText = link.textContent;
+      const streamUrl = link.dataset.streamUrl || link.href;
+      const filename = link.dataset.filename || link.getAttribute('download') || 'soul-sanctum-reel.mp4';
+      link.dataset.downloading = '1';
+      link.textContent = 'Preparing download…';
+      try {
+        const chunkSize = 2 * 1024 * 1024;
+        const firstRes = await fetch(streamUrl, { headers: { Range: 'bytes=0-' + (chunkSize - 1) } });
+        if (!firstRes.ok) throw new Error('HTTP ' + firstRes.status);
+        const contentRange = firstRes.headers.get('Content-Range');
+        const chunks = [await firstRes.arrayBuffer()];
+        if (contentRange) {
+          const match = /bytes\\s+(\\d+)-(\\d+)\\/(\\d+)/i.exec(contentRange);
+          if (match) {
+            let nextStart = parseInt(match[2], 10) + 1;
+            const total = parseInt(match[3], 10);
+            while (nextStart < total) {
+              const pct = Math.min(99, Math.round((nextStart / total) * 100));
+              link.textContent = 'Downloading… ' + pct + '%';
+              const end = Math.min(nextStart + chunkSize - 1, total - 1);
+              const res = await fetch(streamUrl, { headers: { Range: 'bytes=' + nextStart + '-' + end } });
+              if (!res.ok) throw new Error('Chunk HTTP ' + res.status);
+              chunks.push(await res.arrayBuffer());
+              nextStart = end + 1;
+            }
+          }
+        }
+        link.textContent = 'Saving file…';
+        const blob = new Blob(chunks, { type: 'video/mp4' });
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+        link.textContent = 'Downloaded!';
+        setTimeout(() => { link.textContent = origText; link.dataset.downloading = '0'; }, 2600);
+      } catch (err) {
+        link.dataset.downloading = '0';
+        link.textContent = origText;
+        window.location.href = link.href;
+      }
+      return false;
     }
   </script>
 </body>
@@ -2331,6 +2387,89 @@ app.get('/lourdes-reel', (_req, res) => {
   res.redirect(302, '/our-lady-of-lourdes-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'development-of-doctrine-reel',
+  mp4Name: 'development-of-doctrine-reel.mp4',
+  posterName: 'development-of-doctrine-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Development-of-Doctrine-Immaculate-Conception-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Development-of-Doctrine-Cover.jpg',
+  pageTitle: 'The Development of Doctrine & the Immaculate Conception — Documentary Reel | Soul Sanctum',
+  eyebrow: 'Soul Sanctum Sacred Theology Documentary • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Development of Doctrine & the Dogma of the Immaculate Conception',
+  summaryHtml: '4½-minute illustrated sacred theology documentary underscored by <strong>“Ave Maria” (Aaron Neville)</strong>—exploring how Catholic doctrine grows organically without changing its substance (<strong>Vatican II <em>Dei Verbum</em> §8</strong>, <strong>St. Vincent of Lérins’ <em>Commonitorium</em></strong>, and <strong>St. John Henry Newman’s Seven Notes of Authentic Development</strong>) and tracing the 1,800-year unfolding of the <strong>Dogma of the Immaculate Conception</strong> from <strong>Genesis 3:15 &amp; Luke 1:28 (<em>Kecharitomene</em>)</strong> through the <strong>Church Fathers</strong>, <strong>Blessed John Duns Scotus’s Preservative Redemption</strong>, <strong>Pope Pius IX’s <em>Ineffabilis Deus</em> (1854)</strong>, and <strong>Our Lady of Lourdes (1858)</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 4m 38s • 27.0 MB)',
+  ver: 3,
+  caption: `The Development of Doctrine & the Dogma of the Immaculate Conception
+
+Did the Catholic Church “invent” the Immaculate Conception in 1854? No—just as an acorn unfolds into an oak without becoming a different kind of life, Catholic doctrine deepens in understanding across the centuries without ever altering the Apostolic Deposit of Faith (CCC §66; Dei Verbum §8).
+
+In this Sacred Theology Documentary:
+• Organic Growth vs. Alteration: Vatican II (Dei Verbum §8) and St. Vincent of Lérins (Commonitorium ch. 23, AD 434)—progress (profectus) in the same dogma, the same meaning, and the same judgment
+• St. John Henry Newman (1845): The Seven Notes distinguishing authentic doctrinal development from corruption (Preservation of Type, Continuity of Principles, Assimilation, Logical Sequence, Anticipation, Conservative Action, and Chronic Vigour)
+• Biblical Seeds: Genesis 3:15 (complete enmity between the Woman and the serpent) & Luke 1:28 (Kecharitomene — “Full of Grace,” completely graced from the beginning)
+• The Church Fathers: St. Justin Martyr & St. Irenaeus (Mary as the New Eve), St. Ephrem the Syrian (“no stain upon your Mother”), St. Augustine, and the Eastern title Panagia (All-Holy)
+• Bl. John Duns Scotus (c. 1300): Preservative Redemption (“Potuit, decuit, ergo fecit”)—applying the merits of Christ’s Cross in advance
+• December 8, 1854 (Ineffabilis Deus) & 1858 (Lourdes): Pope Pius IX’s solemn definition after consulting 603 bishops worldwide, echoed four years later by Our Lady at Lourdes: “I am the Immaculate Conception.”
+
+“O Mary, conceived without sin, pray for us who have recourse to thee.”
+
+Music: “Ave Maria” — Aaron Neville
+
+#DevelopmentOfDoctrine #ImmaculateConception #StJohnHenryNewman #StVincentOfLerins #DunsScotus #IneffabilisDeus #PopePiusIX #CatholicTheology #SacredTradition #AveMaria #SoulSanctum`,
+});
+
+app.get('/development-of-doctrine', (_req, res) => {
+  res.redirect(302, '/development-of-doctrine-reel');
+});
+
+app.get('/doctrine-reel', (_req, res) => {
+  res.redirect(302, '/development-of-doctrine-reel');
+});
+
+app.get('/doctrine-and-immaculate-conception', (_req, res) => {
+  res.redirect(302, '/development-of-doctrine-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'prevenient-grace-reel',
+  mp4Name: 'prevenient-grace-reel.mp4',
+  posterName: 'prevenient-grace-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Prevenient-Grace-Catholic-Application-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Prevenient-Grace-Cover.jpg',
+  pageTitle: 'Prevenient Grace & Its Catholic Application — Documentary Reel | Soul Sanctum',
+  eyebrow: 'Soul Sanctum Catholic Theology & Spiritual Life • Vertical 9:16 HD (1080×1920)',
+  heading: 'Prevenient Grace & Its Catholic Application',
+  summaryHtml: '4½-minute illustrated documentary underscored by <strong>J. S. Bach’s <em>Air on the G String</em> (USAF Strings)</strong>—exploring <strong>Prevenient Grace (<em>Gratia Praeveniens</em>)</strong> from <strong>Sacred Scripture</strong> (John 6:44, Acts 16:14, Rev 3:20) and the <strong>Magisterium</strong> (<strong>St. Augustine</strong>, <strong>Second Council of Orange 529</strong>, <strong>Council of Trent 1547</strong>, and <strong>CCC §2001</strong>) to its daily <strong>Catholic application</strong> in prayer, intercession, Confession, and the Eucharist—culminating in its supreme example, the <strong>Immaculate Conception of the Blessed Virgin Mary</strong> (Dec. 8 <em>Prayer over the Offerings</em>, <strong>CCC §§490–491, 494</strong>, the classic <strong>Muddy Pit analogy</strong>, and Advent vocation reflection).',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 4m 09s • 10.0 MB)',
+  ver: 3,
+  caption: `Prevenient Grace & Its Catholic Application — Featuring the Immaculate Conception
+
+“The preparation of man for the reception of grace is already a work of grace.” (Catechism of the Catholic Church §2001)
+
+Before we ever turn toward God or utter a single prayer, God has already moved toward us. In Catholic theology, this unmerited first movement of Divine Love is called Prevenient Grace (Gratia Praeveniens — “grace that goes before”).
+
+In this Catholic Theology Documentary:
+• Scriptural Roots: John 6:44 (drawn by the Father), Acts 16:14 (the Lord opening Lydia’s heart), and Revelation 3:20 (Christ knocking at the door while inviting our free consent)
+• Magisterial Teaching: St. Augustine against Pelagianism, the Second Council of Orange (AD 529), and the Council of Trent (1547, Session VI, Ch. 5)
+• The Catholic Balance: Rejecting both Pelagian self-salvation and deterministic fatalism—“God created us without us, but He did not will to save us without us” (St. Augustine)
+• Daily Catholic Application: Recognizing every longing to pray as God’s knock · Interceding for loved ones far from the Church · Contrition leading to Confession · Hunger for Holy Mass & the Eucharist · Patient, humble evangelization
+• The Supreme Example — The Immaculate Conception: At Mass on December 8, the Prayer over the Offerings professes Mary “on account of [God’s] prevenient grace, to be untouched by any stain of sin.” Fully human and redeemed by Christ (CCC §§490–491), Mary was preserved in advance—like a woman held back before falling into a muddy pit, whereas we are pulled out and cleansed in Baptism by the exact same Cross of Christ. Celebrated in Advent (CCC §494), her wholehearted “yes” calls us to Confession and daily reliance on God’s grace in our own unique vocation.
+
+“Direct, O Lord, our actions by Thy holy inspirations, and carry them on by Thy gracious assistance; that every prayer and work of ours may always begin from Thee, and through Thee be happily ended. Mary, full of grace, loving mother and model of holiness, intercede for us. Amen.”
+
+Music: J. S. Bach — Air on the G String (United States Air Force Strings, Public Domain)
+
+#PrevenientGrace #ImmaculateConception #CatholicTheology #GratiaPraeveniens #Advent #StAugustine #CouncilOfTrent #StThomasAquinas #Catechism #CatholicLife #SoulSanctum`,
+});
+
+app.get('/prevenient-grace', (_req, res) => {
+  res.redirect(302, '/prevenient-grace-reel');
+});
+
+app.get('/grace-reel', (_req, res) => {
+  res.redirect(302, '/prevenient-grace-reel');
+});
+
 app.get('/soul-sanctum-logos', (_req, res) => {
   const variations = [
     {
@@ -2605,6 +2744,216 @@ app.get('/roman-lapidary-logos', (_req, res) => {
   </script>
 </body>
 </html>`);
+});
+
+app.get('/soul-sanctum-colors', (_req, res) => {
+  const palettes = [
+    {
+      num: 'I',
+      slug: 'color-1-black-gold',
+      name: 'Black & Gold',
+      subtitle: 'Jet Obsidian Ink • Burnished 24k Gold Cross',
+      defaultMode: 'light',
+      darkLabel: 'Obsidian Dark Edition',
+      swatches: [
+        { hex: '#0B0B0C', label: 'Obsidian Black' },
+        { hex: '#C89B3C', label: 'Burnished Gold' },
+        { hex: '#FAF8F4', label: 'Alabaster' },
+      ],
+      desc: 'Classic liturgical austerity and authority: deep matte obsidian-black Roman small caps paired with a sculpted burnished 24k gold Cross-T. Switch to the Obsidian Dark Edition to see the velvet-black & champagne-gold dark masthead.',
+      downloads: [
+        { label: 'Download Transparent PNG (Black + Gold Cross)', file: 'color-1-black-gold-transparent.png', name: 'Soul-Sanctum-Black-Gold-Transparent.png', primary: true },
+        { label: 'Alabaster Card PNG', file: 'color-1-black-gold-light-card.png', name: 'Soul-Sanctum-Black-Gold-Alabaster.png' },
+        { label: 'Parchment Card PNG', file: 'color-1-black-gold-parchment-card.png', name: 'Soul-Sanctum-Black-Gold-Parchment.png' },
+        { label: 'Obsidian Dark Card PNG', file: 'color-1-black-gold-dark-card.png', name: 'Soul-Sanctum-Black-Gold-Obsidian-Dark.png' },
+      ],
+    },
+    {
+      num: 'II',
+      slug: 'color-2-gray-gold',
+      name: 'Gray & Gold',
+      subtitle: 'Architectural Slate & Pewter Gray • Burnished Gold Cross',
+      defaultMode: 'light',
+      darkLabel: 'Graphite Obsidian',
+      swatches: [
+        { hex: '#484D56', label: 'Cathedral Slate' },
+        { hex: '#9CA4B0', label: 'Cool Pewter' },
+        { hex: '#C89B3C', label: 'Burnished Gold' },
+      ],
+      desc: 'Understated architectural stonework: cool slate-gray small caps soften the wordmark so the burnished gold Cross-T commands the eye without harsh contrast. Includes a matched cool-pewter edition for dark headers.',
+      downloads: [
+        { label: 'Transparent PNG — Slate Gray (Light BG)', file: 'color-2-gray-gold-transparent.png', name: 'Soul-Sanctum-Gray-Gold-LightBG-Transparent.png', primary: true },
+        { label: 'Transparent PNG — Pewter Gray (Dark BG)', file: 'color-2-gray-gold-dark-transparent.png', name: 'Soul-Sanctum-Gray-Gold-DarkBG-Transparent.png' },
+        { label: 'Alabaster Card PNG', file: 'color-2-gray-gold-light-card.png', name: 'Soul-Sanctum-Gray-Gold-Alabaster.png' },
+        { label: 'Graphite Dark Card PNG', file: 'color-2-gray-gold-dark-card.png', name: 'Soul-Sanctum-Gray-Gold-Graphite-Dark.png' },
+      ],
+    },
+    {
+      num: 'III',
+      slug: 'color-3-silver-gold',
+      name: 'Silver & Gold',
+      subtitle: 'Brushed Sterling Silver Metallic • Luminous 24k Gold Cross',
+      defaultMode: 'dark',
+      darkLabel: 'Midnight Obsidian (Signature)',
+      swatches: [
+        { hex: '#DCE3EC', label: 'Sterling Silver' },
+        { hex: '#8E99A8', label: 'Brushed Platinum' },
+        { hex: '#E6C265', label: '24k Gold Cross' },
+      ],
+      desc: 'Sacred reliquary mixed-metal elegance: multi-stop brushed sterling silver lettering crowned by a glowing 24k gold Cross-T. Especially radiant on Midnight Obsidian for dark sanctuary headers and documentary reels.',
+      downloads: [
+        { label: 'Transparent PNG — Sterling Silver (Dark BG)', file: 'color-3-silver-gold-dark-transparent.png', name: 'Soul-Sanctum-Silver-Gold-DarkBG-Transparent.png', primary: true },
+        { label: 'Transparent PNG — Platinum Silver (Light BG)', file: 'color-3-silver-gold-transparent.png', name: 'Soul-Sanctum-Silver-Gold-LightBG-Transparent.png' },
+        { label: 'Midnight Obsidian Card PNG', file: 'color-3-silver-gold-dark-card.png', name: 'Soul-Sanctum-Silver-Gold-Obsidian.png' },
+        { label: 'Porcelain White Card PNG', file: 'color-3-silver-gold-light-card.png', name: 'Soul-Sanctum-Silver-Gold-Porcelain.png' },
+      ],
+    },
+    {
+      num: 'IV',
+      slug: 'color-4-darkblue-gold',
+      name: 'Dark Blue & Gold',
+      subtitle: 'Marian Midnight Navy • Burnished 24k Gold Cross',
+      defaultMode: 'light',
+      darkLabel: 'Marian Navy Dark Edition',
+      swatches: [
+        { hex: '#112A54', label: 'Marian Midnight Blue' },
+        { hex: '#0B1B38', label: 'Deep Sanctuary Navy' },
+        { hex: '#C89B3C', label: 'Burnished Gold' },
+      ],
+      desc: 'Regal Marian sapphire-navy paired with antique gold: deep midnight-blue small caps give unmistakable Catholic heritage warmth and timeless print authority, paired with a matching Marian Navy dark sanctuary lockup.',
+      downloads: [
+        { label: 'Download Transparent PNG (Dark Blue + Gold Cross)', file: 'color-4-darkblue-gold-transparent.png', name: 'Soul-Sanctum-DarkBlue-Gold-Transparent.png', primary: true },
+        { label: 'Alabaster Card PNG', file: 'color-4-darkblue-gold-light-card.png', name: 'Soul-Sanctum-DarkBlue-Gold-Alabaster.png' },
+        { label: 'Parchment Card PNG', file: 'color-4-darkblue-gold-parchment-card.png', name: 'Soul-Sanctum-DarkBlue-Gold-Parchment.png' },
+        { label: 'Marian Navy Dark Card PNG', file: 'color-4-darkblue-gold-dark-card.png', name: 'Soul-Sanctum-DarkBlue-Gold-Marian-Navy.png' },
+      ],
+    },
+  ];
+
+  const cardsHtml = palettes
+    .map(
+      (p) => `
+    <article class="card" data-slug="${p.slug}">
+      <div class="card-head">
+        <div>
+          <span class="eyebrow">Colorway ${p.num} · ${p.subtitle}</span>
+          <h2>${p.name}</h2>
+        </div>
+        <div class="surface-tabs" role="group" aria-label="Surface preview">
+          <button class="tab ${p.defaultMode === 'light' ? 'active' : ''}" onclick="setSurface('${p.slug}','light',this)">Alabaster White</button>
+          <button class="tab" onclick="setSurface('${p.slug}','parchment',this)">Warm Parchment</button>
+          <button class="tab ${p.defaultMode === 'dark' ? 'active' : ''}" onclick="setSurface('${p.slug}','dark',this)">${p.darkLabel}</button>
+        </div>
+      </div>
+      <div class="preview-box">
+        <img id="img-${p.slug}" src="/downloads/logos/${p.slug}-${p.defaultMode}-card.png?v=2" alt="Soul Sanctum ${p.name} Logo Variation" loading="lazy" />
+      </div>
+      <div class="meta-row">
+        <div class="swatches">
+          ${p.swatches.map((s) => `<span class="swatch"><i style="background:${s.hex}"></i><span>${s.label} <code>${s.hex}</code></span></span>`).join('')}
+        </div>
+      </div>
+      <p class="desc">${p.desc}</p>
+      <div class="actions">
+        ${p.downloads
+          .map(
+            (d) =>
+              `<a class="btn ${d.primary ? 'primary' : ''}" href="/downloads/logos/${d.file}?v=2" download="${d.name}">${d.label}</a>`
+          )
+          .join('')}
+      </div>
+    </article>`
+    )
+    .join('\n');
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soul Sanctum — Color Variations with Gold Cross</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #0e0b08; --card: #16120d; --border: #2e2419; --gold: #dfc075; --text: #f3ece0; --muted: #b5a792; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.55; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 44px 22px 80px; }
+    header { text-align: center; margin-bottom: 38px; border-bottom: 1px solid var(--border); padding-bottom: 30px; }
+    .top-eye { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 10px; }
+    h1 { font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 40px); font-weight: 600; margin: 0 0 12px; color: #f9f0dc; letter-spacing: 0.04em; }
+    header p { color: var(--muted); max-width: 720px; margin: 0 auto 22px; font-size: 15px; }
+    .global-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .card { background: var(--card); border: 1px solid var(--border); padding: 24px; margin-bottom: 30px; }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+    .eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 4px; }
+    h2 { font-family: 'Cinzel', serif; font-size: 24px; margin: 0; color: #f8efd9; font-weight: 600; }
+    .preview-box { border: 1px solid #2b2218; background: #0c0906; overflow: hidden; }
+    .preview-box img { width: 100%; height: auto; display: block; }
+    .meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(223,192,117,0.14); }
+    .swatches { display: flex; flex-wrap: wrap; gap: 16px; }
+    .swatch { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: #d7cbb8; }
+    .swatch i { width: 16px; height: 16px; display: inline-block; border: 1px solid rgba(255,255,255,0.22); }
+    .swatch code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #9c8e79; margin-left: 2px; }
+    .desc { color: var(--muted); font-size: 14px; margin: 14px 0 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; text-decoration: none; font-size: 13px; font-weight: 500; border: 1px solid #3c2f21; color: var(--text); background: #201912; transition: all .15s; cursor: pointer; }
+    .btn:hover { border-color: var(--gold); color: #fff; }
+    .btn.primary { background: linear-gradient(135deg, #dfc075, #b0822a); color: #16100a; border-color: transparent; font-weight: 600; }
+    .btn.primary:hover { filter: brightness(1.07); }
+    .surface-tabs { display: inline-flex; background: #100c08; border: 1px solid #2e2419; padding: 3px; gap: 3px; }
+    .tab { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 500; padding: 7px 12px; cursor: pointer; transition: all .15s; }
+    .tab:hover { color: #f4ebd8; }
+    .tab.active { background: #2c2116; color: var(--gold); }
+    .sheet-card { margin-top: 38px; background: var(--card); border: 1px solid rgba(223,192,117,0.32); padding: 24px; }
+    .sheet-card h2 { margin-bottom: 14px; }
+    .sheet-card img { width: 100%; height: auto; display: block; border: 1px solid #2b2218; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="top-eye">Soul Sanctum · Gold Cross Colorway Study</span>
+      <h1>Four Color Variations with the Cross in Gold</h1>
+      <p>Side-by-side study of the approved <strong>Soul Sanctum</strong> Roman Lapidary wordmark across four signature palettes—<strong>Black &amp; Gold</strong>, <strong>Gray &amp; Gold</strong>, <strong>Silver &amp; Gold</strong>, and <strong>Dark Blue &amp; Gold</strong>—always keeping the sculpted Latin Cross in burnished 24k gold.</p>
+      <div class="global-bar">
+        <button class="btn" onclick="setAllSurface('light')">Preview All on Alabaster White</button>
+        <button class="btn" onclick="setAllSurface('parchment')">Preview All on Warm Parchment</button>
+        <button class="btn" onclick="setAllSurface('dark')">Preview All Dark Editions</button>
+        <a class="btn primary" href="/downloads/logos/soul-sanctum-4-color-variations-sheet.png?v=2" download="Soul-Sanctum-4-Color-Variations-Gold-Cross.png">Download All-4 Comparison Sheet (PNG)</a>
+      </div>
+    </header>
+    ${cardsHtml}
+    <section class="sheet-card">
+      <span class="eyebrow">Side-by-Side Overview</span>
+      <h2>All Four Palettes Compared</h2>
+      <img src="/downloads/logos/soul-sanctum-4-color-variations-sheet.png?v=2" alt="Soul Sanctum 4 Color Variations Comparison Sheet" loading="lazy" />
+    </section>
+  </div>
+  <script>
+    function setSurface(slug, mode, btn) {
+      const img = document.getElementById('img-' + slug);
+      img.src = '/downloads/logos/' + slug + '-' + mode + '-card.png?v=2';
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function setAllSurface(mode) {
+      const idx = mode === 'light' ? 0 : mode === 'parchment' ? 1 : 2;
+      document.querySelectorAll('.card').forEach(card => {
+        const tabs = card.querySelectorAll('.tab');
+        if (tabs[idx]) tabs[idx].click();
+      });
+    }
+  </script>
+</body>
+</html>`);
+});
+
+app.get('/logo-colors', (_req, res) => {
+  res.redirect(302, '/soul-sanctum-colors');
 });
 
 app.get('/small-caps-logos', (_req, res) => {

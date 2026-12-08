@@ -46,6 +46,8 @@ const TAB_KEYWORDS: Record<ActiveTab, string> = {
     'social media ewtn facebook instagram christendom favorites community channels',
   'vatican-news':
     'vatican news holy see pope church updates catholic news world press',
+  faithflix:
+    'faithflix reels videos watch facebook reels catholic documentaries prevenient grace immaculate conception fatima lourdes guadalupe lanciano padre pio john paul ii',
   'fio-audio':
     'fio fm audio music gregorian chant sacred music playlists audiobooks streaming artists',
   'catholic-radio':

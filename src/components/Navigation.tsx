@@ -68,7 +68,8 @@ import {
   CatholicWarfareSwordShieldIcon,
   CatholicApologeticsIcon,
   CatholicConfraternitiesIcon,
-  CatholicDoctorsIcon
+  CatholicDoctorsIcon,
+  FaithflixNavIcon
 } from './SanctumIcons';
 import { ScriptureStopwatch, useScriptureStopwatch } from './ScriptureStopwatch';
 import { SettingsFeatureSearch, type SettingsUtilityTarget } from './SettingsFeatureSearch';
@@ -92,6 +93,7 @@ export type ActiveTab =
   | 'parish-finder'
   | 'virtual-pilgrimage'
   | 'vatican-news'
+  | 'faithflix'
   | 'catholic-articles'
   | 'catholic-social'
   | 'catholic-glossary'
@@ -577,6 +579,13 @@ export const Navigation: React.FC<NavigationProps> = ({
       icon: StPetersBasilicaIcon, 
       tag: 'Global', 
       subtext: 'Holy See and Church Updates' 
+    },
+    {
+      id: 'faithflix',
+      label: 'Faithflix',
+      icon: FaithflixNavIcon,
+      tag: 'Reels',
+      subtext: 'Soul Sanctum Catholic Documentary & Prayer Reels'
     },
     {
       id: 'fio-audio',

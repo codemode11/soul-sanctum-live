@@ -100,6 +100,11 @@ export const SEO_METADATA_BY_TAB: Record<ActiveTab, TabSeoMetadata> = {
     description:
       'Stay informed with daily Vatican News, papal addresses, Angelus messages, and universal Catholic Church headlines on Soul Sanctum.',
   },
+  faithflix: {
+    title: 'Faithflix – Catholic Documentary & Prayer Reels | Soul Sanctum',
+    description:
+      'Stream all Soul Sanctum Catholic documentary, Marian apparition, saint biography, theology, and Scripture reels published on Facebook in vertical HD.',
+  },
   'catholic-articles': {
     title: 'Catholic Articles & Trusted News Feeds | Soul Sanctum',
     description:

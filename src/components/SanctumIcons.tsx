@@ -3422,6 +3422,35 @@ export const PapalMitreIcon: React.FC<IconProps> = ({ className = "w-4 h-4" }) =
   </svg>
 );
 
+// 43. Faithflix — Vertical Reel Frame with Play Emblem & Sacred Sprocket Accents
+export const FaithflixNavIcon: React.FC<IconProps> = ({ className = "w-5 h-5" }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.65"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    {/* Vertical 9:16 cinema reel screen frame */}
+    <rect x="4.2" y="2.6" width="15.6" height="18.8" rx="2.4" fill="currentColor" fillOpacity="0.09" />
+    {/* Subtle vertical side film rails */}
+    <line x1="7.4" y1="2.8" x2="7.4" y2="21.2" strokeWidth="1.15" strokeOpacity="0.55" />
+    <line x1="16.6" y1="2.8" x2="16.6" y2="21.2" strokeWidth="1.15" strokeOpacity="0.55" />
+    {/* Film sprocket ticks */}
+    <line x1="4.4" y1="7.5" x2="7.2" y2="7.5" strokeWidth="1.15" strokeOpacity="0.6" />
+    <line x1="4.4" y1="12" x2="7.2" y2="12" strokeWidth="1.15" strokeOpacity="0.6" />
+    <line x1="4.4" y1="16.5" x2="7.2" y2="16.5" strokeWidth="1.15" strokeOpacity="0.6" />
+    <line x1="16.8" y1="7.5" x2="19.6" y2="7.5" strokeWidth="1.15" strokeOpacity="0.6" />
+    <line x1="16.8" y1="12" x2="19.6" y2="12" strokeWidth="1.15" strokeOpacity="0.6" />
+    <line x1="16.8" y1="16.5" x2="19.6" y2="16.5" strokeWidth="1.15" strokeOpacity="0.6" />
+    {/* Play triangle inside screen */}
+    <polygon points="10.4,8.9 14.9,12 10.4,15.1" fill="currentColor" fillOpacity="0.88" strokeWidth="1.3" />
+  </svg>
+);
+
 
 
 
