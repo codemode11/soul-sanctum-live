@@ -534,7 +534,7 @@ export const ChurchCalendarView: React.FC<ChurchCalendarViewProps> = ({
             const meta = LITURGICAL_COLORS_INFO[color];
             return (
               <div key={color} className="flex items-center gap-1.5" title={meta.meaning}>
-                <span className="w-2.5 h-2.5 rounded-full ring-1 ring-slate-900/25" style={{ backgroundColor: meta.hex }} />
+                <span className="w-4 h-[3px] rounded-full ring-1 ring-slate-900/15" style={{ backgroundColor: meta.hex }} />
                 <span className="text-slate-700 font-semibold">{meta.name}</span>
               </div>
             );
@@ -607,7 +607,7 @@ export const ChurchCalendarView: React.FC<ChurchCalendarViewProps> = ({
                   </div>
 
                   <span 
-                    className="w-2.5 h-2.5 rounded-full ring-1 ring-slate-900/25 shadow-2xs shrink-0" 
+                    className="w-6 sm:w-7 h-[3px] rounded-full ring-1 ring-slate-900/15 shadow-2xs shrink-0" 
                     style={{ backgroundColor: colorMeta.hex }} 
                     title={`Color: ${colorMeta.name}`}
                   />

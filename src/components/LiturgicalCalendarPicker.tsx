@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { getLiturgicalMonth, LITURGICAL_COLORS_INFO } from '../data/liturgicalCalendar';
 import { LiturgicalDayInfo, LiturgicalColor } from '../types';
+import { resolveDailySaintEntry } from './SaintOfTheDayView';
 
 interface LiturgicalCalendarPickerProps {
   selectedDateStr: string; // YYYY-MM-DD
@@ -128,20 +129,36 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
   });
 
   const selectedDayInfo = liturgicalDays.find(d => d.date === selectedDateStr);
+  const selectedSaintForPreview = (() => {
+    const [, mStr, dStr] = selectedDateStr.split('-');
+    const m = parseInt(mStr || '1', 10) || 1;
+    const d = parseInt(dStr || '1', 10) || 1;
+    return resolveDailySaintEntry(m, d);
+  })();
 
   return (
     <div 
       ref={containerRef}
-      className={`absolute top-full mt-2 z-50 ${align === 'left' ? 'left-0 right-auto' : 'right-0 left-auto'} w-[290px] sm:w-[320px] max-w-[calc(100vw-1.5rem)] rounded-xl overflow-hidden border border-[#A78262] shadow-[0_22px_48px_rgba(30,15,5,0.45)] bg-gradient-to-b from-[#E4D5C6] via-[#DBC9B7] to-[#E4D5C6] backdrop-blur-2xl text-[#3A2213] animate-fadeIn`}
+      className={`absolute top-full mt-1 z-50 ${align === 'left' ? 'left-0 right-auto' : 'right-0 left-auto'} w-[296px] sm:w-[328px] max-w-[calc(100vw-1.5rem)] rounded-none overflow-hidden border border-[#A78262] shadow-[0_22px_48px_rgba(30,15,5,0.45)] bg-gradient-to-b from-[#E4D5C6] via-[#DBC9B7] to-[#E4D5C6] backdrop-blur-2xl text-[#3A2213] animate-fadeIn`}
     >
+      {/* Kalendarium Romanum Eyebrow Strip */}
+      <div className="px-3 py-1 bg-[#C4AC94]/90 border-b border-[#B7997E] flex items-center justify-between">
+        <span className="font-cinzel text-[9px] font-bold uppercase tracking-[0.18em] text-[#3B2110]">
+          Kalendarium Romanum
+        </span>
+        <span className="font-serif text-[9.5px] italic text-[#5D371F]">
+          Liturgical Ordo
+        </span>
+      </div>
+
       {/* Header: Month / Year Navigation */}
-      <div className="px-3 py-2.5 border-b border-[#BFA287] bg-[#D2BEAA]/90 backdrop-blur-md flex items-center justify-between gap-1">
+      <div className="px-3 py-2 border-b border-[#BFA287] bg-[#D2BEAA]/90 backdrop-blur-md flex items-center justify-between gap-1">
         <div className="flex items-center gap-1 min-w-0">
           <CalendarIcon className="w-3.5 h-3.5 text-[#5D371F] shrink-0" />
           <select
             value={viewMonth}
             onChange={(e) => setViewMonth(Number(e.target.value))}
-            className="font-cinzel !text-xs font-bold text-[#341D10] bg-[#DFCEBD] hover:bg-[#EAE0D4] border border-[#BFA287] rounded-md px-1 py-0.5 cursor-pointer focus:outline-none max-w-[110px]"
+            className="font-cinzel !text-xs font-bold text-[#341D10] bg-[#DFCEBD] hover:bg-[#EAE0D4] border border-[#BFA287] rounded-none px-1 py-0.5 cursor-pointer focus:outline-none max-w-[110px]"
             title="Select Month"
           >
             {[
@@ -154,7 +171,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
           <select
             value={viewYear}
             onChange={(e) => setViewYear(Number(e.target.value))}
-            className="font-cinzel !text-xs font-bold text-[#341D10] bg-[#DFCEBD] hover:bg-[#EAE0D4] border border-[#BFA287] rounded-md px-1 py-0.5 cursor-pointer focus:outline-none"
+            className="font-cinzel !text-xs font-bold text-[#341D10] bg-[#DFCEBD] hover:bg-[#EAE0D4] border border-[#BFA287] rounded-none px-1 py-0.5 cursor-pointer focus:outline-none"
             title="Select Year"
           >
             {[2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035].map(y => (
@@ -166,21 +183,21 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
         <div className="flex items-center gap-0.5">
           <button
             onClick={handlePrevMonth}
-            className="p-1 rounded-md text-[#5D371F] hover:text-[#25130A] hover:bg-[#C4AC94]/70 transition-colors cursor-pointer"
+            className="p-1 rounded-none text-[#5D371F] hover:text-[#25130A] hover:bg-[#C4AC94]/70 transition-colors cursor-pointer"
             title="Previous Month"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={handleNextMonth}
-            className="p-1 rounded-md text-[#5D371F] hover:text-[#25130A] hover:bg-[#C4AC94]/70 transition-colors cursor-pointer"
+            className="p-1 rounded-none text-[#5D371F] hover:text-[#25130A] hover:bg-[#C4AC94]/70 transition-colors cursor-pointer"
             title="Next Month"
           >
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={onClose}
-            className="ml-1 p-1 rounded-md text-[#6D452B] hover:text-[#25130A] hover:bg-[#C4AC94]/70 transition-colors cursor-pointer"
+            className="ml-1 p-1 rounded-none text-[#6D452B] hover:text-[#25130A] hover:bg-[#C4AC94]/70 transition-colors cursor-pointer"
             title="Close Calendar"
           >
             <X className="w-3.5 h-3.5" />
@@ -192,7 +209,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
       <div className="px-3 py-1.5 bg-[#CBB5A0]/85 border-b border-[#BFA287]/80 flex flex-wrap items-center justify-between gap-1 text-[11px]">
         <button
           onClick={handleJumpToToday}
-          className="flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[10px] font-serif font-bold bg-[#EFE4D7] text-[#341D10] hover:bg-[#FAF4ED] border border-[#A78262]/60 transition-all cursor-pointer shadow-2xs"
+          className="flex items-center gap-1 px-2.5 py-0.5 rounded-none text-[10px] font-serif font-bold bg-[#EFE4D7] text-[#341D10] hover:bg-[#FAF4ED] border border-[#A78262]/60 transition-all cursor-pointer shadow-2xs"
           title={`Select ${todayLabel}`}
         >
           <Clock className="w-2.5 h-2.5 text-[#5D371F]" />
@@ -224,7 +241,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
         <div className="grid grid-cols-7 gap-1">
           {/* Empty cells before month starts */}
           {Array.from({ length: firstDayOfWeek }).map((_, i) => (
-            <div key={`empty-${i}`} className="h-7 sm:h-8 rounded-lg opacity-0" />
+            <div key={`empty-${i}`} className="h-7 sm:h-8 rounded-none opacity-0" />
           ))}
 
           {/* Actual Month Days */}
@@ -245,7 +262,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
                   onClose();
                 }}
                 title={dayData ? `${dayData.title} (${colorMeta.name})` : dateStr}
-                className={`relative flex flex-col items-center justify-center h-7 sm:h-8 rounded-lg transition-all duration-150 cursor-pointer group text-xs ${
+                className={`relative flex flex-col items-center justify-center h-7 sm:h-8 rounded-none transition-all duration-150 cursor-pointer group text-xs ${
                   isSelected
                     ? 'bg-gradient-to-br from-[#5D371F] via-[#4A2A17] to-[#341D10] text-[#FFFDF8] font-bold shadow-sm border border-[#25130A] scale-105 z-10'
                     : isToday
@@ -257,15 +274,18 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
                   {dayNum}
                 </span>
 
-                {/* Liturgical Day Color Indicator Dot */}
-                <div className="flex items-center gap-0.5 mt-0.5">
+                {/* Liturgical Day Color Indicator Line (replaces colored dots) */}
+                <div className="flex flex-col items-center gap-[1.5px] mt-0.5 w-full px-1.5">
                   <span
-                    className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'ring-1 ring-white/60' : 'shadow-2xs'}`}
+                    className={`w-full h-[3px] rounded-none ${isSelected ? 'ring-1 ring-white/55' : 'shadow-2xs'}`}
                     style={{ backgroundColor: colorMeta.hex }}
                     title={`Liturgical Color: ${colorMeta.name}`}
                   />
                   {dayData?.rank === 'Solemnity' && (
-                    <span className="w-1 h-1 rounded-full bg-[#8B5A2B] animate-pulse" title="Solemnity" />
+                    <span
+                      className="w-2/3 h-[1.5px] rounded-none bg-[#8B5A2B]"
+                      title="Solemnity"
+                    />
                   )}
                 </div>
               </button>
@@ -274,16 +294,16 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
         </div>
       </div>
 
-      {/* Selected Day Info Preview Banner */}
+      {/* Selected Day Info & Saint of the Day Preview Banner */}
       {selectedDayInfo && (
-        <div className="px-3.5 py-2 bg-[#D0BC9F]/90 border-t border-[#BFA287] text-xs space-y-0.5">
-          <div className="flex items-center justify-between">
+        <div className="px-3.5 py-2.5 bg-[#D0BC9F]/90 border-t border-[#BFA287] text-xs space-y-1">
+          <div className="flex items-center justify-between gap-2">
             <span className="font-serif text-[10px] text-[#4D2C17] font-bold flex items-center gap-1.5">
               <span 
-                className="w-2 h-2 rounded-full inline-block shrink-0 shadow-2xs" 
+                className="w-4 h-[3px] rounded-none inline-block shrink-0 shadow-2xs" 
                 style={{ backgroundColor: LITURGICAL_COLORS_INFO[selectedDayInfo.color].hex }} 
               />
-              {selectedDayInfo.rank} • {LITURGICAL_COLORS_INFO[selectedDayInfo.color].name}
+              {selectedDayInfo.rank} · {LITURGICAL_COLORS_INFO[selectedDayInfo.color].name}
             </span>
             <span className="text-[10px] text-[#5D371F] font-serif font-medium whitespace-nowrap">
               {selectedDayInfo.date.split('-').length === 3
@@ -291,30 +311,38 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
                 : selectedDayInfo.date}
             </span>
           </div>
-          <p className="font-serif text-[#2B170B] text-[11px] font-medium line-clamp-1">
+          <p className="font-serif text-[#2B170B] text-[11px] font-semibold line-clamp-1">
             {selectedDayInfo.title}
           </p>
+          {selectedSaintForPreview?.name && (
+            <p className="font-serif text-[#4D2C17] text-[10.5px] line-clamp-1">
+              <span className="font-cinzel text-[8.5px] font-bold uppercase tracking-wider mr-1 text-[#5D371F]">
+                Saint of the Day:
+              </span>
+              <span className="font-semibold text-[#2B170B]">{selectedSaintForPreview.name}</span>
+            </p>
+          )}
         </div>
       )}
 
-      {/* Liturgical Color Key Footer */}
+      {/* Liturgical Color Key Footer (colored lines replacing dots) */}
       <div className="px-3 py-1.5 bg-[#C5AE96] border-t border-[#B7997E] flex items-center justify-between text-[9px] text-[#4D2C17] font-serif font-medium">
         <span className="hidden sm:inline">Liturgical Colors:</span>
         <div className="flex items-center gap-2.5">
           <div className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#15803d]" />
+            <span className="w-3.5 h-[3px] rounded-none bg-[#15803d]" />
             <span>Green</span>
           </div>
           <div className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#eab308]" />
+            <span className="w-3.5 h-[3px] rounded-none bg-[#eab308]" />
             <span>White</span>
           </div>
           <div className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#b91c1c]" />
+            <span className="w-3.5 h-[3px] rounded-none bg-[#b91c1c]" />
             <span>Red</span>
           </div>
           <div className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#6b21a8]" />
+            <span className="w-3.5 h-[3px] rounded-none bg-[#6b21a8]" />
             <span>Violet</span>
           </div>
         </div>

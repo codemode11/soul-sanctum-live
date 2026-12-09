@@ -142,187 +142,145 @@ export const Header: React.FC<HeaderProps> = ({
   const ordoSeasonLabel = liturgicalSeason || liturgicalRank || colorMeta.name;
   const leafBandTextColor = liturgicalColor === 'white' ? '#3B2108' : '#FFFFFF';
 
-  const renderOrdoLectioCalendar = (forceDark = false) => {
-    const useLight = isLightEditorialMasthead && !forceDark;
-
+  const renderOrdoLectioCalendar = (_forceDark = false) => {
     return (
-      <div className="relative w-full sm:w-auto max-w-full">
+      <div className="relative w-full sm:w-[328px] max-w-[calc(100vw-1.5rem)]">
         <div
-          className={`flex items-stretch gap-2.5 sm:gap-3 p-1.5 sm:p-2 rounded-2xl transition-all border ${
-            useLight
-              ? 'bg-white/90 hover:bg-white/95 backdrop-blur-md border-[#B4AACB]/90 shadow-[0_8px_24px_rgba(24,22,50,0.10)] text-[#18152C]'
-              : 'bg-[#19110C]/80 hover:bg-[#1E140E]/88 backdrop-blur-md border-amber-300/35 shadow-[0_10px_28px_rgba(0,0,0,0.42)] text-stone-100'
-          }`}
+          className="relative overflow-hidden flex flex-col rounded-none border border-[#A78262] shadow-[0_12px_28px_rgba(30,15,5,0.24)] bg-gradient-to-b from-[#E4D5C6] via-[#DBC9B7] to-[#E4D5C6] text-[#3A2213]"
         >
-          {/* Rounded Liturgical Date Leaf (Ordo) */}
-          <button
-            type="button"
-            onClick={() => setIsCalendarOpen(!isCalendarOpen)}
-            title="Open Ordo & Lectio Liturgical Calendar"
-            aria-label="Open Ordo & Lectio Liturgical Calendar"
-            className={`w-[52px] sm:w-[58px] shrink-0 rounded-xl overflow-hidden flex flex-col border transition-transform hover:scale-[1.02] cursor-pointer focus:outline-none focus-visible:ring-2 ${
-              useLight
-                ? 'bg-gradient-to-b from-[#FFFFFF] via-[#FAF8FC] to-[#EFEBF6] border-[#C6BED8] focus-visible:ring-[#362C5E]'
-                : 'bg-gradient-to-b from-[#FFFDF9] via-[#FBF7F0] to-[#EFE5D5] border-amber-200/50 focus-visible:ring-amber-300'
-            }`}
-          >
-            <span
-              className="w-full py-[3px] text-center font-cinzel text-[8.5px] sm:text-[9px] font-bold tracking-[0.16em] leading-none"
-              style={{ backgroundColor: colorMeta.hex, color: leafBandTextColor }}
-            >
-              {leafMonthShort}
-            </span>
-            <span className="flex-1 flex flex-col items-center justify-center py-0.5 leading-none">
-              <span className="font-cinzel text-[20px] sm:text-[22px] font-bold text-[#1E142E] leading-none tracking-tight">
-                {leafDayNum}
-              </span>
-              <span className="font-cinzel text-[8px] font-bold tracking-[0.14em] text-[#5B4F78] mt-0.5 leading-none">
-                {leafWeekdayShort}
-              </span>
-            </span>
-          </button>
+          {/* Top Liturgical Color Line Accent (sharp corners, no rounding) */}
+          <span
+            className="pointer-events-none block w-full h-[3px]"
+            style={{ backgroundColor: colorMeta.hex }}
+            aria-hidden="true"
+          />
 
-          {/* Structured Ordo, Lectio & Saint of the Day Column */}
-          <div className="min-w-0 flex-1 flex flex-col justify-between gap-0.5 pr-0.5">
-            {/* Top Row: ORDO & LECTIO Eyebrow + Stepper / Calendar Picker Trigger */}
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 min-w-0">
-                <span
-                  className="w-2 h-2 rounded-full shrink-0 ring-1 ring-black/15"
-                  style={{ backgroundColor: colorMeta.hex }}
-                  title={`Liturgical Color: ${colorMeta.name}`}
-                />
-                <span
-                  className={`font-cinzel text-[9px] sm:text-[9.5px] font-bold uppercase tracking-[0.14em] whitespace-nowrap ${
-                    useLight ? 'text-[#362C5E]' : 'text-amber-300'
-                  }`}
-                >
-                  Ordo &amp; Lectio
-                </span>
-                <span
-                  className={`hidden sm:inline text-[10px] font-serif truncate max-w-[140px] ${
-                    useLight ? 'text-[#5A5275]' : 'text-amber-100/75'
-                  }`}
-                  title={ordoSeasonLabel}
-                >
-                  · {ordoSeasonLabel}
-                </span>
-              </div>
-
-              {/* Compact Rounded Day Steppers + Picker Toggle */}
-              <div
-                className={`inline-flex items-center rounded-lg border overflow-hidden shrink-0 ${
-                  useLight
-                    ? 'bg-[#F3F0FA] border-[#C9C1DD] text-[#362C5E]'
-                    : 'bg-white/10 border-amber-200/25 text-amber-200'
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => handleStepDay(-1)}
-                  className={`p-1 transition-colors cursor-pointer ${
-                    useLight ? 'hover:bg-[#E4DEF2]' : 'hover:bg-white/15'
-                  }`}
-                  title="Previous Liturgical Day"
-                  aria-label="Previous Liturgical Day"
-                >
-                  <ChevronLeft className="w-3 h-3" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsCalendarOpen(!isCalendarOpen)}
-                  className={`px-1.5 py-1 flex items-center gap-0.5 transition-colors cursor-pointer border-x ${
-                    useLight
-                      ? 'border-[#C9C1DD] hover:bg-[#E4DEF2]'
-                      : 'border-amber-200/20 hover:bg-white/15'
-                  }`}
-                  title="Open Catholic Liturgical Calendar"
-                  aria-label="Open Catholic Liturgical Calendar"
-                >
-                  <CalendarIcon className="w-3 h-3" />
-                  <ChevronDown
-                    className={`w-2.5 h-2.5 transition-transform duration-200 ${
-                      isCalendarOpen ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleStepDay(1)}
-                  className={`p-1 transition-colors cursor-pointer ${
-                    useLight ? 'hover:bg-[#E4DEF2]' : 'hover:bg-white/15'
-                  }`}
-                  title="Next Liturgical Day"
-                  aria-label="Next Liturgical Day"
-                >
-                  <ChevronRight className="w-3 h-3" />
-                </button>
-              </div>
+          {/* Kalendarium Romanum Eyebrow Strip (matches dropdown exact palette) */}
+          <div className="px-3 py-1 bg-[#C4AC94]/90 border-b border-[#B7997E] flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span
+                className="w-4 h-[3px] rounded-none shrink-0"
+                style={{ backgroundColor: colorMeta.hex }}
+                title={`Liturgical Color: ${colorMeta.name}`}
+              />
+              <span className="font-cinzel text-[9px] font-bold uppercase tracking-[0.18em] text-[#3B2110] whitespace-nowrap">
+                Kalendarium Romanum
+              </span>
             </div>
 
-            {/* Middle Row: Date & Daily Lectio Gospel Citation */}
-            <div className="flex items-center justify-between gap-2 min-w-0">
+            {/* Sharp-Cornered Day Steppers + Calendar Picker Toggle */}
+            <div className="inline-flex items-center rounded-none border border-[#A78262]/80 bg-[#EFE4D7] text-[#341D10] overflow-hidden shrink-0">
+              <button
+                type="button"
+                onClick={() => handleStepDay(-1)}
+                className="p-0.5 sm:p-1 hover:bg-[#FAF4ED] transition-colors cursor-pointer"
+                title="Previous Liturgical Day"
+                aria-label="Previous Liturgical Day"
+              >
+                <ChevronLeft className="w-3 h-3" />
+              </button>
               <button
                 type="button"
                 onClick={() => setIsCalendarOpen(!isCalendarOpen)}
-                className={`font-serif font-bold text-xs sm:text-[13px] leading-tight truncate text-left cursor-pointer transition-colors ${
-                  useLight
-                    ? 'text-[#18152C] hover:text-[#362C5E]'
-                    : 'text-white hover:text-amber-200'
-                }`}
-                title={`${formattedDate} — Click to open Liturgical Calendar`}
+                className="px-1.5 py-0.5 sm:py-1 flex items-center gap-0.5 border-x border-[#A78262]/60 hover:bg-[#FAF4ED] transition-colors cursor-pointer"
+                title="Open Kalendarium Romanum Calendar"
+                aria-label="Open Kalendarium Romanum Calendar"
               >
-                <span className="sm:hidden">{formattedCompactDate}</span>
-                <span className="hidden sm:inline">{formattedDate}</span>
-              </button>
-
-              {shortGospelRef && (
-                <button
-                  type="button"
-                  onClick={() => onOpenReadings?.()}
-                  className={`hidden md:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-serif font-semibold shrink-0 transition-colors cursor-pointer ${
-                    useLight
-                      ? 'bg-[#EFEBF8] hover:bg-[#E3DCF2] text-[#362C5E]'
-                      : 'bg-amber-400/15 hover:bg-amber-400/25 text-amber-200'
-                  }`}
-                  title={`Open Daily Mass Readings — Gospel: ${gospelCitation}`}
-                >
-                  <BookOpen className="w-2.5 h-2.5 shrink-0" />
-                  <span className="whitespace-nowrap">{shortGospelRef}</span>
-                </button>
-              )}
-            </div>
-
-            {/* Bottom Row: Daily Saint of the Day */}
-            {saintOfTheDayName && (
-              <div className="flex items-center gap-1.5 min-w-0 pt-0.5 border-t border-current/10">
-                <Sparkles
-                  className={`w-2.5 h-2.5 shrink-0 ${
-                    useLight ? 'text-[#6B4E8A]' : 'text-amber-300'
+                <CalendarIcon className="w-3 h-3 text-[#5D371F]" />
+                <ChevronDown
+                  className={`w-2.5 h-2.5 text-[#5D371F] transition-transform duration-200 ${
+                    isCalendarOpen ? 'rotate-180' : ''
                   }`}
                 />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleStepDay(1)}
+                className="p-0.5 sm:p-1 hover:bg-[#FAF4ED] transition-colors cursor-pointer"
+                title="Next Liturgical Day"
+                aria-label="Next Liturgical Day"
+              >
+                <ChevronRight className="w-3 h-3" />
+              </button>
+            </div>
+          </div>
+
+          {/* Main Date Row: Crisp Square Date Leaf + Formatted Date & Gospel */}
+          <div className="px-2.5 py-1.5 bg-[#D2BEAA]/75 flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setIsCalendarOpen(!isCalendarOpen)}
+              title="Open Kalendarium Romanum (Catholic Liturgical Calendar)"
+              aria-label="Open Kalendarium Romanum"
+              className="w-[46px] shrink-0 rounded-none overflow-hidden flex flex-col border border-[#A78262] bg-[#F6EFE7] hover:bg-[#FAF4ED] transition-colors cursor-pointer focus:outline-none"
+            >
+              <span
+                className="w-full py-[2px] text-center font-cinzel text-[8px] font-bold tracking-[0.14em] leading-none"
+                style={{ backgroundColor: colorMeta.hex, color: leafBandTextColor }}
+              >
+                {leafMonthShort}
+              </span>
+              <span className="flex flex-col items-center justify-center py-0.5 leading-none">
+                <span className="font-cinzel text-[18px] font-bold text-[#341D10] leading-none tracking-tight">
+                  {leafDayNum}
+                </span>
+                <span className="font-cinzel text-[7.5px] font-bold tracking-[0.12em] text-[#5D371F] mt-0.5 leading-none">
+                  {leafWeekdayShort}
+                </span>
+              </span>
+            </button>
+
+            <div className="min-w-0 flex-1 flex flex-col gap-0.5">
+              <div className="flex items-center justify-between gap-1.5 min-w-0">
                 <button
                   type="button"
-                  onClick={() => onOpenSaints?.()}
-                  className={`text-[11px] sm:text-[11.5px] font-serif leading-tight truncate text-left transition-colors cursor-pointer ${
-                    useLight
-                      ? 'text-[#312854] hover:text-[#18152C]'
-                      : 'text-amber-100/95 hover:text-amber-200'
-                  }`}
-                  title={`Saint of the Day: ${saintOfTheDayName} — Open biography & prayer`}
+                  onClick={() => setIsCalendarOpen(!isCalendarOpen)}
+                  className="font-serif font-bold text-xs sm:text-[12.5px] leading-tight text-[#2B170B] hover:text-[#5D371F] truncate text-left cursor-pointer transition-colors"
+                  title={`${formattedDate} — Click to open Kalendarium Romanum`}
                 >
-                  <span
-                    className={`font-cinzel text-[8.5px] uppercase tracking-[0.1em] font-bold mr-1 ${
-                      useLight ? 'text-[#5A4F7B]' : 'text-amber-300/90'
-                    }`}
-                  >
-                    Saint:
-                  </span>
-                  <span className="font-semibold">{saintOfTheDayName}</span>
+                  <span className="sm:hidden">{formattedCompactDate}</span>
+                  <span className="hidden sm:inline">{formattedDate}</span>
                 </button>
+
+                {shortGospelRef && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenReadings?.()}
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-none text-[10px] font-serif font-semibold bg-[#EFE4D7] hover:bg-[#FAF4ED] text-[#341D10] border border-[#A78262]/60 shrink-0 transition-colors cursor-pointer"
+                    title={`Open Daily Mass Readings — Gospel: ${gospelCitation}`}
+                  >
+                    <BookOpen className="w-2.5 h-2.5 text-[#5D371F] shrink-0" />
+                    <span className="whitespace-nowrap">{shortGospelRef}</span>
+                  </button>
+                )}
               </div>
-            )}
+
+              <span
+                className="font-serif text-[10px] text-[#4D2C17] leading-tight truncate"
+                title={`${ordoSeasonLabel} · ${colorMeta.name}`}
+              >
+                {ordoSeasonLabel} · {colorMeta.name}
+              </span>
+            </div>
           </div>
+
+          {/* Bottom Strip: Daily Saint of the Day (matches dropdown preview strip) */}
+          {saintOfTheDayName && (
+            <div className="px-3 py-1 bg-[#D0BC9F]/90 border-t border-[#BFA287] flex items-center gap-1.5 min-w-0">
+              <Sparkles className="w-2.5 h-2.5 text-[#5D371F] shrink-0" />
+              <button
+                type="button"
+                onClick={() => onOpenSaints?.()}
+                className="text-[10.5px] sm:text-[11px] font-serif leading-tight text-[#2B170B] hover:text-[#5D371F] truncate text-left transition-colors cursor-pointer"
+                title={`Saint of the Day: ${saintOfTheDayName} — Open biography & prayer`}
+              >
+                <span className="font-cinzel text-[8.5px] uppercase tracking-[0.1em] font-bold mr-1 text-[#5D371F]">
+                  Saint of the Day:
+                </span>
+                <span className="font-semibold">{saintOfTheDayName}</span>
+              </button>
+            </div>
+          )}
         </div>
 
         <LiturgicalCalendarPicker
