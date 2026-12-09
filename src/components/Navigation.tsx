@@ -71,6 +71,7 @@ import {
   CatholicDoctorsIcon,
   FaithflixNavIcon
 } from './SanctumIcons';
+import { CathedralAlarmClock, useCathedralAlarm } from './CathedralAlarmClock';
 import { ScriptureStopwatch, useScriptureStopwatch } from './ScriptureStopwatch';
 import { SettingsFeatureSearch, type SettingsUtilityTarget } from './SettingsFeatureSearch';
 
@@ -252,6 +253,7 @@ export const Navigation: React.FC<NavigationProps> = ({
   const [desktopMaxHeightPx, setDesktopMaxHeightPx] = useState<number | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
   const [highlightedUtility, setHighlightedUtility] = useState<SettingsUtilityTarget | null>(null);
+  const cathedralAlarm = useCathedralAlarm();
   const scriptureStopwatch = useScriptureStopwatch();
 
   const handleFocusSettingsUtility = useCallback((target: SettingsUtilityTarget) => {
@@ -844,20 +846,28 @@ export const Navigation: React.FC<NavigationProps> = ({
                 : 'text-stone-300 hover:text-[#FFD700] hover:bg-white/10'
             }`}
             title={
-              scriptureStopwatch.isRunning
-                ? `Settings — Scripture Stopwatch running (${scriptureStopwatch.formattedTime})`
-                : scriptureStopwatch.hasReachedGoal
-                  ? `Settings — 30+ min Scripture read today (${scriptureStopwatch.formattedTime})`
-                  : 'Index Settings (Background, Scripture Stopwatch & Notifications)'
+              cathedralAlarm.isRinging
+                ? `Cathedral Alarm Ringing — ${cathedralAlarm.ringingLabel ? `${cathedralAlarm.ringingLabel} · ` : ''}${cathedralAlarm.ringingBell?.name ?? cathedralAlarm.activeBell.name} (${cathedralAlarm.formattedRingingRemaining})`
+                : cathedralAlarm.hasAnyActiveAlarm
+                  ? cathedralAlarm.enabled
+                    ? `Settings — Cathedral Alarm set for ${cathedralAlarm.formattedNextAlarm} (every ${cathedralAlarm.intervalMinutes === 30 ? '30m' : '1h'})`
+                    : `Settings — Custom Alarm set for ${cathedralAlarm.nextCustomAlarm?.formattedTime ?? ''}`
+                  : scriptureStopwatch.isRunning
+                    ? `Settings — Scripture Stopwatch running (${scriptureStopwatch.formattedTime})`
+                    : scriptureStopwatch.hasReachedGoal
+                      ? `Settings — 30+ min Scripture read today (${scriptureStopwatch.formattedTime})`
+                      : 'Index Settings (Background, Cathedral Alarm, Scripture Stopwatch & Notifications)'
             }
             aria-label="Toggle Settings"
             aria-expanded={isSettingsOpen}
           >
             <Settings className={`w-4 h-4 text-[#FFD700] transition-transform duration-200 ${isSettingsOpen ? 'rotate-45' : ''}`} />
-            {!isSettingsOpen && (scriptureStopwatch.isRunning || scriptureStopwatch.hasReachedGoal) && (
+            {!isSettingsOpen && (cathedralAlarm.isRinging || cathedralAlarm.hasAnyActiveAlarm || scriptureStopwatch.isRunning || scriptureStopwatch.hasReachedGoal) && (
               <span
-                className={`absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-white ring-1 ring-stone-950 ${
-                  scriptureStopwatch.isRunning ? 'animate-pulse' : ''
+                className={`absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full ring-1 ring-stone-950 ${
+                  cathedralAlarm.isRinging
+                    ? 'bg-[#FFD700]'
+                    : 'bg-white'
                 }`}
                 aria-hidden="true"
               />
@@ -882,7 +892,29 @@ export const Navigation: React.FC<NavigationProps> = ({
         </div>
       </div>
 
-      {/* Collapsible Settings Panel: Feature Search, Background Colors, Scripture Stopwatch & Notifications */}
+      {/* Live Ringing Quick-Stop Banner when Settings is collapsed */}
+      {!isSettingsOpen && cathedralAlarm.isRinging && (
+        <div className="rounded-lg bg-stone-950 border border-[#FFD700]/65 px-2.5 py-2 flex items-center justify-between gap-2 text-white">
+          <div className="min-w-0">
+            <div className="text-[10.5px] font-semibold text-[#FFD700] truncate">
+              {cathedralAlarm.ringingLabel ? `${cathedralAlarm.ringingLabel} · ` : ''}
+              {cathedralAlarm.ringingBell?.name ?? cathedralAlarm.activeBell.name}
+            </div>
+            <div className="text-[10px] text-white/70 tabular-nums">
+              Ringing · {cathedralAlarm.formattedRingingRemaining}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={cathedralAlarm.stopRinging}
+            className="px-2 py-1 rounded-md bg-[#FFD700] text-stone-950 text-[10.5px] font-semibold hover:bg-[#f5cb00] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          >
+            Stop
+          </button>
+        </div>
+      )}
+
+      {/* Collapsible Settings Panel: Feature Search, Background Colors, Cathedral Alarm, Scripture Stopwatch & Notifications */}
       {isSettingsOpen && (
         <div className="rounded-xl bg-white/[0.06] border border-[#D4AF37]/30 p-3 space-y-3 text-stone-100">
           <div className="flex items-center justify-between">
@@ -955,6 +987,15 @@ export const Navigation: React.FC<NavigationProps> = ({
               </div>
             </div>
           )}
+
+          {/* Cathedral Bell Alarm Clock (30-Min & 1-Hour Intervals · 1-Min Famous Cathedral Bells) */}
+          <div
+            className={`pt-2 border-t border-white/10 rounded-lg transition-all duration-300 ${
+              highlightedUtility === 'alarm' ? 'ring-1 ring-[#FFD700]/80 p-1 -mx-1' : ''
+            }`}
+          >
+            <CathedralAlarmClock controller={cathedralAlarm} />
+          </div>
 
           {/* Sacred Scripture Daily 30-Minute Reading Stopwatch */}
           <div

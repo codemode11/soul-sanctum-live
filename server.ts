@@ -2470,6 +2470,53 @@ app.get('/grace-reel', (_req, res) => {
   res.redirect(302, '/prevenient-grace-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'three-hail-marys-reel',
+  mp4Name: 'three-hail-marys-reel.mp4',
+  posterName: 'three-hail-marys-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Three-Hail-Marys-Devotion-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Three-Hail-Marys-Cover.jpg',
+  pageTitle: 'The Three Hail Marys Devotion & Novena — Saints & Promises | Soul Sanctum',
+  eyebrow: 'Soul Sanctum Marian Devotion • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Three Hail Marys Devotion & Novena',
+  summaryHtml: 'Prayerfully paced illustrated Marian devotion underscored by <strong>Aaron Neville’s <em>Ave Maria</em></strong>—featuring <strong>St. Mechtilde</strong> and <strong>St. Gertrude the Great</strong>, along with <strong>St. Anthony of Padua</strong>, <strong>St. Joan of Arc</strong>, <strong>St. Leonard of Port Maurice</strong>, <strong>St. John Bosco</strong>, and <strong>St. Padre Pio</strong>, Our Lady’s <strong>Three Promises</strong>, the <strong>Nine-Day Three Hail Marys Novena</strong> (Blois & Pope Benedict XV), and the full verbatim consecration prayers.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 3m 46s • 11.1 MB)',
+  ver: 3,
+  caption: `The Three Hail Marys Devotion & Nine-Day Novena — Recommended by the Saints
+
+Three simple prayers, spoken morning and night, honoring the Most Holy Trinity through the Blessed Virgin Mary—revealed to St. Mechtilde and deeply cherished by St. Gertrude the Great, St. Anthony of Padua, St. Joan of Arc, St. Leonard of Port Maurice, St. John Bosco, St. Padre Pio, and many other saints across eight centuries (troisave.com).
+
+OUR LADY’S THREE PROMISES TO ST. MECHTILDE:
+1. Power of the Eternal Father: “With the first, you will ask that, just as God the Father raised me up to a throne of glory without equal, making me the most powerful creature in heaven and on earth, so too I may assist you on earth to strengthen you and drive away from you every power of the enemy.”
+2. Wisdom of the Eternal Son: “With the second Hail Mary, you will ask that, just as the Son of God filled me with wisdom to such an extent that I have more knowledge of the Holy Trinity than all the Saints, so too may I help you during the last moments of your life, filling your soul with the light of faith and of true wisdom, so that the shadows of error and ignorance may not darken it.”
+3. Love of the Holy Spirit: “With the third, you will ask that, just as the Holy Spirit filled me with the sweetness of His love, and has made me so loving that, after God, I am the sweetest and most merciful, so also may I help you at the hour of your death, filling your soul with such gentleness of divine love that all the sorrow and bitterness of your death may be changed for you into delight.”
+
+THE THREE HAIL MARYS NOVENA (9 Consecutive Days for an Urgent Grace):
+Around 1900, Capuchin Father Jean-Baptiste de Chémery at the Sanctuary of Notre-Dame de la Trinité in Blois, France, witnessed remarkable answered prayers when the faithful recited the Three Hail Marys for nine consecutive days for a specific intention—invoking Mary’s Power (Eternal Father), Wisdom (Eternal Son), and Mercy (Holy Spirit). On July 30, 1921, Pope Benedict XV established the worldwide Archconfraternity of the Three Hail Marys (troisave.com).
+
+THE THREE HAIL MARYS PRAYER:
+• With all my heart I praise thee, Most Holy Virgin, above all angels and saints in paradise, Daughter of the Eternal Father, and I consecrate to thee my soul with all its faculties. Hail Mary…
+  By thy holy and Immaculate Conception, O Mary, make my body pure and my soul holy; preserve me this day/night from mortal sin.
+
+• With all my heart I praise thee, Most Holy Virgin, above all angels and saints in paradise, beloved Mother of the Son of God, and I consecrate to thee my body with all its senses. Hail Mary…
+  By thy holy and Immaculate Conception, O Mary, make my body pure and my soul holy; preserve me this day/night from mortal sin.
+
+• With all my heart I praise thee, Most Holy Virgin, above all angels and saints in paradise, beloved Spouse of the Holy Ghost, and I consecrate to thee my heart with all its affections, and beseech thee to obtain for me from the Most Holy Trinity all the graces necessary for salvation. Hail Mary…
+  By thy holy and Immaculate Conception, O Mary, make my body pure and my soul holy; preserve me this day/night from mortal sin.
+
+Music: “Ave Maria” — Aaron Neville
+
+#ThreeHailMarys #ThreeHailMarysNovena #StMechtilde #StGertrude #PadrePio #StJoanOfArc #StAlphonsusLiguori #MarianDevotion #AveMaria #CatholicPrayer #HolyTrinity #SoulSanctum`,
+});
+
+app.get('/three-hail-marys', (_req, res) => {
+  res.redirect(302, '/three-hail-marys-reel');
+});
+
+app.get('/3-hail-marys', (_req, res) => {
+  res.redirect(302, '/three-hail-marys-reel');
+});
+
 app.get('/soul-sanctum-logos', (_req, res) => {
   const variations = [
     {

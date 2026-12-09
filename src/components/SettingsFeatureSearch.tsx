@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import type { ActiveTab, NavItem } from './Navigation';
 
-export type SettingsUtilityTarget = 'stopwatch' | 'background';
+export type SettingsUtilityTarget = 'alarm' | 'stopwatch' | 'background';
 
 interface SearchableFeature {
   id: string;
@@ -214,6 +214,18 @@ export const SettingsFeatureSearch: React.FC<SettingsFeatureSearchProps> = ({
     }
 
     extraFeatures.push(
+      {
+        id: 'utility:alarm',
+        label: 'Cathedral Alarm Clock',
+        category: 'Settings',
+        description: '30m, 1h & custom · cathedral bells & smooth Rhodes',
+        keywords: 'alarm clock custom alarm famous cathedral bells notre dame st marks cologne strasbourg munich norwich fender rhodes smooth groove electric piano loops 30 minutes 1 hour settings',
+        icon: Bell,
+        onSelect: () => {
+          setQuery('');
+          if (onFocusSettingsUtility) onFocusSettingsUtility('alarm');
+        },
+      },
       {
         id: 'utility:stopwatch',
         label: 'Scripture Stopwatch',
