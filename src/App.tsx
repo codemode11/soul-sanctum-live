@@ -12,7 +12,7 @@ import { DailyMassReadingsView } from './components/DailyMassReadingsView';
 import { CatechismView } from './components/CatechismView';
 import { CatholicAIAssistantView } from './components/CatholicAIAssistantView';
 import { MagisteriumAIView } from './components/MagisteriumAIView';
-import { SaintOfTheDayView, resolveDailySaintEntry } from './components/SaintOfTheDayView';
+import { SaintOfTheDayView } from './components/SaintOfTheDayView';
 import { DivineOfficeView } from './components/DivineOfficeView';
 import { CatholicBiblesView } from './components/CatholicBiblesView';
 import { RosaryAndChapletView } from './components/RosaryAndChapletView';
@@ -1580,35 +1580,21 @@ export default function App() {
           }`}
         >
           {/* Sacred Top Header */}
-          {(() => {
-            const [, mastheadMonthStr, mastheadDayStr] = currentDateStr.split('-');
-            const mastheadMonth = parseInt(mastheadMonthStr || '1', 10) || 1;
-            const mastheadDay = parseInt(mastheadDayStr || '1', 10) || 1;
-            const mastheadSaint = resolveDailySaintEntry(mastheadMonth, mastheadDay);
-            return (
-              <Header
-                currentDateStr={currentDateStr}
-                liturgicalColor={currentMassReading.liturgicalColor}
-                liturgicalTitle={currentMassReading.liturgicalDay}
-                liturgicalSeason={currentMassReading.liturgicalSeason}
-                liturgicalRank={currentMassReading.liturgicalRank}
-                gospelCitation={currentMassReading.gospel?.citation}
-                saintOfTheDayName={mastheadSaint?.name}
-                onOpenSaints={() => handleSelectTab('saints')}
-                onOpenReadings={() => handleSelectTab('readings')}
-                onOpenAngelus={() => setIsAngelusOpen(true)}
-                onSelectDate={(newDate) => setCurrentDateStr(newDate)}
-                activeEmblem={effectiveEmblem}
-                iconStyleConfig={effectiveIconStyleConfig}
-                onOpenArtViewer={handleOpenArtFromReadings}
-                onOpenAdoration={() => setIsAdorationOpen(true)}
-                onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                activeEstablishingImageId={effectiveEstablishingImageId}
-                onSelectEstablishingImage={handleSelectEstablishingImage}
-                scheduledMasthead={activeScheduledMasthead}
-              />
-            );
-          })()}
+          <Header
+            currentDateStr={currentDateStr}
+            liturgicalColor={currentMassReading.liturgicalColor}
+            liturgicalTitle={currentMassReading.liturgicalDay}
+            onOpenAngelus={() => setIsAngelusOpen(true)}
+            onSelectDate={(newDate) => setCurrentDateStr(newDate)}
+            activeEmblem={effectiveEmblem}
+            iconStyleConfig={effectiveIconStyleConfig}
+            onOpenArtViewer={handleOpenArtFromReadings}
+            onOpenAdoration={() => setIsAdorationOpen(true)}
+            onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            activeEstablishingImageId={effectiveEstablishingImageId}
+            onSelectEstablishingImage={handleSelectEstablishingImage}
+            scheduledMasthead={activeScheduledMasthead}
+          />
 
           {effectiveEstablishingImageId === 'first-sunday-advent-main-story' ? (
             /* =====================================================================

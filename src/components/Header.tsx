@@ -1,11 +1,7 @@
 import React, { useState } from 'react';
 import {
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   Calendar as CalendarIcon,
-  BookOpen,
-  Sparkles,
 } from 'lucide-react';
 import { LITURGICAL_COLORS_INFO } from '../data/liturgicalCalendar';
 import { LiturgicalColor } from '../types';
@@ -21,12 +17,6 @@ interface HeaderProps {
   currentDateStr: string;
   liturgicalColor: LiturgicalColor;
   liturgicalTitle: string;
-  liturgicalSeason?: string;
-  liturgicalRank?: string;
-  gospelCitation?: string;
-  saintOfTheDayName?: string;
-  onOpenSaints?: () => void;
-  onOpenReadings?: () => void;
   onOpenAngelus?: () => void;
   onSelectDate: (dateStr: string) => void;
   activeEmblem: SacredEmblem;
@@ -44,12 +34,6 @@ export const Header: React.FC<HeaderProps> = ({
   currentDateStr,
   liturgicalColor,
   liturgicalTitle,
-  liturgicalSeason,
-  liturgicalRank,
-  gospelCitation,
-  saintOfTheDayName,
-  onOpenSaints,
-  onOpenReadings,
   onSelectDate,
   onOpenAdoration,
   activeEstablishingImageId = 'faith-scholarship-science',
@@ -76,25 +60,6 @@ export const Header: React.FC<HeaderProps> = ({
     year: 'numeric',
     timeZone: 'UTC',
   });
-
-  const leafMonthShort = currentDateObj.toLocaleDateString('en-US', {
-    month: 'short',
-    timeZone: 'UTC',
-  }).toUpperCase();
-  const leafDayNum = currentDateObj.getUTCDate();
-  const leafWeekdayShort = currentDateObj.toLocaleDateString('en-US', {
-    weekday: 'short',
-    timeZone: 'UTC',
-  }).toUpperCase();
-
-  const handleStepDay = (deltaDays: number) => {
-    const next = new Date(currentDateObj.getTime());
-    next.setUTCDate(next.getUTCDate() + deltaDays);
-    const y = next.getUTCFullYear();
-    const m = String(next.getUTCMonth() + 1).padStart(2, '0');
-    const d = String(next.getUTCDate()).padStart(2, '0');
-    onSelectDate(`${y}-${m}-${d}`);
-  };
 
   const cleanLiturgicalTitle = liturgicalTitle.replace(/\s*\(Blessed Virgin Mary on Saturday\)/gi, '').trim();
   const hasMemorialSplit = cleanLiturgicalTitle.includes(' / ');
@@ -127,161 +92,37 @@ export const Header: React.FC<HeaderProps> = ({
     isLightEditorialMasthead ||
     activeEstablishingImageId === 'christ-the-king-main-story';
 
-  const shortGospelRef = gospelCitation
-    ? gospelCitation.replace(/^(Matthew|Mark|Luke|John)/i, (m) => {
-        const map: Record<string, string> = {
-          matthew: 'Mt',
-          mark: 'Mk',
-          luke: 'Lk',
-          john: 'Jn',
-        };
-        return map[m.toLowerCase()] || m;
-      })
-    : undefined;
+  const renderCalendarTrigger = (forceDark = false) => {
+    const useLightStyle = isLightEditorialMasthead && !forceDark;
 
-  const ordoSeasonLabel = liturgicalSeason || liturgicalRank || colorMeta.name;
-  const leafBandTextColor = liturgicalColor === 'white' ? '#3B2108' : '#FFFFFF';
-
-  const renderOrdoLectioCalendar = (_forceDark = false) => {
     return (
-      <div className="relative w-full sm:w-[328px] max-w-[calc(100vw-1.5rem)]">
-        <div
-          className="relative overflow-hidden flex flex-col rounded-none border border-[#A78262] shadow-[0_12px_28px_rgba(30,15,5,0.24)] bg-gradient-to-b from-[#E4D5C6] via-[#DBC9B7] to-[#E4D5C6] text-[#3A2213]"
+      <div className="relative inline-flex items-center">
+        <button
+          type="button"
+          onClick={() => setIsCalendarOpen(!isCalendarOpen)}
+          title={`Catholic Liturgical Calendar — ${formattedDate} (${colorMeta.name})`}
+          aria-expanded={isCalendarOpen}
+          className={`inline-flex items-center gap-2 py-1 border-0 outline-none focus:outline-none bg-transparent shadow-none transition-colors duration-200 cursor-pointer ${
+            useLightStyle
+              ? 'text-[#1E132B] hover:text-[#362C5E]'
+              : 'text-white hover:text-amber-200 [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.85))]'
+          }`}
         >
-          {/* Top Liturgical Color Line Accent (sharp corners, no rounding) */}
-          <span
-            className="pointer-events-none block w-full h-[3px]"
-            style={{ backgroundColor: colorMeta.hex }}
-            aria-hidden="true"
+          <CalendarIcon
+            className={`w-3.5 h-3.5 shrink-0 ${
+              useLightStyle ? 'text-[#362C5E]' : 'text-amber-300'
+            }`}
           />
-
-          {/* Kalendarium Romanum Eyebrow Strip (matches dropdown exact palette) */}
-          <div className="px-3 py-1 bg-[#C4AC94]/90 border-b border-[#B7997E] flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span
-                className="w-4 h-[3px] rounded-none shrink-0"
-                style={{ backgroundColor: colorMeta.hex }}
-                title={`Liturgical Color: ${colorMeta.name}`}
-              />
-              <span className="font-cinzel text-[9px] font-bold uppercase tracking-[0.18em] text-[#3B2110] whitespace-nowrap">
-                Kalendarium Romanum
-              </span>
-            </div>
-
-            {/* Sharp-Cornered Day Steppers + Calendar Picker Toggle */}
-            <div className="inline-flex items-center rounded-none border border-[#A78262]/80 bg-[#EFE4D7] text-[#341D10] overflow-hidden shrink-0">
-              <button
-                type="button"
-                onClick={() => handleStepDay(-1)}
-                className="p-0.5 sm:p-1 hover:bg-[#FAF4ED] transition-colors cursor-pointer"
-                title="Previous Liturgical Day"
-                aria-label="Previous Liturgical Day"
-              >
-                <ChevronLeft className="w-3 h-3" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsCalendarOpen(!isCalendarOpen)}
-                className="px-1.5 py-0.5 sm:py-1 flex items-center gap-0.5 border-x border-[#A78262]/60 hover:bg-[#FAF4ED] transition-colors cursor-pointer"
-                title="Open Kalendarium Romanum Calendar"
-                aria-label="Open Kalendarium Romanum Calendar"
-              >
-                <CalendarIcon className="w-3 h-3 text-[#5D371F]" />
-                <ChevronDown
-                  className={`w-2.5 h-2.5 text-[#5D371F] transition-transform duration-200 ${
-                    isCalendarOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleStepDay(1)}
-                className="p-0.5 sm:p-1 hover:bg-[#FAF4ED] transition-colors cursor-pointer"
-                title="Next Liturgical Day"
-                aria-label="Next Liturgical Day"
-              >
-                <ChevronRight className="w-3 h-3" />
-              </button>
-            </div>
-          </div>
-
-          {/* Main Date Row: Crisp Square Date Leaf + Formatted Date & Gospel */}
-          <div className="px-2.5 py-1.5 bg-[#D2BEAA]/75 flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setIsCalendarOpen(!isCalendarOpen)}
-              title="Open Kalendarium Romanum (Catholic Liturgical Calendar)"
-              aria-label="Open Kalendarium Romanum"
-              className="w-[46px] shrink-0 rounded-none overflow-hidden flex flex-col border border-[#A78262] bg-[#F6EFE7] hover:bg-[#FAF4ED] transition-colors cursor-pointer focus:outline-none"
-            >
-              <span
-                className="w-full py-[2px] text-center font-cinzel text-[8px] font-bold tracking-[0.14em] leading-none"
-                style={{ backgroundColor: colorMeta.hex, color: leafBandTextColor }}
-              >
-                {leafMonthShort}
-              </span>
-              <span className="flex flex-col items-center justify-center py-0.5 leading-none">
-                <span className="font-cinzel text-[18px] font-bold text-[#341D10] leading-none tracking-tight">
-                  {leafDayNum}
-                </span>
-                <span className="font-cinzel text-[7.5px] font-bold tracking-[0.12em] text-[#5D371F] mt-0.5 leading-none">
-                  {leafWeekdayShort}
-                </span>
-              </span>
-            </button>
-
-            <div className="min-w-0 flex-1 flex flex-col gap-0.5">
-              <div className="flex items-center justify-between gap-1.5 min-w-0">
-                <button
-                  type="button"
-                  onClick={() => setIsCalendarOpen(!isCalendarOpen)}
-                  className="font-serif font-bold text-xs sm:text-[12.5px] leading-tight text-[#2B170B] hover:text-[#5D371F] truncate text-left cursor-pointer transition-colors"
-                  title={`${formattedDate} — Click to open Kalendarium Romanum`}
-                >
-                  <span className="sm:hidden">{formattedCompactDate}</span>
-                  <span className="hidden sm:inline">{formattedDate}</span>
-                </button>
-
-                {shortGospelRef && (
-                  <button
-                    type="button"
-                    onClick={() => onOpenReadings?.()}
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-none text-[10px] font-serif font-semibold bg-[#EFE4D7] hover:bg-[#FAF4ED] text-[#341D10] border border-[#A78262]/60 shrink-0 transition-colors cursor-pointer"
-                    title={`Open Daily Mass Readings — Gospel: ${gospelCitation}`}
-                  >
-                    <BookOpen className="w-2.5 h-2.5 text-[#5D371F] shrink-0" />
-                    <span className="whitespace-nowrap">{shortGospelRef}</span>
-                  </button>
-                )}
-              </div>
-
-              <span
-                className="font-serif text-[10px] text-[#4D2C17] leading-tight truncate"
-                title={`${ordoSeasonLabel} · ${colorMeta.name}`}
-              >
-                {ordoSeasonLabel} · {colorMeta.name}
-              </span>
-            </div>
-          </div>
-
-          {/* Bottom Strip: Daily Saint of the Day (matches dropdown preview strip) */}
-          {saintOfTheDayName && (
-            <div className="px-3 py-1 bg-[#D0BC9F]/90 border-t border-[#BFA287] flex items-center gap-1.5 min-w-0">
-              <Sparkles className="w-2.5 h-2.5 text-[#5D371F] shrink-0" />
-              <button
-                type="button"
-                onClick={() => onOpenSaints?.()}
-                className="text-[10.5px] sm:text-[11px] font-serif leading-tight text-[#2B170B] hover:text-[#5D371F] truncate text-left transition-colors cursor-pointer"
-                title={`Saint of the Day: ${saintOfTheDayName} — Open biography & prayer`}
-              >
-                <span className="font-cinzel text-[8.5px] uppercase tracking-[0.1em] font-bold mr-1 text-[#5D371F]">
-                  Saint of the Day:
-                </span>
-                <span className="font-semibold">{saintOfTheDayName}</span>
-              </button>
-            </div>
-          )}
-        </div>
+          <span className="font-serif font-semibold text-xs sm:text-[13px] whitespace-nowrap leading-none">
+            <span className="sm:hidden">{formattedCompactDate}</span>
+            <span className="hidden sm:inline">{formattedDate}</span>
+          </span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
+              isCalendarOpen ? 'rotate-180' : ''
+            } ${useLightStyle ? 'text-[#4C4566]' : 'text-amber-200/90'}`}
+          />
+        </button>
 
         <LiturgicalCalendarPicker
           selectedDateStr={currentDateStr}
@@ -315,9 +156,9 @@ export const Header: React.FC<HeaderProps> = ({
              SOLEMNITY CENTERED MASTHEAD LAYOUT (FOR SPECIAL FEAST DAYS)
              ===================================================================== */
           <div className="flex-1 sm:flex-initial flex flex-col items-center text-center space-y-4">
-            {/* Top Utility Row: Ordo & Lectio Calendar on Right */}
+            {/* Top Utility Row: Liturgical Calendar on Right */}
             <div className="w-full flex flex-wrap items-center justify-end gap-3">
-              {renderOrdoLectioCalendar(true)}
+              {renderCalendarTrigger(true)}
             </div>
 
             {/* Centered Regal Title Lockup */}
@@ -395,7 +236,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             <div className="flex flex-col items-start md:items-end gap-1.5 shrink-0 w-full md:w-auto">
-              {renderOrdoLectioCalendar(true)}
+              {renderCalendarTrigger(true)}
               <span className="text-[11px] font-serif text-amber-300/90">
                 Image credits: {creditLabel}
               </span>
@@ -407,7 +248,7 @@ export const Header: React.FC<HeaderProps> = ({
              ===================================================================== */
           <div className={`flex-1 sm:flex-initial flex justify-between ${
             isEditorialMasthead
-              ? 'flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-6'
+              ? 'flex-row items-center gap-2 sm:gap-6'
               : 'flex-col sm:flex-row items-stretch sm:items-start gap-3 sm:gap-6'
           }`}>
             
@@ -485,14 +326,14 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             </div>
 
-            {/* Ordo & Lectio Liturgical Calendar + Saint of the Day at Right */}
+            {/* Liturgical Calendar Trigger at Right */}
             <div className={`relative z-20 flex flex-col gap-1 text-xs shrink-0 ${
               isEditorialMasthead
-                ? 'mt-0 items-stretch sm:items-end w-full sm:w-auto self-stretch sm:self-center'
-                : 'mt-auto sm:mt-0 items-stretch sm:items-end w-full sm:w-auto self-stretch sm:self-start'
+                ? 'mt-0 items-end w-auto self-center'
+                : 'mt-auto sm:mt-0 items-end w-full sm:w-auto self-end sm:self-start'
             }`}>
-              <div className="w-full sm:w-auto flex items-center justify-end">
-                {renderOrdoLectioCalendar(false)}
+              <div className="flex items-center justify-end">
+                {renderCalendarTrigger(false)}
               </div>
 
               {voiceToast && (
