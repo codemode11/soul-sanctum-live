@@ -2517,6 +2517,57 @@ app.get('/3-hail-marys', (_req, res) => {
   res.redirect(302, '/three-hail-marys-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'mass-of-st-john-reel',
+  mp4Name: 'mass-of-st-john-reel.mp4',
+  posterName: 'mass-of-st-john-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Mass-of-St-John-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Mass-of-St-John-Cover.jpg',
+  pageTitle: 'The Mass of St. John (Missa S. Ioannis) — Physical & Moral Impossibility | Soul Sanctum',
+  eyebrow: 'Soul Sanctum Treasury of Prayers • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Mass of St. John (Missa S. Ioannis)',
+  summaryHtml: '5½-minute slow, contemplative, prayerfully paced illustrated devotion underscored by <strong>J. S. Bach’s <em>Air on the G String</em> (U.S. Air Force Strings)</strong>—exploring the Sunday Mass obligation (<strong>CCC §§2180–2181</strong>, <strong>Canon 1247–1248 §2</strong>), the Catholic moral theology distinction between <strong>Physical Impossibility</strong> (<em>impossibilitas physica</em>) and <strong>Moral Impossibility</strong> (<em>impossibilitas moralis</em>, <strong>St. Alphonsus Liguori</strong>), and walking step-by-step through the exact copy of <strong>The Mass of St. John</strong> from the <strong>Soul Sanctum Treasury of Prayers</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 5m 32s • 15.4 MB)',
+  ver: 2,
+  caption: `The Mass of St. John (Missa S. Ioannis) — Physical Impossibility, Moral Impossibility & Spiritual Union
+
+This prayer is not a substitute for the Sacrifice of the Mass, but a devout practice of uniting oneself spiritually to it when attendance is morally or physically impossible.
+
+THE SUNDAY MASS OBLIGATION (CCC §§2180–2181 • Canon 1247):
+Catholics are bound under grave obligation to participate in Holy Mass on Sundays and Holy Days of Obligation, “unless excused for a serious reason (for example, illness, the care of infants) or dispensed by their own pastor.” Deliberate failure without a serious reason is a grave sin.
+
+PHYSICAL IMPOSSIBILITY (Impossibilitas Physica):
+Following the classical axiom Impossibilium nulla obligatio est (no one is bound to the impossible), physical impossibility occurs when an objective bodily or external barrier literally prevents attending Mass—such as being bedridden or hospitalized, living where no priest or accessible church exists, imprisonment, or impassable storms and floods.
+
+MORAL IMPOSSIBILITY (Impossibilitas Moralis — St. Alphonsus Liguori):
+Taught systematically by St. Alphonsus Liguori (Theologia Moralis), moral impossibility arises when attending Mass is physically conceivable in the abstract, yet only at the cost of grave hardship, serious danger, or violation of a higher duty of charity—such as caring for infants, the sick, or the elderly who cannot be left alone; contagious illness that would endanger others; essential emergency medical or safety work; perilous travel; or fear of grave harm. Mere convenience, sports, laziness, or mild fatigue never excuses. When truly excused, Canon 1248 §2 urges devout prayer and reading of the Sunday Scriptures.
+
+THE MASS OF ST. JOHN (From Soul Sanctum’s Treasury of Prayers):
++ In nomine Patris, et Filii, et Spiritus Sancti. Amen.
+
+• Traditional Confiteor: “I confess to Almighty God, to Blessed Mary ever Virgin, to Blessed Michael the Archangel, to Blessed John the Baptist, to the holy Apostles Peter and Paul, and to all the Saints, that I have sinned exceedingly in thought, word, and deed, through my fault. Therefore I beseech Blessed Mary ever Virgin, Blessed Michael the Archangel, Blessed John the Baptist, the holy Apostles Peter and Paul, and all the Saints, to pray to the Lord our God for me.”
+• Kyrie: “Lord, have mercy on us. Christ, have mercy on us. Lord, have mercy on us.”
+• Gloria: “Glory be to God on high, and on earth peace to men of good will. We praise Thee. We bless Thee. We adore Thee. We glorify Thee...”
+• Liturgy of the Word: (Here, read the Epistle and Gospel from the Missal for the Sunday.)
+• Nicene Creed: “I believe in one God, the Father Almighty, Maker of heaven and earth...”
+• Act of Contrition & Spiritual Communion (St. Alphonsus Liguori): “My Jesus, I believe that Thou art present in the Blessed Sacrament. I love Thee above all things, and I desire Thee in my soul. Since I cannot now receive Thee sacramentally, come at least spiritually into my heart. As though Thou wert already there, I embrace Thee and unite myself wholly to Thee. Permit not that I should ever be separated from Thee. Amen.”
+• Concluding Prayers: Conclude with the Our Father, Hail Mary, and Glory Be, and pray for the Pope and the Church.
++ In nomine Patris, et Filii, et Spiritus Sancti. Amen.
+
+Find the full text and printable PDF in Soul Sanctum’s Treasury of Prayers.
+Music: J. S. Bach — “Air on the G String” (United States Air Force Strings, Public Domain)
+
+#MassOfStJohn #MissaSIoannis #SpiritualCommunion #CatholicMoralTheology #StAlphonsusLiguori #SundayMass #Catechism #CatholicPrayer #TreasuryOfPrayers #Eucharist #SoulSanctum`,
+});
+
+app.get('/mass-of-st-john', (_req, res) => {
+  res.redirect(302, '/mass-of-st-john-reel');
+});
+
+app.get('/mass-of-saint-john', (_req, res) => {
+  res.redirect(302, '/mass-of-st-john-reel');
+});
+
 app.get('/soul-sanctum-logos', (_req, res) => {
   const variations = [
     {

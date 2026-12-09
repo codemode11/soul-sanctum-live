@@ -29,16 +29,9 @@ export type CathedralBellId =
   | 'frauenkirche-munich'
   | 'norwich-cathedral'
   | 'keys-rhodes-smooth-groove'
-  | 'keys-rhodes-jazz-funk-groove'
   | 'keys-rhodes-smooth-breeze'
   | 'keys-rhodes-sea-jazz'
-  | 'keys-rhodes-jazz-fusion'
-  | 'keys-rhodes-rnb-soul-chords'
-  | 'keys-rhodes-velvet-125'
-  | 'keys-rhodes-soulful-pocket'
-  | 'keys-rhodes-sunlit-major'
-  | 'keys-rhodes-lovers-lane'
-  | 'keys-rhodes-ethno-jazz';
+  | 'keys-rhodes-sunlit-major';
 
 export type CathedralBellSelection =
   | CathedralBellId
@@ -115,14 +108,6 @@ export const CATHEDRAL_BELLS: CathedralBellOption[] = [
     audioUrl: '/audio/bells/keys-rhodes-smooth-groove.mp3',
   },
   {
-    id: 'keys-rhodes-jazz-funk-groove',
-    kind: 'rhodes',
-    name: 'Rhodes Jazz-Funk Groove',
-    location: 'Fender Rhodes',
-    detail: 'Upbeat Funky Rhodes & Rhythm',
-    audioUrl: '/audio/bells/keys-rhodes-jazz-funk-groove.mp3',
-  },
-  {
     id: 'keys-rhodes-smooth-breeze',
     kind: 'rhodes',
     name: 'Rhodes Smooth Breeze',
@@ -139,60 +124,12 @@ export const CATHEDRAL_BELLS: CathedralBellOption[] = [
     audioUrl: '/audio/bells/keys-rhodes-sea-jazz.mp3',
   },
   {
-    id: 'keys-rhodes-jazz-fusion',
-    kind: 'rhodes',
-    name: 'Rhodes Jazz Fusion',
-    location: 'Fender Rhodes',
-    detail: 'Melodic Fusion Chords & Groove',
-    audioUrl: '/audio/bells/keys-rhodes-jazz-fusion.mp3',
-  },
-  {
-    id: 'keys-rhodes-rnb-soul-chords',
-    kind: 'rhodes',
-    name: 'Rhodes R&B Soul Chords',
-    location: 'Fender Rhodes',
-    detail: 'Lush Neo-Soul Chords & Runs',
-    audioUrl: '/audio/bells/keys-rhodes-rnb-soul-chords.mp3',
-  },
-  {
-    id: 'keys-rhodes-velvet-125',
-    kind: 'rhodes',
-    name: 'Rhodes Velvet 125',
-    location: 'Fender Rhodes',
-    detail: '125 BPM Warm House-Soul Chords',
-    audioUrl: '/audio/bells/keys-rhodes-velvet-125.mp3',
-  },
-  {
-    id: 'keys-rhodes-soulful-pocket',
-    kind: 'rhodes',
-    name: 'Rhodes Soulful Pocket',
-    location: 'Fender Rhodes',
-    detail: 'Warm Rhythmic Soul Progression',
-    audioUrl: '/audio/bells/keys-rhodes-soulful-pocket.mp3',
-  },
-  {
     id: 'keys-rhodes-sunlit-major',
     kind: 'rhodes',
     name: 'Rhodes Sunlit Major',
     location: 'Fender Rhodes',
     detail: 'Heartfelt C-Major Rhodes Chords',
     audioUrl: '/audio/bells/keys-rhodes-sunlit-major.mp3',
-  },
-  {
-    id: 'keys-rhodes-lovers-lane',
-    kind: 'rhodes',
-    name: 'Rhodes Lovers Lane',
-    location: 'Fender Rhodes',
-    detail: '128 BPM Sparkling Melodic Chords',
-    audioUrl: '/audio/bells/keys-rhodes-lovers-lane.mp3',
-  },
-  {
-    id: 'keys-rhodes-ethno-jazz',
-    kind: 'rhodes',
-    name: 'Rhodes Ethno-Jazz 7/8',
-    location: 'Fender Rhodes',
-    detail: 'Rich 7/8 Jazz Harmony Progression',
-    audioUrl: '/audio/bells/keys-rhodes-ethno-jazz.mp3',
   },
 ];
 
@@ -1036,7 +973,7 @@ export const CathedralAlarmClock: React.FC<CathedralAlarmClockProps> = ({ contro
           </span>
         </div>
         <span className="text-[10px] text-white/60 tabular-nums whitespace-nowrap shrink-0">
-          1 min · 17 sounds
+          1 min · 10 sounds
         </span>
       </div>
 

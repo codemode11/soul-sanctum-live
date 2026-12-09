@@ -801,7 +801,7 @@ const MONTH_NAMES = [
   'July', 'August', 'September', 'October', 'November', 'December'
 ];
 
-function resolveDailySaintEntry(month: number, day: number): DailySaintEntry {
+export function resolveDailySaintEntry(month: number, day: number): DailySaintEntry {
   const key = `${month}-${day}`;
   if (BUTLER_LIVES_ENTRIES[key]) {
     return BUTLER_LIVES_ENTRIES[key];
