@@ -9,12 +9,15 @@ import {
   ChevronRight,
   Calendar,
   BookOpen,
+  Images,
+  Settings,
   Share2,
   Download,
   X
 } from 'lucide-react';
 import { Saint, LiturgicalColor } from '../types';
 import { SAINTS_DATABASE } from '../data/saints';
+import { getCuratedSaintPortrait } from '../data/saintPortraitsManifest';
 import { LITURGICAL_COLORS_INFO } from '../data/liturgicalCalendar';
 import { SacredReader } from '../utils/speech';
 import { SaintWithHaloIcon } from './SanctumIcons';
@@ -36,6 +39,8 @@ export interface DailySaintEntry extends Omit<Saint, 'biography' | 'quote' | 'li
   wikiSlug?: string;
   butlerVolume?: string;
   butlerReference?: string;
+  artworkTitle?: string;
+  artworkArtist?: string;
   companionSaints?: CompanionSaint[];
 }
 
@@ -803,8 +808,16 @@ const MONTH_NAMES = [
 
 export function resolveDailySaintEntry(month: number, day: number): DailySaintEntry {
   const key = `${month}-${day}`;
+  const curated = getCuratedSaintPortrait(month, day);
+
   if (BUTLER_LIVES_ENTRIES[key]) {
-    return BUTLER_LIVES_ENTRIES[key];
+    const entry = BUTLER_LIVES_ENTRIES[key];
+    return {
+      ...entry,
+      imageUrl: curated?.imageUrl || entry.imageUrl,
+      artworkTitle: curated?.artworkTitle || entry.artworkTitle,
+      artworkArtist: curated?.artworkArtist || entry.artworkArtist,
+    };
   }
 
   const exactMatch = SAINTS_DATABASE.find(s => s.month === month && s.day === day) as (DailySaintEntry | undefined);
@@ -818,6 +831,9 @@ export function resolveDailySaintEntry(month: number, day: number): DailySaintEn
     ...base,
     month,
     day,
+    imageUrl: curated?.imageUrl || base.imageUrl,
+    artworkTitle: curated?.artworkTitle || base.artworkTitle,
+    artworkArtist: curated?.artworkArtist || base.artworkArtist,
     feastDate: exactMatch ? base.feastDate : `${monthName} ${day}`,
     butlerVolume: exactMatch
       ? (base.butlerVolume || base.butlerReference || `Butler's Lives of the Saints — ${monthName} ${day}`)
@@ -988,7 +1004,8 @@ export const SaintOfTheDayView: React.FC<SaintOfTheDayViewProps> = ({
       map.set(`${s.month}-${s.day}`, resolveDailySaintEntry(s.month, s.day));
     }
     for (const key of Object.keys(BUTLER_LIVES_ENTRIES)) {
-      map.set(key, BUTLER_LIVES_ENTRIES[key]);
+      const b = BUTLER_LIVES_ENTRIES[key];
+      map.set(key, resolveDailySaintEntry(b.month, b.day));
     }
     return Array.from(map.values()).sort((a, b) =>
       a.month !== b.month ? a.month - b.month : a.day - b.day
@@ -1052,6 +1069,43 @@ export const SaintOfTheDayView: React.FC<SaintOfTheDayViewProps> = ({
 
   const companionSaints = (selectedSaint.companionSaints || []).slice(0, 3);
   const [isDirectoryOpen, setIsDirectoryOpen] = useState(false);
+  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
+  const [isSettingsMenuOpen, setIsSettingsMenuOpen] = useState(false);
+  const settingsMenuRef = React.useRef<HTMLDivElement | null>(null);
+  const [galleryMonthFilter, setGalleryMonthFilter] = useState<number>(0);
+  const [gallerySearch, setGallerySearch] = useState('');
+
+  useEffect(() => {
+    if (!isSettingsMenuOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (settingsMenuRef.current && !settingsMenuRef.current.contains(e.target as Node)) {
+        setIsSettingsMenuOpen(false);
+      }
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsSettingsMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [isSettingsMenuOpen]);
+
+  const filteredGallerySaints = React.useMemo(() => {
+    const q = gallerySearch.trim().toLowerCase();
+    return combinedDirectory.filter((s) => {
+      if (galleryMonthFilter !== 0 && s.month !== galleryMonthFilter) return false;
+      if (!q) return true;
+      return (
+        s.name.toLowerCase().includes(q) ||
+        s.feastDate.toLowerCase().includes(q) ||
+        (s.artworkArtist && s.artworkArtist.toLowerCase().includes(q)) ||
+        (s.artworkTitle && s.artworkTitle.toLowerCase().includes(q))
+      );
+    });
+  }, [combinedDirectory, galleryMonthFilter, gallerySearch]);
 
   const isAlbertTheGreat = selectedSaint.id === 'saint-albert-the-great';
 
@@ -1273,7 +1327,7 @@ ${selectedSaint.name}, pray for us!
                 Saint of the Day
               </h1>
 
-              {/* Interactive Date Switcher & Directory Toggle aligned with Saint of the Day */}
+              {/* Interactive Date Switcher (Left) & Settings Icon Menu (Right) */}
               <div className="flex flex-wrap items-center gap-2 self-start sm:self-end">
                 {(activeMonth !== (currentMonth ?? getTodayParts().month) ||
                   activeDay !== (currentDay ?? getTodayParts().day)) && (
@@ -1285,20 +1339,6 @@ ${selectedSaint.name}, pray for us!
                     <span>Today</span>
                   </button>
                 )}
-
-                <button
-                  onClick={() => setIsDirectoryOpen((prev) => !prev)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold backdrop-blur-md shadow-xs transition-colors cursor-pointer ${
-                    isDirectoryOpen
-                      ? 'bg-amber-800 text-white border-amber-700'
-                      : 'bg-white/50 dark:bg-stone-900/55 border-white/70 dark:border-stone-700/70 text-stone-900 dark:text-stone-200 hover:bg-white/75 dark:hover:bg-stone-800/75'
-                  }`}
-                  title="Browse Butler's Saints Directory"
-                  aria-expanded={isDirectoryOpen}
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Directory</span>
-                </button>
 
                 <div className="inline-flex items-center bg-white/50 dark:bg-stone-900/55 backdrop-blur-md border border-white/70 dark:border-stone-700/70 rounded-xl p-1 shadow-xs">
                   <button
@@ -1323,6 +1363,77 @@ ${selectedSaint.name}, pray for us!
                     <span className="hidden sm:inline">Next</span>
                     <ChevronRight className="w-4 h-4" />
                   </button>
+                </div>
+
+                {/* Settings Icon Dropdown Menu (Gallery & Directory) */}
+                <div className="relative" ref={settingsMenuRef}>
+                  <button
+                    type="button"
+                    onClick={() => setIsSettingsMenuOpen((prev) => !prev)}
+                    aria-expanded={isSettingsMenuOpen}
+                    aria-haspopup="menu"
+                    aria-label="Settings"
+                    className={`inline-flex items-center justify-center p-2.5 rounded-xl border backdrop-blur-md shadow-xs transition-colors cursor-pointer ${
+                      isSettingsMenuOpen || isDirectoryOpen || isGalleryOpen
+                        ? 'bg-amber-800 text-white border-amber-700'
+                        : 'bg-white/50 dark:bg-stone-900/55 border-white/70 dark:border-stone-700/70 text-stone-900 dark:text-stone-200 hover:bg-white/75 dark:hover:bg-stone-800/75'
+                    }`}
+                    title="Settings"
+                  >
+                    <Settings className="w-4 h-4 shrink-0" />
+                  </button>
+
+                  {isSettingsMenuOpen && (
+                    <div
+                      role="menu"
+                      className="absolute right-0 mt-2 w-56 rounded-xl bg-white/95 dark:bg-stone-900/95 backdrop-blur-xl border border-stone-200/90 dark:border-stone-700/80 shadow-xl py-1.5 z-40 animate-in fade-in duration-150"
+                    >
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setIsSettingsMenuOpen(false);
+                          setGalleryMonthFilter(0);
+                          setIsGalleryOpen(true);
+                        }}
+                        className={`w-full px-3.5 py-2.5 text-left flex items-center gap-3 text-xs transition-colors cursor-pointer ${
+                          isGalleryOpen
+                            ? 'bg-amber-800/15 text-amber-950 dark:text-amber-300 font-semibold'
+                            : 'text-stone-900 dark:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800/80'
+                        }`}
+                      >
+                        <Images className="w-4 h-4 text-amber-800 dark:text-amber-400 shrink-0" />
+                        <div className="min-w-0">
+                          <div className="font-semibold">Gallery</div>
+                          <div className="text-[11px] text-stone-600 dark:text-stone-400">
+                            366 sacred portraits (Jan–Dec)
+                          </div>
+                        </div>
+                      </button>
+
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setIsSettingsMenuOpen(false);
+                          setIsDirectoryOpen((prev) => !prev);
+                        }}
+                        className={`w-full px-3.5 py-2.5 text-left flex items-center gap-3 text-xs transition-colors cursor-pointer ${
+                          isDirectoryOpen
+                            ? 'bg-amber-800/15 text-amber-950 dark:text-amber-300 font-semibold'
+                            : 'text-stone-900 dark:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800/80'
+                        }`}
+                      >
+                        <BookOpen className="w-4 h-4 text-amber-800 dark:text-amber-400 shrink-0" />
+                        <div className="min-w-0">
+                          <div className="font-semibold">Directory</div>
+                          <div className="text-[11px] text-stone-600 dark:text-stone-400">
+                            {isDirectoryOpen ? 'Hide Butler’s Directory' : 'Search saints by date or name'}
+                          </div>
+                        </div>
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -1365,25 +1476,35 @@ ${selectedSaint.name}, pray for us!
                         setImgError(false);
                         setIsDirectoryOpen(false);
                       }}
-                      className={`text-left p-3 rounded-lg border backdrop-blur-md transition-all flex items-start justify-between gap-3 ${
+                      className={`text-left p-2.5 rounded-lg border backdrop-blur-md transition-all flex items-center gap-3 cursor-pointer ${
                         isSelected
                           ? 'bg-amber-800/90 text-white border-amber-700 shadow-xs'
                           : 'bg-white/50 dark:bg-stone-900/55 hover:bg-white/75 dark:hover:bg-stone-800/75 text-stone-950 dark:text-stone-100 border-white/65 dark:border-stone-700/60'
                       }`}
                     >
-                      <div className="min-w-0">
-                        <div className="font-serif font-bold text-base leading-snug truncate">
-                          {saint.name}
+                      {saint.imageUrl && (
+                        <img
+                          src={saint.imageUrl}
+                          alt={saint.name}
+                          loading="lazy"
+                          className="w-10 h-12 rounded-md object-cover object-top shrink-0 bg-stone-900 border border-amber-700/30"
+                        />
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <div className="font-serif font-bold text-sm leading-snug truncate">
+                            {saint.name}
+                          </div>
+                          <span className={`text-[11px] font-semibold shrink-0 ${
+                            isSelected ? 'text-amber-200' : 'text-amber-950 dark:text-amber-400'
+                          }`}>
+                            {saint.feastDate}
+                          </span>
                         </div>
                         <div className={`text-xs mt-0.5 truncate ${isSelected ? 'text-amber-100' : 'text-stone-700 dark:text-stone-400'}`}>
                           {saint.title}
                         </div>
                       </div>
-                      <span className={`text-xs font-semibold shrink-0 ${
-                        isSelected ? 'text-amber-200' : 'text-amber-950 dark:text-amber-400'
-                      }`}>
-                        {saint.feastDate}
-                      </span>
                     </button>
                   );
                 })}
@@ -1421,6 +1542,19 @@ ${selectedSaint.name}, pray for us!
                   )}
                   <div className="absolute inset-0 ring-1 ring-inset ring-white/20 rounded-xl pointer-events-none" />
                 </div>
+
+                {selectedSaint.artworkArtist && (
+                  <p
+                    className="font-serif italic text-[11px] text-stone-700/85 dark:text-stone-400 text-center -mt-4 mb-5 px-2 truncate"
+                    title={
+                      selectedSaint.artworkTitle
+                        ? `${selectedSaint.artworkTitle} — ${selectedSaint.artworkArtist}`
+                        : selectedSaint.artworkArtist
+                    }
+                  >
+                    {selectedSaint.artworkArtist}
+                  </p>
+                )}
 
                 {/* Clean Unboxed Liturgical Dossier */}
                 <dl className="divide-y divide-stone-900/15 dark:divide-stone-700/60 text-sm">
@@ -1767,6 +1901,145 @@ ${selectedSaint.name}, pray for us!
                     <Download className="w-4 h-4" />
                     <span>Download Serif Graphic (PNG)</span>
                   </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* 366-Day Sacred Art Gallery Modal (Jan 1 – Dec 31) */}
+        {isGalleryOpen && (
+          <div
+            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-hidden"
+            onClick={() => setIsGalleryOpen(false)}
+          >
+            <div
+              className="bg-[#FAF6EE] dark:bg-stone-950 rounded-xl border border-stone-300 dark:border-stone-700 max-w-6xl w-full h-[88vh] shadow-2xl flex flex-col overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="px-5 sm:px-6 py-4 border-b border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+                <div>
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-100">
+                    Sacred Portrait Gallery · Jan 1 – Dec 31
+                  </h3>
+                  <p className="text-xs text-stone-600 dark:text-stone-400">
+                    Showing {filteredGallerySaints.length} curated saint renditions — click any portrait to open that feast day
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <div className="relative flex-1 sm:w-64">
+                    <Search className="w-3.5 h-3.5 text-stone-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={gallerySearch}
+                      onChange={(e) => setGallerySearch(e.target.value)}
+                      placeholder="Filter saint, date, or artist..."
+                      className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 text-xs text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-amber-700"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsGalleryOpen(false)}
+                    className="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300 cursor-pointer shrink-0"
+                    aria-label="Close Sacred Art Gallery"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Month Filter Strip */}
+              <div className="px-5 sm:px-6 py-2.5 border-b border-stone-200 dark:border-stone-800 bg-[#F4EFE4] dark:bg-stone-900/70 flex items-center gap-1.5 overflow-x-auto shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setGalleryMonthFilter(0)}
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                    galleryMonthFilter === 0
+                      ? 'bg-amber-800 text-white shadow-xs'
+                      : 'bg-white/75 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-white dark:hover:bg-stone-700'
+                  }`}
+                >
+                  All ({combinedDirectory.length})
+                </button>
+                {MONTH_NAMES.map((mName, idx) => {
+                  const mNum = idx + 1;
+                  const isActive = galleryMonthFilter === mNum;
+                  return (
+                    <button
+                      key={mName}
+                      type="button"
+                      onClick={() => setGalleryMonthFilter(mNum)}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                        isActive
+                          ? 'bg-amber-800 text-white shadow-xs'
+                          : 'bg-white/75 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-white dark:hover:bg-stone-700'
+                      }`}
+                    >
+                      {mName.slice(0, 3)}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Portrait Grid */}
+              <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                  {filteredGallerySaints.map((saint) => {
+                    const isCurrent = saint.month === activeMonth && saint.day === activeDay;
+                    return (
+                      <button
+                        key={`gallery-${saint.month}-${saint.day}`}
+                        type="button"
+                        onClick={() => {
+                          SacredReader.stop();
+                          setIsReadingAloud(false);
+                          setReadingCompanionIndex(null);
+                          setActiveMonth(saint.month);
+                          setActiveDay(saint.day);
+                          const resolved = resolveDailySaintEntry(saint.month, saint.day);
+                          setSelectedSaint(resolved);
+                          setResolvedSaintImageUrl(resolved.imageUrl);
+                          setImgError(false);
+                          setIsGalleryOpen(false);
+                        }}
+                        className={`group text-left rounded-xl overflow-hidden border transition-all bg-white dark:bg-stone-900 shadow-xs hover:shadow-md cursor-pointer flex flex-col ${
+                          isCurrent
+                            ? 'border-amber-700 ring-2 ring-amber-600/50'
+                            : 'border-stone-200 dark:border-stone-800 hover:border-amber-700/60'
+                        }`}
+                      >
+                        <div className="relative w-full aspect-[4/5] bg-stone-900 overflow-hidden">
+                          {saint.imageUrl ? (
+                            <img
+                              src={saint.imageUrl}
+                              alt={saint.name}
+                              loading="lazy"
+                              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center">
+                              <SaintWithHaloIcon className="w-10 h-10 text-amber-400/80" />
+                            </div>
+                          )}
+                          <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-stone-950/75 backdrop-blur-xs text-[10px] font-semibold text-amber-200 tracking-wide">
+                            {saint.feastDate}
+                          </span>
+                        </div>
+                        <div className="p-2.5 flex-1 flex flex-col justify-between">
+                          <div className="font-serif font-bold text-xs sm:text-sm text-stone-950 dark:text-stone-100 leading-snug line-clamp-2">
+                            {saint.name}
+                          </div>
+                          {saint.artworkArtist && (
+                            <div className="text-[10px] italic text-stone-600 dark:text-stone-400 mt-1 truncate">
+                              {saint.artworkArtist}
+                            </div>
+                          )}
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>

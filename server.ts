@@ -2471,6 +2471,127 @@ app.get('/grace-reel', (_req, res) => {
 });
 
 registerStandaloneReelRoutes({
+  slug: 'our-lady-of-loreto-reel',
+  mp4Name: 'our-lady-of-loreto-reel.mp4',
+  posterName: 'our-lady-of-loreto-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Our-Lady-of-Loreto-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Our-Lady-of-Loreto-Cover.jpg',
+  pageTitle: 'Our Lady of Loreto: The Holy House of Nazareth — Documentary Reel | Soul Sanctum',
+  eyebrow: 'Soul Sanctum Marian Shrine Documentary • Vertical 9:16 HD (1080×1920)',
+  heading: 'Our Lady of Loreto & the Holy House of Nazareth',
+  summaryHtml: 'Two-minute contemplative documentary underscored by <strong>Franz Schubert’s <em>Ave Maria</em> (Yehudi Menuhin &amp; Adolph Baller)</strong>—recounting the seven-century story of the <strong>Holy House of Nazareth (<em>Santa Casa</em>)</strong> from the Annunciation and its <strong>1291–1294 passage</strong> through Tersatto to Italy, archaeological links to Nazareth, Bramante’s Carrara marble shrine, the cedar <strong>Black Madonna</strong>, the <strong>Litany of Loreto</strong>, <strong>Caravaggio’s</strong> <em>Madonna of the Pilgrims</em>, and Our Lady’s universal patronage of aviation (1920).',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 01s • 25.3 MB)',
+  ver: 2,
+  caption: `Our Lady of Loreto — The Holy House of Nazareth & Queen of the Skies (Feast: December 10)
+
+“Within those quiet walls of Nazareth, through Mary’s humble yes, the Eternal Word became flesh and dwelt among us.”
+
+High above the Adriatic coast of Italy stands one of the humblest yet most astonishing shrines in Christendom: three rough-hewn stone walls revered for centuries as the childhood home of the Blessed Virgin Mary.
+
+In this Two-Minute Documentary:
+• Stones of Galilee: Why the Holy House at Loreto has only three masonry walls, rests directly on ancient earth, and matches the limestone and cedar of Nazareth’s Grotto of the Annunciation
+• 1291–December 10, 1294: From Crusader Galilee to Tersatto in Croatia and Loreto in Italy
+• Marble, Cedar & Canvas: Donato Bramante’s Carrara marble shrine, the cedar Black Madonna, the Litany of Loreto, and Caravaggio’s Madonna of the Pilgrims welcoming the lowly
+• Queen of the Skies: Named universal Patroness of Aviators by Pope Benedict XV (1920)
+
+Our Lady of Loreto, pray for us.
+
+Music: Franz Schubert — Ave Maria (arr. for Violin & Piano, Yehudi Menuhin & Adolph Baller, Public Domain)
+
+#OurLadyOfLoreto #HolyHouseOfLoreto #SantaCasa #December10 #CatholicDocumentary #MarianShrine #AveMaria #LitanyOfLoreto #PatronessOfAviators #SoulSanctum`,
+});
+
+app.get('/our-lady-of-loreto', (_req, res) => {
+  res.redirect(302, '/our-lady-of-loreto-reel');
+});
+
+app.get('/loreto-reel', (_req, res) => {
+  res.redirect(302, '/our-lady-of-loreto-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'st-john-of-the-cross-reel',
+  mp4Name: 'st-john-of-the-cross-reel.mp4',
+  posterName: 'st-john-of-the-cross-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Saint-John-of-the-Cross-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Saint-John-of-the-Cross-Cover.jpg',
+  pageTitle: 'Saint John of the Cross: Through the Dark Night into Radiant Union — Documentary Reel | Soul Sanctum',
+  eyebrow: 'Soul Sanctum Saints & Mystics Documentary • Vertical 9:16 HD (1080×1920)',
+  heading: 'Saint John of the Cross: Doctor of Mystical Theology',
+  summaryHtml: 'Two-minute contemplative documentary underscored by <strong>J. S. Bach’s <em>Air on the G String</em> (Yehudi Menuhin)</strong>—tracing the life of <strong>St. John of the Cross (1542–1591)</strong> from Fontiveros and Carmelite renewal with <strong>St. Teresa of Ávila</strong> to his nine-month Toledo imprisonment, moonlit escape above the Tagus, <em>The Ascent of Mount Carmel</em>, <em>The Spiritual Canticle</em>, <em>The Living Flame of Love</em>, and his proclamation as Doctor of the Church (1926).',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 09s • 28.3 MB)',
+  ver: 2,
+  caption: `Saint John of the Cross — Through the Dark Night into Radiant Union (Feast: December 14)
+
+“In the evening of life, we will be judged on love alone.”
+
+Out of a dark, airless dungeon cell in sixteenth-century Spain rose one of the brightest torches of Christian mysticism. Together with St. Teresa of Ávila, St. John of the Cross renewed the Carmelite Order and mapped the soul’s ascent into divine union.
+
+In this Two-Minute Documentary:
+• Fontiveros & Ávila: Humble youth serving the sick and joining St. Teresa’s Discalced Carmelite reform
+• Toledo Prison (1577–1578): Nine months in chains where verse of The Dark Night & Spiritual Canticle was forged in darkness
+• Ascent of Mount Carmel: How “nada” (nothing) strips away illusions so Christ becomes “todo” (everything)
+• Flamma Amoris Viva & Úbeda (1591): The Living Flame of Love and his 1926 proclamation as Doctor of the Church
+
+Saint John of the Cross, pray for us.
+
+Music: J. S. Bach — Orchestral Suite No. 3 in D Major, BWV 1068: Air (Yehudi Menuhin, Public Domain)
+
+#StJohnOfTheCross #DarkNightOfTheSoul #Carmelite #DoctorOfTheChurch #StTeresaOfAvila #December14 #CatholicDocumentary #MysticalTheology #SoulSanctum`,
+});
+
+app.get('/st-john-of-the-cross', (_req, res) => {
+  res.redirect(302, '/st-john-of-the-cross-reel');
+});
+
+app.get('/john-of-the-cross-reel', (_req, res) => {
+  res.redirect(302, '/st-john-of-the-cross-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'santarem-eucharistic-miracle-reel',
+  mp4Name: 'santarem-eucharistic-miracle-reel.mp4',
+  posterName: 'santarem-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Bleeding-Host-of-Santarem-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Bleeding-Host-of-Santarem-Cover.jpg',
+  pageTitle: 'The Bleeding Host of Santarém (1247) — Eucharistic Miracle Documentary | Soul Sanctum',
+  eyebrow: 'Soul Sanctum Eucharistic Miracle Documentary • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Bleeding Host of Santarém (1247)',
+  summaryHtml: 'Three-minute contemplative documentary painted in <strong>Caravaggio chiaroscuro tenebrism</strong> and underscored by <strong>Tomaso Albinoni’s <em>Adagio in G Minor</em> for Strings and Organ (Jean-François Paillard Chamber Orchestra)</strong>—recounting Portugal’s renowned <strong>Eucharistic Miracle of Santarém</strong>: the parish Church of Saint Stephen, the consecrated Host bleeding through a linen veil, the luminous midnight cedar chest, beeswax shattered around a <strong>crystal ampulla</strong>, King Afonso IV’s 1346 royal inquiry, Caravaggio’s <em>Supper at Emmaus</em>, and eight centuries of adoration.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 3m 05s • 36.4 MB)',
+  ver: 2,
+  caption: `The Bleeding Host of Santarém — Portugal’s Miracle of the Real Presence (1247)
+
+“Every drop whispers one eternal truth: the Love hidden beneath frail bread is alive, wounded for us, and faithful forever.”
+
+In thirteenth-century Santarém, above the Tagus River, a consecrated Host withdrawn secretly from the Parish Church of Saint Stephen began to bleed upon a linen veil—and shone through the midnight darkness inside a locked cedar trunk until repentant hearts fell to their knees in adoration.
+
+In this Three-Minute Documentary:
+• Santarém, Portugal (1247): From domestic sorrow and desperate counsel to the Parish Church of Saint Stephen
+• Crimson Upon Linen & Midnight Light: The bleeding veil and beams of light pouring from a locked wooden chest
+• Beeswax Into Crystal: The mold of beeswax later found shattered around a radiant crystal ampulla still preserved today
+• Witness Across Centuries: King Afonso IV’s 1346 royal inquiry, Papal indulgences (including St. Pius V), and Bl. Carlo Acutis
+
+Blessed be Jesus in the Most Holy Sacrament of the Altar.
+
+Music: Tomaso Albinoni (arr. Remo Giazotto) — Adagio in G Minor for Strings and Organ (Jean-François Paillard Chamber Orchestra)
+
+#Santarem #BleedingHost #EucharisticMiracle #RealPresence #BlessedSacrament #CatholicDocumentary #Caravaggio #Portugal #CarloAcutis #AlbinoniAdagio #SoulSanctum`,
+});
+
+app.get('/santarem-reel', (_req, res) => {
+  res.redirect(302, '/santarem-eucharistic-miracle-reel');
+});
+
+app.get('/bleeding-host-reel', (_req, res) => {
+  res.redirect(302, '/santarem-eucharistic-miracle-reel');
+});
+
+app.get('/santarem-miracle-reel', (_req, res) => {
+  res.redirect(302, '/santarem-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
   slug: 'three-hail-marys-reel',
   mp4Name: 'three-hail-marys-reel.mp4',
   posterName: 'three-hail-marys-poster.jpg',

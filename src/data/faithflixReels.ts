@@ -32,9 +32,58 @@ export const FAITHFLIX_CATEGORIES: { id: FaithflixCategory; label: string }[] = 
   { id: 'miracles', label: 'Church & Miracles' },
 ];
 
-// All 29 Soul Sanctum reels published on Facebook (newest first).
+// All 31 Soul Sanctum reels published on Facebook (newest first).
 // Excludes unpublished drafts (Doctors of the Church & Book of Revelation).
 export const FAITHFLIX_POSTED_REELS: FaithflixReel[] = [
+  {
+    id: 'santarem-eucharistic-miracle-reel',
+    slug: 'santarem-eucharistic-miracle-reel',
+    title: 'The Bleeding Host of Santarém (1247): Portugal’s Miracle of the Real Presence',
+    shortTitle: 'Bleeding Host of Santarém',
+    category: 'miracles',
+    categoryLabel: 'Church & Miracles',
+    duration: '3:05',
+    durationSec: 185,
+    sizeLabel: '36.4 MB',
+    mp4Url: '/downloads/santarem-eucharistic-miracle-reel.mp4?v=2',
+    posterUrl: '/downloads/santarem-eucharistic-miracle-poster.jpg?v=2',
+    downloadFilename: 'Soul-Sanctum-Bleeding-Host-of-Santarem-Reel.mp4',
+    summary:
+      'Three-minute contemplative documentary crafted in Caravaggio chiaroscuro style and underscored by Tomaso Albinoni’s Adagio in G Minor (Jean-François Paillard Chamber Orchestra)—tracing the 1247 Eucharistic Miracle of Santarém from the Parish Church of Saint Stephen and the bleeding linen veil to the luminous cedar trunk, the shattered beeswax transformed into a crystal ampulla, King Afonso IV’s 1346 royal inquiry, Papal indulgences, and the shrine today.',
+    featured: true,
+  },
+  {
+    id: 'st-john-of-the-cross-reel',
+    slug: 'st-john-of-the-cross-reel',
+    title: 'Saint John of the Cross: Through the Dark Night into Radiant Union',
+    shortTitle: 'Saint John of the Cross',
+    category: 'saints',
+    categoryLabel: 'Saints & Mystics',
+    duration: '2:09',
+    durationSec: 129,
+    sizeLabel: '28.3 MB',
+    mp4Url: '/downloads/st-john-of-the-cross-reel.mp4?v=2',
+    posterUrl: '/downloads/st-john-of-the-cross-poster.jpg?v=2',
+    downloadFilename: 'Soul-Sanctum-Saint-John-of-the-Cross-Reel.mp4',
+    summary:
+      'Traces the life and mystical doctrine of St. John of the Cross (1542–1591)—from humble Fontiveros and Carmelite renewal with St. Teresa of Ávila to nine months in Toledo’s dungeon, his moonlit escape above the Tagus, The Ascent of Mount Carmel, The Spiritual Canticle, The Living Flame of Love, and his 1926 proclamation as Doctor of the Church—underscored by J. S. Bach’s Air on the G String (Yehudi Menuhin).',
+  },
+  {
+    id: 'our-lady-of-loreto-reel',
+    slug: 'our-lady-of-loreto-reel',
+    title: 'Our Lady of Loreto: The Holy House of Nazareth & Queen of the Skies',
+    shortTitle: 'Our Lady of Loreto',
+    category: 'marian',
+    categoryLabel: 'Marian Apparitions',
+    duration: '2:01',
+    durationSec: 121,
+    sizeLabel: '25.3 MB',
+    mp4Url: '/downloads/our-lady-of-loreto-reel.mp4?v=2',
+    posterUrl: '/downloads/our-lady-of-loreto-poster.jpg?v=2',
+    downloadFilename: 'Soul-Sanctum-Our-Lady-of-Loreto-Reel.mp4',
+    summary:
+      'Two-minute contemplative documentary underscored by Franz Schubert’s Ave Maria (Yehudi Menuhin & Adolph Baller)—tracing the Holy House of Nazareth from the Annunciation and its 1291–1294 passage through Tersatto to Loreto, Bramante’s Carrara marble shrine, the cedar Black Madonna, Caravaggio’s Madonna of the Pilgrims, and Our Lady’s universal patronage of aviation.',
+  },
   {
     id: 'prevenient-grace-reel',
     slug: 'prevenient-grace-reel',
@@ -50,7 +99,6 @@ export const FAITHFLIX_POSTED_REELS: FaithflixReel[] = [
     downloadFilename: 'Soul-Sanctum-Prevenient-Grace-Catholic-Application-Reel.mp4',
     summary:
       'Explores Gratia Praeveniens from Scripture (John 6:44, Acts 16:14, Rev 3:20) and the Magisterium (St. Augustine, Orange 529, Trent 1547, CCC §2001) to daily Catholic life—culminating in the Immaculate Conception, the Muddy Pit analogy, and Advent vocation reflection, underscored by J. S. Bach’s Air on the G String.',
-    featured: true,
   },
   {
     id: 'development-of-doctrine-reel',

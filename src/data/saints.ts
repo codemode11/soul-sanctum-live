@@ -1,5 +1,7 @@
 import { Saint } from '../types';
 import { DECEMBER_SAINTS } from './saintsDecember';
+import { YEAR_ROUND_SAINTS_JAN_TO_OCT } from './saintsYearCalendar';
+import { getCuratedSaintPortrait } from './saintPortraitsManifest';
 
 export interface CompanionSaint {
   name: string;
@@ -12,10 +14,13 @@ export interface CompanionSaint {
 export interface DailySaintEntry extends Saint {
   wikiSlug?: string;
   butlerReference?: string;
+  artworkTitle?: string;
+  artworkArtist?: string;
   companionSaints: CompanionSaint[];
 }
 
-export const SAINTS_DATABASE: DailySaintEntry[] = [
+const RAW_SAINTS_DATABASE: DailySaintEntry[] = [
+  ...YEAR_ROUND_SAINTS_JAN_TO_OCT,
   {
     id: 'saints-chrysanthus-and-daria',
     name: 'Sts. Chrysanthus and Daria',
@@ -2293,6 +2298,19 @@ In the Gospels, it is Andrew who points out the boy with five barley loaves and 
   },
   ...DECEMBER_SAINTS
 ];
+
+export const SAINTS_DATABASE: DailySaintEntry[] = RAW_SAINTS_DATABASE
+  .map((entry) => {
+    const curated = getCuratedSaintPortrait(entry.month, entry.day);
+    if (!curated) return entry;
+    return {
+      ...entry,
+      imageUrl: curated.imageUrl,
+      artworkTitle: curated.artworkTitle,
+      artworkArtist: curated.artworkArtist,
+    };
+  })
+  .sort((a, b) => (a.month !== b.month ? a.month - b.month : a.day - b.day));
 
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
