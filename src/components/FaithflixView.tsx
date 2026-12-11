@@ -46,6 +46,7 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
   const [activeReel, setActiveReel] = useState<FaithflixReel | null>(null);
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const [downloadProgress, setDownloadProgress] = useState<number | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const [savedIds, setSavedIds] = useState<string[]>(() => {
@@ -180,18 +181,62 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
   }, []);
 
   const handleDownloadReel = useCallback(async (reel: FaithflixReel) => {
+    if (downloadingId === reel.id) return;
     setDownloadingId(reel.id);
+    setDownloadProgress(0);
+    const streamUrl = reel.mp4Url;
+    const directUrl = `${reel.mp4Url}${reel.mp4Url.includes('?') ? '&' : '?'}download=1`;
     try {
+      const chunkSize = 2 * 1024 * 1024;
+      const firstRes = await fetch(streamUrl, {
+        headers: { Range: `bytes=0-${chunkSize - 1}` },
+      });
+      if (!firstRes.ok) throw new Error(`HTTP ${firstRes.status}`);
+      const contentRange = firstRes.headers.get('Content-Range');
+      const chunks: ArrayBuffer[] = [await firstRes.arrayBuffer()];
+
+      if (contentRange) {
+        const match = /bytes\s+(\d+)-(\d+)\/(\d+)/i.exec(contentRange);
+        if (match) {
+          let nextStart = parseInt(match[2], 10) + 1;
+          const total = parseInt(match[3], 10);
+          while (nextStart < total) {
+            setDownloadProgress(Math.min(99, Math.round((nextStart / total) * 100)));
+            const end = Math.min(nextStart + chunkSize - 1, total - 1);
+            const res = await fetch(streamUrl, {
+              headers: { Range: `bytes=${nextStart}-${end}` },
+            });
+            if (!res.ok) throw new Error(`Chunk HTTP ${res.status}`);
+            chunks.push(await res.arrayBuffer());
+            nextStart = end + 1;
+          }
+        }
+      }
+
+      setDownloadProgress(100);
+      const blob = new Blob(chunks, { type: 'video/mp4' });
+      const blobUrl = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = `${reel.mp4Url}${reel.mp4Url.includes('?') ? '&' : '?'}download=1`;
+      a.href = blobUrl;
+      a.download = reel.downloadFilename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    } catch {
+      const a = document.createElement('a');
+      a.href = directUrl;
       a.download = reel.downloadFilename;
       document.body.appendChild(a);
       a.click();
       a.remove();
     } finally {
-      window.setTimeout(() => setDownloadingId(null), 900);
+      window.setTimeout(() => {
+        setDownloadingId(null);
+        setDownloadProgress(null);
+      }, 1400);
     }
-  }, []);
+  }, [downloadingId]);
 
   const activeIdx = activeReel ? filteredReels.findIndex((r) => r.id === activeReel.id) : -1;
   const prevReel = activeIdx > 0 ? filteredReels[activeIdx - 1] : null;
@@ -535,7 +580,13 @@ export const FaithflixView: React.FC<FaithflixViewProps> = ({ onPlaybackStart })
                   >
                     <Download className="w-4 h-4" />
                     <span>
-                      {downloadingId === activeReel.id ? 'Starting Download…' : 'Download MP4'}
+                      {downloadingId === activeReel.id
+                        ? downloadProgress !== null && downloadProgress > 0
+                          ? downloadProgress >= 100
+                            ? 'Saving MP4…'
+                            : `Downloading… ${downloadProgress}%`
+                          : 'Preparing Download…'
+                        : 'Download MP4'}
                     </span>
                   </button>
 

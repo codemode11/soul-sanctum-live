@@ -32,9 +32,58 @@ export const FAITHFLIX_CATEGORIES: { id: FaithflixCategory; label: string }[] = 
   { id: 'miracles', label: 'Church & Miracles' },
 ];
 
-// All 31 Soul Sanctum reels published on Facebook (newest first).
+// All 34 Soul Sanctum reels published on Facebook (newest first).
 // Excludes unpublished drafts (Doctors of the Church & Book of Revelation).
 export const FAITHFLIX_POSTED_REELS: FaithflixReel[] = [
+  {
+    id: 'assisi-eucharistic-miracle-reel',
+    slug: 'assisi-eucharistic-miracle-reel',
+    title: 'The Eucharistic Miracle of Assisi (1240): Saint Clare at San Damiano',
+    shortTitle: 'Eucharistic Miracle of Assisi',
+    category: 'miracles',
+    categoryLabel: 'Church & Miracles',
+    duration: '2:54',
+    durationSec: 174,
+    sizeLabel: '29.7 MB',
+    mp4Url: '/downloads/assisi-eucharistic-miracle-reel.mp4?v=1',
+    posterUrl: '/downloads/assisi-eucharistic-miracle-poster.jpg?v=1',
+    downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Assisi-Reel.mp4',
+    summary:
+      'Contemplative documentary crafted in Caravaggio chiaroscuro style and underscored by Arcangelo Corelli’s Concerto Grosso in G Minor, Op. 6 No. 8 (Grave resolving into the radiant G Major Pastorale, I Musici)—tracing the September 1240 Eucharistic Miracle of Assisi as Emperor Frederick II’s Saracen mercenaries scale the walls of San Damiano, gravely ill Saint Clare kneels before the silver-and-ivory pyx and hears the promise “I will always protect you,” the Blessed Sacrament routs the invaders at the threshold, Thomas of Celano records the sworn canonization testimonies, Assisi is delivered again in June 1241 from Vitale d’Aversa’s siege, and eight centuries of veneration endure at the Basilica of Santa Chiara and San Damiano.',
+    featured: true,
+  },
+  {
+    id: 'avignon-parting-of-the-waters-reel',
+    slug: 'avignon-parting-of-the-waters-reel',
+    title: 'The Parting of the Waters of Avignon (1433): Miracle of the Chapel of the Holy Cross',
+    shortTitle: 'Parting of the Waters of Avignon',
+    category: 'miracles',
+    categoryLabel: 'Church & Miracles',
+    duration: '3:17',
+    durationSec: 197,
+    sizeLabel: '27.2 MB',
+    mp4Url: '/downloads/avignon-parting-of-the-waters-reel.mp4?v=2',
+    posterUrl: '/downloads/avignon-parting-of-the-waters-poster.jpg?v=1',
+    downloadFilename: 'Soul-Sanctum-Parting-of-the-Waters-of-Avignon-Reel.mp4',
+    summary:
+      'Contemplative documentary crafted in Caravaggio chiaroscuro style and underscored by G. F. Handel’s Concerto Grosso in B Minor (HWV 330, Aria) resolving into Johann Pachelbel’s radiant Canon in D Major (Jean-François Paillard Chamber Orchestra)—tracing the November 30, 1433 Eucharistic Miracle of Avignon from King Louis VIII’s 1226 founding of the Grey Penitents (Pénitents Gris) to the great flood of the Rhône and Sorgue rivers, the two brothers rowing by skiff, the six-foot floodwaters parted like solid walls around the exposed Host, hundreds of witnesses, Nicolas Poussin’s Crossing of the Red Sea, and six centuries of singing the Canticle of Moses.',
+  },
+  {
+    id: 'ivorra-precious-blood-reel',
+    slug: 'ivorra-precious-blood-reel',
+    title: 'The Miracle of the Precious Blood of Ivorra (1010): Lo Sant Dubte of Catalonia',
+    shortTitle: 'Precious Blood of Ivorra',
+    category: 'miracles',
+    categoryLabel: 'Church & Miracles',
+    duration: '3:00',
+    durationSec: 180,
+    sizeLabel: '23.4 MB',
+    mp4Url: '/downloads/ivorra-precious-blood-reel.mp4?v=1',
+    posterUrl: '/downloads/ivorra-precious-blood-poster.jpg?v=1',
+    downloadFilename: 'Soul-Sanctum-Miracle-of-the-Precious-Blood-of-Ivorra-Reel.mp4',
+    summary:
+      'Three-minute contemplative documentary crafted in Caravaggio chiaroscuro style and underscored by J. S. Bach’s Concerto for Violin & Oboe in D Minor (BWV 1060R, Adagio) resolving into the joyful G Major Baroque trumpet Chorale from Cantata BWV 75 (“Die Elenden sollen essen”)—tracing Spain’s oldest documented Eucharistic miracle (AD 1010): Father Bernat Oliver’s quiet doubt in Ivorra, the consecrated wine overflowing as living crimson Blood, village women gathering the sacred linen, Saint Ermengol of Urgell’s inquiry, Pope Sergius IV’s Papal Bull in Rome, the 1426 Gothic silver reliquary, the 1663 Sanctuary of the Holy Doubt, and a millennium of Easter joy.',
+  },
   {
     id: 'santarem-eucharistic-miracle-reel',
     slug: 'santarem-eucharistic-miracle-reel',
@@ -42,15 +91,14 @@ export const FAITHFLIX_POSTED_REELS: FaithflixReel[] = [
     shortTitle: 'Bleeding Host of Santarém',
     category: 'miracles',
     categoryLabel: 'Church & Miracles',
-    duration: '3:05',
-    durationSec: 185,
-    sizeLabel: '36.4 MB',
-    mp4Url: '/downloads/santarem-eucharistic-miracle-reel.mp4?v=2',
-    posterUrl: '/downloads/santarem-eucharistic-miracle-poster.jpg?v=2',
+    duration: '3:06',
+    durationSec: 186,
+    sizeLabel: '28.9 MB',
+    mp4Url: '/downloads/santarem-eucharistic-miracle-reel.mp4?v=5',
+    posterUrl: '/downloads/santarem-eucharistic-miracle-poster.jpg?v=5',
     downloadFilename: 'Soul-Sanctum-Bleeding-Host-of-Santarem-Reel.mp4',
     summary:
-      'Three-minute contemplative documentary crafted in Caravaggio chiaroscuro style and underscored by Tomaso Albinoni’s Adagio in G Minor (Jean-François Paillard Chamber Orchestra)—tracing the 1247 Eucharistic Miracle of Santarém from the Parish Church of Saint Stephen and the bleeding linen veil to the luminous cedar trunk, the shattered beeswax transformed into a crystal ampulla, King Afonso IV’s 1346 royal inquiry, Papal indulgences, and the shrine today.',
-    featured: true,
+      'Three-minute contemplative documentary crafted in Caravaggio chiaroscuro style and underscored by Tomaso Albinoni’s Adagio in G Minor resolving into George Frideric Handel’s radiant Largo (“Ombra mai fu”) in G Major (Jean-François Paillard Chamber Orchestra)—tracing the 1247 Eucharistic Miracle of Santarém from the Parish Church of Saint Stephen and the bleeding linen veil to the luminous cedar trunk, the shattered beeswax transformed into a crystal ampulla, King Afonso IV’s 1346 royal inquiry, Papal indulgences, and the shrine today.',
   },
   {
     id: 'st-john-of-the-cross-reel',

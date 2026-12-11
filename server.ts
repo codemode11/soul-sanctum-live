@@ -1452,6 +1452,7 @@ function registerStandaloneReelRoutes(cfg: {
       res.writeHead(206, {
         'Content-Range': `bytes ${start}-${end}/${fileSize}`,
         'Accept-Ranges': 'bytes',
+        'Access-Control-Expose-Headers': 'Content-Range, Content-Length, Accept-Ranges',
         'Content-Length': end - start + 1,
         'Content-Type': 'video/mp4',
         'Cache-Control': 'no-cache',
@@ -2557,9 +2558,9 @@ registerStandaloneReelRoutes({
   pageTitle: 'The Bleeding Host of Santarém (1247) — Eucharistic Miracle Documentary | Soul Sanctum',
   eyebrow: 'Soul Sanctum Eucharistic Miracle Documentary • Vertical 9:16 HD (1080×1920)',
   heading: 'The Bleeding Host of Santarém (1247)',
-  summaryHtml: 'Three-minute contemplative documentary painted in <strong>Caravaggio chiaroscuro tenebrism</strong> and underscored by <strong>Tomaso Albinoni’s <em>Adagio in G Minor</em> for Strings and Organ (Jean-François Paillard Chamber Orchestra)</strong>—recounting Portugal’s renowned <strong>Eucharistic Miracle of Santarém</strong>: the parish Church of Saint Stephen, the consecrated Host bleeding through a linen veil, the luminous midnight cedar chest, beeswax shattered around a <strong>crystal ampulla</strong>, King Afonso IV’s 1346 royal inquiry, Caravaggio’s <em>Supper at Emmaus</em>, and eight centuries of adoration.',
-  mp4Label: 'Download Reel MP4 (1080×1920 • 3m 05s • 36.4 MB)',
-  ver: 2,
+  summaryHtml: 'Three-minute contemplative documentary painted in <strong>Caravaggio chiaroscuro tenebrism</strong> and underscored by <strong>Tomaso Albinoni’s <em>Adagio in G Minor</em></strong> resolving into <strong>G. F. Handel’s radiant <em>Largo</em> in G Major (Jean-François Paillard Chamber Orchestra)</strong>—recounting Portugal’s renowned <strong>Eucharistic Miracle of Santarém</strong>: the parish Church of Saint Stephen, the consecrated Host bleeding through a linen veil, the luminous midnight cedar chest, beeswax shattered around a <strong>crystal ampulla</strong>, King Afonso IV’s 1346 royal inquiry, Caravaggio’s <em>Supper at Emmaus</em>, and eight centuries of adoration.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 3m 06s • 28.9 MB)',
+  ver: 5,
   caption: `The Bleeding Host of Santarém — Portugal’s Miracle of the Real Presence (1247)
 
 “Every drop whispers one eternal truth: the Love hidden beneath frail bread is alive, wounded for us, and faithful forever.”
@@ -2574,9 +2575,9 @@ In this Three-Minute Documentary:
 
 Blessed be Jesus in the Most Holy Sacrament of the Altar.
 
-Music: Tomaso Albinoni (arr. Remo Giazotto) — Adagio in G Minor for Strings and Organ (Jean-François Paillard Chamber Orchestra)
+Music: Tomaso Albinoni — Adagio in G Minor resolving into G. F. Handel — Largo (“Ombra mai fu”) in G Major (Jean-François Paillard Chamber Orchestra)
 
-#Santarem #BleedingHost #EucharisticMiracle #RealPresence #BlessedSacrament #CatholicDocumentary #Caravaggio #Portugal #CarloAcutis #AlbinoniAdagio #SoulSanctum`,
+#Santarem #BleedingHost #EucharisticMiracle #RealPresence #BlessedSacrament #CatholicDocumentary #Caravaggio #Portugal #CarloAcutis #AlbinoniAdagio #HandelLargo #SoulSanctum`,
 });
 
 app.get('/santarem-reel', (_req, res) => {
@@ -2589,6 +2590,135 @@ app.get('/bleeding-host-reel', (_req, res) => {
 
 app.get('/santarem-miracle-reel', (_req, res) => {
   res.redirect(302, '/santarem-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'ivorra-precious-blood-reel',
+  mp4Name: 'ivorra-precious-blood-reel.mp4',
+  posterName: 'ivorra-precious-blood-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Miracle-of-the-Precious-Blood-of-Ivorra-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Miracle-of-the-Precious-Blood-of-Ivorra-Cover.jpg',
+  pageTitle: 'The Miracle of the Precious Blood of Ivorra (1010) — Lo Sant Dubte Documentary | Soul Sanctum',
+  eyebrow: 'Soul Sanctum Eucharistic Miracle Documentary • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Precious Blood of Ivorra (1010)',
+  summaryHtml: 'Three-minute contemplative documentary painted in <strong>Caravaggio chiaroscuro style</strong> and underscored by <strong>J. S. Bach’s Concerto for Violin &amp; Oboe in D Minor (BWV 1060R, Adagio)</strong> resolving into the triumphant <strong>G Major Baroque trumpet Chorale from Cantata BWV 75 (“Die Elenden sollen essen”)</strong>—recounting Spain’s oldest documented Eucharistic miracle (<em>Lo Sant Dubte</em>): Father Bernat Oliver’s secret doubt in Ivorra, the chalice overflowing with living crimson Blood, Saint Ermengol of Urgell’s inquiry, Pope Sergius IV’s Papal Bull in Rome, the 1426 silver reliquary, the 1663 Sanctuary of the Holy Doubt, and over a millennium of Easter joy.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 3m 00s • 23.4 MB)',
+  ver: 1,
+  caption: `The Miracle of the Precious Blood of Ivorra — Lo Sant Dubte (AD 1010, Catalonia, Spain)
+
+“What began in one priest’s silent struggle ended in an overflowing fountain of grace—proving Christ’s love lives upon every altar.”
+
+In the year 1010, inside the stone parish church of Santa Maria in Ivorra, Catalonia, Father Bernat Oliver spoke the words of Consecration while wrestling with secret doubts about the Real Presence. Instantly, the wine in his chalice transformed into living crimson Blood, overflowing onto the white altar linen and stone floor as village women hurried forward with clean linen towels.
+
+In this Three-Minute Documentary:
+• Ivorra, Catalonia (AD 1010): Father Bernat Oliver’s quiet trial amid eleventh-century doubts
+• Crimson Over the Chalice: Spain’s oldest documented Eucharistic miracle upon the altar of Santa Maria
+• Episcopal & Papal Witness: Saint Ermengol of Urgell’s investigation and Pope Sergius IV’s Papal Bull in Rome
+• Over a Millennium of Easter Joy: Sant Cugat, the 1426 Gothic silver reliquary, the 1663 Sanctuary of the Holy Doubt (Santuari del Sant Dubte), and the annual Festa del Sant Dubte every Second Sunday of Easter
+
+Blessed be His Most Precious Blood.
+
+Music: J. S. Bach — Concerto for Violin & Oboe in D Minor, BWV 1060R (Adagio) resolving into Cantata BWV 75 (“Die Elenden sollen essen”) Chorale in G Major (Jean-François Paillard Chamber Orchestra)
+
+#PreciousBlood #Ivorra #LoSantDubte #EucharisticMiracle #RealPresence #BlessedSacrament #CatholicDocumentary #Caravaggio #Catalonia #SaintErmengol #JSBach #SoulSanctum`,
+});
+
+app.get('/ivorra-reel', (_req, res) => {
+  res.redirect(302, '/ivorra-precious-blood-reel');
+});
+
+app.get('/ivorra-miracle-reel', (_req, res) => {
+  res.redirect(302, '/ivorra-precious-blood-reel');
+});
+
+app.get('/sant-dubte-reel', (_req, res) => {
+  res.redirect(302, '/ivorra-precious-blood-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'avignon-parting-of-the-waters-reel',
+  mp4Name: 'avignon-parting-of-the-waters-reel.mp4',
+  posterName: 'avignon-parting-of-the-waters-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Parting-of-the-Waters-of-Avignon-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Parting-of-the-Waters-of-Avignon-Cover.jpg',
+  pageTitle: 'The Parting of the Waters of Avignon (1433) — Eucharistic Miracle Documentary | Soul Sanctum',
+  eyebrow: 'Soul Sanctum Eucharistic Miracle Documentary • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Parting of the Waters of Avignon (1433)',
+  summaryHtml: 'Contemplative documentary painted in <strong>Caravaggio chiaroscuro style</strong> and underscored by <strong>G. F. Handel’s Concerto Grosso in B Minor (HWV 330, Aria)</strong> resolving into <strong>Johann Pachelbel’s radiant <em>Canon in D Major</em> (Jean-François Paillard Chamber Orchestra)</strong>—recounting the <strong>November 30, 1433 Eucharistic Miracle of Avignon</strong>: King Louis VIII’s 1226 founding of the Grey Penitents (<em>Pénitents Gris</em>), the great flood of the Rhône and Sorgue rivers, two brothers rowing by skiff to rescue the exposed Host, floodwaters six feet high parted like solid walls leaving a dry aisle to the altar, Nicolas Poussin’s <em>Crossing of the Red Sea</em>, and nearly six centuries of chanting the Canticle of Moses.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 3m 17s • 27.2 MB)',
+  ver: 2,
+  caption: `The Parting of the Waters of Avignon — Miracle of the Chapel of the Holy Cross (November 30, 1433)
+
+“For the Creator whom wind and flood obey still waits in humble love upon every Catholic altar.”
+
+On November 30, 1433—the Feast of Saint Andrew—raging floodwaters from the Rhône and Sorgue rivers rose six feet high around the Chapel of the Holy Cross in Avignon, France, where the Grey Penitents (Pénitents Gris) kept perpetual Eucharistic adoration. When two brave brothers rowed by boat to rescue the exposed Blessed Sacrament, they found the floodwaters inside miraculously parted to the left and right like solid walls, leaving a bone-dry stone aisle straight to the untouched Host.
+
+In this Documentary:
+• Avignon, France (1226): King Louis VIII kneels barefoot in reparation and establishes the Confraternity of the Grey Penitents
+• The Great Flood (November 1433): Swollen currents of the Rhône and Sorgue submerge Avignon six feet deep around the chapel
+• By Skiff Through the Storm: Two Grey Penitents row by lantern light and witness the parted waters before the exposed Monstrance
+• Nearly Six Centuries of Thanksgiving: Official archives of the Grey Penitents, the carved Venite Adoremus pediment, and the annual November 30 Canticle of Moses
+
+O Sacrament Most Holy, O Sacrament Divine, all praise and all thanksgiving be every moment Thine.
+
+Music: G. F. Handel — Concerto Grosso in B Minor, Op. 6 No. 12 (HWV 330, Aria) resolving into Johann Pachelbel — Canon in D Major (Jean-François Paillard Chamber Orchestra)
+
+#Avignon #PartingOfTheWaters #EucharisticMiracle #GreyPenitents #PenitentsGris #RealPresence #BlessedSacrament #CatholicDocumentary #Caravaggio #PachelbelCanon #VeniteAdoremus #SoulSanctum`,
+});
+
+app.get('/avignon-reel', (_req, res) => {
+  res.redirect(302, '/avignon-parting-of-the-waters-reel');
+});
+
+app.get('/avignon-miracle-reel', (_req, res) => {
+  res.redirect(302, '/avignon-parting-of-the-waters-reel');
+});
+
+app.get('/parting-of-the-waters-reel', (_req, res) => {
+  res.redirect(302, '/avignon-parting-of-the-waters-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'assisi-eucharistic-miracle-reel',
+  mp4Name: 'assisi-eucharistic-miracle-reel.mp4',
+  posterName: 'assisi-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Assisi-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Assisi-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Assisi (1240) — Saint Clare at San Damiano Documentary | Soul Sanctum',
+  eyebrow: 'Soul Sanctum Eucharistic Miracle Documentary • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Assisi (1240)',
+  summaryHtml: 'Contemplative documentary painted in <strong>Caravaggio chiaroscuro style</strong> and underscored by <strong>Arcangelo Corelli’s Concerto Grosso in G Minor, Op. 6 No. 8 (<em>Grave</em>, I Musici)</strong> resolving into Corelli’s radiant <strong>G Major <em>Pastorale</em></strong>—recounting the <strong>September 1240 Eucharistic Miracle of Assisi</strong>: Emperor Frederick II’s Saracen mercenaries scaling the walls of San Damiano, a gravely ill Saint Clare rising to defend her cloistered sisters, the silver-and-ivory pyx speaking in a childlike voice (“<em>I will always protect you</em>”), the sudden rout of the invaders at the threshold, Thomas of Celano’s chronicle and Pope Alexander IV’s 1255 canonization, the June 1241 deliverance of Assisi from Vitale d’Aversa’s siege, and eight centuries of veneration at the Basilica of Santa Chiara and San Damiano.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 54s • 29.7 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Assisi — Saint Clare of Assisi at San Damiano (September 1240)
+
+“When Saracen mercenaries scaled the convent walls, a frail, bedridden abbess met an army with no weapon at all—only Jesus Christ in the Blessed Sacrament.”
+
+In September 1240, mercenary soldiers unleashed by Emperor Frederick II across the Valley of Spoleto threw scaling ladders against the quiet stone walls of San Damiano outside Assisi. Gravely ill yet unshaken in faith, Saint Clare had the silver-and-ivory pyx containing the Blessed Sacrament carried before her. Falling prostrate in tears, she heard a gentle, childlike voice answer from the Host: “I will always protect you.” Stepping to the open doorway and lifting the Blessed Sacrament toward the advancing troops, she watched the invaders recoil in sudden awe, tumble back over the walls, and flee into the night.
+
+In this Documentary:
+• Assisi in Peril (September 1240): Saracen mercenaries besiege the Poor Clares at the Convent of San Damiano
+• Courage in Weakness: Gravely ill, Saint Clare rises from her pallet to defend her frightened sisters
+• “I Will Always Protect You”: A childlike voice speaks from the silver-and-ivory pyx, routing the armed invaders at the threshold
+• Witness of the Church & Second Deliverance: Sworn 1253 canonization testimonies, Thomas of Celano’s chronicle, the June 1241 deliverance of Assisi from Vitale d’Aversa, and eight centuries at the Basilica of Santa Chiara and San Damiano
+
+O Sacrament most Holy, O Sacrament Divine, all praise and all thanksgiving be every moment Thine.
+
+Music: Arcangelo Corelli — Concerto Grosso in G Minor, Op. 6 No. 8 (“Fatto per la notte di Natale” — Grave resolving into the G Major Pastorale, I Musici)
+
+#Assisi #SaintClare #SantaChiara #SanDamiano #EucharisticMiracle #RealPresence #BlessedSacrament #CatholicDocumentary #Caravaggio #PoorClares #Corelli #SoulSanctum`,
+});
+
+app.get('/assisi-reel', (_req, res) => {
+  res.redirect(302, '/assisi-eucharistic-miracle-reel');
+});
+
+app.get('/assisi-miracle-reel', (_req, res) => {
+  res.redirect(302, '/assisi-eucharistic-miracle-reel');
+});
+
+app.get('/st-clare-assisi-reel', (_req, res) => {
+  res.redirect(302, '/assisi-eucharistic-miracle-reel');
 });
 
 registerStandaloneReelRoutes({
