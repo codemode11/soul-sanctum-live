@@ -222,46 +222,46 @@ export interface HeroRightArticleConfig {
 
 export const HERO_RIGHT_ARTICLES: HeroRightArticleConfig[] = [
   {
-    id: 'spc-straighten-the-path-advent-2',
-    sourceId: 'st-paul-center',
-    sourceName: 'St. Paul Center',
-    title: 'Straighten the Path: Scott Hahn Reflects on the Second Sunday of Advent',
-    author: 'Dr. Scott Hahn',
-    byline: 'by Dr. Scott Hahn',
-    link: 'https://stpaulcenter.com/posts/straighten-the-path-scott-hahn-reflects-on-the-second-sunday-of-advent',
-    publishedDate: 'December 5, 2026',
+    id: 'ewtn-jubilee-year-our-lady-of-guadalupe',
+    sourceId: 'ewtn-news',
+    sourceName: 'EWTN News',
+    title: '8 things to know about the Jubilee Year of Our Lady of Guadalupe',
+    author: 'Francesca Pollio Fenton',
+    byline: 'by Francesca Pollio Fenton',
+    link: 'https://www.ewtnnews.com/world/americas/8-things-to-know-about-the-jubilee-year-of-our-lady-of-guadalupe',
+    publishedDate: 'December 12, 2026',
     readTime: '5 min read',
-    summary: 'As John the Baptist cries out in the wilderness, Dr. Scott Hahn traces how Isaiah 40, Psalm 85, Second Peter, and Mark’s Gospel summon us to prepare a straight highway for our coming King.',
-    imageUrl: '/images/sunday-stories/straighten-path-advent.jpg',
+    summary: 'Pope Leo XIV has granted a special Jubilee Year honoring Our Lady of Guadalupe, marking the 50th anniversary of the basilica’s dedication and offering the faithful plenary indulgences and spiritual renewal.',
+    imageUrl: '/images/sunday-stories/guadalupe-jubilee-year.jpg',
     imagePosition: 'object-center',
     isLead: true
   },
   {
-    id: 'ewtn-nobel-laureates-pope-leo-ai',
-    sourceId: 'ewtn-news',
-    sourceName: 'EWTN News',
-    title: 'Nobel laureates meet Pope Leo XIV to discuss AI’s impact on world peace',
-    author: 'Ishmael Adibuah',
-    byline: 'by Ishmael Adibuah',
-    link: 'https://www.ewtnnews.com/vatican/nobel-laureates-meet-pope-leo-xiv-to-discuss-ai-impact-on-world-peace',
-    publishedDate: 'December 4, 2026',
-    readTime: '5 min read',
-    summary: 'Addressing delegates of the 20th World Summit of Nobel Peace Laureates in the Vatican’s Clementine Hall, Pope Leo XIV urged moral vigilance so artificial intelligence serves human dignity and genuine peace.',
-    imageUrl: '/assets/aistudio/NOBEL_LAUREATES_MEET_POPE_LEO_XIV_TO_DISCUSS_AI_S_IMPACT_ON_WORLD_PEACE_24b823db.webp',
-    imagePosition: 'object-bottom'
+    id: 'wof-american-marvel-miguel-cabrera-tilma',
+    sourceId: 'word-on-fire',
+    sourceName: 'Word on Fire',
+    title: 'American Marvel: Miguel Cabrera and the Tilma of Our Lady of Guadalupe',
+    author: 'Margaret Peppiatt',
+    byline: 'by Margaret Peppiatt',
+    link: 'https://www.wordonfire.org/articles/american-marvel-miguel-cabrera-and-the-tilma-of-our-lady-of-guadalupe/',
+    publishedDate: 'December 12, 2026',
+    readTime: '6 min read',
+    summary: 'In 1751, master Baroque painter Miguel Cabrera and six fellow artists inspected St. Juan Diego’s tilma up close—and concluded its inexplicable beauty and preservation exceeded all human artistry.',
+    imageUrl: '/images/sunday-stories/miguel-cabrera-tilma.jpg',
+    imagePosition: 'object-top'
   },
   {
-    id: 'ewtn-vatican-approves-us-english-bible-mass',
+    id: 'ewtn-mother-mary-magdalene-virgin-mary-zero-ad',
     sourceId: 'ewtn-news',
     sourceName: 'EWTN News',
-    title: 'Vatican approves U.S. bishops’ new English Bible translation for Mass',
-    author: 'Tyler Arnold',
-    byline: 'by Tyler Arnold',
-    link: 'https://www.ewtnnews.com/church-in-the-us/vatican-approves-us-bishops-new-english-bible-translation-for-mass',
-    publishedDate: 'December 4, 2026',
+    title: 'Her mother played Mary Magdalene in ‘The Passion,’ now she plays the Virgin Mary in ‘Zero A.D.’',
+    author: 'Aaron Phillips',
+    byline: 'by Aaron Phillips',
+    link: 'https://www.ewtnnews.com/world/us/her-mother-played-mary-magdalene-in-the-passion-now-she-plays-the-virgin-mary-in-zero-a-d',
+    publishedDate: 'December 12, 2026',
     readTime: '4 min read',
-    summary: 'The Dicastery for Divine Worship and the Discipline of the Sacraments has confirmed the U.S. bishops’ updated English biblical translation for liturgical proclamation in the Lectionary for Mass.',
-    imageUrl: '/assets/aistudio/CATHOLIC_AMERICAN_BIBLE_0520e461.webp',
+    summary: 'Actress Deva Cassel—whose mother, Monica Bellucci, portrayed Mary Magdalene in Mel Gibson’s The Passion of the Christ—reflects on portraying the Blessed Virgin Mary in Zero A.D.: The Birth of Christ.',
+    imageUrl: '/images/sunday-stories/zero-ad-virgin-mary.jpg',
     imagePosition: 'object-center'
   }
 ];
@@ -311,6 +311,50 @@ export function matchesRequestedCatholicArticle(
 
   const lowerTitle = normalizeMatchText(article.title || '');
   const normLink = normalizeMatchUrl(article.link || '');
+
+  if (
+    requestedId === 'spc-one-who-is-coming-advent-3' ||
+    requestedId.includes('one-who-is-coming')
+  ) {
+    return (
+      article.id === 'spc-one-who-is-coming-advent-3' ||
+      normLink.includes('one-who-is-coming') ||
+      lowerTitle.includes('one who is coming')
+    );
+  }
+
+  if (
+    requestedId === 'ewtn-jubilee-year-our-lady-of-guadalupe' ||
+    requestedId.includes('jubilee-year-of-our-lady-of-guadalupe')
+  ) {
+    return (
+      article.id === 'ewtn-jubilee-year-our-lady-of-guadalupe' ||
+      normLink.includes('8-things-to-know-about-the-jubilee-year-of-our-lady-of-guadalupe') ||
+      lowerTitle.includes('8 things to know about the jubilee year of our lady of guadalupe')
+    );
+  }
+
+  if (
+    requestedId === 'wof-american-marvel-miguel-cabrera-tilma' ||
+    requestedId.includes('miguel-cabrera')
+  ) {
+    return (
+      article.id === 'wof-american-marvel-miguel-cabrera-tilma' ||
+      normLink.includes('american-marvel-miguel-cabrera') ||
+      lowerTitle.includes('american marvel miguel cabrera')
+    );
+  }
+
+  if (
+    requestedId === 'ewtn-mother-mary-magdalene-virgin-mary-zero-ad' ||
+    requestedId.includes('zero-a-d')
+  ) {
+    return (
+      article.id === 'ewtn-mother-mary-magdalene-virgin-mary-zero-ad' ||
+      normLink.includes('her-mother-played-mary-magdalene') ||
+      lowerTitle.includes('her mother played mary magdalene')
+    );
+  }
 
   if (
     requestedId === 'lords-day-prepare-way-for-lord' ||
@@ -883,7 +927,111 @@ When humanity forgets that its existence, reason, and relational capacity are gi
     categories: ['Theology', 'Magisterium', 'St. Augustine', 'University of Notre Dame'],
     isFullContentLoaded: true
   },
-  // Second Sunday of Advent — Featured Main Story (Lord's Day Reflection)
+  // Third Sunday of Advent (Gaudete Sunday) — Featured Main Story (St. Paul Center / Dr. Scott Hahn)
+  {
+    id: 'spc-one-who-is-coming-advent-3',
+    sourceId: 'st-paul-center',
+    sourceName: 'St. Paul Center',
+    title: 'One Who is Coming: Scott Hahn Reflects on the Third Sunday of Advent',
+    author: 'Dr. Scott Hahn',
+    publishedDate: 'December 12, 2026',
+    readTime: '5 min read',
+    summary: 'As we light the rose candle of Gaudete Sunday, Dr. Scott Hahn reflects on John the Baptist’s humble witness to the One who is coming—already standing in our midst.',
+    content: `The mysterious figure of John the Baptist, introduced in last week’s readings, comes into sharper focus on this Third Sunday of Advent—Gaudete Sunday, when the Church lights the rose candle of joy on the Advent wreath and summons every heart to rejoice because the Lord is near.
+
+Who John is, we see in today’s Gospel, is best understood by who he isn’t. He is not Elijah returned from the heavens, even though he dresses like the prophet and ministers in the spirit and power of Elijah. He is not the prophet Moses foretold, though he speaks the Word of God with fearless clarity. Above all, he is not the Messiah, though he was sanctified and filled with the Holy Spirit even from his mother’s womb.
+
+Instead, John’s entire identity is summed up in a single mission: he is the voice crying out in the wilderness to prepare the way of the Lord. He exists to testify to the light, to point away from himself, and to direct all eyes toward the One who is coming after him—whose sandal strap he is not worthy to untie.
+
+In today’s First Reading from Isaiah 61, we hear the anointed Messenger proclaim the Jubilee year of the Lord’s favor: bringing glad tidings to the poor, healing the brokenhearted, proclaiming liberty to captives, and clothing God’s people in the garments of salvation. When Jesus steps forward in the Gospels, He fulfills every syllable of this prophecy—opening blind eyes, lifting up the downcast, and announcing the arrival of God’s Kingdom.
+
+Like Mary in today’s responsorial song—the Magnificat—the Church rejoices in God our Savior, who fills the hungry with good things and keeps the promise made to our ancestors forever. Saint Paul echoes that same Gaudete summons in our Second Reading: “Rejoice always. Pray without ceasing. In all circumstances give thanks.”
+
+We are not left merely waiting for a distant future event. The One whom John heralded already stands among us—unrecognized by the world, yet truly present in His Church, in His Word, and above all in the Most Holy Eucharist. As the third candle glows warmly in the Advent darkness, let us welcome the One who is coming with grateful, vigilant, and joyful hearts.`,
+    link: 'https://stpaulcenter.com/posts/one-who-is-coming-scott-hahn-reflects-on-the-third-sunday-of-advent',
+    imageUrl: '/images/sunday-stories/advent-main-story.jpg?v=3',
+    categories: ['Third Sunday of Advent', 'Gaudete Sunday', 'Scott Hahn', 'Biblical Theology'],
+    isFullContentLoaded: true
+  },
+  // Hero Right Story 1 — EWTN News (Francesca Pollio Fenton)
+  {
+    id: 'ewtn-jubilee-year-our-lady-of-guadalupe',
+    sourceId: 'ewtn-news',
+    sourceName: 'EWTN News',
+    title: '8 things to know about the Jubilee Year of Our Lady of Guadalupe',
+    author: 'Francesca Pollio Fenton',
+    publishedDate: 'December 12, 2026',
+    readTime: '5 min read',
+    summary: 'Pope Leo XIV has granted a special Jubilee Year honoring Our Lady of Guadalupe, marking the 50th anniversary of the basilica’s dedication and offering the faithful plenary indulgences and spiritual renewal.',
+    content: `Pope Leo XIV has granted a special Guadalupan Jubilee Year inviting Catholics throughout the Americas and across the universal Church to deepen their devotion to Our Lady of Guadalupe and renew their commitment to the Gospel.
+
+1. Granted by Pope Leo XIV through the Apostolic Penitentiary: The Holy Father authorized the special holy year as a pastoral gift of grace and evangelization for the faithful honoring the Virgin of Tepeyac.
+
+2. Commemorates the 50th anniversary of the New Basilica: The jubilee celebrates half a century since the solemn dedication of the modern Basilica of Our Lady of Guadalupe in Mexico City on October 12, 1976, built to welcome millions of pilgrims from around the globe.
+
+3. Runs from October 12, 2026, through October 12, 2027: Spanning a full calendar year, the jubilee offers parishes, dioceses, and families twelve months of pilgrimages, liturgical celebrations, and Marian catechesis.
+
+4. Marks the anniversary of the Pontifical Coronation: October 12 also recalls the historic canonical coronation of the miraculous image of Our Lady of Guadalupe, originally authorized by Pope Leo XIII in 1887 and celebrated with solemnity in 1895.
+
+5. Encourages pilgrimages to Tepeyac and designated shrines: Faithful are invited to make pilgrimages to Mexico City or designated Guadalupan churches in their local dioceses to pray before the image of the Patroness of the Americas.
+
+6. Prepares the Church for the 500th anniversary in 2031: This holy year serves as a pivotal spiritual milestone on the path toward the five-hundredth anniversary of Our Lady’s December 1531 apparitions to Saint Juan Diego.
+
+7. Plenary indulgences are available under the usual conditions: Catholics may receive a plenary indulgence—applicable to themselves or the souls in purgatory—through sacramental confession, reception of Holy Communion, praying for the Pope’s intentions, reciting the Creed, and detachment from all sin.
+
+8. Unites global Marian devotion: Across Mexico, the United States, Latin America, the Philippines, and beyond, pilgrim image tours and diocesan celebrations are uniting millions in gratitude to the Mother of the true God for whom we live.`,
+    link: 'https://www.ewtnnews.com/world/americas/8-things-to-know-about-the-jubilee-year-of-our-lady-of-guadalupe',
+    imageUrl: '/images/sunday-stories/guadalupe-jubilee-year.jpg',
+    categories: ['Our Lady of Guadalupe', 'Jubilee Year', 'Pope Leo XIV', 'EWTN News'],
+    isFullContentLoaded: true
+  },
+  // Hero Right Story 2 — Word on Fire (Margaret Peppiatt)
+  {
+    id: 'wof-american-marvel-miguel-cabrera-tilma',
+    sourceId: 'word-on-fire',
+    sourceName: 'Word on Fire',
+    title: 'American Marvel: Miguel Cabrera and the Tilma of Our Lady of Guadalupe',
+    author: 'Margaret Peppiatt',
+    publishedDate: 'December 12, 2026',
+    readTime: '6 min read',
+    summary: 'In 1751, master Baroque painter Miguel Cabrera and six fellow artists inspected St. Juan Diego’s tilma up close—and concluded its inexplicable beauty and preservation exceeded all human artistry.',
+    content: `In 1751, seven of the most accomplished painters in New Spain were granted extraordinary, close-up access to the tilma of Saint Juan Diego. Commissioned by the Council of the Shrine of Guadalupe in Mexico City, the artists—led by celebrated Baroque master Miguel Mateo Maldonado y Cabrera—were invited to examine the sacred image without its protective glass or frame.
+
+Their assignment was straightforward yet weighty: to evaluate the portrait of Our Lady of Guadalupe through the trained eyes of professional craftsmen, inspecting its weave, pigments, brushwork, and structural condition.
+
+What Miguel Cabrera and his six colleagues witnessed left them stunned. First, the coarsely woven cactus-fiber cloak (ayate) had already survived more than two centuries in humid, saltpeter-laden air without decaying, despite the complete absence of protective sizing or primer that every canvas required.
+
+Second, Cabrera observed no preliminary underdrawing, no grid lines, and no corrective strokes—only luminous color harmonizing techniques that appeared to combine oil, tempera, watercolor, and fresco simultaneously on a single unprepared textile. Even the stars upon her mantle and the golden rays encircling her silhouette defied the standard workshop methods of both European and colonial masters.
+
+Five years later, in 1756, Cabrera published his landmark treatise Maravilla americana (“American Marvel”), testifying publicly that no mortal painter could have produced the image on Saint Juan Diego’s cloak. Alongside his written testimony, Cabrera created faithful devotional copies touched to the original tilma, spreading veneration of the Virgin of Guadalupe across the Americas and to Rome itself.`,
+    link: 'https://www.wordonfire.org/articles/american-marvel-miguel-cabrera-and-the-tilma-of-our-lady-of-guadalupe/',
+    imageUrl: '/images/sunday-stories/miguel-cabrera-tilma.jpg',
+    categories: ['Sacred Art', 'Our Lady of Guadalupe', 'Church History', 'Word on Fire'],
+    isFullContentLoaded: true
+  },
+  // Hero Right Story 3 — EWTN News (Aaron Phillips)
+  {
+    id: 'ewtn-mother-mary-magdalene-virgin-mary-zero-ad',
+    sourceId: 'ewtn-news',
+    sourceName: 'EWTN News',
+    title: 'Her mother played Mary Magdalene in ‘The Passion,’ now she plays the Virgin Mary in ‘Zero A.D.’',
+    author: 'Aaron Phillips',
+    publishedDate: 'December 12, 2026',
+    readTime: '4 min read',
+    summary: 'Actress Deva Cassel—whose mother, Monica Bellucci, portrayed Mary Magdalene in Mel Gibson’s The Passion of the Christ—reflects on portraying the Blessed Virgin Mary in Zero A.D.: The Birth of Christ.',
+    content: `Portraying the Mother of Christ on the big screen is no small undertaking—especially when stepping into a cinematic tradition shaped by one’s own family. In Angel Studios’ new theatrical release Zero A.D.: The Birth of Christ, young actress Deva Cassel portrays the Blessed Virgin Mary—more than two decades after her mother, acclaimed Italian actress Monica Bellucci, portrayed Saint Mary Magdalene in Mel Gibson’s landmark 2004 film The Passion of the Christ.
+
+Speaking about her preparation for the role, Cassel shared how deeply she felt both the weight and the quiet beauty of bringing the young Virgin of Nazareth to life. Rather than playing Mary as a distant statue, the film follows the very real perils surrounding the Nativity—from the journey to Bethlehem to King Herod’s deadly suspicion and the flight into Egypt—highlighting Mary’s courage, tenderness, and unwavering trust in God.
+
+Cassel noted that watching her mother’s memorable performance in The Passion of the Christ gave her an early appreciation for how reverent storytelling on film can move audiences across generations and cultures. Stepping onto set for Zero A.D., she sought to capture Mary’s stillness, strength, and maternal devotion amid danger.
+
+Released during the Advent and Christmas season, Zero A.D.: The Birth of Christ invites moviegoers to look beyond familiar Christmas-card imagery and rediscover the dramatic historical stakes—and quiet, world-changing holiness—of the night Christ was born.`,
+    link: 'https://www.ewtnnews.com/world/us/her-mother-played-mary-magdalene-in-the-passion-now-she-plays-the-virgin-mary-in-zero-a-d',
+    imageUrl: '/images/sunday-stories/zero-ad-virgin-mary.jpg',
+    categories: ['Culture & Film', 'Advent', 'Blessed Virgin Mary', 'EWTN News'],
+    isFullContentLoaded: true
+  },
+  // Second Sunday of Advent — Archive Reflection
   {
     id: 'lords-day-prepare-way-for-lord',
     sourceId: 'catholic-exchange',

@@ -16,13 +16,13 @@ export interface NiepokalanowHighResImage {
 export const NIEPOKALANOW_HIGH_RES_IMAGES: NiepokalanowHighResImage[] = [
   {
     id: 'first-sunday-advent-main-story',
-    title: 'Prepare a Way for the Lord!',
-    shortLabel: '0. Second Sunday of Advent — Wreath (Two Lit Candles)',
+    title: 'One Who is Coming: Scott Hahn Reflects on the Third Sunday of Advent',
+    shortLabel: '0. Third Sunday of Advent — Wreath (Three Lit Candles)',
     resolution: 'High-Res Masthead Photograph',
-    imageUrl: '/images/sunday-stories/advent-main-story.jpg?v=2',
-    description: 'Two purple candles of the Advent wreath—Hope and Peace—shine in the quiet darkness as the Church celebrates the Second Sunday of Advent awaiting the coming of Christ.',
-    attributionText: 'Second Sunday of Advent — Cycle B',
-    attributionUrl: 'https://avosa.org/news/lord-s-day-reflection-prepare-a-way-for-the-lord',
+    imageUrl: '/images/sunday-stories/advent-main-story.jpg?v=3',
+    description: 'Three candles of the Advent wreath—two purple candles of Hope and Peace alongside the rose candle of Gaudete Sunday Joy—shine warmly as the Church celebrates the Third Sunday of Advent.',
+    attributionText: 'Third Sunday of Advent (Gaudete Sunday) — St. Paul Center',
+    attributionUrl: 'https://stpaulcenter.com/posts/one-who-is-coming-scott-hahn-reflects-on-the-third-sunday-of-advent',
     objectPosition: '50% 50%'
   },
   {

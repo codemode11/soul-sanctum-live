@@ -32,26 +32,9 @@ export const FAITHFLIX_CATEGORIES: { id: FaithflixCategory; label: string }[] = 
   { id: 'miracles', label: 'Church & Miracles' },
 ];
 
-// All 34 Soul Sanctum reels published on Facebook (newest first).
+// All 33 Soul Sanctum reels published on Facebook (newest first).
 // Excludes unpublished drafts (Doctors of the Church & Book of Revelation).
 export const FAITHFLIX_POSTED_REELS: FaithflixReel[] = [
-  {
-    id: 'assisi-eucharistic-miracle-reel',
-    slug: 'assisi-eucharistic-miracle-reel',
-    title: 'The Eucharistic Miracle of Assisi (1240): Saint Clare at San Damiano',
-    shortTitle: 'Eucharistic Miracle of Assisi',
-    category: 'miracles',
-    categoryLabel: 'Church & Miracles',
-    duration: '2:54',
-    durationSec: 174,
-    sizeLabel: '29.7 MB',
-    mp4Url: '/downloads/assisi-eucharistic-miracle-reel.mp4?v=1',
-    posterUrl: '/downloads/assisi-eucharistic-miracle-poster.jpg?v=1',
-    downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Assisi-Reel.mp4',
-    summary:
-      'Contemplative documentary crafted in Caravaggio chiaroscuro style and underscored by Arcangelo Corelli’s Concerto Grosso in G Minor, Op. 6 No. 8 (Grave resolving into the radiant G Major Pastorale, I Musici)—tracing the September 1240 Eucharistic Miracle of Assisi as Emperor Frederick II’s Saracen mercenaries scale the walls of San Damiano, gravely ill Saint Clare kneels before the silver-and-ivory pyx and hears the promise “I will always protect you,” the Blessed Sacrament routs the invaders at the threshold, Thomas of Celano records the sworn canonization testimonies, Assisi is delivered again in June 1241 from Vitale d’Aversa’s siege, and eight centuries of veneration endure at the Basilica of Santa Chiara and San Damiano.',
-    featured: true,
-  },
   {
     id: 'avignon-parting-of-the-waters-reel',
     slug: 'avignon-parting-of-the-waters-reel',
@@ -67,6 +50,7 @@ export const FAITHFLIX_POSTED_REELS: FaithflixReel[] = [
     downloadFilename: 'Soul-Sanctum-Parting-of-the-Waters-of-Avignon-Reel.mp4',
     summary:
       'Contemplative documentary crafted in Caravaggio chiaroscuro style and underscored by G. F. Handel’s Concerto Grosso in B Minor (HWV 330, Aria) resolving into Johann Pachelbel’s radiant Canon in D Major (Jean-François Paillard Chamber Orchestra)—tracing the November 30, 1433 Eucharistic Miracle of Avignon from King Louis VIII’s 1226 founding of the Grey Penitents (Pénitents Gris) to the great flood of the Rhône and Sorgue rivers, the two brothers rowing by skiff, the six-foot floodwaters parted like solid walls around the exposed Host, hundreds of witnesses, Nicolas Poussin’s Crossing of the Red Sea, and six centuries of singing the Canticle of Moses.',
+    featured: true,
   },
   {
     id: 'ivorra-precious-blood-reel',

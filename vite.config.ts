@@ -2000,7 +2000,7 @@ export default defineConfig(() => {
         workbox: {
           maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,svg,woff,woff2}', 'pwa-*.png', 'apple-touch-icon.png'],
-          navigateFallbackDenylist: [/^\/api\//],
+          navigateFallbackDenylist: [/^\/api\//, /^\/downloads\//, /-reel$/, /^\/assisi/, /^\/zeitoun/, /^\/our-lady-of-zeitoun/],
           cleanupOutdatedCaches: true,
           runtimeCaching: [
             {

@@ -483,7 +483,7 @@ export default function App() {
   const [activeCatholicArticleId, setActiveCatholicArticleId] = useState<string | null>(null);
   const [activeCatholicArticleConfig, setActiveCatholicArticleConfig] = useState<HeroRightArticleConfig | null>(null);
   const [featuredMastheadArticle] = useState<CatholicArticleItem>(
-    () => CURATED_CATHOLIC_ARTICLES.find(a => a.id === 'lords-day-prepare-way-for-lord') || CURATED_CATHOLIC_ARTICLES[0]
+    () => CURATED_CATHOLIC_ARTICLES.find(a => a.id === 'spc-one-who-is-coming-advent-3') || CURATED_CATHOLIC_ARTICLES[0]
   );
 
   // Audio state for Catholic Podcasts
@@ -1657,7 +1657,7 @@ export default function App() {
                         title={`Read "${featuredMastheadArticle.title}"`}
                       >
                         <img
-                          src={featuredMastheadArticle.imageUrl || '/images/sunday-stories/advent-main-story.jpg?v=2'}
+                          src={featuredMastheadArticle.imageUrl || '/images/sunday-stories/advent-main-story.jpg?v=3'}
                           alt={featuredMastheadArticle.title}
                           decoding="async"
                           referrerPolicy="no-referrer"
@@ -1678,7 +1678,7 @@ export default function App() {
                             {featuredMastheadArticle.title}
                           </h2>
 
-                          <p className="font-serif text-[14px] sm:text-[14.5px] lg:text-[clamp(11.5px,1.08vw,15.5px)] text-[#28243A] leading-relaxed lg:whitespace-nowrap">
+                          <p className="font-serif text-[14px] sm:text-[14.5px] lg:text-[clamp(12.5px,1.08vw,15.5px)] text-[#28243A] leading-relaxed line-clamp-2">
                             {featuredMastheadArticle.summary}
                           </p>
 
