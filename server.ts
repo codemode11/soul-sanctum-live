@@ -3364,9 +3364,9 @@ registerStandaloneReelRoutes({
   pageTitle: 'The Eucharistic Miracle of Alcalá de Henares (1597) — Twenty-Four Incorrupt Hosts Rescued From Thieves | Soul Sanctum',
   eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
   heading: 'The Eucharistic Miracle of Alcalá de Henares (1597)',
-  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gregorio Allegri’s <em>Miserere Mei, Deus</em></strong> and illustrated with Spanish Baroque masterpieces and authentic photography of the <strong>Magistral Cathedral of Saints Justo and Pastor</strong> and the <strong>Jesuit Church of Santa María la Mayor in Alcalá de Henares</strong>—recounting the <strong>1597 miracle</strong> in which twenty-four consecrated Hosts stolen from churches and surrendered in confession remained mysteriously incorrupt for over eleven years under medical examination by <strong>Dr. García de la Carrera</strong> and canonical approval by <strong>Archbishop Bernardo de Sandoval y Rojas</strong>.',
-  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 38s • 10.0 MB)',
-  ver: 1,
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gregorio Allegri’s <em>Miserere Mei, Deus</em></strong> and illustrated with bespoke <strong>Caravaggio-style tenebrist oil illustrations</strong> depicting every scene of the miracle alongside authentic photography of the <strong>Jesuit Church of Santa María la Mayor</strong>, <strong>Juan Vicente Ribera’s Baroque fresco of the Holy Forms</strong>, and the <strong>Magistral Cathedral of Saints Justo and Pastor in Alcalá de Henares</strong>—recounting the <strong>1597 miracle</strong> in which twenty-four consecrated Hosts stolen from churches and surrendered in confession to <strong>Father Juan Juárez</strong> remained mysteriously incorrupt for over eleven years under damp-vault examination by <strong>Archbishop Bernardo de Sandoval y Rojas</strong> and royal physician <strong>Dr. García de la Carrera</strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 3m 38s • 17.3 MB)',
+  ver: 3,
   caption: `The Eucharistic Miracle of Alcalá de Henares (1597) — Twenty-Four Incorrupt Hosts Rescued From Thieves
 
 “When a remorseful thief surrendered twenty-four stolen Communion Hosts wrapped in paper to a Jesuit confessor in Spain, why did physicians and bishops discover eleven years later that every single wafer remained fresh and incorrupt—even in a damp subterranean vault?”
@@ -3419,10 +3419,769 @@ app.get('/morrovalle-reel', (_req, res) => {
   res.redirect(302, '/morrovalle-eucharistic-miracle-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'macerata-eucharistic-miracle-reel',
+  mp4Name: 'macerata-eucharistic-miracle-reel.mp4',
+  posterName: 'macerata-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Macerata-1356-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Macerata-1356-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Macerata (1356) — The Doubting Priest & The Blood-Stained Corporal | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Macerata (1356)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Giovanni Pierluigi da Palestrina’s <em>Sicut Lilium Inter Spinas</em></strong> and illustrated with bespoke <strong>Caravaggio-style tenebrist oil illustrations</strong> alongside authentic photography of the <strong>Cathedral of San Giuliano in Macerata</strong> and Caravaggio’s <em>Saint Francis in Prayer</em>—recounting the <strong>April 25, 1356 miracle</strong> in which crimson Blood gushed from a broken consecrated Host onto the altar corporal during the Mass of a doubting priest, canonically investigated by <strong>Bishop Nicolò da San Martino</strong> and venerated in Macerata Cathedral for over 670 years.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 00s • 9.6 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Macerata (1356) — The Doubting Priest & The Blood-Stained Corporal
+
+“On the Feast of Saint Mark in 1356, what happened inside an Italian church when a doubting priest broke the consecrated Host at the altar—and living Blood suddenly streamed across his hands onto the linen corporal?”
+
+On April 25, 1356, in the hilltop city of Macerata in Italy’s Marche region, a priest celebrating Holy Mass in the Church of Saint Catherine silently wrestled with doubt about the Real Presence of Christ in the Eucharist. At the moment of the Fraction, as he broke the consecrated Host in two, living crimson Blood gushed forth from the wafer, streaming over his fingers and soaking the white linen corporal on the altar.
+
+Weeping in repentance, the priest alerted Bishop Nicolò da San Martino, who opened an immediate canonical inquiry, recorded the sworn eyewitness testimonies on parchment, and ordered the blood-stained corporal transferred in solemn procession to the Cathedral of San Giuliano—where both the miraculous linen and the 1356 manuscript are still venerated more than 670 years later.
+
+Closing Prayer:
+Lord Jesus Christ, who answered a priest’s hidden doubt with Your living Blood in Macerata, heal our unbelief, strengthen our faith in the Blessed Sacrament, and fill our hearts with awe at every Holy Mass we attend. Amen.
+
+Music: Giovanni Pierluigi da Palestrina — Sicut Lilium Inter Spinas
+
+#EucharisticMiraclesOfTheWorld #MiracleOfMacerata #Macerata #Marche #Italy #EucharisticMiracle #RealPresence #BlessedSacrament #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/macerata-reel', (_req, res) => {
+  res.redirect(302, '/macerata-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'offida-eucharistic-miracle-reel',
+  mp4Name: 'offida-eucharistic-miracle-reel.mp4',
+  posterName: 'offida-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Offida-1273-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Offida-1273-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Offida (1273) — The Host Transformed Into Living Flesh Over the Embers | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Offida (1273)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Mass for Four Voices: Agnus Dei</em></strong> and illustrated with bespoke <strong>Caravaggio-style tenebrist oil illustrations</strong> alongside authentic photography of hilltop <strong>Offida</strong> and the <strong>Church and Cloister of Saint Augustine</strong>—recounting the <strong>1273 miracle</strong> in which a stolen Host placed on a scorching clay tile by <strong>Ricciarella</strong> transformed into living, bleeding human Flesh, was preserved intact for seven years, and was recovered by <strong>Father Giacomo Diotallevi</strong> for veneration in Offida’s gilded Venetian Gothic cross reliquary.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 16s • 10.8 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Offida (1273) — The Host Transformed Into Living Flesh Over the Embers
+
+“In the year 1273, when a desperate woman tried to burn a stolen Communion Host on a scorching clay tile over her hearth fire, why did the sacred wafer suddenly transform into living, bleeding human Flesh?”
+
+In 1273 in Lanciano, a troubled wife named Ricciarella followed a sorceress’s counsel to steal a consecrated Host from Mass and burn it over hearth embers to win back her husband’s love. The instant the Host touched the red-hot clay tile, it transformed into living, bleeding human Flesh. Terrified, she wrapped the Flesh and tile in a linen tablecloth and buried them inside her husband’s stable, where they remained hidden for seven years while even the farm animals knelt upon entering.
+
+In 1280, overcome with remorse, Ricciarella confessed everything to the Augustinian prior Father Giacomo Diotallevi, who unearthed the relics completely uncorrupted and brought them home to Offida. In 1323 they were enshrined in a gilded Venetian Gothic cross reliquary inside the Church of Saint Augustine—honored by Popes Boniface VIII and Sixtus V and venerated by pilgrims to this day.
+
+Closing Prayer:
+Merciful Jesus, who turned sacrilege into sorrowful repentance and seven centuries of grace in Offida, have mercy on sinners, heal our brokenness, and draw every wandering soul back to the Blessed Sacrament. Amen.
+
+Music: William Byrd — Mass for Four Voices: Agnus Dei
+
+#EucharisticMiraclesOfTheWorld #MiracleOfOffida #Offida #Lanciano #Italy #EucharisticMiracle #RealPresence #BlessedSacrament #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/offida-reel', (_req, res) => {
+  res.redirect(302, '/offida-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'ludbreg-eucharistic-miracle-reel',
+  mp4Name: 'ludbreg-eucharistic-miracle-reel.mp4',
+  posterName: 'ludbreg-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Ludbreg-1411-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Ludbreg-1411-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Ludbreg (1411) — The Chalice of Living Blood & Pope Leo X’s Papal Bull | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Ludbreg (1411)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em> (K. 618)</strong> and illustrated exclusively with bespoke <strong>Caravaggio-style historical oil paintings</strong> depicting the 1411 Holy Cross Chapel in Batthyány Castle, the doubting priest gazing at the chalice of living Blood, <strong>Pope Leo X elevating the crystal ampoule beside the 1513 papal bull</strong>, and the <strong>1739 solemn vow of the Croatian Parliament</strong>—with broadcast-normalized narration and zero anachronistic imagery.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 18s • 9.9 MB)',
+  ver: 3,
+  caption: `The Eucharistic Miracle of Ludbreg (1411) — The Chalice of Living Blood & Pope Leo X’s Papal Bull
+
+“In 1411, inside a Croatian castle chapel, a doubting priest gazed into the altar chalice and froze in awe. Why did his secret lead Pope Leo X to carry a crystal ampoule of living Blood in solemn procession through Rome?”
+
+In 1411, while offering Mass in the Holy Cross Chapel of Batthyány Castle in Ludbreg near Varaždin, Croatia, a priest doubted whether the wine had truly become the Precious Blood of Christ. At the Fraction of the Host, the wine inside the chalice visibly transformed into thick, living crimson Blood. Terrified, the priest walled the chalice into the masonry behind the altar, revealing the secret only on his deathbed.
+
+After miracles drew pilgrims across Europe, Pope Julius II summoned the relic to Rome for rigorous inquiry, and on April 14, 1513, Pope Leo X issued a formal papal bull authenticating the miracle and carrying the Precious Blood in procession through Rome before returning it to Ludbreg. In 1739, the Croatian Parliament vowed to build a shrine there to end a devastating plague—and today hundreds of thousands gather every September at Croatia’s National Shrine of the Precious Blood of Christ.
+
+Closing Prayer:
+Most Precious Blood of Jesus Christ, poured out for the salvation of the world and venerated for six centuries in Ludbreg, cleanse our hearts, protect our families, and deepen our devotion to the Blessed Sacrament. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus (K. 618)
+
+#EucharisticMiraclesOfTheWorld #MiracleOfLudbreg #Ludbreg #Croatia #PreciousBlood #PopeLeoX #EucharisticMiracle #RealPresence #BlessedSacrament #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/ludbreg-reel', (_req, res) => {
+  res.redirect(302, '/ludbreg-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'florence-eucharistic-miracle-reel',
+  mp4Name: 'florence-eucharistic-miracle-reel.mp4',
+  posterName: 'florence-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Florence-1230-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Florence-1230-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Florence (1230) — The Living Blood in the Chalice of Sant’Ambrogio | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Florence (1230)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em> (Instrumental)</strong> and illustrated exclusively with bespoke <strong>Caravaggio-style historical oil paintings</strong> depicting <strong>Father Uguccione’s 1230 Mass at Sant’Ambrogio</strong>, the coagulated living crimson Blood at dawn, <strong>Bishop Ardingo pouring the Precious Blood into the crystal ampoule before the Benedictine nuns</strong>, and the marble tabernacle standing unscathed in the <strong>fire of 1595</strong>—with broadcast-normalized narration and zero anachronistic imagery.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 15s • 9.8 MB)',
+  ver: 2,
+  caption: `The Eucharistic Miracle of Florence (1230) — The Living Blood in the Chalice of Sant’Ambrogio
+
+“On a December morning in 1230 in Florence, when an elderly priest opened his chalice after accidentally leaving a few drops of consecrated wine inside overnight, why did he fall back in breathless awe?”
+
+On December 30, 1230, elderly parish priest Father Uguccione celebrated Holy Mass at the Church of Sant’Ambrogio in Florence and hurried away without drying the last few drops remaining in the chalice. Returning to the altar at dawn the next morning, he found those forgotten drops transformed into thick, coagulated, living crimson Blood.
+
+Bishop Ardingo of Florence verified the miracle and carefully poured the Precious Blood into a crystal ampoule entrusted to the Benedictine nuns of Sant’Ambrogio. In the 15th century, Mino da Fiesole sculpted the monumental marble tabernacle beside Cosimo Rosselli’s frescoes to house the relic—which survived untouched even through a fierce fire in 1595 and remains venerated in Florence nearly 800 years later.
+
+Closing Prayer:
+Lord Jesus Christ, who revealed Your living Blood in even the smallest forgotten drops at Sant’Ambrogio in Florence, teach us tender reverence for the Blessed Sacrament, and guard our hearts in faithful adoration at every Holy Mass we attend. Amen.
+
+Music: César Franck — Panis Angelicus (Instrumental)
+
+#EucharisticMiraclesOfTheWorld #MiracleOfFlorence #SantAmbrogio #Florence #Italy #EucharisticMiracle #RealPresence #BlessedSacrament #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/florence-reel', (_req, res) => {
+  res.redirect(302, '/florence-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'douai-eucharistic-miracle-reel',
+  mp4Name: 'douai-eucharistic-miracle-reel.mp4',
+  posterName: 'douai-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Douai-1254-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Douai-1254-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Douai (1254) — The Radiant Face of Christ Appearing on the Fallen Host | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Douai (1254)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> and illustrated exclusively with bespoke <strong>Caravaggio-style historical oil paintings</strong> depicting Easter Communion at the 13th-century Collegiate Church of Saint-Amé, the fallen Host rising on its own onto the linen purificator, and <strong>Bishop Thomas de Beaumetz of Cambrai</strong> beholding the radiant face of Christ upon the Host—with authentic French pronunciation, broadcast-normalized narration, and zero anachronistic imagery.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 07s • 9.5 MB)',
+  ver: 2,
+  caption: `The Eucharistic Miracle of Douai (1254) — The Radiant Face of Christ Appearing on the Fallen Host
+
+“On Easter Sunday in 1254 in northern France, when a consecrated Host accidentally slipped onto the church floor during Communion, why did the wafer rise on its own through the air and reveal the living face of Christ?”
+
+On Easter Sunday, April 12, 1254, inside the Collegiate Church of Saint-Amé in Douai, northern France, a priest distributing Holy Communion accidentally dropped a consecrated Host onto the stone floor. As he knelt to retrieve it, the Host lifted gracefully through the air on its own and came to rest upon the white linen purificator.
+
+Seconds later, a radiant apparition shone visibly upon the Host—first revealing the Christ Child, and later the tender face of the suffering Redeemer. Bishop Thomas de Beaumetz of Cambrai rushed to Douai, witnessed the miracle himself, and authenticated it before hundreds of eyewitnesses, alongside theologian Thomas of Cantimpré who recorded the event for history.
+
+Closing Prayer:
+Risen Lord Jesus, who unveiled Your radiant face upon the Easter Host in Douai, open the eyes of our hearts to recognize You hidden in the Blessed Sacrament, and grant us the joy of Your eternal Presence. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #MiracleOfDouai #Douai #France #EucharisticMiracle #RealPresence #BlessedSacrament #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/douai-reel', (_req, res) => {
+  res.redirect(302, '/douai-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'meerssen-eucharistic-miracle-reel',
+  mp4Name: 'meerssen-eucharistic-miracle-reel.mp4',
+  posterName: 'meerssen-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Meerssen-1222-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Meerssen-1222-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Meerssen (1222 & 1465) — The Bleeding Host & The Fireproof Reliquary | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Meerssen (1222)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em> (Choir & Orchestra)</strong> and illustrated exclusively with bespoke <strong>Caravaggio-style historical oil paintings</strong> depicting the 1222 Mass at Meerssen’s Gothic abbey church, living crimson Blood streaming from the broken Host into the empty chalice, and the <strong>1465 fire miracle</strong> in which a courageous Dutch farmer carried the gilded reliquary unharmed from the burning sanctuary—with broadcast-normalized narration and zero anachronistic imagery.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 10s • 9.4 MB)',
+  ver: 2,
+  caption: `The Eucharistic Miracle of Meerssen (1222 & 1465) — The Bleeding Host & The Fireproof Reliquary
+
+“In the year 1222 in the southern Netherlands, when a priest celebrating Holy Mass accidentally forgot to pour wine into the chalice before Consecration, how did the empty golden cup suddenly fill with living Blood?”
+
+In 1222 in Meerssen, near Maastricht in the Netherlands, a priest celebrating Mass accidentally consecrated the Host without realizing neither wine nor water had been poured into the chalice. At the moment of the Fraction, as he broke the consecrated Host in two above the empty vessel, warm crimson Blood streamed down from the bread itself—filling the chalice to the brim and staining the white linen corporal before the entire congregation.
+
+Over two centuries later, in 1465, war set the church of Meerssen ablaze. As rafters collapsed in flames, a courageous local farmer braved the fire to save the Blessed Sacrament and carried the gilded reliquary safely out completely untouched—honored to this day inside Meerssen’s Basilica of the Blessed Sacrament and its soaring Gothic Sacrament Tower.
+
+Closing Prayer:
+Lord Jesus Christ, whose Precious Blood filled the empty chalice in Meerssen and stood untouched amid blazing fire, supply all that is lacking in our weakness, and give us courage to love and defend the Blessed Sacrament always. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #MiracleOfMeerssen #Meerssen #Netherlands #EucharisticMiracle #RealPresence #BlessedSacrament #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/meerssen-reel', (_req, res) => {
+  res.redirect(302, '/meerssen-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'trani-eucharistic-miracle-reel',
+  mp4Name: 'trani-eucharistic-miracle-reel.mp4',
+  posterName: 'trani-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Trani-1000-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Trani-1000-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Trani (~1000) — The Host Fried in Boiling Oil Turned Into Living Flesh | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Trani (~1000)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em> (K. 618)</strong> and illustrated exclusively with <strong>six distinct Caravaggio-style historical oil paintings</strong>—one for each beat of the story, from the moonlit Romanesque port of Trani and the secret concealment of the Host after Communion to the miracle of living Flesh in boiling oil, the repentant woman kneeling before torchlit neighbors, the Archbishop’s solemn procession, and the reliquary altar of Saint Andrew.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 21s • 10.4 MB)',
+  ver: 2,
+  caption: `The Eucharistic Miracle of Trani (~1000) — The Host Fried in Boiling Oil Turned Into Living Flesh
+
+“Around the year 1000 in the coastal Italian city of Trani, when a stolen consecrated Host was dropped into a frying pan of boiling oil to prove it was mere bread, why did living crimson Blood suddenly overflow the pan and flood the stone floor?”
+
+Around the year 1000 in Trani, Apulia, a woman secretly concealed a consecrated Host after Holy Communion and carried it home to test whether it was truly the Body of Christ. She placed the Host into a skillet of boiling oil over her stone hearth—and at that instant the white bread transformed into a piece of living human Flesh, pouring out warm crimson Blood that overflowed onto the floor.
+
+Struck with awe and repentance, she cried out for help. The Archbishop of Trani came in solemn procession with clergy and faithful bearing candles and carried the miraculous Flesh in reverence to the cathedral, where the relic is still venerated today inside the Church of Saint Andrew (Sant’Andrea), built upon the very site of the miracle.
+
+Closing Prayer:
+Lord Jesus Christ, who revealed Your living Flesh and Precious Blood amid the boiling oil of Trani, forgive every irreverence against Your Blessed Sacrament, and kindle in our hearts an unshakable adoration of Your Real Presence. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus (K. 618)
+
+#EucharisticMiraclesOfTheWorld #MiracleOfTrani #Trani #Italy #EucharisticMiracle #RealPresence #BlessedSacrament #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/trani-reel', (_req, res) => {
+  res.redirect(302, '/trani-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'boxtel-eucharistic-miracle-reel',
+  mp4Name: 'boxtel-eucharistic-miracle-reel.mp4',
+  posterName: 'boxtel-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Boxtel-1380-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Boxtel-1380-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Boxtel (1380) — The Spilled Wine Turning Into Living Blood on the Corporal | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Boxtel (1380)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em> (Instrumental)</strong> and illustrated exclusively with <strong>six distinct Caravaggio-style historical oil paintings</strong>—one for each beat of the story, from medieval St. Peter’s Church in Boxtel and Father Eligius elevating the chalice of white wine to the overturned chalice pouring living Blood, his deathbed confession, Cardinal Pileo da Prata’s examination, and six centuries of the Holy Blood procession.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 16s • 9.9 MB)',
+  ver: 2,
+  caption: `The Eucharistic Miracle of Boxtel (1380) — The Spilled Wine Turning Into Living Blood on the Corporal
+
+“In the year 1380 in the Dutch town of Boxtel, when a priest accidentally overturned a golden chalice filled with consecrated white wine, why did the spilled liquid instantly turn dark crimson Blood that no water could ever wash away?”
+
+In 1380 inside St. Peter’s Church in Boxtel, North Brabant, Father Eligius van den Aker accidentally knocked over the chalice immediately after Consecration. Though white altar wine had been used, the liquid soaking into the white linen corporal and altar cloth turned instantaneously into deep crimson Blood.
+
+Shaken and afraid, Father Eligius tried in secret to wash the linens, yet the crimson stains only grew more vivid. On his deathbed he confessed the entire miracle and surrendered the sacred cloths to the Church. In June 1380, Cardinal Pileo da Prata formally examined and approved the veneration of the Holy Blood of Boxtel, honored in annual processions for more than six centuries.
+
+Closing Prayer:
+Lord Jesus Christ, whose Precious Blood stained the linen corporal in Boxtel to manifest Your Real Presence in the chalice, wash our souls clean by Your mercy and grant us deep reverence before Your sacred altar. Amen.
+
+Music: César Franck — Panis Angelicus (Instrumental)
+
+#EucharisticMiraclesOfTheWorld #MiracleOfBoxtel #Boxtel #Netherlands #EucharisticMiracle #RealPresence #BlessedSacrament #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/boxtel-reel', (_req, res) => {
+  res.redirect(302, '/boxtel-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'segovia-eucharistic-miracle-reel',
+  mp4Name: 'segovia-eucharistic-miracle-reel.mp4',
+  posterName: 'segovia-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Segovia-1410-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Segovia-1410-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Segovia (1410) — The Earthquake That Rescued a Stolen Host From Desecration | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Segovia (1410)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> and illustrated exclusively with <strong>six distinct Caravaggio-style historical oil paintings</strong>—one for each beat of the story, from the ancient walled city of Segovia and the indebted sacristan at San Facundo to the earthquake lifting the Host untouched above the boiling cauldron, the repentant handover to the Dominican prior, Bishop Juan de Tordesillas’s solemn reparation, and adoration inside the Church of Corpus Christi.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 09s • 9.6 MB)',
+  ver: 2,
+  caption: `The Eucharistic Miracle of Segovia (1410) — The Earthquake That Rescued a Stolen Host From Desecration
+
+“In the year 1410 in the walled Spanish city of Segovia, when a stolen consecrated Host was cast into a cauldron of boiling water, how did a sudden earthquake shake the earth and lift the Host untouched into the air?”
+
+In 1410 in Segovia, Castile, a sacristan at the Church of San Facundo yielded to debt and surrendered a consecrated Host to men who cast it into a boiling cauldron. At that very instant a tremendous earthquake shook Segovia, splitting the stone walls, while the white Host rose radiantly above the scalding water—untouched and suspended in luminous air.
+
+Terrified by the prodigy, the witnesses hurried the sacred Host in trembling awe to the Dominican prior of Santa Cruz la Real. Bishop Juan de Tordesillas led a solemn candlelit procession of reparation through Segovia, and the event is commemorated to this day inside the historic Church of Corpus Christi.
+
+Closing Prayer:
+Almighty Lord Jesus Christ, who shook the stone walls of Segovia and rose untouched above boiling water to defend Your Blessed Sacrament, protect Your Eucharistic Presence throughout the world and draw every heart to adore You. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #MiracleOfSegovia #Segovia #Spain #EucharisticMiracle #RealPresence #BlessedSacrament #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/segovia-reel', (_req, res) => {
+  res.redirect(302, '/segovia-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'ocebreiro-eucharistic-miracle-reel',
+  mp4Name: 'ocebreiro-eucharistic-miracle-reel.mp4',
+  posterName: 'ocebreiro-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-O-Cebreiro-1300-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-O-Cebreiro-1300-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of O’Cebreiro (~1300) — The Camino Winter Miracle of Living Flesh & Blood | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of O’Cebreiro (~1300)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> and illustrated exclusively with <strong>distinct Caravaggio-style historical oil paintings</strong>—one for each act of the story, from peasant Juan Santín braving a Galician blizzard along the Camino de Santiago to the Host and chalice transforming into living Flesh and Blood before the doubting monk, and Queen Isabella of Castile’s 1486 pilgrimage to enshrine the relics.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 50s • 7.9 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of O’Cebreiro (~1300) — The Camino Winter Miracle of Living Flesh & Blood
+
+“Around the year 1300 along the snowbound Camino de Santiago pass of O’Cebreiro in Galicia, when a humble peasant braved a fierce winter blizzard for Mass, why did a doubting monk’s silent scorn turn into weeping awe?”
+
+Peasant Juan Santín trekked alone through a freezing storm to attend Mass at the Romanesque stone church of Santa María. Inside, the Benedictine monk celebrating scoffed inwardly at the shivering pilgrim for risking his life for “a bit of bread and wine.” At Consecration, the Host upon the golden paten visibly transformed into living human Flesh and the wine in the chalice turned into crimson Blood overflowing onto the white corporal.
+
+In 1486, Queen Isabella of Castile made a pilgrimage to O’Cebreiro and donated the silver crystal reliquary that preserves the miraculous paten and chalice to this day, confirmed by Pope Innocent VIII.
+
+Closing Prayer:
+Lord Jesus Christ, who rewarded a poor pilgrim’s love in the winter storm of O’Cebreiro, strengthen our faith when the road grows cold, and open our eyes to Your living Presence upon every altar. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #MiracleOfOCebreiro #OCebreiro #CaminoDeSantiago #Spain #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/ocebreiro-reel', (_req, res) => {
+  res.redirect(302, '/ocebreiro-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'fiecht-eucharistic-miracle-reel',
+  mp4Name: 'fiecht-eucharistic-miracle-reel.mp4',
+  posterName: 'fiecht-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Fiecht-1310-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Fiecht-1310-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Fiecht (1310) — The Boiling Precious Blood at St. Georgenberg Abbey | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Fiecht (1310)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em> (K. 618)</strong> and illustrated exclusively with <strong>distinct Caravaggio-style historical oil paintings</strong>—one for each act of the story, from the cliffside Benedictine Abbey of St. Georgenberg in the Tyrolean Alps to the golden chalice boiling over with living crimson Blood before the repentant priest, and Bishop Georg Golser’s 1472 ecclesiastical authentication.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 43s • 7.1 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Fiecht (1310) — The Boiling Precious Blood at St. Georgenberg Abbey
+
+“In the year 1310 high in the Tyrolean Alps of Austria, when a priest celebrating Mass at St. Georgenberg Abbey was gripped by doubt, how did the golden chalice suddenly boil over with living crimson Blood?”
+
+Immediately after the words of Consecration at the side altar of the Benedictine Abbey of St. Georgenberg near Fiecht, the consecrated wine transformed into vivid, living Blood that boiled and rose to the very brim of the chalice. Weeping in repentance, the priest consumed what he could and preserved the remaining Precious Blood in a sealed vessel beside the high altar.
+
+In 1472, Bishop Georg Golser of Brixen examined the incorrupt Blood and formally authenticated the miracle—honored by pilgrims from across Tyrol and Bavaria for more than seven centuries.
+
+Closing Prayer:
+Lord Jesus Christ, whose living Blood filled the chalice at Saint Georgenberg to heal a priest’s doubt, grant us steadfast faith in Your Real Presence and deep love for Your saving Sacrifice. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus (K. 618)
+
+#EucharisticMiraclesOfTheWorld #MiracleOfFiecht #Fiecht #StGeorgenberg #Austria #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/fiecht-reel', (_req, res) => {
+  res.redirect(302, '/fiecht-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'paris-billettes-eucharistic-miracle-reel',
+  mp4Name: 'paris-billettes-eucharistic-miracle-reel.mp4',
+  posterName: 'paris-billettes-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Paris-Les-Billettes-1290-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Paris-Les-Billettes-1290-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Paris (1290) — The Miracle of Les Billettes | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Paris (1290)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em> (Instrumental)</strong> with a gentle closing musical swell and natural fade, illustrated exclusively with <strong>distinct feathered Caravaggio-style historical oil paintings</strong>—depicting medieval Le Marais in Paris, the stolen Host hovering untouched above boiling crimson water and descending into a devout woman’s wooden bowl, and the founding of the Chapel of Les Billettes confirmed by Pope Boniface VIII in 1295.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 35s • 6.3 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Paris (1290) — The Miracle of Les Billettes
+
+“On Easter Sunday in 1290 in the Le Marais quarter of Paris, when a stolen consecrated Host was stabbed with a knife and cast into boiling water, why did the water turn crimson red while the Host rose untouched into midair?”
+
+Pierced by a blade, the sacred Host bled profusely; cast into flames and then a cauldron of boiling water, it hovered radiantly untouched above the steaming crimson cauldron until a devout Parisian neighbor knelt with a clean wooden bowl into which the Host gently descended.
+
+Authenticated by the Bishop of Paris and commemorated by Pope Boniface VIII in 1295, the site became the famed Chapel of Les Billettes—a lasting monument of Eucharistic reparation in the heart of Paris.
+
+Closing Prayer:
+Lord Jesus Christ, who revealed Your living Blood in Paris to triumph over sacrilege, heal every wound offered to Your Eucharistic Heart, and draw all souls to adore Your Real Presence. Amen.
+
+Music: César Franck — Panis Angelicus (Instrumental)
+
+#EucharisticMiraclesOfTheWorld #MiracleOfParis #LesBillettes #Paris #France #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/paris-billettes-reel', (_req, res) => {
+  res.redirect(302, '/paris-billettes-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'herkenrode-eucharistic-miracle-reel',
+  mp4Name: 'herkenrode-eucharistic-miracle-reel.mp4',
+  posterName: 'herkenrode-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Herkenrode-1317-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Herkenrode-1317-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Herkenrode (1317) — The Bleeding Host of Flanders | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Herkenrode (1317)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> with a gentle closing musical swell and natural fade, illustrated exclusively with <strong>distinct feathered Caravaggio-style historical oil paintings</strong>—depicting a parish priest carrying Viaticum near Viversel in Flanders, the consecrated Host turning crimson with living Blood upon the white linen cloth, and its solemn enshrinement at the Cistercian Abbey of Herkenrode and Saint Quentin Cathedral in Hasselt.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 40s • 6.4 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Herkenrode (1317) — The Bleeding Host of Flanders
+
+“In the summer of 1317 near Viversel in Flanders, Belgium, when a parish priest carried Holy Viaticum to a dying villager, why did a moment of reckless curiosity leave a white linen cloth stained forever with living Blood?”
+
+While the priest stepped into the sickroom to hear confession, a curious villager opened the gilded pyx on the wooden table and touched the consecrated Host. Instantly the white bread turned vivid crimson with living Blood and adhered firmly to the linen cloth.
+
+Carried in solemn procession to the Cistercian Abbey of Herkenrode, the miraculous bleeding Host drew pilgrims for centuries and is venerated to this day inside Saint Quentin Cathedral in Hasselt.
+
+Closing Prayer:
+Lord Jesus Christ, whose Precious Blood shone forth in Flanders to awaken reverence for Your Real Presence, teach us to approach Your Blessed Sacrament with pure hearts and humble love. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #MiracleOfHerkenrode #Herkenrode #Hasselt #Belgium #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/herkenrode-reel', (_req, res) => {
+  res.redirect(302, '/herkenrode-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'augsburg-eucharistic-miracle-reel',
+  mp4Name: 'augsburg-eucharistic-miracle-reel.mp4',
+  posterName: 'augsburg-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Augsburg-1194-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Augsburg-1194-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Augsburg (1194) — The Host of Living Flesh ("Wunderbarliches Gut") | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Augsburg (1194)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em> (K. 618)</strong> with a gentle closing musical swell and natural fade, illustrated exclusively with <strong>distinct feathered Caravaggio-style historical oil paintings</strong>—depicting a remorseful penitent confessing to Father Berthold in twelfth-century Augsburg, the beeswax-sealed consecrated Host transformed into living crimson Flesh, and its enduring veneration as the <em>Wunderbarliches Gut</em> at the Church of the Holy Cross.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 29s • 5.8 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Augsburg (1194) — The Host of Living Flesh ("Wunderbarliches Gut")
+
+“In the German city of Augsburg in 1194, after a woman hid a consecrated Host in beeswax for five long years, why did the priests who broke open that wax seal fall to their knees in awe?”
+
+Stricken with deep remorse after keeping a consecrated Host hidden inside a lump of beeswax for five years, the woman confessed her sin to Father Berthold, Prior of the Church of the Holy Cross. When the wax seal was broken open before witnesses, the Host had transformed into living crimson Flesh.
+
+Authenticated by Bishop Udalschalk and later preserved by the Dominican friars, the miraculous Host—revered across Bavaria as the Wunderbarliches Gut, the Wondrous Good—is still venerated in a golden crystal monstrance at the Church of the Holy Cross in Augsburg.
+
+Closing Prayer:
+Lord Jesus Christ, who transformed a hidden Host in Augsburg into living Flesh, forgive our irreverence, heal our doubts, and make us treasure Your Real Presence in the Blessed Sacrament. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus (K. 618)
+
+#EucharisticMiraclesOfTheWorld #MiracleOfAugsburg #WunderbarlichesGut #Augsburg #Germany #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/augsburg-reel', (_req, res) => {
+  res.redirect(302, '/augsburg-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'bordeaux-eucharistic-miracle-reel',
+  mp4Name: 'bordeaux-eucharistic-miracle-reel.mp4',
+  posterName: 'bordeaux-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Bordeaux-1822-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Bordeaux-1822-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Bordeaux (1822) — The Living Figure of Christ Blessing From the Monstrance | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Bordeaux (1822)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> with a gentle closing musical swell and natural fade, illustrated exclusively with <strong>distinct feathered Caravaggio-style historical oil paintings</strong>—depicting Benediction at the Chapel of the Holy Family in Bordeaux, the living figure of Jesus Christ appearing clearly within the white Host in the monstrance to bless the kneeling faithful for over twenty minutes, and the formal canonical inquiry approved by Archbishop Charles-François d’Aviau.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 37s • 6.0 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Bordeaux (1822) — The Living Figure of Christ Blessing From the Monstrance
+
+“On February 3, 1822, inside the quiet Chapel of the Holy Family in Bordeaux, France, what astonished dozens of kneeling faithful for more than twenty minutes as the priest raised the golden monstrance?”
+
+As Father Delort led Benediction during the absence of Venerable Father Pierre Bienvenu Noailles, the living figure of Jesus Christ appeared clearly within the luminous white Host at the center of the monstrance—clothed in a glowing crimson mantle, extending His hand in silent blessing over the weeping congregation for over twenty minutes.
+
+Every eyewitness gave sworn, independent testimony in the canonical inquiry overseen by Archbishop Charles-François d’Aviau of Bordeaux, who formally approved the miracle and instituted an annual feast of thanksgiving that is still celebrated in Bordeaux today.
+
+Closing Prayer:
+Lord Jesus Christ, who appeared in glory within the monstrance at Bordeaux to bless Your faithful, pour out Your peace upon our families and draw every heart to adore You in the Blessed Sacrament. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #MiracleOfBordeaux #Bordeaux #France #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/bordeaux-reel', (_req, res) => {
+  res.redirect(302, '/bordeaux-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'glotowo-eucharistic-miracle-reel',
+  mp4Name: 'glotowo-eucharistic-miracle-reel.mp4',
+  posterName: 'glotowo-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Glotowo-1290-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Glotowo-1290-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Glotowo (1290) — The Kneeling Oxen & The Host Unearthed in the Field | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Glotowo (1290)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em> (Instrumental)</strong> with a gentle closing musical swell and natural fade, illustrated exclusively with <strong>distinct feathered Caravaggio-style historical oil paintings</strong>—depicting a parish priest burying a gilded chalice in a plowed field during a raid in Warmia, Poland, a peasant’s oxen kneeling before a radiant shaft of heavenly light rising from the dark earth, and the solemn pilgrimage sanctuary of Corpus Christi built on that sacred spot.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 40s • 6.7 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Glotowo (1290) — The Kneeling Oxen & The Host Unearthed in the Field
+
+“In the Polish village of Glotowo in 1290, when a priest buried a gilded chalice in a dark plowed field to save the Blessed Sacrament from invaders, what made a peasant’s oxen fall to their knees in that furrow years later?”
+
+Years after the burning of the wooden parish church, a farmer plowing that forgotten field watched his oxen stop suddenly and sink onto their front knees before a brilliant beam of golden light piercing upward from the soil. Digging gently into the earth, villagers uncovered the intact gilded chalice with the consecrated Host still snow-white and luminous within.
+
+Carried twice in procession to Dobre Miasto, the miraculous Host vanished overnight and returned each time to the field in Glotowo—where the faithful raised a pilgrimage sanctuary of Corpus Christi revered for over seven centuries.
+
+Closing Prayer:
+Lord Jesus Christ, before whom even humble creatures knelt in Warmia, bend our proud hearts in loving adoration before Your Real Presence in the Blessed Sacrament. Amen.
+
+Music: César Franck — Panis Angelicus (Instrumental)
+
+#EucharisticMiraclesOfTheWorld #MiracleOfGlotowo #Glotowo #Warmia #Poland #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/glotowo-reel', (_req, res) => {
+  res.redirect(302, '/glotowo-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'eten-eucharistic-miracle-reel',
+  mp4Name: 'eten-eucharistic-miracle-reel.mp4',
+  posterName: 'eten-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Eten-1649-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Eten-1649-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Eten (1649) — The Divine Child Appearing Within the Monstrance | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Eten (1649)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> with a gentle closing musical swell and natural fade, illustrated exclusively with <strong>distinct feathered Caravaggio-style historical oil paintings</strong>—depicting Franciscan Friar Jerónimo de Silva Manrique opening the tabernacle on the Vigil of Corpus Christi in northern Peru, the living Infant Jesus appearing twice within the radiant white Host, and the devout congregation of Eten venerating Peru’s beloved <em>Divino Niño del Milagro</em>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 34s • 6.8 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Eten (1649) — The Divine Child Appearing Within the Monstrance
+
+“On the evening of June 2, 1649, in the coastal town of Eten in northern Peru, why did Franciscan Friar Jerónimo de Silva freeze in speechless wonder the moment he opened the tabernacle for the Vigil of Corpus Christi?”
+
+Within the luminous white Host shone the vivid, living face of the Infant Jesus, gazing tenderly upon the astonished congregation for fifteen quiet minutes. Fifty days later, on the feast of Saint Mary Magdalene, the Divine Child appeared once more inside the Host—clothed in a regal purple tunic, accompanied by three luminous white hearts united as one in the mystery of the Holy Trinity.
+
+Friars, colonial officials, and Indigenous parishioners gave sworn testimony to what they beheld, and Eten has ever since been cherished across Peru as its Eucharistic Capital and Shrine of the Divine Child of the Miracle.
+
+Closing Prayer:
+Lord Jesus Christ, who revealed Your tender countenance as the Divine Child within the Host at Eten, draw every soul to gaze upon You with childlike faith in the Blessed Sacrament. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #MiracleOfEten #Eten #Peru #DivinoNinoDelMilagro #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/eten-reel', (_req, res) => {
+  res.redirect(302, '/eten-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'guadalupe-eucharistic-miracle-reel',
+  mp4Name: 'guadalupe-eucharistic-miracle-reel.mp4',
+  posterName: 'guadalupe-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Guadalupe-1420-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Guadalupe-1420-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Guadalupe (1420) — The Cloud Over the Altar & The Bleeding Host | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Guadalupe (1420)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em> (K. 618)</strong> with a gentle closing musical swell and natural fade, illustrated exclusively with <strong>distinct feathered Caravaggio-style historical oil paintings</strong>—depicting Hieronymite monk Father Pedro de Cabañuelas wrestling with sudden doubt at the Royal Monastery of Guadalupe in Spain, a mysterious cloud veiling the altar as living crimson Blood streams from the Host into the chalice, and centuries of solemn veneration before the blood-stained corporal.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 31s • 5.5 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Guadalupe (1420) — The Cloud Over the Altar & The Bleeding Host
+
+“In 1420 inside the Royal Monastery of Santa María de Guadalupe in Spain, when a devout Hieronymite monk suffered a sudden tormenting doubt during Mass, why did a mysterious cloud suddenly envelop the stone altar?”
+
+As Father Pedro de Cabañuelas lifted the sacred Host at the Consecration, vivid crimson Blood streamed directly from the Host into the golden chalice and soaked the white linen corporal below—while a gentle voice from Heaven restored peace to his weeping heart.
+
+Authenticated by Church authorities and enshrined in a gilded reliquary at Guadalupe, the blood-stained corporal drew kings, explorers, and countless pilgrims across Spain for over six centuries.
+
+Closing Prayer:
+Lord Jesus Christ, who answered a humble monk’s doubt with the mercy of Your living Blood, heal every shadow of unbelief within us and deepen our love for Your Real Presence in the Blessed Sacrament. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus (K. 618)
+
+#EucharisticMiraclesOfTheWorld #MiracleOfGuadalupe #Guadalupe #Extremadura #Spain #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/guadalupe-reel', (_req, res) => {
+  res.redirect(302, '/guadalupe-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'ettiswil-eucharistic-miracle-reel',
+  mp4Name: 'ettiswil-eucharistic-miracle-reel.mp4',
+  posterName: 'ettiswil-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Ettiswil-1447-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Ettiswil-1447-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Ettiswil (1447) — The Stolen Host Glowing Like a Seven-Petaled Rose | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Ettiswil (1447)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> with a gentle closing musical swell and natural fade, illustrated exclusively with <strong>distinct feathered Caravaggio-style historical oil paintings</strong>—depicting a stolen Host growing impossibly heavy outside the churchyard of Ettiswil in Switzerland, its radiant appearance hovering above stinging nettles like a glowing seven-petaled white rose before Margaretha Schulmeister, and the Miraculous Sacrament Chapel raised where the seventh fragment sank into the earth.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 42s • 6.9 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Ettiswil (1447) — The Stolen Host Glowing Like a Seven-Petaled Rose
+
+“On May 23, 1447, in the Swiss village of Ettiswil near Lucerne, why did a stolen consecrated Host grow impossibly heavy in the thief’s hands—and shine like a glowing white rose above a hedge of stinging nettles?”
+
+After Anna Vögtli hurled the Host into roadside nettles in terror, young Margaretha Schulmeister saw her herd abruptly halt beside the hedge. Peering into the thorns, she beheld the Host hovering radiantly above the nettles, shining like the midday sun and divided into seven luminous sections like the petals of a glowing white rose.
+
+When the parish priest arrived with a golden paten, six radiant fragments united gently upon it while the seventh sank invisibly into the earth—marking the spot where the Miraculous Sacrament Chapel of Ettiswil was built and later honored by Pope Pius IX.
+
+Closing Prayer:
+Lord Jesus Christ, who bloomed like a rose of glory even among thorns at Ettiswil, shine Your pure light into every dark corner of our hearts and keep us faithful to Your Blessed Sacrament. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #MiracleOfEttiswil #Ettiswil #Lucerne #Switzerland #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/ettiswil-reel', (_req, res) => {
+  res.redirect(302, '/ettiswil-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'bagno-di-romagna-eucharistic-miracle-reel',
+  mp4Name: 'bagno-di-romagna-eucharistic-miracle-reel.mp4',
+  posterName: 'bagno-di-romagna-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Bagno-di-Romagna-1412-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Bagno-di-Romagna-1412-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Bagno di Romagna (1412) — The Overflowing Chalice & The Blood-Stained Corporal | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Bagno di Romagna (1412)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em> (Instrumental)</strong> with a gentle closing musical swell and natural fade, illustrated exclusively with <strong>distinct feathered Caravaggio-style historical oil paintings</strong>—depicting Camaldolese monk Father Lazzaro da Verona wrestling with doubt at the Basilica of Santa Maria Assunta in Italy, the consecrated wine foaming and overflowing the golden chalice as living crimson Blood onto the white corporal, and its enduring veneration after scientific confirmation of real human blood at the University of Florence.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 28s • 5.5 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Bagno di Romagna (1412) — The Overflowing Chalice & The Blood-Stained Corporal
+
+“In 1412 inside the Basilica of Santa Maria Assunta in Bagno di Romagna, Italy, when Camaldolese monk Father Lazzaro da Verona felt a sudden agonizing doubt after the Consecration, what began to foam and overflow the golden chalice?”
+
+Instantly, the consecrated wine transformed into living crimson Blood, pouring down over the rim of the chalice and saturating the white linen corporal below. Weeping with contrition, Father Lazzaro confessed his doubt aloud before the astonished congregation.
+
+In 1958, scientific analysis at the University of Florence confirmed that the ancient stains upon the corporal are real human blood. Enshrined in a silver reliquary at the Basilica of Santa Maria Assunta, it continues to draw pilgrims to adore the Real Presence.
+
+Closing Prayer:
+Lord Jesus Christ, whose Precious Blood overflowed the chalice to conquer doubt, strengthen our faith and fill our hearts with reverence for Your Blessed Sacrament. Amen.
+
+Music: César Franck — Panis Angelicus (Instrumental)
+
+#EucharisticMiraclesOfTheWorld #MiracleOfBagnoDiRomagna #BagnoDiRomagna #Italy #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/bagno-di-romagna-reel', (_req, res) => {
+  res.redirect(302, '/bagno-di-romagna-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'bois-seigneur-isaac-eucharistic-miracle-reel',
+  mp4Name: 'bois-seigneur-isaac-eucharistic-miracle-reel.mp4',
+  posterName: 'bois-seigneur-isaac-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Bois-Seigneur-Isaac-1405-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Bois-Seigneur-Isaac-1405-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Bois-Seigneur-Isaac (1405) — Four Days of Living Blood Upon the Altar Corporal | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Bois-Seigneur-Isaac (1405)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> with a gentle closing musical swell and natural fade, illustrated exclusively with <strong>distinct feathered Caravaggio-style historical oil paintings</strong>—depicting Lord Jean de Huldenberg’s five-night vision of the suffering Christ in Brabant, Father Pierre Ost lifting a small fragment of consecrated Host that bled living crimson Blood across the linen corporal for four continuous days, and the miracle’s formal approval by Bishop Pierre d’Ailly and Pope Eugene IV.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 32s • 5.8 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Bois-Seigneur-Isaac (1405) — Four Days of Living Blood Upon the Altar Corporal
+
+“In June 1405 in Brabant, Belgium, after a Flemish nobleman beheld the suffering Christ for five consecutive nights calling him to the chapel of Bois-Seigneur-Isaac, what poured from a tiny fragment of a consecrated Host for four continuous days?”
+
+As chaplain Father Pierre Ost unfolded the white linen corporal for Mass on Tuesday, June 5, 1405, and lifted a small fragment of consecrated Host resting upon it, living crimson Blood began to flow continuously across the cloth before hundreds of weeping witnesses for four whole days.
+
+After a rigorous canonical inquiry, Bishop Pierre d’Ailly of Cambrai formally approved the miracle in 1413 and Pope Eugene IV confirmed the devotion—where the crimson-stained corporal of Bois-Seigneur-Isaac is still solemnly venerated every year.
+
+Closing Prayer:
+Lord Jesus Christ, who shed Your living Blood upon the linen at Bois-Seigneur-Isaac, unite our sufferings with Yours and anchor our souls in Your Blessed Sacrament. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #MiracleOfBoisSeigneurIsaac #BoisSeigneurIsaac #Belgium #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/bois-seigneur-isaac-reel', (_req, res) => {
+  res.redirect(302, '/bois-seigneur-isaac-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'saint-andre-reunion-eucharistic-miracle-reel',
+  mp4Name: 'saint-andre-reunion-eucharistic-miracle-reel.mp4',
+  posterName: 'saint-andre-reunion-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Saint-Andre-Reunion-1902-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Saint-Andre-Reunion-1902-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Saint-André, Réunion (1902) — The Crowned Face of Christ in the Monstrance | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Saint-André, Réunion (1902)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Wolfgang Amadeus Mozart’s <em>Ave Verum Corpus</em> (K. 618)</strong> with a gentle closing musical swell and natural fade, illustrated exclusively with <strong>distinct feathered Caravaggio-style historical oil paintings</strong>—depicting Father Henri Lacombe kneeling before the glowing monstrance on Réunion Island in the Indian Ocean, the sorrowful living face of Christ crowned with thorns appearing inside the consecrated Host, and the entire weeping congregation adoring Him for hours before giving sworn testimony.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 33s • 6.5 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Saint-André, Réunion (1902) — The Crowned Face of Christ in the Monstrance
+
+“On January 26, 1902, during evening adoration on Réunion Island in the Indian Ocean, why did Father Henri Lacombe and his entire parish fall to their knees weeping as a golden halo burst around the monstrance?”
+
+Within the luminous white Host appeared the vivid, sorrowful living face of Jesus Christ crowned with thorns. Invited close to the altar, a local physician and civic witnesses beheld the vision shift into a glowing Crucifix for several hushed hours before fading peacefully at Benediction.
+
+Dozens of parishioners gave sworn eyewitness testimony in the official diocesan inquiry of Saint-Denis, preserving this twentieth-century witness to Christ’s Real Presence for generations.
+
+Closing Prayer:
+Lord Jesus Christ, who revealed Your sorrowful, loving countenance in the monstrance at Saint-André, soften our hearts with mercy and draw us to adore You faithfully in the Blessed Sacrament. Amen.
+
+Music: Wolfgang Amadeus Mozart — Ave Verum Corpus (K. 618)
+
+#EucharisticMiraclesOfTheWorld #MiracleOfSaintAndre #ReunionIsland #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/reunion-reel', (_req, res) => {
+  res.redirect(302, '/saint-andre-reunion-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'krakow-eucharistic-miracle-reel',
+  mp4Name: 'krakow-eucharistic-miracle-reel.mp4',
+  posterName: 'krakow-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Krakow-1345-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Krakow-1345-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Kraków (1345) — The Stolen Monstrance & Pillars of Light Over the Marsh | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Kraków (1345)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> with a gentle closing musical swell and natural fade, illustrated exclusively with <strong>distinct feathered Caravaggio-style historical oil paintings</strong>—depicting thieves hurling a stolen gilded monstrance into a muddy marsh outside medieval Kraków, brilliant pillars of heavenly light soaring from the dark swamp into the midnight sky to guide clergy to the intact glowing Host, and King Casimir the Great raising the grand Gothic Basilica of Corpus Christi right on that site.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 33s • 6.2 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Kraków (1345) — The Stolen Monstrance & Pillars of Light Over the Marsh
+
+“In 1345 outside the medieval city walls of Kraków, Poland, when thieves hurled a stolen monstrance and consecrated Host into a dark marsh, what rose from that muddy swamp into the midnight sky?”
+
+Brilliant pillars of golden heavenly light soared straight upward from the dark reeds, guiding astonished clergy and townspeople to the muddy bank—where they fell to their knees upon finding the stolen monstrance resting unharmed with the consecrated Host glowing brightly inside.
+
+Moved by the wonder, King Casimir the Great proclaimed three days of fasting and prayer and built the monumental Gothic Basilica of Corpus Christi right upon the marsh—where Kraków’s faithful still adore Christ nearly seven centuries later.
+
+Closing Prayer:
+Lord Jesus Christ, whose glory shone out of dark mud outside Kraków, illuminate our lives with Your grace and keep us kneeling in love before Your Blessed Sacrament. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #MiracleOfKrakow #Krakow #Poland #CorpusChristi #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/krakow-reel', (_req, res) => {
+  res.redirect(302, '/krakow-eucharistic-miracle-reel');
+});
+
 app.get('/eucharistic-miracles-reels', (_req, res) => {
   const allItems = [
+    { slug: 'saint-andre-reunion-eucharistic-miracle-reel', title: 'Saint-André, Réunion (1902)', sub: 'The Crowned Face of Christ in the Monstrance • Mozart Ave Verum Corpus', poster: '/downloads/saint-andre-reunion-eucharistic-miracle-poster.jpg', mp4File: 'saint-andre-reunion-eucharistic-miracle-reel.mp4', meta: '1m 33s • 6.5 MB' },
+    { slug: 'krakow-eucharistic-miracle-reel', title: 'Kraków, Poland (1345)', sub: 'The Stolen Monstrance & Pillars of Light Over the Marsh • Fauré Cantique de Jean Racine', poster: '/downloads/krakow-eucharistic-miracle-poster.jpg', mp4File: 'krakow-eucharistic-miracle-reel.mp4', meta: '1m 33s • 6.2 MB' },
+    { slug: 'bagno-di-romagna-eucharistic-miracle-reel', title: 'Bagno di Romagna, Italy (1412)', sub: 'The Overflowing Chalice & Blood-Stained Corporal • Franck Panis Angelicus', poster: '/downloads/bagno-di-romagna-eucharistic-miracle-poster.jpg', mp4File: 'bagno-di-romagna-eucharistic-miracle-reel.mp4', meta: '1m 28s • 5.5 MB' },
+    { slug: 'bois-seigneur-isaac-eucharistic-miracle-reel', title: 'Bois-Seigneur-Isaac, Belgium (1405)', sub: 'Four Days of Living Blood Upon the Altar Corporal • Byrd Ave Verum Corpus', poster: '/downloads/bois-seigneur-isaac-eucharistic-miracle-poster.jpg', mp4File: 'bois-seigneur-isaac-eucharistic-miracle-reel.mp4', meta: '1m 32s • 5.8 MB' },
+    { slug: 'guadalupe-eucharistic-miracle-reel', title: 'Guadalupe, Spain (1420)', sub: 'The Cloud Over the Altar & The Bleeding Host • Mozart Ave Verum Corpus', poster: '/downloads/guadalupe-eucharistic-miracle-poster.jpg', mp4File: 'guadalupe-eucharistic-miracle-reel.mp4', meta: '1m 31s • 5.5 MB' },
+    { slug: 'ettiswil-eucharistic-miracle-reel', title: 'Ettiswil, Switzerland (1447)', sub: 'The Stolen Host Glowing Like a Seven-Petaled Rose • Fauré Cantique de Jean Racine', poster: '/downloads/ettiswil-eucharistic-miracle-poster.jpg', mp4File: 'ettiswil-eucharistic-miracle-reel.mp4', meta: '1m 42s • 6.9 MB' },
+    { slug: 'glotowo-eucharistic-miracle-reel', title: 'Glotowo, Poland (1290)', sub: 'The Kneeling Oxen & The Host Unearthed in the Field • Franck Panis Angelicus', poster: '/downloads/glotowo-eucharistic-miracle-poster.jpg', mp4File: 'glotowo-eucharistic-miracle-reel.mp4', meta: '1m 40s • 6.7 MB' },
+    { slug: 'eten-eucharistic-miracle-reel', title: 'Eten, Peru (1649)', sub: 'The Divine Child Appearing Within the Monstrance • Byrd Ave Verum Corpus', poster: '/downloads/eten-eucharistic-miracle-poster.jpg', mp4File: 'eten-eucharistic-miracle-reel.mp4', meta: '1m 34s • 6.8 MB' },
+    { slug: 'augsburg-eucharistic-miracle-reel', title: 'Augsburg, Germany (1194)', sub: 'Host Sealed in Beeswax Turned Into Living Flesh • Mozart Ave Verum Corpus', poster: '/downloads/augsburg-eucharistic-miracle-poster.jpg', mp4File: 'augsburg-eucharistic-miracle-reel.mp4', meta: '1m 29s • 5.8 MB' },
+    { slug: 'bordeaux-eucharistic-miracle-reel', title: 'Bordeaux, France (1822)', sub: 'Living Figure of Christ Blessing From the Monstrance • Fauré Cantique de Jean Racine', poster: '/downloads/bordeaux-eucharistic-miracle-poster.jpg', mp4File: 'bordeaux-eucharistic-miracle-reel.mp4', meta: '1m 37s • 6.0 MB' },
+    { slug: 'paris-billettes-eucharistic-miracle-reel', title: 'Paris, France (1290)', sub: 'Miracle of Les Billettes • Franck Panis Angelicus', poster: '/downloads/paris-billettes-eucharistic-miracle-poster.jpg', mp4File: 'paris-billettes-eucharistic-miracle-reel.mp4', meta: '1m 35s • 6.3 MB' },
+    { slug: 'herkenrode-eucharistic-miracle-reel', title: 'Herkenrode, Belgium (1317)', sub: 'The Bleeding Host of Flanders • Byrd Ave Verum Corpus', poster: '/downloads/herkenrode-eucharistic-miracle-poster.jpg', mp4File: 'herkenrode-eucharistic-miracle-reel.mp4', meta: '1m 40s • 6.4 MB' },
+    { slug: 'ocebreiro-eucharistic-miracle-reel', title: 'O’Cebreiro, Spain (~1300)', sub: 'Camino Winter Blizzard & Living Flesh and Blood • Fauré Cantique de Jean Racine', poster: '/downloads/ocebreiro-eucharistic-miracle-poster.jpg', mp4File: 'ocebreiro-eucharistic-miracle-reel.mp4', meta: '1m 50s • 7.9 MB' },
+    { slug: 'fiecht-eucharistic-miracle-reel', title: 'Fiecht, Austria (1310)', sub: 'Boiling Precious Blood at St. Georgenberg Abbey • Mozart Ave Verum Corpus', poster: '/downloads/fiecht-eucharistic-miracle-poster.jpg', mp4File: 'fiecht-eucharistic-miracle-reel.mp4', meta: '1m 43s • 7.1 MB' },
+    { slug: 'trani-eucharistic-miracle-reel', title: 'Trani, Italy (~1000)', sub: 'Host Fried in Boiling Oil Turned Into Living Flesh • Mozart Ave Verum Corpus', poster: '/downloads/trani-eucharistic-miracle-poster.jpg?v=2', mp4File: 'trani-eucharistic-miracle-reel.mp4', meta: '2m 21s • 10.4 MB' },
+    { slug: 'boxtel-eucharistic-miracle-reel', title: 'Boxtel, Netherlands (1380)', sub: 'Spilled White Wine Turned Into Living Blood • Franck Panis Angelicus', poster: '/downloads/boxtel-eucharistic-miracle-poster.jpg?v=2', mp4File: 'boxtel-eucharistic-miracle-reel.mp4', meta: '2m 16s • 9.9 MB' },
+    { slug: 'segovia-eucharistic-miracle-reel', title: 'Segovia, Spain (1410)', sub: 'Earthquake & Host Suspended Above Boiling Cauldron • Byrd Ave Verum Corpus', poster: '/downloads/segovia-eucharistic-miracle-poster.jpg?v=2', mp4File: 'segovia-eucharistic-miracle-reel.mp4', meta: '2m 09s • 9.6 MB' },
+    { slug: 'florence-eucharistic-miracle-reel', title: 'Florence, Italy (1230)', sub: 'Living Blood in the Chalice of Sant’Ambrogio • Franck Panis Angelicus', poster: '/downloads/florence-eucharistic-miracle-poster.jpg?v=2', mp4File: 'florence-eucharistic-miracle-reel.mp4', meta: '2m 15s • 9.8 MB' },
+    { slug: 'douai-eucharistic-miracle-reel', title: 'Douai, France (1254)', sub: 'Radiant Face of Christ on the Fallen Host • Byrd Ave Verum Corpus', poster: '/downloads/douai-eucharistic-miracle-poster.jpg?v=2', mp4File: 'douai-eucharistic-miracle-reel.mp4', meta: '2m 07s • 9.5 MB' },
+    { slug: 'meerssen-eucharistic-miracle-reel', title: 'Meerssen, Netherlands (1222)', sub: 'Bleeding Host & Fireproof Reliquary of 1465 • Fauré Cantique de Jean Racine', poster: '/downloads/meerssen-eucharistic-miracle-poster.jpg?v=2', mp4File: 'meerssen-eucharistic-miracle-reel.mp4', meta: '2m 10s • 9.4 MB' },
+    { slug: 'macerata-eucharistic-miracle-reel', title: 'Macerata, Italy (1356)', sub: 'Doubting Priest & Blood-Stained Corporal • Palestrina Sicut Lilium', poster: '/downloads/macerata-eucharistic-miracle-poster.jpg', mp4File: 'macerata-eucharistic-miracle-reel.mp4', meta: '2m 00s • 9.6 MB' },
+    { slug: 'offida-eucharistic-miracle-reel', title: 'Offida, Italy (1273)', sub: 'Host Transformed Into Living Flesh Over Embers • Byrd Agnus Dei', poster: '/downloads/offida-eucharistic-miracle-poster.jpg', mp4File: 'offida-eucharistic-miracle-reel.mp4', meta: '2m 16s • 10.8 MB' },
+    { slug: 'ludbreg-eucharistic-miracle-reel', title: 'Ludbreg, Croatia (1411)', sub: 'Chalice of Living Blood & Pope Leo X’s Bull • Mozart Ave Verum Corpus', poster: '/downloads/ludbreg-eucharistic-miracle-poster.jpg?v=3', mp4File: 'ludbreg-eucharistic-miracle-reel.mp4', meta: '2m 18s • 9.9 MB' },
     { slug: 'walldurn-eucharistic-miracle-reel', title: 'Walldürn, Germany (1330)', sub: 'Spilled Chalice & Corporal of the Crucified Christ • Victoria O Vos Omnes', poster: '/downloads/walldurn-eucharistic-miracle-poster.jpg', mp4File: 'walldurn-eucharistic-miracle-reel.mp4', meta: '2m 31s • 9.6 MB' },
-    { slug: 'alcala-eucharistic-miracle-reel', title: 'Alcalá de Henares, Spain (1597)', sub: '24 Incorrupt Hosts Rescued From Thieves • Allegri Miserere', poster: '/downloads/alcala-eucharistic-miracle-poster.jpg', mp4File: 'alcala-eucharistic-miracle-reel.mp4', meta: '2m 38s • 10.0 MB' },
+    { slug: 'alcala-eucharistic-miracle-reel', title: 'Alcalá de Henares, Spain (1597)', sub: '24 Incorrupt Hosts Rescued From Thieves • Allegri Miserere', poster: '/downloads/alcala-eucharistic-miracle-poster.jpg?v=3', mp4File: 'alcala-eucharistic-miracle-reel.mp4', meta: '3m 38s • 17.3 MB' },
     { slug: 'morrovalle-eucharistic-miracle-reel', title: 'Morrovalle, Italy (1560)', sub: 'Unscathed Host Amid Seven Hours of Fire • Byrd In Nomine', poster: '/downloads/morrovalle-eucharistic-miracle-poster.jpg', mp4File: 'morrovalle-eucharistic-miracle-reel.mp4', meta: '2m 31s • 9.6 MB' },
     { slug: 'ferrara-eucharistic-miracle-reel', title: 'Ferrara, Italy (1171)', sub: 'Bleeding Host on the Vault of Santa Maria in Vado • Tallis Videte Miraculum', poster: '/downloads/ferrara-eucharistic-miracle-poster.jpg', mp4File: 'ferrara-eucharistic-miracle-reel.mp4', meta: '2m 34s • 10.5 MB' },
     { slug: 'alatri-eucharistic-miracle-reel', title: 'Alatri, Italy (1228)', sub: 'Host Transformed Into Living Flesh • Parsons Ave Maria', poster: '/downloads/alatri-eucharistic-miracle-poster.jpg', mp4File: 'alatri-eucharistic-miracle-reel.mp4', meta: '2m 35s • 10.2 MB' },
@@ -3494,6 +4253,137 @@ app.get('/eucharistic-miracles-reels', (_req, res) => {
   <div class="eyebrow">Soul Sanctum Documentary Series • 1080×1920 Vertical HD</div>
   <h1>The Eucharistic Miracles of the World</h1>
   <p class="lead">Individual documentary reels inspired by Saint Carlo Acutis’s international exhibition—featuring museum masterpieces, moderate contemplative narration, sacred classical music, and a closing Eucharistic prayer.</p>
+</header>
+<section class="grid">${cardsHtml}</section>
+</div></body></html>`);
+});
+
+registerStandaloneReelRoutes({
+  slug: 'st-isidore-of-seville-quote-reel',
+  mp4Name: 'st-isidore-of-seville-quote-reel.mp4',
+  posterName: 'st-isidore-of-seville-quote-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Wisdom-of-the-Saints-St-Isidore-of-Seville-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Wisdom-of-the-Saints-St-Isidore-of-Seville-Cover.jpg',
+  pageTitle: 'St. Isidore of Seville — “When we pray, we talk to God; when we read Scripture, God talks to us.” | Wisdom of the Saints',
+  eyebrow: 'Wisdom of the Saints • 30-Second Vertical 9:16 HD (1080×1920)',
+  heading: 'St. Isidore of Seville — Prayer & Sacred Scripture',
+  summaryHtml: 'Thirty-second contemplative reel built with the reusable <strong>Wisdom of the Saints</strong> template—underscored by <strong>J.S. Bach’s <em>Jesu, Joy of Man’s Desiring</em> (Instrumental)</strong>, featuring bespoke Caravaggio-style paintings of silent prayer and reading Holy Scripture, and concluding with the framed icon and name of <strong>St. Isidore of Seville</strong> (Archbishop &amp; Doctor of the Church, c. 560–636).',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 29s • 2.2 MB)',
+  ver: 1,
+  caption: `“When we pray, we talk to God; when we read Scripture, God talks to us.”
+— St. Isidore of Seville (Archbishop & Doctor of the Church, c. 560–636)
+
+Every quiet moment of prayer lifts our hearts directly to the Father—and whenever we open Sacred Scripture, we listen with a humble heart to the living voice of the Lord.
+
+Saint Isidore of Seville, pray for us.
+
+Music: J.S. Bach — Jesu, Joy of Man’s Desiring (Instrumental)
+
+#WisdomOfTheSaints #StIsidoreOfSeville #CatholicQuotes #PrayerAndScripture #LectioDivina #CatholicFaith #DoctorOfTheChurch #SoulSanctum`,
+});
+
+app.get('/isidore-quote-reel', (_req, res) => {
+  res.redirect(302, '/st-isidore-of-seville-quote-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'blessed-fulton-sheen-three-weapons-reel',
+  mp4Name: 'blessed-fulton-sheen-three-weapons-reel.mp4',
+  posterName: 'blessed-fulton-sheen-three-weapons-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Wisdom-of-the-Saints-Blessed-Fulton-Sheen-Three-Weapons-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Wisdom-of-the-Saints-Blessed-Fulton-Sheen-Three-Weapons-Cover.jpg',
+  pageTitle: 'Blessed Fulton Sheen — The Three Powerful Weapons Against Satan | Wisdom of the Saints',
+  eyebrow: 'Wisdom of the Saints • Vertical 9:16 HD (1080×1920)',
+  heading: 'Blessed Fulton Sheen — The Three Powerful Weapons Against Satan',
+  summaryHtml: 'Contemplative reel built with the <strong>Wisdom of the Saints</strong> template—delivering <strong>Blessed Fulton Sheen’s</strong> exact passage on the three powerful weapons against Satan (the Holy Name of Jesus, the Blood of Christ, and devotion to our Blessed Mother) with zero added commentary or repetition, underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> with a closing musical swell and natural fade, three feathered Caravaggio-style sacred paintings, and Blessed Fulton Sheen’s feathered portrait and name at the close.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 07s • 4.9 MB)',
+  ver: 2,
+  caption: `“And I will tell you the three powerful weapons against Satan. First, the Holy Name of Jesus. That is a name that Satan cannot stand because in the name of Jesus, every knee will bow, in the heavens, on the earth, and under the earth.
+
+The second, the Blood of Christ. The invocation of the Blood of Christ—I may give you a sermon on that—but we are saved with the Blood of Christ. Therefore, in temptation, call upon His Blood, for without the shedding of blood there is no remission of sin.
+
+And thirdly, devotion to our Blessed Mother. For at the beginning, in the book of Genesis, it was the seed of a woman that would crush the seed of Satan.
+
+We are armed with these three weapons: the Holy Name, the Blood of Christ, and the Blessed Mother.”
+— Blessed Fulton Sheen (1895–1979)
+
+Blessed Fulton Sheen, pray for us.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#WisdomOfTheSaints #BlessedFultonSheen #FultonSheen #HolyNameOfJesus #PreciousBlood #BlessedMother #CatholicFaith #SpiritualWarfare #SoulSanctum`,
+});
+
+app.get('/fulton-sheen-quote-reel', (_req, res) => {
+  res.redirect(302, '/blessed-fulton-sheen-three-weapons-reel');
+});
+
+app.get('/saint-quotes-reels', (_req, res) => {
+  const saintQuoteItems = [
+    {
+      slug: 'blessed-fulton-sheen-three-weapons-reel',
+      title: 'Blessed Fulton Sheen',
+      quote: '“We are armed with these three weapons: the Holy Name, the Blood of Christ, and the Blessed Mother.”',
+      sub: 'Archbishop & Preacher of the Gospel • Fauré Cantique de Jean Racine',
+      poster: '/downloads/blessed-fulton-sheen-three-weapons-poster.jpg?v=2',
+      mp4File: 'blessed-fulton-sheen-three-weapons-reel.mp4',
+      meta: '1m 07s • 4.9 MB',
+    },
+    {
+      slug: 'st-isidore-of-seville-quote-reel',
+      title: 'St. Isidore of Seville',
+      quote: '“When we pray, we talk to God; when we read Scripture, God talks to us.”',
+      sub: 'Archbishop & Doctor of the Church • Bach Jesu, Joy of Man’s Desiring',
+      poster: '/downloads/st-isidore-of-seville-quote-poster.jpg',
+      mp4File: 'st-isidore-of-seville-quote-reel.mp4',
+      meta: '29s • 2.2 MB',
+    },
+  ];
+  const items = saintQuoteItems.filter((it) =>
+    fs.existsSync(path.resolve(__dirname, 'public', 'downloads', it.mp4File)) ||
+    fs.existsSync(path.resolve(__dirname, 'dist', 'downloads', it.mp4File))
+  );
+  const cardsHtml = items.map((it) => `
+    <article class="card">
+      <a href="/${it.slug}" class="poster-wrap">
+        <img src="${it.poster}" alt="${it.title}" loading="lazy" />
+      </a>
+      <div class="meta">
+        <h2>${it.title}</h2>
+        <p class="quote">${it.quote}</p>
+        <p class="sub">${it.sub}</p>
+        <div class="actions">
+          <a class="btn primary" href="/${it.slug}">Preview &amp; Caption</a>
+          <a class="btn" href="/downloads/${it.mp4File}?download=1">Download MP4 (${it.meta})</a>
+        </div>
+      </div>
+    </article>`).join('');
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wisdom of the Saints — 30-Second Quotation Reels | Soul Sanctum</title>
+<style>
+  body{margin:0;background:#0b0a08;color:#f3ede0;font-family:Georgia,serif;padding:40px 20px 64px;}
+  .wrap{max-width:1120px;margin:0 auto;}
+  header{text-align:center;margin-bottom:36px;border-bottom:1px solid #4e3f23;padding-bottom:24px;}
+  .eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:12px;color:#d4b270;margin-bottom:10px;}
+  h1{margin:0 0 10px;font-size:clamp(26px,4vw,40px);color:#fff;font-weight:700;}
+  .lead{max-width:720px;margin:0 auto;color:#cfc4ae;line-height:1.6;font-size:16px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px;}
+  .card{background:#12100c;border:1px solid #4e3f23;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;}
+  .poster-wrap{display:block;aspect-ratio:9/16;background:#090806;overflow:hidden;}
+  .poster-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+  .meta{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .meta h2{margin:0;font-size:19px;color:#fff;}
+  .meta p.quote{margin:0;font-size:15px;font-style:italic;color:#f3ede0;line-height:1.45;}
+  .meta p.sub{margin:0;font-size:13px;color:#d4b270;line-height:1.4;}
+  .actions{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:8px;}
+  .btn{text-decoration:none;text-align:center;padding:10px 12px;border-radius:6px;font-size:13px;font-family:system-ui,sans-serif;border:1px solid #7c6538;color:#f3ede0;}
+  .btn.primary{background:#b49352;color:#0b0a08;font-weight:600;border-color:#b49352;}
+</style></head><body><div class="wrap">
+<header>
+  <div class="eyebrow">Soul Sanctum Quotation Series • 30-Second Vertical 9:16 HD</div>
+  <h1>Wisdom of the Saints</h1>
+  <p class="lead">Thirty-second contemplative reels built from a unified sacred template—pairing timeless quotations of the saints with Caravaggio-style artwork, classical sacred music, and each saint’s framed portrait at the close.</p>
 </header>
 <section class="grid">${cardsHtml}</section>
 </div></body></html>`);
@@ -4451,6 +5341,201 @@ app.get('/small-caps-logos', (_req, res) => {
   </script>
 </body>
 </html>`);
+});
+
+app.get('/nativity-designs', (_req, res) => {
+  const designs = [
+    {
+      num: 'Design I',
+      style: 'Midnight Bethlehem Silhouette · Widescreen 16:9',
+      title: 'Nativity Silhouette in Front of Soul Sanctum',
+      img: '/downloads/nativity/soul-sanctum-nativity-1-silhouette.jpg?v=3',
+      png: '/downloads/nativity/soul-sanctum-nativity-1-silhouette.png?v=3',
+      jpg: '/downloads/nativity/soul-sanctum-nativity-1-silhouette.jpg?v=3',
+      pngName: 'Soul-Sanctum-Nativity-Design-1-Silhouette.png',
+      jpgName: 'Soul-Sanctum-Nativity-Design-1-Silhouette.jpg',
+      desc: 'A refined, compact Nativity silhouette—Mary and Joseph kneeling beside the Christ Child in the manger beneath a rustic timber stable, flanked by an ox, donkey, shepherds, and lambs—set completely level with the baseline and capline of the burnished-gold Soul Sanctum wordmark beneath the Star of Bethlehem.',
+      extraLinks: [
+        { href: '/downloads/nativity/soul-sanctum-nativity-silhouette-transparent.png?v=3', name: 'Soul-Sanctum-Nativity-Silhouette-Lockup-Transparent.png', label: 'Transparent Lockup PNG' },
+        { href: '/downloads/nativity/soul-sanctum-nativity-silhouette-only-transparent.png?v=3', name: 'Soul-Sanctum-Nativity-Silhouette-Cutout-Transparent.png', label: 'Silhouette Cutout PNG' },
+      ],
+    },
+    {
+      num: 'Design II',
+      style: 'Gothic Cathedral Stained Glass · Widescreen 16:9',
+      title: 'Cathedral Stained-Glass Arch & Golden Starlight',
+      img: '/downloads/nativity/soul-sanctum-nativity-2-stained-glass.jpg?v=1',
+      png: '/downloads/nativity/soul-sanctum-nativity-2-stained-glass.png?v=1',
+      jpg: '/downloads/nativity/soul-sanctum-nativity-2-stained-glass.jpg?v=1',
+      pngName: 'Soul-Sanctum-Nativity-Design-2-Stained-Glass.png',
+      jpgName: 'Soul-Sanctum-Nativity-Design-2-Stained-Glass.jpg',
+      desc: 'A jewel-toned Gothic pointed-arch stained-glass window depicting the Holy Family beneath a blazing golden Star of Bethlehem in lapis, ruby, emerald, and amber glass, streaming warm starlight downward onto the Soul Sanctum Cross-T wordmark.',
+      extraLinks: [],
+    },
+    {
+      num: 'Design III',
+      style: 'Baroque Chiaroscuro Adoration · Widescreen 16:9',
+      title: 'Candlelit Baroque Adoration of the Christ Child',
+      img: '/downloads/nativity/soul-sanctum-nativity-3-baroque.jpg?v=1',
+      png: '/downloads/nativity/soul-sanctum-nativity-3-baroque.png?v=1',
+      jpg: '/downloads/nativity/soul-sanctum-nativity-3-baroque.jpg?v=1',
+      pngName: 'Soul-Sanctum-Nativity-Design-3-Baroque.png',
+      jpgName: 'Soul-Sanctum-Nativity-Design-3-Baroque.jpg',
+      desc: 'A museum-grade tenebrist oil-painting composition inspired by Caravaggio and Georges de La Tour, illuminated solely by the radiant Infant Jesus in the manger beside the stacked burnished-gold Soul Sanctum wordmark and eight-pointed Star inside a fine double gold border.',
+      extraLinks: [],
+    },
+  ];
+
+  const cardsHtml = designs
+    .map(
+      (d) => `
+    <article class="design-card">
+      <div class="card-meta">
+        <span class="kicker">${d.num} &nbsp;&middot;&nbsp; ${d.style}</span>
+        <h2>${d.title}</h2>
+      </div>
+      <div class="art-frame">
+        <img src="${d.img}" alt="${d.title} — Soul Sanctum" referrerPolicy="no-referrer" loading="lazy" />
+      </div>
+      <p class="desc">${d.desc}</p>
+      <div class="actions">
+        <a class="btn primary" href="${d.png}" download="${d.pngName}">Download PNG</a>
+        <a class="btn" href="${d.jpg}" download="${d.jpgName}">Download JPG</a>
+        ${d.extraLinks.map((l) => `<a class="btn" href="${l.href}" download="${l.name}">${l.label}</a>`).join('')}
+      </div>
+    </article>`
+    )
+    .join('\n');
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soul Sanctum — Three Sacred Nativity Designs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #0d0a08; --surface: #16110d; --border: #2c2218; --gold: #dfc075; --text: #f3ece0; --muted: #b5a690; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.6; }
+    .topbar { border-bottom: 1px solid var(--border); padding: 16px 24px; }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .brand { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 600; letter-spacing: 0.12em; color: var(--gold); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+    .nav { display: flex; align-items: center; gap: 24px; font-size: 13px; }
+    .nav a { color: var(--muted); text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: color .15s; }
+    .nav a:hover { color: var(--text); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; }
+    .hero { text-align: center; padding-bottom: 40px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+    .eyebrow { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.2em; color: var(--gold); display: block; margin-bottom: 12px; }
+    h1 { font-family: 'Cinzel', serif; font-size: clamp(28px, 4vw, 44px); font-weight: 600; margin: 0 auto 14px; max-width: 24ch; text-wrap: balance; color: #f8efd9; line-height: 1.2; }
+    .hero p { color: var(--muted); max-width: 64ch; margin: 0 auto 24px; font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .design-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin-bottom: 36px; }
+    .card-meta { margin-bottom: 18px; }
+    .kicker { font-size: 12px; letter-spacing: 0.08em; color: var(--gold); display: block; margin-bottom: 6px; }
+    h2 { font-family: 'Cinzel', serif; font-size: 24px; font-weight: 600; margin: 0; color: #f8efd9; }
+    .art-frame { border-radius: 10px; overflow: hidden; border: 1px solid #2b2117; background: #090705; }
+    .art-frame img { width: 100%; height: auto; display: block; }
+    .desc { color: var(--muted); font-size: 15px; margin: 18px 0 20px; max-width: 72ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 18px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 500; border: 1px solid #3c2f21; color: var(--text); background: #1e1711; transition: border-color .15s, background .15s; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .btn:hover { border-color: var(--gold); background: #271e16; }
+    .btn.primary { background: linear-gradient(135deg, #d9b562, #aa7d2a); color: #16100a; border-color: transparent; font-weight: 600; }
+    .btn.primary:hover { filter: brightness(1.07); }
+    .lockup-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .seg { display: inline-flex; background: #100c09; border: 1px solid var(--border); border-radius: 8px; padding: 3px; gap: 4px; }
+    .seg button { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 500; padding: 7px 14px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+    .seg button.active { background: #2a2016; color: var(--gold); }
+    .lockup-stage { border-radius: 10px; border: 1px solid var(--border); padding: 28px 24px; transition: background .2s ease; display: flex; align-items: center; justify-content: center; }
+    .lockup-stage.dark { background: radial-gradient(ellipse at center, #2d2010 0%, #0c0a08 78%); }
+    .lockup-stage.parchment { background: radial-gradient(ellipse at center, #f9f3e6 0%, #e5d8bf 85%); }
+    .lockup-stage img { width: 100%; max-width: 820px; height: auto; display: block; }
+    @media (max-width: 720px) { .nav { display: none; } .design-card { padding: 18px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Soul Sanctum</a>
+      <nav class="nav" aria-label="Gallery sections">
+        <a href="#designs">Three Designs</a>
+        <a href="#lockup">Transparent Lockup</a>
+        <a href="#sheet">Comparison Sheet</a>
+        <a href="/eucharistic-miracles-reels">Miracle Reels</a>
+      </nav>
+      <a class="btn primary" href="/downloads/nativity/soul-sanctum-nativity-all-3-sheet.jpg?v=3" download="Soul-Sanctum-Three-Nativity-Designs.jpg">Download All 3 Sheet</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Soul Sanctum &nbsp;&middot;&nbsp; Nativity Edition</span>
+      <h1>Three Sacred Nativity Designs</h1>
+      <p>Featuring a refined Nativity silhouette set flush and level with the burnished-gold <strong>Soul Sanctum</strong> Cross-T wordmark, paired with two additional museum-grade sacred designs in Gothic Stained Glass and Baroque Chiaroscuro.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="/downloads/nativity/soul-sanctum-nativity-1-silhouette.png?v=3" download="Soul-Sanctum-Nativity-Design-1-Silhouette.png">Download Silhouette Banner (PNG)</a>
+        <a class="btn" href="/downloads/nativity/soul-sanctum-nativity-silhouette-transparent.png?v=3" download="Soul-Sanctum-Nativity-Silhouette-Lockup-Transparent.png">Download Transparent Lockup (PNG)</a>
+      </div>
+    </section>
+
+    <section id="designs">
+      ${cardsHtml}
+    </section>
+
+    <section id="lockup" class="design-card">
+      <div class="lockup-head">
+        <div>
+          <span class="kicker">Bonus Header &amp; Overlay Asset &nbsp;&middot;&nbsp; Transparent PNG</span>
+          <h2>Transparent Masthead Lockup (Silhouette Over Official Wordmark)</h2>
+        </div>
+        <div class="seg" role="group" aria-label="Surface preview">
+          <button type="button" class="active" onclick="setStage('dark', this)">Dark Sanctuary</button>
+          <button type="button" onclick="setStage('parchment', this)">Warm Parchment</button>
+        </div>
+      </div>
+      <div id="lockup-stage" class="lockup-stage dark">
+        <img src="/downloads/nativity/soul-sanctum-nativity-silhouette-transparent.png?v=3" alt="Transparent Soul Sanctum Nativity Silhouette Lockup" referrerPolicy="no-referrer" />
+      </div>
+      <p class="desc">Composited directly from Soul Sanctum’s official gold Cross-T masthead wordmark with the Nativity silhouette aligned level with the letter baseline and capline—ready to place cleanly on website headers, bulletins, thumbnails, or Christmas greeting cards.</p>
+      <div class="actions">
+        <a class="btn primary" href="/downloads/nativity/soul-sanctum-nativity-silhouette-transparent.png?v=3" download="Soul-Sanctum-Nativity-Silhouette-Lockup-Transparent.png">Download Transparent Lockup PNG</a>
+        <a class="btn" href="/downloads/nativity/soul-sanctum-nativity-silhouette-only-transparent.png?v=3" download="Soul-Sanctum-Nativity-Silhouette-Cutout-Transparent.png">Download Silhouette Only PNG</a>
+      </div>
+    </section>
+
+    <section id="sheet" class="design-card">
+      <div class="card-meta">
+        <span class="kicker">Curatorial Presentation &nbsp;&middot;&nbsp; All Three Designs</span>
+        <h2>Side-by-Side Comparison Board</h2>
+      </div>
+      <div class="art-frame">
+        <img src="/downloads/nativity/soul-sanctum-nativity-all-3-sheet.jpg?v=3" alt="All Three Soul Sanctum Nativity Designs Comparison Sheet" referrerPolicy="no-referrer" loading="lazy" />
+      </div>
+      <div class="actions" style="margin-top:20px;">
+        <a class="btn primary" href="/downloads/nativity/soul-sanctum-nativity-all-3-sheet.jpg?v=3" download="Soul-Sanctum-Three-Nativity-Designs.jpg">Download Comparison Sheet (JPG)</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    function setStage(mode, btn) {
+      const stage = document.getElementById('lockup-stage');
+      stage.className = 'lockup-stage ' + mode;
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>`);
+});
+
+app.get('/nativity-logos', (_req, res) => {
+  res.redirect(302, '/nativity-designs');
+});
+
+app.get('/christmas-designs', (_req, res) => {
+  res.redirect(302, '/nativity-designs');
 });
 
 app.get('/api/catholic-ai/health', (_req, res) => {

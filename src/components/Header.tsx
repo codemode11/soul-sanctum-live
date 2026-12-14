@@ -104,13 +104,13 @@ export const Header: React.FC<HeaderProps> = ({
           aria-expanded={isCalendarOpen}
           className={`inline-flex items-center gap-2 py-1 border-0 outline-none focus:outline-none bg-transparent shadow-none transition-colors duration-200 cursor-pointer ${
             useLightStyle
-              ? 'text-[#1E132B] hover:text-[#362C5E]'
+              ? 'text-[#2B1F14] hover:text-[#7A5618]'
               : 'text-white hover:text-amber-200 [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.85))]'
           }`}
         >
           <CalendarIcon
             className={`w-3.5 h-3.5 shrink-0 ${
-              useLightStyle ? 'text-[#362C5E]' : 'text-amber-300'
+              useLightStyle ? 'text-[#8A6522]' : 'text-amber-300'
             }`}
           />
           <span className="font-serif font-semibold text-xs sm:text-[13px] whitespace-nowrap leading-none">
@@ -120,7 +120,7 @@ export const Header: React.FC<HeaderProps> = ({
           <ChevronDown
             className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
               isCalendarOpen ? 'rotate-180' : ''
-            } ${useLightStyle ? 'text-[#4C4566]' : 'text-amber-200/90'}`}
+            } ${useLightStyle ? 'text-[#6B5335]' : 'text-amber-200/90'}`}
           />
         </button>
 
@@ -138,7 +138,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className={`relative z-30 flex flex-col ${
       isLightEditorialMasthead
-        ? 'bg-transparent text-[#1E132B] flex-initial'
+        ? 'bg-transparent text-[#2B1F14] flex-initial'
         : isEditorialMasthead
           ? 'text-white bg-[#23140B]/82 backdrop-blur-md lg:bg-transparent lg:backdrop-blur-none border-b border-amber-300/30 lg:border-b-0 flex-initial'
           : 'text-white bg-transparent flex-1 sm:flex-initial'
@@ -174,11 +174,11 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <span className="sr-only">Soul Sanctum</span>
                   <img
-                    src="/images/soul-sanctum-masthead-gold.png?v=4"
+                    src="/images/soul-sanctum-masthead-nativity.png?v=1"
                     alt="Soul Sanctum"
-                    width={1415}
-                    height={152}
-                    className="h-[28px] sm:h-[40px] md:h-[48px] w-auto max-w-[90vw] object-contain [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]"
+                    width={1622}
+                    height={176}
+                    className="h-[30px] sm:h-[42px] md:h-[50px] w-auto max-w-[90vw] object-contain [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]"
                     draggable={false}
                   />
                 </h1>
@@ -218,11 +218,11 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <span className="sr-only">Soul Sanctum</span>
                   <img
-                    src="/images/soul-sanctum-masthead-gold.png?v=4"
+                    src="/images/soul-sanctum-masthead-nativity.png?v=1"
                     alt="Soul Sanctum"
-                    width={1415}
-                    height={152}
-                    className="h-[24px] sm:h-[30px] md:h-[34px] w-auto max-w-[72vw] object-contain [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_3px_10px_rgba(0,0,0,0.75))]"
+                    width={1622}
+                    height={176}
+                    className="h-[26px] sm:h-[32px] md:h-[36px] w-auto max-w-[72vw] object-contain [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_3px_10px_rgba(0,0,0,0.75))]"
                     draggable={false}
                   />
                 </h1>
@@ -277,21 +277,17 @@ export const Header: React.FC<HeaderProps> = ({
                     >
                       <span className="sr-only">Soul Sanctum</span>
                       <img
-                        src={
-                          isLightEditorialMasthead
-                            ? '/images/soul-sanctum-masthead-light.png?v=4'
-                            : '/images/soul-sanctum-masthead-gold.png?v=4'
-                        }
+                        src="/images/soul-sanctum-masthead-nativity.png?v=1"
                         alt="Soul Sanctum"
-                        width={1415}
-                        height={152}
+                        width={1622}
+                        height={176}
                         draggable={false}
                         className={`w-auto object-contain object-left ${
                           isLightEditorialMasthead
-                            ? 'h-[22px] sm:h-[26px] lg:h-[31px] xl:h-[34px] max-w-[54vw] sm:max-w-[300px] xl:max-w-[330px]'
+                            ? 'h-[26px] sm:h-[32px] lg:h-[38px] xl:h-[42px] max-w-[60vw] sm:max-w-[360px] xl:max-w-[420px] [filter:drop-shadow(0_1px_1.5px_rgba(45,28,8,0.28))]'
                             : isEditorialMasthead
-                              ? 'h-[24px] sm:h-[30px] lg:h-[36px] xl:h-[40px] max-w-[56vw] sm:max-w-[340px] xl:max-w-[390px] [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_4px_12px_rgba(0,0,0,0.78))]'
-                              : 'h-[28px] sm:h-[36px] md:h-[42px] lg:h-[46px] max-w-[68vw] sm:max-w-[380px] md:max-w-[440px] [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]'
+                              ? 'h-[26px] sm:h-[32px] lg:h-[38px] xl:h-[42px] max-w-[58vw] sm:max-w-[360px] xl:max-w-[410px] [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_4px_12px_rgba(0,0,0,0.78))]'
+                              : 'h-[30px] sm:h-[38px] md:h-[44px] lg:h-[48px] max-w-[68vw] sm:max-w-[390px] md:max-w-[450px] [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]'
                         }`}
                       />
                     </h1>
