@@ -178,7 +178,7 @@ export const Header: React.FC<HeaderProps> = ({
                     alt="Soul Sanctum"
                     width={1415}
                     height={152}
-                    className="h-[30px] sm:h-[42px] md:h-[50px] w-auto max-w-[90vw] object-contain [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]"
+                    className="h-[24px] sm:h-[32px] md:h-[38px] w-auto max-w-[82vw] object-contain [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]"
                     draggable={false}
                   />
                 </h1>
@@ -222,7 +222,7 @@ export const Header: React.FC<HeaderProps> = ({
                     alt="Soul Sanctum"
                     width={1415}
                     height={152}
-                    className="h-[26px] sm:h-[32px] md:h-[36px] w-auto max-w-[72vw] object-contain [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_3px_10px_rgba(0,0,0,0.75))]"
+                    className="h-[20px] sm:h-[24px] md:h-[28px] w-auto max-w-[64vw] object-contain [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_3px_10px_rgba(0,0,0,0.75))]"
                     draggable={false}
                   />
                 </h1>
@@ -288,10 +288,10 @@ export const Header: React.FC<HeaderProps> = ({
                         draggable={false}
                         className={`w-auto object-contain object-left ${
                           isLightEditorialMasthead
-                            ? 'h-[26px] sm:h-[32px] lg:h-[38px] xl:h-[42px] max-w-[60vw] sm:max-w-[360px] xl:max-w-[420px] [filter:drop-shadow(0_1px_1px_rgba(30,27,75,0.12))]'
+                            ? 'h-[20px] sm:h-[24px] lg:h-[28px] xl:h-[31px] max-w-[52vw] sm:max-w-[270px] xl:max-w-[310px] [filter:drop-shadow(0_1px_1px_rgba(30,27,75,0.12))]'
                             : isEditorialMasthead
-                              ? 'h-[26px] sm:h-[32px] lg:h-[38px] xl:h-[42px] max-w-[58vw] sm:max-w-[360px] xl:max-w-[410px] [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_4px_12px_rgba(0,0,0,0.78))]'
-                              : 'h-[30px] sm:h-[38px] md:h-[44px] lg:h-[48px] max-w-[68vw] sm:max-w-[390px] md:max-w-[450px] [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]'
+                              ? 'h-[20px] sm:h-[24px] lg:h-[28px] xl:h-[31px] max-w-[50vw] sm:max-w-[270px] xl:max-w-[305px] [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_4px_12px_rgba(0,0,0,0.78))]'
+                              : 'h-[24px] sm:h-[28px] md:h-[33px] lg:h-[36px] max-w-[58vw] sm:max-w-[300px] md:max-w-[345px] [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]'
                         }`}
                       />
                     </h1>
