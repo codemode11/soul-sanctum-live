@@ -11,8 +11,8 @@ import {
   isEssayRequest,
   searchCatholicInternet,
   WebResearchSource,
-} from './src/utils/catholicInternetResearch.js';
-import { fetchLiveCatholicFacebookPosts } from './src/utils/catholicFacebookFeedServer.js';
+} from './src/utils/catholicInternetResearch';
+import { fetchLiveCatholicFacebookPosts } from './src/utils/catholicFacebookFeedServer';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -2071,7 +2071,26 @@ export default defineConfig(() => {
           type: 'module',
         },
       }),
+      {
+        name: 'copy-public-except-downloads',
+        apply: 'build',
+        closeBundle() {
+          const publicDir = path.resolve(__dirname, 'public');
+          const distDir = path.resolve(__dirname, 'dist');
+          if (!fs.existsSync(publicDir) || !fs.existsSync(distDir)) return;
+          for (const entry of fs.readdirSync(publicDir)) {
+            if (entry === 'downloads') continue;
+            fs.cpSync(path.join(publicDir, entry), path.join(distDir, entry), {
+              recursive: true,
+              force: true,
+            });
+          }
+        },
+      },
     ],
+    build: {
+      copyPublicDir: false,
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),

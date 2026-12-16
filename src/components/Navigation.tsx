@@ -1254,9 +1254,15 @@ export const Navigation: React.FC<NavigationProps> = ({
                   <div className="relative flex items-center justify-center pb-3.5 border-b border-amber-500/20 mb-3">
                     <div className="flex items-center justify-center gap-2 text-center">
                       <ShieldCheck className="w-5 h-5 text-amber-400 shrink-0" />
-                      <span className="font-cinzel text-sm font-bold text-white tracking-widest">
-                        SOUL SANCTUM
-                      </span>
+                      <span className="sr-only">Soul Sanctum</span>
+                      <img
+                        src="/images/soul-sanctum-masthead-gold.png?v=7"
+                        alt="Soul Sanctum"
+                        width={1415}
+                        height={152}
+                        draggable={false}
+                        className="h-[20px] w-auto object-contain"
+                      />
                     </div>
                     <button
                       onClick={onCloseMobile}

@@ -104,7 +104,7 @@ export const Header: React.FC<HeaderProps> = ({
           aria-expanded={isCalendarOpen}
           className={`inline-flex items-center gap-2 py-1 border-0 outline-none focus:outline-none bg-transparent shadow-none transition-colors duration-200 cursor-pointer ${
             useLightStyle
-              ? 'text-[#2B1F14] hover:text-[#7A5618]'
+              ? 'text-[#1E1B4B] hover:text-[#3730A3]'
               : 'text-white hover:text-amber-200 [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.85))]'
           }`}
         >
@@ -120,7 +120,7 @@ export const Header: React.FC<HeaderProps> = ({
           <ChevronDown
             className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
               isCalendarOpen ? 'rotate-180' : ''
-            } ${useLightStyle ? 'text-[#6B5335]' : 'text-amber-200/90'}`}
+            } ${useLightStyle ? 'text-indigo-700/80' : 'text-amber-200/90'}`}
           />
         </button>
 
@@ -146,9 +146,9 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Website Masthead */}
       <div className={`relative z-10 w-full mx-auto flex flex-col ${
         isLightEditorialMasthead
-          ? 'max-w-[1420px] pt-4 pb-1.5 sm:pt-5 sm:pb-2 lg:pt-5 lg:pb-1.5 px-4 sm:px-6 lg:px-8 flex-initial'
+          ? 'max-w-[1420px] pt-3 pb-1 sm:pt-3.5 sm:pb-1.5 lg:pt-2.5 lg:pb-1 px-4 sm:px-6 lg:px-8 flex-initial'
           : isEditorialMasthead
-            ? 'max-w-[1440px] pt-4 pb-2.5 sm:pt-6 sm:pb-3 lg:pt-7 lg:pb-4 xl:pt-8 px-3.5 sm:px-6 lg:px-10 xl:px-14 flex-initial'
+            ? 'max-w-[1440px] pt-3.5 pb-2 sm:pt-5 sm:pb-2.5 lg:pt-5 lg:pb-3 xl:pt-6 px-3.5 sm:px-6 lg:px-10 xl:px-14 flex-initial'
             : 'max-w-7xl pt-6 pb-2.5 sm:pt-9 sm:pb-5 md:pt-10 md:pb-6 px-5 sm:px-10 md:px-12 lg:px-14 flex-1 sm:flex-initial'
       }`}>
         {layoutVariant === 'solemn-centered' ? (
@@ -174,10 +174,10 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <span className="sr-only">Soul Sanctum</span>
                   <img
-                    src="/images/soul-sanctum-masthead-nativity.png?v=1"
+                    src="/images/soul-sanctum-masthead-gold-classic.png?v=4"
                     alt="Soul Sanctum"
-                    width={1622}
-                    height={176}
+                    width={1415}
+                    height={152}
                     className="h-[30px] sm:h-[42px] md:h-[50px] w-auto max-w-[90vw] object-contain [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]"
                     draggable={false}
                   />
@@ -218,10 +218,10 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <span className="sr-only">Soul Sanctum</span>
                   <img
-                    src="/images/soul-sanctum-masthead-nativity.png?v=1"
+                    src="/images/soul-sanctum-masthead-gold-classic.png?v=4"
                     alt="Soul Sanctum"
-                    width={1622}
-                    height={176}
+                    width={1415}
+                    height={152}
                     className="h-[26px] sm:h-[32px] md:h-[36px] w-auto max-w-[72vw] object-contain [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_3px_10px_rgba(0,0,0,0.75))]"
                     draggable={false}
                   />
@@ -248,11 +248,11 @@ export const Header: React.FC<HeaderProps> = ({
              ===================================================================== */
           <div className={`flex-1 sm:flex-initial flex justify-between ${
             isEditorialMasthead
-              ? 'flex-row items-center gap-2 sm:gap-6'
+              ? 'flex-row items-center gap-3 sm:gap-6'
               : 'flex-col sm:flex-row items-stretch sm:items-start gap-3 sm:gap-6'
           }`}>
             
-            {/* Brand Lockup Row + Liturgical Day Title Aligned Under Text Column */}
+            {/* Left Zone: Brand Lockup Row + Liturgical Day Title */}
             <div className="flex items-center sm:items-start justify-between gap-2 sm:gap-3 min-w-0">
               <div className={`flex ${
                 isEditorialMasthead
@@ -277,14 +277,18 @@ export const Header: React.FC<HeaderProps> = ({
                     >
                       <span className="sr-only">Soul Sanctum</span>
                       <img
-                        src="/images/soul-sanctum-masthead-nativity.png?v=1"
+                        src={
+                          isLightEditorialMasthead
+                            ? '/images/soul-sanctum-masthead-indigo-gold.png?v=4'
+                            : '/images/soul-sanctum-masthead-gold-classic.png?v=4'
+                        }
                         alt="Soul Sanctum"
-                        width={1622}
-                        height={176}
+                        width={1415}
+                        height={152}
                         draggable={false}
                         className={`w-auto object-contain object-left ${
                           isLightEditorialMasthead
-                            ? 'h-[26px] sm:h-[32px] lg:h-[38px] xl:h-[42px] max-w-[60vw] sm:max-w-[360px] xl:max-w-[420px] [filter:drop-shadow(0_1px_1.5px_rgba(45,28,8,0.28))]'
+                            ? 'h-[26px] sm:h-[32px] lg:h-[38px] xl:h-[42px] max-w-[60vw] sm:max-w-[360px] xl:max-w-[420px] [filter:drop-shadow(0_1px_1px_rgba(30,27,75,0.12))]'
                             : isEditorialMasthead
                               ? 'h-[26px] sm:h-[32px] lg:h-[38px] xl:h-[42px] max-w-[58vw] sm:max-w-[360px] xl:max-w-[410px] [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_4px_12px_rgba(0,0,0,0.78))]'
                               : 'h-[30px] sm:h-[38px] md:h-[44px] lg:h-[48px] max-w-[68vw] sm:max-w-[390px] md:max-w-[450px] [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]'
@@ -293,50 +297,50 @@ export const Header: React.FC<HeaderProps> = ({
                     </h1>
                   </div>
 
-                  {!isEditorialMasthead && (
-                    <>
-                      <div className="flex flex-col pt-0 -mt-0.5">
-                        <span className="text-sm sm:text-lg md:text-xl font-serif not-italic text-white font-semibold tracking-wide drop-shadow-md">
-                          {mottoText}
-                        </span>
-                        <span className="text-xs sm:text-base md:text-[17px] font-serif not-italic font-semibold text-[#D4AF37] tracking-wide drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] mt-0.5">
-                          {mottoCitation}
-                        </span>
-                      </div>
-
-                      {/* Liturgical Day Title Aligned With Left Text Column */}
-                      <div className="flex flex-col items-start gap-0.5 text-left pt-2">
-                        <span className="font-serif font-bold text-xs sm:text-sm text-white leading-snug whitespace-normal sm:whitespace-nowrap [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]">
-                          {mainTitlePart}
-                        </span>
-
-                        {memorialPart && (
-                          <span className="font-serif font-bold not-italic text-xs sm:text-sm text-white leading-snug whitespace-normal sm:whitespace-nowrap [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]">
-                            {memorialPart}
+                    {!isEditorialMasthead && (
+                      <>
+                        <div className="flex flex-col pt-0 -mt-0.5">
+                          <span className="text-sm sm:text-lg md:text-xl font-serif not-italic text-white font-semibold tracking-wide drop-shadow-md">
+                            {mottoText}
                           </span>
-                        )}
-                      </div>
-                    </>
-                  )}
+                          <span className="text-xs sm:text-base md:text-[17px] font-serif not-italic font-semibold text-[#D4AF37] tracking-wide drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] mt-0.5">
+                            {mottoCitation}
+                          </span>
+                        </div>
+
+                        {/* Liturgical Day Title Aligned With Left Text Column */}
+                        <div className="flex flex-col items-start gap-0.5 text-left pt-2">
+                          <span className="font-serif font-bold text-xs sm:text-sm text-white leading-snug whitespace-normal sm:whitespace-nowrap [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]">
+                            {mainTitlePart}
+                          </span>
+
+                          {memorialPart && (
+                            <span className="font-serif font-bold not-italic text-xs sm:text-sm text-white leading-snug whitespace-normal sm:whitespace-nowrap [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]">
+                              {memorialPart}
+                            </span>
+                          )}
+                        </div>
+                      </>
+                    )}
                 </div>
               </div>
             </div>
 
-            {/* Liturgical Calendar Trigger at Right */}
+            {/* Right Zone: Liturgical Calendar Trigger */}
             <div className={`relative z-20 flex flex-col gap-1 text-xs shrink-0 ${
               isEditorialMasthead
                 ? 'mt-0 items-end w-auto self-center'
                 : 'mt-auto sm:mt-0 items-end w-full sm:w-auto self-end sm:self-start'
             }`}>
-              <div className="flex items-center justify-end">
-                {renderCalendarTrigger(false)}
-              </div>
-
-              {voiceToast && (
-                <div className="px-3 py-1 rounded-lg bg-amber-950/90 border border-amber-400/60 text-amber-100 text-[11px] font-serif shadow-lg animate-fadeIn">
-                  Active Lector Voice: <span className="font-bold text-amber-300">{voiceToast}</span>
+                <div className="flex items-center justify-end">
+                  {renderCalendarTrigger(false)}
                 </div>
-              )}
+
+                {voiceToast && (
+                  <div className="px-3 py-1 rounded-lg bg-amber-950/90 border border-amber-400/60 text-amber-100 text-[11px] font-serif shadow-lg animate-fadeIn">
+                    Active Lector Voice: <span className="font-bold text-amber-300">{voiceToast}</span>
+                  </div>
+                )}
 
               {onOpenAdoration && activeEstablishingImageId === 'our-lady-monstrance-connors' && (
                 <div className="flex flex-col items-start sm:items-end mt-3 sm:mt-32 md:mt-40 lg:mt-44 w-full sm:max-w-[220px] md:max-w-[235px]">
@@ -395,7 +399,6 @@ export const Header: React.FC<HeaderProps> = ({
               )}
 
             </div>
-
           </div>
         )}
       </div>

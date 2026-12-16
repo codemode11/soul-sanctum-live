@@ -1,4 +1,15 @@
-process.on("uncaughtException", err => { if (!/Stream closed before|WebSocket|turn\.end/i.test(String(err))) throw err; });
+let activeReject = null;
+process.on("uncaughtException", err => {
+  if (/Stream closed before|WebSocket|turn\.end/i.test(String(err))) {
+    if (activeReject) {
+      const r = activeReject;
+      activeReject = null;
+      r(err);
+    }
+    return;
+  }
+  throw err;
+});
 import { MsEdgeTTS, OUTPUT_FORMAT } from '/app/applet/node_modules/msedge-tts/dist/index.js';
 import { execFileSync, spawn } from 'child_process';
 import fs from 'fs';
@@ -29,10 +40,14 @@ async function synthChunk(text, outPath) {
       const { audioStream } = tts.toStream(text, { rate: '-10%', pitch: '-2Hz' });
       const chunks = [];
       await new Promise((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error('TTS chunk timeout')), 15000);
+        const doneReject = err => { activeReject = null; clearTimeout(timer); reject(err); };
+        activeReject = doneReject;
+        const timer = setTimeout(() => doneReject(new Error('TTS chunk timeout')), 15000);
         audioStream.on('data', c => chunks.push(c));
-        let done = false; audioStream.on('end', () => { done = true; clearTimeout(timer); resolve(); }); audioStream.on('close', () => { if (!done) { clearTimeout(timer); reject(new Error('stream closed early')); } });
-        audioStream.on('error', e => { clearTimeout(timer); reject(e); });
+        let done = false;
+        audioStream.on('end', () => { done = true; activeReject = null; clearTimeout(timer); resolve(); });
+        audioStream.on('close', () => { if (!done) doneReject(new Error('stream closed early')); });
+        audioStream.on('error', e => doneReject(e));
       });
       const buf = Buffer.concat(chunks);
       if (buf.length < 1000) throw new Error('Short TTS buffer');
@@ -40,6 +55,7 @@ async function synthChunk(text, outPath) {
       try { tts.close(); } catch {}
       return;
     } catch (err) {
+      activeReject = null;
       try { tts?.close(); } catch {}
       if (attempt === 10) throw err;
       await new Promise(r => setTimeout(r, 500 * attempt));
@@ -48,7 +64,10 @@ async function synthChunk(text, outPath) {
 }
 
 async function synthTTS(text, outPath) {
-  const rawSentences = text.match(/[^.!?]+[.!?]+/g)?.map(s => s.trim()).filter(Boolean) || [text];
+  const spokenText = text
+    .replace(/\bBlessed(?=\s+(?:Sacrament|Virgin|Mother|Trinity|Host|Altar|Eucharist|Carlo|Fulton|Mary|Body|Blood))/gi, 'blessid')
+    .replace(/\bBruges\b/g, 'Brouge');
+  const rawSentences = spokenText.match(/[^.!?]+[.!?]+/g)?.map(s => s.trim()).filter(Boolean) || [spokenText];
   const chunks = [];
   for (const s of rawSentences) {
     if (s.length <= 155) { chunks.push(s); continue; }
@@ -174,7 +193,7 @@ execFileSync('convert', [
   '-font', FONT_BOLD, '-pointsize', cfg.posterTitleSize || '84', '-kerning', '1', '-fill', '#ffffff', '-annotate', '+0+180', cfg.posterTitle,
   '-font', FONT_REG, '-pointsize', '30', '-kerning', '6', '-fill', '#e3c78a', '-annotate', '+0+312', cfg.posterSub,
   '-gravity', 'south',
-  '-font', FONT_REG, '-pointsize', '25', '-kerning', '5', '-fill', '#d8b97a', '-annotate', '+0+84', 'SOUL SANCTUM',
+  '(', '/app/applet/public/images/soul-sanctum-masthead-gold.png', '-resize', '310x', ')', '-geometry', '+0+78', '-compose', 'Over', '-composite',
   '-fill', 'rgba(212,178,112,0.55)', '-draw', 'rectangle 400,1782 680,1784',
   '-font', FONT_ITAL, '-pointsize', '36', '-kerning', '0.5', '-fill', '#f5efe0', '-annotate', '+0+184', cfg.posterTagline,
   '-quality', '92', posterOut
@@ -196,10 +215,18 @@ for (const m of meta) {
     '-fill', 'rgba(212,178,112,0.48)', '-draw', 'rectangle 390,138 690,140',
   ];
   if (m.heading) {
-    args.push('-font', FONT_BOLD, '-pointsize', m.isPrayer ? '54' : '74', '-kerning', '1', '-fill', '#ffffff', '-annotate', '+0+164', m.heading);
-  }
-  if (m.sub) {
-    args.push('-font', FONT_REG, '-pointsize', m.isPrayer ? '20' : '27', '-kerning', m.isPrayer ? '3' : '5', '-fill', '#e3c78a', '-annotate', m.isPrayer ? '+0+246' : '+0+274', m.sub);
+    const hLen = m.heading.length;
+    const autoSize = m.isPrayer
+      ? (hLen > 20 ? 44 : 52)
+      : (hLen <= 14 ? 72 : hLen <= 17 ? 62 : hLen <= 20 ? 54 : hLen <= 24 ? 46 : 40);
+    const hSize = String(m.headingSize || autoSize);
+    const subY = m.isPrayer ? '+0+242' : (Number(hSize) <= 54 ? '+0+246' : '+0+274');
+    args.push('-font', FONT_BOLD, '-pointsize', hSize, '-kerning', '1', '-fill', '#ffffff', '-annotate', '+0+164', m.heading);
+    if (m.sub) {
+      args.push('-font', FONT_REG, '-pointsize', m.isPrayer ? '20' : '26', '-kerning', m.isPrayer ? '3' : '4.5', '-fill', '#e3c78a', '-annotate', subY, m.sub);
+    }
+  } else if (m.sub) {
+    args.push('-font', FONT_REG, '-pointsize', m.isPrayer ? '20' : '26', '-kerning', m.isPrayer ? '3' : '4.5', '-fill', '#e3c78a', '-annotate', '+0+246', m.sub);
   }
   args.push(
     '-gravity', 'south',
