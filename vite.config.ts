@@ -11,8 +11,8 @@ import {
   isEssayRequest,
   searchCatholicInternet,
   WebResearchSource,
-} from './src/utils/catholicInternetResearch';
-import { fetchLiveCatholicFacebookPosts } from './src/utils/catholicFacebookFeedServer';
+} from './src/utils/catholicInternetResearch.ts';
+import { fetchLiveCatholicFacebookPosts } from './src/utils/catholicFacebookFeedServer.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

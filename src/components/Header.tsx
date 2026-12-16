@@ -244,95 +244,123 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         ) : (
           /* =====================================================================
-             CLASSIC SANCTUM SPLIT LAYOUT (DEFAULT) — RESPONSIVE MOBILE & DESKTOP
+             CENTERED BROADSHEET MASTHEAD LAYOUT (DEFAULT) — RESPONSIVE MOBILE & DESKTOP
              ===================================================================== */
-          <div className={`flex-1 sm:flex-initial flex justify-between ${
-            isEditorialMasthead
-              ? 'flex-row items-center gap-3 sm:gap-6'
-              : 'flex-col sm:flex-row items-stretch sm:items-start gap-3 sm:gap-6'
-          }`}>
-            
-            {/* Left Zone: Brand Lockup Row + Liturgical Day Title */}
-            <div className="flex items-center sm:items-start justify-between gap-2 sm:gap-3 min-w-0">
-              <div className={`flex ${
-                isEditorialMasthead
-                  ? 'items-center'
-                  : 'items-center sm:items-start'
-              }`}>
-                <div className={`${
-                  isEditorialMasthead
-                    ? 'flex flex-col justify-center text-left'
-                    : 'space-y-0.5 sm:space-y-1 text-left'
+          <div className="flex-1 sm:flex-initial flex flex-col items-center gap-2 md:grid md:grid-cols-[1fr_auto_1fr] md:items-start md:gap-4">
+            {/* Mobile Top Row (< md): Liturgical Day on Left, Calendar Date on Right */}
+            <div className="w-full flex items-start justify-between gap-3 md:hidden">
+              <div className="flex flex-col items-start text-left min-w-0">
+                <span className={`font-serif font-semibold text-xs leading-snug ${
+                  isLightEditorialMasthead
+                    ? 'text-[#1E1B4B]'
+                    : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
                 }`}>
-                  <div className="relative inline-flex items-center gap-2 sm:gap-3 isolate">
-                    {!isLightEditorialMasthead && (
-                      <div
-                        className="absolute -inset-x-4 sm:-inset-x-5 -inset-y-1.5 sm:-inset-y-2 bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.45)_0%,rgba(245,158,11,0.22)_50%,transparent_78%)] blur-xl pointer-events-none z-0"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <h1
-                      className="relative z-10 select-none transition-all duration-300 flex items-center justify-start text-left"
-                      title="Soul Sanctum — Catholic Sanctuary"
-                    >
-                      <span className="sr-only">Soul Sanctum</span>
-                      <img
-                        src={
-                          isLightEditorialMasthead
-                            ? '/images/soul-sanctum-masthead-indigo-gold.png?v=4'
-                            : '/images/soul-sanctum-masthead-gold-classic.png?v=4'
-                        }
-                        alt="Soul Sanctum"
-                        width={1415}
-                        height={152}
-                        draggable={false}
-                        className={`w-auto object-contain object-left ${
-                          isLightEditorialMasthead
-                            ? 'h-[20px] sm:h-[24px] lg:h-[28px] xl:h-[31px] max-w-[52vw] sm:max-w-[270px] xl:max-w-[310px] [filter:drop-shadow(0_1px_1px_rgba(30,27,75,0.12))]'
-                            : isEditorialMasthead
-                              ? 'h-[20px] sm:h-[24px] lg:h-[28px] xl:h-[31px] max-w-[50vw] sm:max-w-[270px] xl:max-w-[305px] [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_4px_12px_rgba(0,0,0,0.78))]'
-                              : 'h-[24px] sm:h-[28px] md:h-[33px] lg:h-[36px] max-w-[58vw] sm:max-w-[300px] md:max-w-[345px] [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]'
-                        }`}
-                      />
-                    </h1>
-                  </div>
-
-                    {!isEditorialMasthead && (
-                      <>
-                        <div className="flex flex-col pt-0 -mt-0.5">
-                          <span className="text-sm sm:text-lg md:text-xl font-serif not-italic text-white font-semibold tracking-wide drop-shadow-md">
-                            {mottoText}
-                          </span>
-                          <span className="text-xs sm:text-base md:text-[17px] font-serif not-italic font-semibold text-[#D4AF37] tracking-wide drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] mt-0.5">
-                            {mottoCitation}
-                          </span>
-                        </div>
-
-                        {/* Liturgical Day Title Aligned With Left Text Column */}
-                        <div className="flex flex-col items-start gap-0.5 text-left pt-2">
-                          <span className="font-serif font-bold text-xs sm:text-sm text-white leading-snug whitespace-normal sm:whitespace-nowrap [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]">
-                            {mainTitlePart}
-                          </span>
-
-                          {memorialPart && (
-                            <span className="font-serif font-bold not-italic text-xs sm:text-sm text-white leading-snug whitespace-normal sm:whitespace-nowrap [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]">
-                              {memorialPart}
-                            </span>
-                          )}
-                        </div>
-                      </>
-                    )}
-                </div>
+                  {mainTitlePart}
+                </span>
+                {memorialPart && (
+                  <span className={`font-serif font-semibold not-italic text-xs leading-snug ${
+                    isLightEditorialMasthead
+                      ? 'text-[#1E1B4B]'
+                      : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
+                  }`}>
+                    {memorialPart}
+                  </span>
+                )}
+              </div>
+              <div className="shrink-0">
+                {renderCalendarTrigger(false)}
               </div>
             </div>
 
-            {/* Right Zone: Liturgical Calendar Trigger */}
-            <div className={`relative z-20 flex flex-col gap-1 text-xs shrink-0 ${
-              isEditorialMasthead
-                ? 'mt-0 items-end w-auto self-center'
-                : 'mt-auto sm:mt-0 items-end w-full sm:w-auto self-end sm:self-start'
+            {/* Left Zone (Desktop): Daily Liturgical Title (e.g., Late Advent Weekday) */}
+            <div className={`hidden md:flex flex-col items-start gap-0.5 text-left md:justify-self-start min-w-0 ${
+              isEditorialMasthead ? 'md:pt-1.5' : 'md:pt-1'
             }`}>
-                <div className="flex items-center justify-end">
+              <span className={`font-serif font-semibold text-[13px] leading-snug ${
+                isLightEditorialMasthead
+                  ? 'text-[#1E1B4B]'
+                  : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
+              }`}>
+                {mainTitlePart}
+              </span>
+              {memorialPart && (
+                <span className={`font-serif font-semibold not-italic text-[13px] leading-snug ${
+                  isLightEditorialMasthead
+                    ? 'text-[#1E1B4B]'
+                    : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
+                }`}>
+                  {memorialPart}
+                </span>
+              )}
+            </div>
+
+            {/* Center Zone: Soul Sanctum Wordmark + Motto & Scripture Citation */}
+            <div className="flex flex-col items-center justify-center text-center min-w-0 md:justify-self-center">
+              <div className="relative inline-flex items-center justify-center isolate">
+                {!isLightEditorialMasthead && (
+                  <div
+                    className="absolute -inset-x-4 sm:-inset-x-5 -inset-y-1.5 sm:-inset-y-2 bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.45)_0%,rgba(245,158,11,0.22)_50%,transparent_78%)] blur-xl pointer-events-none z-0"
+                    aria-hidden="true"
+                  />
+                )}
+                <h1
+                  className="relative z-10 select-none transition-all duration-300 flex items-center justify-center text-center"
+                  title="Soul Sanctum — Catholic Sanctuary"
+                >
+                  <span className="sr-only">Soul Sanctum</span>
+                  <img
+                    src={
+                      isLightEditorialMasthead
+                        ? '/images/soul-sanctum-masthead-indigo-gold.png?v=4'
+                        : '/images/soul-sanctum-masthead-gold-classic.png?v=4'
+                    }
+                    alt="Soul Sanctum"
+                    width={1415}
+                    height={152}
+                    draggable={false}
+                    className={`w-auto object-contain object-center ${
+                      isLightEditorialMasthead
+                        ? 'h-[25px] sm:h-[30px] lg:h-[35px] xl:h-[39px] max-w-[78vw] sm:max-w-[340px] xl:max-w-[390px] [filter:drop-shadow(0_1px_1px_rgba(30,27,75,0.12))]'
+                        : isEditorialMasthead
+                          ? 'h-[25px] sm:h-[30px] lg:h-[35px] xl:h-[39px] max-w-[78vw] sm:max-w-[340px] xl:max-w-[385px] [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_4px_12px_rgba(0,0,0,0.78))]'
+                          : 'h-[30px] sm:h-[35px] md:h-[41px] lg:h-[45px] max-w-[82vw] sm:max-w-[375px] md:max-w-[430px] [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]'
+                    }`}
+                  />
+                </h1>
+              </div>
+
+              {/* Motto & Bible Reference Centered Directly Below Soul Sanctum */}
+              <div className={`flex items-baseline justify-center flex-wrap gap-x-2 ${
+                isEditorialMasthead ? 'mt-1' : 'mt-1.5'
+              }`}>
+                <span className={`font-serif not-italic tracking-wide ${
+                  isLightEditorialMasthead
+                    ? 'text-xs sm:text-sm text-[#1E1B4B] font-medium'
+                    : isEditorialMasthead
+                      ? 'text-xs sm:text-sm text-white font-medium drop-shadow-md'
+                      : 'text-sm sm:text-lg md:text-xl text-white font-semibold drop-shadow-md'
+                }`}>
+                  {mottoText}
+                </span>
+                <span className={`font-serif not-italic font-semibold tracking-wide ${
+                  isLightEditorialMasthead
+                    ? 'text-xs sm:text-[13px] text-[#8A6522]'
+                    : isEditorialMasthead
+                      ? 'text-xs sm:text-[13px] text-[#D4AF37] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]'
+                      : 'text-xs sm:text-base md:text-[17px] text-[#D4AF37] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]'
+                }`}>
+                  {mottoCitation}
+                </span>
+              </div>
+            </div>
+
+            {/* Right Zone (Desktop): Liturgical Calendar Trigger + Optional Callouts */}
+            <div className={`relative z-20 flex flex-col gap-1 text-xs shrink-0 w-full md:w-auto items-end md:justify-self-end ${
+              isEditorialMasthead
+                ? 'mt-0 md:pt-1'
+                : 'mt-0'
+            }`}>
+                <div className="hidden md:flex items-center justify-end">
                   {renderCalendarTrigger(false)}
                 </div>
 

@@ -1601,15 +1601,6 @@ export default function App() {
                NEW EDITORIAL BROADSHEET HERO: 1 LARGE MAIN STORY + 3 SMALL STORIES
                ===================================================================== */
             (() => {
-              const cleanLiturgicalTitle = currentMassReading.liturgicalDay
-                .replace(/\s*\(Blessed Virgin Mary on Saturday\)/gi, '')
-                .trim();
-              const liturgicalTitleParts = cleanLiturgicalTitle
-                .split(/\s*\/\s*/)
-                .filter(Boolean);
-              const mottoText = activeScheduledMasthead?.mottoText || 'Pray without ceasing.';
-              const mottoCitation = activeScheduledMasthead?.mottoCitation || '1 Thessalonians 5:17';
-
               const openMainStory = () => {
                 setActiveCatholicArticleSourceId(featuredMastheadArticle.sourceId);
                 setActiveCatholicArticleId(featuredMastheadArticle.id);
@@ -1620,31 +1611,10 @@ export default function App() {
               return (
                 <section
                   aria-label="Featured Sunday Catholic Stories"
-                  className="w-full max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-8 pt-1 sm:pt-2 pointer-events-auto lg:flex-1 lg:min-h-0 lg:flex lg:flex-col"
+                  className="w-full max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-8 pt-1.5 sm:pt-2 pointer-events-auto lg:flex-1 lg:min-h-0 lg:flex lg:flex-col"
                 >
-                  {/* Quiet Institutional Motto & Daily Liturgical Ribbon */}
-                  <div className="shrink-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 pb-2.5 mb-3.5 border-b border-indigo-200/80">
-                    <div className="flex items-baseline flex-wrap gap-x-2">
-                      <span className="font-serif text-xs sm:text-sm text-[#1E1B4B] font-medium tracking-wide">
-                        {mottoText}
-                      </span>
-                      <span className="font-serif text-xs sm:text-[13px] font-semibold text-[#8A6522] tracking-wide">
-                        {mottoCitation}
-                      </span>
-                    </div>
-                    <span className="font-serif text-xs sm:text-[13px] font-semibold text-[#1E1B4B] sm:text-right">
-                      {liturgicalTitleParts.map((part, idx) => (
-                        <React.Fragment key={`${part}-${idx}`}>
-                          {idx > 0 && (
-                            <span className="mx-2 text-indigo-400 font-normal select-none" aria-hidden="true">
-                              |
-                            </span>
-                          )}
-                          {part}
-                        </React.Fragment>
-                      ))}
-                    </span>
-                  </div>
+                  {/* Clean Editorial Hairline Divider Beneath Masthead */}
+                  <div className="shrink-0 border-t border-indigo-200/80 mb-3" aria-hidden="true" />
 
                   {/* 1 Expansive Main Story (~74%) + 3 Compact Small Stories (~26%) — Fills Full Viewport Cleanly */}
                   <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,2.75fr)_minmax(270px,1fr)] xl:grid-cols-[minmax(0,2.85fr)_minmax(295px,1fr)] gap-4 lg:gap-6 items-stretch">
