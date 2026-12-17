@@ -92,7 +92,7 @@ export const Header: React.FC<HeaderProps> = ({
     isLightEditorialMasthead ||
     activeEstablishingImageId === 'christ-the-king-main-story';
 
-  const renderCalendarTrigger = (forceDark = false) => {
+  const renderCalendarTrigger = (forceDark = false, flushBottom = false) => {
     const useLightStyle = isLightEditorialMasthead && !forceDark;
 
     return (
@@ -102,7 +102,9 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={() => setIsCalendarOpen(!isCalendarOpen)}
           title={`Catholic Liturgical Calendar — ${formattedDate} (${colorMeta.name})`}
           aria-expanded={isCalendarOpen}
-          className={`inline-flex items-center gap-2 py-1 border-0 outline-none focus:outline-none bg-transparent shadow-none transition-colors duration-200 cursor-pointer ${
+          className={`inline-flex items-center gap-2 border-0 outline-none focus:outline-none bg-transparent shadow-none transition-colors duration-200 cursor-pointer ${
+            flushBottom ? 'py-0 leading-tight' : 'py-1'
+          } ${
             useLightStyle
               ? 'text-[#1E1B4B] hover:text-[#3730A3]'
               : 'text-white hover:text-amber-200 [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.85))]'
@@ -246,11 +248,11 @@ export const Header: React.FC<HeaderProps> = ({
           /* =====================================================================
              CENTERED BROADSHEET MASTHEAD LAYOUT (DEFAULT) — RESPONSIVE MOBILE & DESKTOP
              ===================================================================== */
-          <div className="flex-1 sm:flex-initial flex flex-col items-center gap-2 md:grid md:grid-cols-[1fr_auto_1fr] md:items-start md:gap-4">
+          <div className="flex-1 sm:flex-initial flex flex-col items-center gap-2 md:grid md:grid-cols-[1fr_auto_1fr] md:items-end md:gap-x-4 md:gap-y-0">
             {/* Mobile Top Row (< md): Liturgical Day on Left, Calendar Date on Right */}
-            <div className="w-full flex items-start justify-between gap-3 md:hidden">
+            <div className="w-full flex items-center justify-between gap-3 md:hidden">
               <div className="flex flex-col items-start text-left min-w-0">
-                <span className={`font-serif font-semibold text-xs leading-snug ${
+                <span className={`font-serif font-semibold text-xs leading-tight ${
                   isLightEditorialMasthead
                     ? 'text-[#1E1B4B]'
                     : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
@@ -258,7 +260,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {mainTitlePart}
                 </span>
                 {memorialPart && (
-                  <span className={`font-serif font-semibold not-italic text-xs leading-snug ${
+                  <span className={`font-serif font-semibold not-italic text-xs leading-tight ${
                     isLightEditorialMasthead
                       ? 'text-[#1E1B4B]'
                       : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
@@ -268,15 +270,13 @@ export const Header: React.FC<HeaderProps> = ({
                 )}
               </div>
               <div className="shrink-0">
-                {renderCalendarTrigger(false)}
+                {renderCalendarTrigger(false, true)}
               </div>
             </div>
 
-            {/* Left Zone (Desktop): Daily Liturgical Title (e.g., Late Advent Weekday) */}
-            <div className={`hidden md:flex flex-col items-start gap-0.5 text-left md:justify-self-start min-w-0 ${
-              isEditorialMasthead ? 'md:pt-1.5' : 'md:pt-1'
-            }`}>
-              <span className={`font-serif font-semibold text-[13px] leading-snug ${
+            {/* Left Zone (Desktop): Daily Liturgical Title (Level with the Bible Verse Row) */}
+            <div className="hidden md:flex flex-col items-start gap-0.5 text-left md:row-start-1 md:col-start-1 md:justify-self-start md:self-end min-w-0">
+              <span className={`font-serif font-semibold text-[13px] leading-tight ${
                 isLightEditorialMasthead
                   ? 'text-[#1E1B4B]'
                   : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
@@ -284,7 +284,7 @@ export const Header: React.FC<HeaderProps> = ({
                 {mainTitlePart}
               </span>
               {memorialPart && (
-                <span className={`font-serif font-semibold not-italic text-[13px] leading-snug ${
+                <span className={`font-serif font-semibold not-italic text-[13px] leading-tight ${
                   isLightEditorialMasthead
                     ? 'text-[#1E1B4B]'
                     : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
@@ -295,7 +295,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             {/* Center Zone: Soul Sanctum Wordmark + Motto & Scripture Citation */}
-            <div className="flex flex-col items-center justify-center text-center min-w-0 md:justify-self-center">
+            <div className="flex flex-col items-center justify-center text-center min-w-0 md:row-start-1 md:col-start-2 md:justify-self-center md:self-end">
               <div className="relative inline-flex items-center justify-center isolate">
                 {!isLightEditorialMasthead && (
                   <div
@@ -330,10 +330,10 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
 
               {/* Motto & Bible Reference Centered Directly Below Soul Sanctum */}
-              <div className={`flex items-baseline justify-center flex-wrap gap-x-2 ${
+              <div className={`flex items-baseline justify-center flex-wrap gap-x-2 leading-tight ${
                 isEditorialMasthead ? 'mt-1' : 'mt-1.5'
               }`}>
-                <span className={`font-serif not-italic tracking-wide ${
+                <span className={`font-serif not-italic tracking-wide leading-tight ${
                   isLightEditorialMasthead
                     ? 'text-xs sm:text-sm text-[#1E1B4B] font-medium'
                     : isEditorialMasthead
@@ -342,7 +342,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}>
                   {mottoText}
                 </span>
-                <span className={`font-serif not-italic font-semibold tracking-wide ${
+                <span className={`font-serif not-italic font-semibold tracking-wide leading-tight ${
                   isLightEditorialMasthead
                     ? 'text-xs sm:text-[13px] text-[#8A6522]'
                     : isEditorialMasthead
@@ -354,16 +354,20 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             </div>
 
-            {/* Right Zone (Desktop): Liturgical Calendar Trigger + Optional Callouts */}
-            <div className={`relative z-20 flex flex-col gap-1 text-xs shrink-0 w-full md:w-auto items-end md:justify-self-end ${
-              isEditorialMasthead
-                ? 'mt-0 md:pt-1'
-                : 'mt-0'
-            }`}>
-                <div className="hidden md:flex items-center justify-end">
-                  {renderCalendarTrigger(false)}
-                </div>
+            {/* Right Zone (Desktop): Liturgical Calendar Trigger (Level with the Bible Verse Row) */}
+            <div className="hidden md:flex relative z-20 items-end justify-end shrink-0 md:row-start-1 md:col-start-3 md:justify-self-end md:self-end">
+              {renderCalendarTrigger(false, true)}
+            </div>
 
+            {/* Secondary Right Zone (Optional Callouts Below Masthead Row) */}
+            {(voiceToast ||
+              (onOpenAdoration && activeEstablishingImageId === 'our-lady-monstrance-connors') ||
+              (onOpenAdoration &&
+                activeEstablishingImageId !== 'faith-scholarship-science' &&
+                activeEstablishingImageId !== 'pope-leo-peru-homecoming' &&
+                activeEstablishingImageId !== 'our-lady-monstrance-connors' &&
+                !isEditorialMasthead)) && (
+              <div className="relative z-20 flex flex-col gap-1 text-xs shrink-0 w-full md:w-auto items-end md:row-start-2 md:col-start-3 md:justify-self-end">
                 {voiceToast && (
                   <div className="px-3 py-1 rounded-lg bg-amber-950/90 border border-amber-400/60 text-amber-100 text-[11px] font-serif shadow-lg animate-fadeIn">
                     Active Lector Voice: <span className="font-bold text-amber-300">{voiceToast}</span>
@@ -425,8 +429,8 @@ export const Header: React.FC<HeaderProps> = ({
                   </div>
                 </div>
               )}
-
-            </div>
+              </div>
+            )}
           </div>
         )}
       </div>
