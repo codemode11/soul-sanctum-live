@@ -115,7 +115,7 @@ export const Header: React.FC<HeaderProps> = ({
               useLightStyle ? 'text-[#8A6522]' : 'text-amber-300'
             }`}
           />
-          <span className="font-serif font-semibold text-xs sm:text-[13px] whitespace-nowrap leading-none">
+          <span className="font-serif font-semibold text-[12.6px] sm:text-[13.65px] whitespace-nowrap leading-none">
             <span className="sm:hidden">{formattedCompactDate}</span>
             <span className="hidden sm:inline">{formattedDate}</span>
           </span>
@@ -148,10 +148,10 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Website Masthead */}
       <div className={`relative z-10 w-full mx-auto flex flex-col ${
         isLightEditorialMasthead
-          ? 'max-w-[1420px] pt-3 pb-1 sm:pt-3.5 sm:pb-1.5 lg:pt-2.5 lg:pb-1 px-4 sm:px-6 lg:px-8 flex-initial'
+          ? 'max-w-[1420px] pt-5 pb-1.5 sm:pt-7 sm:pb-2 lg:pt-8 lg:pb-2 px-4 sm:px-6 lg:px-8 flex-initial'
           : isEditorialMasthead
-            ? 'max-w-[1440px] pt-3.5 pb-2 sm:pt-5 sm:pb-2.5 lg:pt-5 lg:pb-3 xl:pt-6 px-3.5 sm:px-6 lg:px-10 xl:px-14 flex-initial'
-            : 'max-w-7xl pt-6 pb-2.5 sm:pt-9 sm:pb-5 md:pt-10 md:pb-6 px-5 sm:px-10 md:px-12 lg:px-14 flex-1 sm:flex-initial'
+            ? 'max-w-[1440px] pt-5 pb-2 sm:pt-7 sm:pb-2.5 lg:pt-8 lg:pb-3 xl:pt-9 px-3.5 sm:px-6 lg:px-10 xl:px-14 flex-initial'
+            : 'max-w-7xl pt-7 pb-2.5 sm:pt-10 sm:pb-5 md:pt-12 md:pb-6 px-5 sm:px-10 md:px-12 lg:px-14 flex-1 sm:flex-initial'
       }`}>
         {layoutVariant === 'solemn-centered' ? (
           /* =====================================================================
@@ -252,7 +252,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Mobile Top Row (< md): Liturgical Day on Left, Calendar Date on Right */}
             <div className="w-full flex items-center justify-between gap-3 md:hidden">
               <div className="flex flex-col items-start text-left min-w-0">
-                <span className={`font-serif font-semibold text-xs leading-tight ${
+                <span className={`font-serif font-semibold text-[12.6px] leading-tight ${
                   isLightEditorialMasthead
                     ? 'text-[#1E1B4B]'
                     : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
@@ -260,7 +260,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {mainTitlePart}
                 </span>
                 {memorialPart && (
-                  <span className={`font-serif font-semibold not-italic text-xs leading-tight ${
+                  <span className={`font-serif font-semibold not-italic text-[12.6px] leading-tight ${
                     isLightEditorialMasthead
                       ? 'text-[#1E1B4B]'
                       : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
@@ -276,7 +276,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* Left Zone (Desktop): Daily Liturgical Title (Level with the Bible Verse Row) */}
             <div className="hidden md:flex flex-col items-start gap-0.5 text-left md:row-start-1 md:col-start-1 md:justify-self-start md:self-end min-w-0">
-              <span className={`font-serif font-semibold text-[13px] leading-tight ${
+              <span className={`font-serif font-semibold text-[13.65px] leading-tight ${
                 isLightEditorialMasthead
                   ? 'text-[#1E1B4B]'
                   : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
@@ -284,7 +284,7 @@ export const Header: React.FC<HeaderProps> = ({
                 {mainTitlePart}
               </span>
               {memorialPart && (
-                <span className={`font-serif font-semibold not-italic text-[13px] leading-tight ${
+                <span className={`font-serif font-semibold not-italic text-[13.65px] leading-tight ${
                   isLightEditorialMasthead
                     ? 'text-[#1E1B4B]'
                     : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
@@ -320,10 +320,10 @@ export const Header: React.FC<HeaderProps> = ({
                     draggable={false}
                     className={`w-auto object-contain object-center ${
                       isLightEditorialMasthead
-                        ? 'h-[25px] sm:h-[30px] lg:h-[35px] xl:h-[39px] max-w-[78vw] sm:max-w-[340px] xl:max-w-[390px] [filter:drop-shadow(0_1px_1px_rgba(30,27,75,0.12))]'
+                        ? 'h-[23.75px] sm:h-[28.5px] lg:h-[33.25px] xl:h-[37px] max-w-[78vw] sm:max-w-[323px] xl:max-w-[370px] [filter:drop-shadow(0_1px_1px_rgba(30,27,75,0.12))]'
                         : isEditorialMasthead
-                          ? 'h-[25px] sm:h-[30px] lg:h-[35px] xl:h-[39px] max-w-[78vw] sm:max-w-[340px] xl:max-w-[385px] [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_4px_12px_rgba(0,0,0,0.78))]'
-                          : 'h-[30px] sm:h-[35px] md:h-[41px] lg:h-[45px] max-w-[82vw] sm:max-w-[375px] md:max-w-[430px] [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]'
+                          ? 'h-[23.75px] sm:h-[28.5px] lg:h-[33.25px] xl:h-[37px] max-w-[78vw] sm:max-w-[323px] xl:max-w-[366px] [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_4px_12px_rgba(0,0,0,0.78))]'
+                          : 'h-[28.5px] sm:h-[33.25px] md:h-[39px] lg:h-[42.75px] max-w-[82vw] sm:max-w-[356px] md:max-w-[408px] [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]'
                     }`}
                   />
                 </h1>
@@ -335,19 +335,19 @@ export const Header: React.FC<HeaderProps> = ({
               }`}>
                 <span className={`font-serif not-italic tracking-wide leading-tight ${
                   isLightEditorialMasthead
-                    ? 'text-xs sm:text-sm text-[#1E1B4B] font-medium'
+                    ? 'text-[12.6px] sm:text-[14.7px] text-[#1E1B4B] font-medium'
                     : isEditorialMasthead
-                      ? 'text-xs sm:text-sm text-white font-medium drop-shadow-md'
-                      : 'text-sm sm:text-lg md:text-xl text-white font-semibold drop-shadow-md'
+                      ? 'text-[12.6px] sm:text-[14.7px] text-white font-medium drop-shadow-md'
+                      : 'text-[14.7px] sm:text-[18.9px] md:text-[21px] text-white font-semibold drop-shadow-md'
                 }`}>
                   {mottoText}
                 </span>
                 <span className={`font-serif not-italic font-semibold tracking-wide leading-tight ${
                   isLightEditorialMasthead
-                    ? 'text-xs sm:text-[13px] text-[#8A6522]'
+                    ? 'text-[12.6px] sm:text-[13.65px] text-[#8A6522]'
                     : isEditorialMasthead
-                      ? 'text-xs sm:text-[13px] text-[#D4AF37] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]'
-                      : 'text-xs sm:text-base md:text-[17px] text-[#D4AF37] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]'
+                      ? 'text-[12.6px] sm:text-[13.65px] text-[#D4AF37] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]'
+                      : 'text-[12.6px] sm:text-[16.8px] md:text-[17.85px] text-[#D4AF37] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]'
                 }`}>
                   {mottoCitation}
                 </span>

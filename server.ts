@@ -5229,8 +5229,167 @@ app.get('/alcoy-reel', (_req, res) => {
   res.redirect(302, '/alcoy-eucharistic-miracle-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'volterra-eucharistic-miracle-reel',
+  mp4Name: 'volterra-eucharistic-miracle-reel.mp4',
+  posterName: 'volterra-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Volterra-1472-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Volterra-1472-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Volterra (1472) — The Elevated Hosts | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Animated Short Video 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Volterra (1472)',
+  summaryHtml: 'Animated short video from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> with ambient golden embers, continuous camera motion, and seamless dissolves—recounting 1472 in Tuscany when a soldier hurled a stolen ivory ciborium against the cathedral wall and the consecrated Hosts rose suspended in blinding light, bringing the soldier to weep in repentance.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 03s • 18.2 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Volterra, Italy (1472) — The Elevated Hosts
+
+In 1472, mercenary soldiers sacked the Tuscan city of Volterra. One soldier forced open the cathedral tabernacle, stole an ivory ciborium, and hurled the consecrated Hosts against the outer stone wall—but instantly the Sacred Hosts rose into the air, suspended in blinding light before Friar Biagio Lisci and stunned citizens.
+
+Overcome by awe, the soldier fell weeping to the stones in repentance. Reverently gathered and returned to the cathedral altar, the miracle remains preserved in Volterra’s historic archives.
+
+Closing Prayer:
+Lord Jesus Christ, who raised Your wounded Hosts in gentle majesty at Volterra, melt every hardened heart with sorrow for sin, and keep us faithful before Your altar. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #Volterra #Italy #CantiqueDeJeanRacine #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/volterra-reel', (_req, res) => {
+  res.redirect(302, '/volterra-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'ponferrada-eucharistic-miracle-reel',
+  mp4Name: 'ponferrada-eucharistic-miracle-reel.mp4',
+  posterName: 'ponferrada-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Ponferrada-1533-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Ponferrada-1533-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Ponferrada (1533) — Lights Over the Brambles | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Animated Short Video 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Ponferrada (1533)',
+  summaryHtml: 'Animated short video from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> with ambient golden embers, continuous camera motion, and seamless dissolves—recounting 1533 in Spain when stolen consecrated Hosts hidden in wild blackberry brambles on the Arenal Field shone with nocturnal flames and hovering white doves until local miller Nogaledo recovered them unharmed.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 07s • 11.4 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Ponferrada, Spain (1533) — Lights Over the Brambles
+
+In 1533 in Ponferrada, greed moved Juan de Benavente to steal his parish’s wooden tabernacle and silver ciborium. Unable to sink them in the Sil River, he hid the Sacred Hosts in thick brambles on the Arenal Field—where mysterious flames burned by night and white doves hovered by day.
+
+Guided to the thorns, miller Nogaledo recovered the Hosts unharmed, the thief publicly confessed in repentance, and townsfolk built a chapel on the field.
+
+Closing Prayer:
+Lord Jesus Christ, who revealed Your hidden presence at Ponferrada with heavenly light and gentle doves, lead lost souls back to contrition, and teach us to adore You in truth. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #Ponferrada #Spain #AveVerumCorpus #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/ponferrada-reel', (_req, res) => {
+  res.redirect(302, '/ponferrada-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'erding-eucharistic-miracle-reel',
+  mp4Name: 'erding-eucharistic-miracle-reel.mp4',
+  posterName: 'erding-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Erding-1417-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Erding-1417-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Erding (1417) — The Hovering Host | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Animated Short Video 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Erding (1417)',
+  summaryHtml: 'Animated short video from <em>The Eucharistic Miracles of the World</em> underscored by <strong>J. S. Bach’s <em>Air on the G String</em></strong> with ambient golden embers, continuous camera motion, and seamless dissolves—recounting Holy Thursday 1417 in Bavaria when a stolen consecrated Host slipped from a remorseful peasant’s coat and hovered ablaze with light until the Bishop of Freising arrived to receive It on his golden paten.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 03s • 8.8 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Erding, Germany (1417) — The Hovering Host
+
+On Holy Thursday in 1417, an ignorant Bavarian peasant hid a consecrated Host in his coat, mistaking it for a charm for prosperity. Stricken with remorse on the road, he beheld the Sacred Host slip free and hover ablaze with light above the earth.
+
+Only when the Bishop of Freising arrived in solemn prayer did the Host descend onto his golden paten. Beside that wayside field, the faithful raised the Sanctuary of the Holy Blood.
+
+Closing Prayer:
+Lord Jesus Christ, who shone above the Bavarian road on Holy Thursday, purify our hearts from superstition and fear, and grant us childlike reverence at Your table. Amen.
+
+Music: J. S. Bach — Air on the G String
+
+#EucharisticMiraclesOfTheWorld #Erding #Germany #Bach #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/erding-reel', (_req, res) => {
+  res.redirect(302, '/erding-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'gerona-eucharistic-miracle-reel',
+  mp4Name: 'gerona-eucharistic-miracle-reel.mp4',
+  posterName: 'gerona-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Gerona-1297-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Gerona-1297-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Gerona (1297) — El Sant Dubte | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Animated Short Video 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Gerona (1297)',
+  summaryHtml: 'Animated short video from <em>The Eucharistic Miracles of the World</em> underscored by <strong>W. A. Mozart’s <em>Ave Verum Corpus</em></strong> with ambient golden embers, continuous camera motion, and seamless dissolves—recounting 1297 at Gerona’s Benedictine monastery of San Daniele when a doubting celebrant’s consecrated Host transformed into living crimson Flesh witnessed upon the altar corporal and venerated for centuries as <em>El Sant Dubte</em>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 05s • 8.6 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Gerona, Spain (1297) — El Sant Dubte
+
+In 1297 at Gerona’s Benedictine monastery of San Daniele, a priest celebrating Mass felt sudden doubt over Christ’s Real Presence. As he moved to consume the consecrated Host, it swelled into living flesh upon his tongue.
+
+Trembling, he wrapped the Host in an altar corporal while a silent nun watched from the gallery above—and afterward beheld crimson Flesh dripping with fresh Blood. Verified by the Bishop, the relic was revered for over six centuries as El Sant Dubte.
+
+Closing Prayer:
+Lord Jesus Christ, who answered a priest’s wavering heart in Gerona with Your living Flesh, strengthen our faith when shadows press near, and hold us fast in Your Real Presence. Amen.
+
+Music: W. A. Mozart — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #Gerona #ElSantDubte #Spain #AveVerumCorpus #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/gerona-reel', (_req, res) => {
+  res.redirect(302, '/gerona-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'marseille-en-beauvaisis-eucharistic-miracle-reel',
+  mp4Name: 'marseille-en-beauvaisis-eucharistic-miracle-reel.mp4',
+  posterName: 'marseille-en-beauvaisis-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Marseille-en-Beauvaisis-1533-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Marseille-en-Beauvaisis-1533-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Marseille-en-Beauvaisis (1533) — The Snow-Cleared Stone | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Animated Short Video 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Marseille-en-Beauvaisis (1533)',
+  summaryHtml: 'Animated short video from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> with ambient golden embers, continuous camera motion, and seamless dissolves—recounting New Year’s Day 1533 in France when villager Jean Moucque noticed a single roadside boulder completely bare of snow during a fierce blizzard and uncovered stolen consecrated Hosts resting completely unharmed beneath it.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 05s • 9.3 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Marseille-en-Beauvaisis, France (1533) — The Snow-Cleared Stone
+
+In late 1532, thieves stole a silver ciborium from the parish of Marseille-en-Beauvaisis and abandoned the Sacred Hosts beneath a roadside boulder. On New Year’s Day amid a blinding blizzard, villager Jean Moucque saw that single stone completely clear of snow.
+
+Lifting the rock, he beheld the consecrated Hosts gleaming intact and dry in the freezing cold. Joyful parishioners escorted Christ home in solemn procession and raised a memorial cross recorded by historian Pierre Louvet.
+
+Closing Prayer:
+Lord Jesus Christ, who sheltered Your Sacred Hosts beneath the winter stone of Beauvaisis, keep Your grace warm within our coldest trials, and draw us home to Your altar. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #MarseilleEnBeauvaisis #France #PanisAngelicus #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/marseille-en-beauvaisis-reel', (_req, res) => {
+  res.redirect(302, '/marseille-en-beauvaisis-eucharistic-miracle-reel');
+});
+
+app.get('/marseille-reel', (_req, res) => {
+  res.redirect(302, '/marseille-en-beauvaisis-eucharistic-miracle-reel');
+});
+
 app.get('/eucharistic-miracles-reels', (_req, res) => {
   const allItems = [
+    { slug: 'volterra-eucharistic-miracle-reel', title: 'Volterra, Italy (1472)', sub: 'The Elevated Hosts • Fauré Cantique de Jean Racine', poster: '/downloads/volterra-eucharistic-miracle-poster.jpg?v=1', mp4File: 'volterra-eucharistic-miracle-reel.mp4', meta: '1m 03s • 18.2 MB' },
+    { slug: 'ponferrada-eucharistic-miracle-reel', title: 'Ponferrada, Spain (1533)', sub: 'Lights Over the Brambles • Byrd Ave Verum Corpus', poster: '/downloads/ponferrada-eucharistic-miracle-poster.jpg?v=1', mp4File: 'ponferrada-eucharistic-miracle-reel.mp4', meta: '1m 07s • 11.4 MB' },
+    { slug: 'erding-eucharistic-miracle-reel', title: 'Erding, Germany (1417)', sub: 'The Hovering Host • Bach Air on the G String', poster: '/downloads/erding-eucharistic-miracle-poster.jpg?v=1', mp4File: 'erding-eucharistic-miracle-reel.mp4', meta: '1m 03s • 8.8 MB' },
+    { slug: 'gerona-eucharistic-miracle-reel', title: 'Gerona, Spain (1297)', sub: 'El Sant Dubte • Mozart Ave Verum Corpus', poster: '/downloads/gerona-eucharistic-miracle-poster.jpg?v=1', mp4File: 'gerona-eucharistic-miracle-reel.mp4', meta: '1m 05s • 8.6 MB' },
+    { slug: 'marseille-en-beauvaisis-eucharistic-miracle-reel', title: 'Marseille-en-Beauvaisis, France (1533)', sub: 'The Snow-Cleared Stone • Franck Panis Angelicus', poster: '/downloads/marseille-en-beauvaisis-eucharistic-miracle-poster.jpg?v=1', mp4File: 'marseille-en-beauvaisis-eucharistic-miracle-reel.mp4', meta: '1m 05s • 9.3 MB' },
     { slug: 'herentals-eucharistic-miracle-reel', title: 'Herentals, Belgium (1412)', sub: 'The Five Hosts in the Shape of a Cross • Gregorian Chant O Salutaris Hostia', poster: '/downloads/herentals-eucharistic-miracle-poster.jpg?v=1', mp4File: 'herentals-eucharistic-miracle-reel.mp4', meta: '1m 17s • 5.2 MB' },
     { slug: 'gorkum-eucharistic-miracle-reel', title: 'Gorkum & El Escorial, Spain (1572)', sub: 'La Sagrada Forma • Fauré Cantique de Jean Racine', poster: '/downloads/gorkum-eucharistic-miracle-poster.jpg?v=1', mp4File: 'gorkum-eucharistic-miracle-reel.mp4', meta: '1m 18s • 5.2 MB' },
     { slug: 'scete-eucharistic-miracle-reel', title: 'Scete Desert, Egypt (4th Century)', sub: 'The Apparition Witnessed by the Desert Fathers • Gregorian Chant O Salutaris Hostia', poster: '/downloads/scete-eucharistic-miracle-poster.jpg?v=2', mp4File: 'scete-eucharistic-miracle-reel.mp4', meta: '1m 11s • 4.5 MB' },
