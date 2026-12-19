@@ -5423,8 +5423,8 @@ registerStandaloneReelRoutes({
   eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
   heading: 'The Eucharistic Miracle of San Mauro La Bruca (1969)',
   summaryHtml: 'Documentary reel from <em>The Eucharistic Miracles of the World</em> underscored by <strong>W. A. Mozart’s <em>Ave Verum Corpus</em></strong> with still Baroque sacred art plates and quiet fades—recounting July 25, 1969 in Campania, Italy, when sixty-three consecrated Hosts stolen from Santa Eufemia church and cast onto a village road were found spotless at dawn and have remained miraculously incorrupt for decades.',
-  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 41s • 6.1 MB)',
-  ver: 1,
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 41s • 6.3 MB)',
+  ver: 2,
   caption: `The Eucharistic Miracle of San Mauro La Bruca, Italy (1969) — The Incorrupt Hosts on the Village Road
 
 On the night of July 25, 1969, thieves broke into the parish church of Santa Eufemia in San Mauro La Bruca, stole the silver ciborium, and scattered sixty-three consecrated Hosts along a dusty country road.
@@ -5457,8 +5457,8 @@ registerStandaloneReelRoutes({
   eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
   heading: 'The Eucharistic Miracle of Silla, Spain (1907)',
   summaryHtml: 'Documentary reel from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> with still Baroque sacred art plates and quiet fades—recounting March 25, 1907 in Valencia, Spain, when consecrated Hosts stolen from Our Lady of the Angels parish were discovered spotless inside an orchard stone wall and remain miraculously incorrupt more than a century later.',
-  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 34s • 5.4 MB)',
-  ver: 1,
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 34s • 6.2 MB)',
+  ver: 2,
   caption: `The Eucharistic Miracle of Silla, Spain (1907) — The Hosts Sheltered in the Stone Wall
 
 On March 25, 1907—the Feast of the Annunciation—thieves forced open the tabernacle of Our Lady of the Angels parish in Silla, Valencia, and stole the silver pyx containing the consecrated Hosts.
@@ -5487,8 +5487,8 @@ registerStandaloneReelRoutes({
   eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
   heading: 'The Eucharistic Miracle of Zaragoza (1427)',
   summaryHtml: 'Documentary reel from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> with still Baroque sacred art plates and quiet fades—recounting 1427 in Aragon, Spain, when a stolen consecrated Host hidden in a wooden chest poured rays of heavenly light through its seams and revealed a radiant vision of the Infant Jesus before Archbishop Dalmau de Mur.',
-  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 39s • 5.3 MB)',
-  ver: 1,
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 39s • 5.9 MB)',
+  ver: 2,
   caption: `The Eucharistic Miracle of Zaragoza, Spain (1427) — La Santa Forma & The Radiant Child
 
 In 1427 in Zaragoza, Spain, a consecrated Host stolen from the church of San Miguel de los Navarros was hidden inside a small wooden chest—until brilliant rays of heavenly light poured through the closed seams.
@@ -5509,9 +5509,9 @@ app.get('/zaragoza-reel', (_req, res) => {
 
 app.get('/eucharistic-miracles-reels', (_req, res) => {
   const allItems = [
-    { slug: 'san-mauro-la-bruca-eucharistic-miracle-reel', title: 'San Mauro La Bruca, Italy (1969)', sub: 'The Incorrupt Hosts on the Village Road • Mozart Ave Verum Corpus', poster: '/downloads/san-mauro-la-bruca-eucharistic-miracle-poster.jpg?v=1', mp4File: 'san-mauro-la-bruca-eucharistic-miracle-reel.mp4', meta: '1m 41s • 6.1 MB' },
-    { slug: 'silla-eucharistic-miracle-reel', title: 'Silla, Spain (1907)', sub: 'The Hosts Sheltered in the Stone Wall • Franck Panis Angelicus', poster: '/downloads/silla-eucharistic-miracle-poster.jpg?v=1', mp4File: 'silla-eucharistic-miracle-reel.mp4', meta: '1m 34s • 5.4 MB' },
-    { slug: 'zaragoza-eucharistic-miracle-reel', title: 'Zaragoza, Spain (1427)', sub: 'La Santa Forma & The Radiant Child • Fauré Cantique de Jean Racine', poster: '/downloads/zaragoza-eucharistic-miracle-poster.jpg?v=1', mp4File: 'zaragoza-eucharistic-miracle-reel.mp4', meta: '1m 39s • 5.3 MB' },
+    { slug: 'san-mauro-la-bruca-eucharistic-miracle-reel', title: 'San Mauro La Bruca, Italy (1969)', sub: 'The Incorrupt Hosts on the Village Road • Mozart Ave Verum Corpus', poster: '/downloads/san-mauro-la-bruca-eucharistic-miracle-poster.jpg?v=2', mp4File: 'san-mauro-la-bruca-eucharistic-miracle-reel.mp4', meta: '1m 41s • 6.3 MB' },
+    { slug: 'silla-eucharistic-miracle-reel', title: 'Silla, Spain (1907)', sub: 'The Hosts Sheltered in the Stone Wall • Franck Panis Angelicus', poster: '/downloads/silla-eucharistic-miracle-poster.jpg?v=2', mp4File: 'silla-eucharistic-miracle-reel.mp4', meta: '1m 34s • 6.2 MB' },
+    { slug: 'zaragoza-eucharistic-miracle-reel', title: 'Zaragoza, Spain (1427)', sub: 'La Santa Forma & The Radiant Child • Fauré Cantique de Jean Racine', poster: '/downloads/zaragoza-eucharistic-miracle-poster.jpg?v=2', mp4File: 'zaragoza-eucharistic-miracle-reel.mp4', meta: '1m 39s • 5.9 MB' },
     { slug: 'scala-eucharistic-miracle-reel', title: 'Scala, Italy (1732)', sub: 'The Signs of the Passion in the Host • Bruckner Locus Iste', poster: '/downloads/scala-eucharistic-miracle-poster.jpg?v=1', mp4File: 'scala-eucharistic-miracle-reel.mp4', meta: '1m 27s • 13.0 MB' },
     { slug: 'volterra-eucharistic-miracle-reel', title: 'Volterra, Italy (1472)', sub: 'The Elevated Hosts • Fauré Cantique de Jean Racine', poster: '/downloads/volterra-eucharistic-miracle-poster.jpg?v=1', mp4File: 'volterra-eucharistic-miracle-reel.mp4', meta: '1m 03s • 18.2 MB' },
     { slug: 'ponferrada-eucharistic-miracle-reel', title: 'Ponferrada, Spain (1533)', sub: 'Lights Over the Brambles • Byrd Ave Verum Corpus', poster: '/downloads/ponferrada-eucharistic-miracle-poster.jpg?v=1', mp4File: 'ponferrada-eucharistic-miracle-reel.mp4', meta: '1m 07s • 11.4 MB' },
@@ -8278,17 +8278,28 @@ function resolveUnifiedVoiceSpec(chosenVoice: string): UnifiedVoiceSpec {
   return exactSpecs['persona-jenny'];
 }
 
-async function synthesizeWithEdgeNeuralTts(
-  text: string,
-  voiceName: string,
-  rate?: string,
-  pitch?: string
-): Promise<Buffer | null> {
-  const normalizedText = text
+function normalizeSpeechTextForTts(text: string): string {
+  return text
     .replace(/\bSts\.\s+(?=[A-Za-z])/gi, 'Saints ')
     .replace(/\bSS\.\s+(?=[A-Z])/g, 'Saints ')
     .replace(/\bSt\.\s+(?=[A-Za-z])/gi, 'Saint ')
     .replace(/\bBl\.\s+(?=[A-Za-z])/gi, 'Blessed ')
+    .replace(/\bVen\.\s+(?=[A-Za-z])/gi, 'Venerable ')
+    .replace(/\bFr\.\s+(?=[A-Za-z])/gi, 'Father ')
+    .replace(/\bCCC\b/g, 'Catechism of the Catholic Church')
+    .replace(/\bCIC\b/g, 'Code of Canon Law')
+    .replace(/\bCan\.\s*(?=\d)/gi, 'Canon ')
+    .replace(/\bMe(?:dj|đ|d)ugorje(['’]s)?\b/gi, (_, poss) => `Medju-goryeh${poss || ''}`)
+    .replace(/\bKraljica\s+Mira\b/gi, 'Kralyeetsa Meera')
+    .replace(/\bPavlovi[ćc]\b/gi, 'Pavlovich')
+    .replace(/\bDragi[ćc]evi[ćc]\b/gi, 'Dragichevich')
+    .replace(/\bIvankovi[ćc]\b/gi, 'Ivankovich')
+    .replace(/\bMijatovi[ćc]\b/gi, 'Miyatovich')
+    .replace(/\b[ČC]olo\b/g, 'Cholo')
+    .replace(/\bMarija\b/g, 'Maria')
+    .replace(/\bMirjana\b/g, 'Miryana')
+    .replace(/\bJakov\b/g, 'Yakov')
+    .replace(/\bVicka\b/g, 'Veetska')
     .replace(/\b(?:Blessed|BLESSED)(?=\s+[A-Z])/g, 'Blessid')
     .replace(/\bblessed(?=\s+(?:are|is|be|art)\b)/gi, 'Blessid')
     .replace(
@@ -8299,6 +8310,15 @@ async function synthesizeWithEdgeNeuralTts(
       /\bblessed(?=\s+(?:virgin|mother|lady|sacrament|trinity|hope|life|soul|souls|martyrs|apostles|saints|angels|fruit|womb|cross|passion|memory|peace|vision|repose|foundation|doorkeeper|theophylact|lord|god|name|queen|heart)\b)/gi,
       'blessid'
     );
+}
+
+async function synthesizeWithEdgeNeuralTts(
+  text: string,
+  voiceName: string,
+  rate?: string,
+  pitch?: string
+): Promise<Buffer | null> {
+  const normalizedText = normalizeSpeechTextForTts(text);
   const safeText = escapeXmlForSsml(normalizedText.slice(0, 1200));
   if (!safeText.trim()) return null;
 
@@ -8351,10 +8371,12 @@ app.post('/api/tts', async (req, res) => {
     }
 
     const chosenVoice = voiceName || 'persona-jenny';
-    const cleanText = text.replace(/<[^>]*>/g, '').replace(/[*_#]/g, '').trim();
+    const cleanText = normalizeSpeechTextForTts(
+      text.replace(/<[^>]*>/g, '').replace(/[*_#]/g, '').trim()
+    );
     const spec = resolveUnifiedVoiceSpec(chosenVoice);
     const cacheLimit = spec.preferGeminiFirst ? 2200 : 1200;
-    const cacheKey = `tts:v9:${chosenVoice}:${cleanText.slice(0, cacheLimit)}`;
+    const cacheKey = `tts:v10:${chosenVoice}:${cleanText.slice(0, cacheLimit)}`;
 
     const cached = ttsMemoryCache.get(cacheKey);
     if (cached) {
@@ -9739,6 +9761,134 @@ app.get('/api/catholic-article-full', async (req, res) => {
   }
 });
 
+const ALLOWED_SOCIAL_IMAGE_HOSTS = new Set([
+  'img.youtube.com',
+  'i.ytimg.com',
+  'yt3.googleusercontent.com',
+  'yt3.ggpht.com',
+]);
+
+function isAllowedSocialImageUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    if (ALLOWED_SOCIAL_IMAGE_HOSTS.has(host)) return true;
+    if (host.endsWith('.cdninstagram.com') || host === 'cdninstagram.com') return true;
+    if (host.endsWith('.fbcdn.net') || host === 'fbcdn.net') return true;
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+const igImageUrlCache = new Map<string, { url: string; ts: number }>();
+const igAvatarUrlCache = new Map<string, { url: string; ts: number }>();
+const IG_IMAGE_CACHE_TTL_MS = 20 * 60 * 1000;
+
+async function fetchImageBuffer(targetUrl: string): Promise<{ buf: Buffer; contentType: string } | null> {
+  try {
+    const upstream = await fetch(targetUrl, {
+      redirect: 'follow',
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Mobile/15E148 Safari/604.1',
+        Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+      },
+      signal: AbortSignal.timeout(9000),
+    });
+    if (!upstream.ok) return null;
+    const contentType = (upstream.headers.get('content-type') || '').toLowerCase();
+    if (!contentType.startsWith('image/')) return null;
+    const buf = Buffer.from(await upstream.arrayBuffer());
+    if (buf.byteLength < 100) return null;
+    return { buf, contentType: contentType.split(';')[0] };
+  } catch {
+    return null;
+  }
+}
+
+async function fetchInstagramEmbedFallbackImage(shortcode: string): Promise<{ buf: Buffer; contentType: string } | null> {
+  try {
+    const res = await fetch(`https://www.instagram.com/p/${shortcode}/embed/captioned/`, {
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Mobile/15E148 Safari/604.1',
+        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    const imgMatch =
+      html.match(/<img[^>]+class="[^"]*EmbeddedMediaImage[^"]*"[^>]+src="([^"]+)"/i) ||
+      html.match(/src="(https:\/\/scontent[^"]+)"/i);
+    if (!imgMatch || !imgMatch[1]) return null;
+    const decoded = imgMatch[1].replace(/&amp;/g, '&');
+    if (!isAllowedSocialImageUrl(decoded)) return null;
+    igImageUrlCache.set(shortcode, { url: decoded, ts: Date.now() });
+    return await fetchImageBuffer(decoded);
+  } catch {
+    return null;
+  }
+}
+
+app.get('/api/social-image-proxy', async (req, res) => {
+  try {
+    const rawUrl = typeof req.query.url === 'string' ? req.query.url.trim() : '';
+    const rawShortcode =
+      typeof req.query.shortcode === 'string' ? req.query.shortcode.trim() : '';
+    const rawAvatar =
+      typeof req.query.avatar === 'string' ? req.query.avatar.trim() : '';
+
+    let result: { buf: Buffer; contentType: string } | null = null;
+
+    if (rawShortcode) {
+      if (!/^[A-Za-z0-9_-]{5,25}$/.test(rawShortcode)) {
+        return res.status(400).send('Invalid shortcode');
+      }
+      // Tier 1: Server-cached live display_url from contextJSON
+      const cached = igImageUrlCache.get(rawShortcode);
+      if (cached && Date.now() - cached.ts < IG_IMAGE_CACHE_TTL_MS && isAllowedSocialImageUrl(cached.url)) {
+        result = await fetchImageBuffer(cached.url);
+      }
+      // Tier 2: Official Instagram /p/<code>/media/?size=l redirect
+      if (!result) {
+        result = await fetchImageBuffer(`https://www.instagram.com/p/${rawShortcode}/media/?size=l`);
+      }
+      // Tier 3: Extract fresh EmbeddedMediaImage from post embed HTML
+      if (!result) {
+        result = await fetchInstagramEmbedFallbackImage(rawShortcode);
+      }
+    } else if (rawAvatar) {
+      const cleanUser = rawAvatar.replace(/[^a-zA-Z0-9._]/g, '');
+      const cached = igAvatarUrlCache.get(cleanUser);
+      if (cached && isAllowedSocialImageUrl(cached.url)) {
+        result = await fetchImageBuffer(cached.url);
+      }
+    } else if (rawUrl) {
+      if (!isAllowedSocialImageUrl(rawUrl)) {
+        return res.status(400).send('Disallowed image host');
+      }
+      result = await fetchImageBuffer(rawUrl);
+    } else {
+      return res.status(400).send('Missing shortcode, avatar, or url');
+    }
+
+    if (!result) {
+      return res.status(502).send('Upstream image unavailable');
+    }
+
+    res.setHeader('Content-Type', result.contentType);
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    res.setHeader('Cache-Control', 'public, max-age=1800');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    return res.send(result.buf);
+  } catch {
+    return res.status(502).send('Image proxy error');
+  }
+});
+
 app.get('/api/catholic-instagram', async (req, res) => {
   try {
     const rawUser = String(req.query.username || 'aleteia_en').replace(/[^a-zA-Z0-9._]/g, '');
@@ -9763,6 +9913,7 @@ app.get('/api/catholic-instagram', async (req, res) => {
     const html = await response.text();
     let shortcodes: string[] = [];
     const posts: any[] = [];
+    let profilePicUrl = '';
 
     const rawMatch = html.match(/"contextJSON":"((?:\\.|[^"\\])*)"/);
     if (rawMatch) {
@@ -9770,12 +9921,37 @@ app.get('/api/catholic-instagram', async (req, res) => {
         const unescaped = JSON.parse('"' + rawMatch[1] + '"');
         const parsed = JSON.parse(unescaped);
         const ctx = parsed?.context || {};
+        if (typeof ctx.profile_pic_url === 'string' && isAllowedSocialImageUrl(ctx.profile_pic_url)) {
+          igAvatarUrlCache.set(rawUser, { url: ctx.profile_pic_url, ts: Date.now() });
+          profilePicUrl = `/api/social-image-proxy?avatar=${encodeURIComponent(rawUser)}`;
+        }
         const brokenShortcodes = new Set(['DfagCq8D3sp', 'DfYQhEYAB8J', 'DfWDi7HDNuW', 'DfPX9L3D8mF']);
         const mediaList = Array.isArray(ctx.graphql_media) ? ctx.graphql_media : [];
         for (const item of mediaList) {
           const sm = item?.shortcode_media;
           if (!sm || !sm.shortcode || brokenShortcodes.has(sm.shortcode)) continue;
-          shortcodes.push(sm.shortcode);
+          const code = String(sm.shortcode);
+          shortcodes.push(code);
+          const displayUrl = typeof sm.display_url === 'string' ? sm.display_url : '';
+          if (displayUrl && isAllowedSocialImageUrl(displayUrl)) {
+            igImageUrlCache.set(code, { url: displayUrl, ts: Date.now() });
+          }
+          const caption =
+            sm.edge_media_to_caption?.edges?.[0]?.node?.text ||
+            `Latest post from @${rawUser}`;
+          posts.push({
+            id: String(sm.id || code),
+            shortcode: code,
+            typename: String(sm.__typename || 'GraphImage'),
+            isVideo: Boolean(sm.is_video),
+            imageUrl: `/api/social-image-proxy?shortcode=${encodeURIComponent(code)}`,
+            carouselImages: [],
+            caption: String(caption),
+            timestamp: Number(sm.taken_at_timestamp || 0) * 1000 || Date.now(),
+            likesCount: Number(sm.edge_liked_by?.count ?? 0),
+            commentsCount: Number(sm.edge_media_to_comment?.count ?? 0),
+            postUrl: `https://www.instagram.com/p/${code}/`,
+          });
         }
       } catch {
         // Fallback to regex extraction below
@@ -9787,11 +9963,30 @@ app.get('/api/catholic-instagram', async (req, res) => {
       shortcodes = Array.from(new Set(matches)).slice(0, 12);
     }
 
+    if (posts.length === 0 && shortcodes.length > 0) {
+      for (const code of shortcodes.slice(0, 6)) {
+        posts.push({
+          id: code,
+          shortcode: code,
+          typename: 'GraphImage',
+          isVideo: false,
+          imageUrl: `/api/social-image-proxy?shortcode=${encodeURIComponent(code)}`,
+          carouselImages: [],
+          caption: `Latest post from @${rawUser}`,
+          timestamp: Date.now(),
+          likesCount: 0,
+          commentsCount: 0,
+          postUrl: `https://www.instagram.com/p/${code}/`,
+        });
+      }
+    }
+
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
     return res.json({
       username: rawUser,
+      profilePicUrl,
       shortcodes,
       posts,
       fetchedAt: Date.now()

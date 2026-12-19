@@ -159,7 +159,24 @@ function expandEcclesiasticalAbbreviationsForSpeech(text: string): string {
     .replace(/\bSt\.\s+(?=[A-Za-z])/gi, 'Saint ')
     .replace(/\bBl\.\s+(?=[A-Za-z])/gi, 'Blessed ')
     .replace(/\bVen\.\s+(?=[A-Za-z])/gi, 'Venerable ')
-    .replace(/\bFr\.\s+(?=[A-Za-z])/gi, 'Father ');
+    .replace(/\bFr\.\s+(?=[A-Za-z])/gi, 'Father ')
+    .replace(/\bCCC\b/g, 'Catechism of the Catholic Church')
+    .replace(/\bCIC\b/g, 'Code of Canon Law')
+    .replace(/\bCan\.\s*(?=\d)/gi, 'Canon ');
+
+  // Accurate phonetic pronunciation for Medjugorje ("Med-ju-GOR-yeh") and Croatian Medjugorje terms/names
+  out = out
+    .replace(/\bMe(?:dj|đ|d)ugorje(['’]s)?\b/gi, (_, poss) => `Medju-goryeh${poss || ''}`)
+    .replace(/\bKraljica\s+Mira\b/gi, 'Kralyeetsa Meera')
+    .replace(/\bPavlovi[ćc]\b/gi, 'Pavlovich')
+    .replace(/\bDragi[ćc]evi[ćc]\b/gi, 'Dragichevich')
+    .replace(/\bIvankovi[ćc]\b/gi, 'Ivankovich')
+    .replace(/\bMijatovi[ćc]\b/gi, 'Miyatovich')
+    .replace(/\b[ČC]olo\b/g, 'Cholo')
+    .replace(/\bMarija\b/g, 'Maria')
+    .replace(/\bMirjana\b/g, 'Miryana')
+    .replace(/\bJakov\b/g, 'Yakov')
+    .replace(/\bVicka\b/g, 'Veetska');
 
   // Pronounce liturgical/titular "Blessed" as two syllables ("BLESS-ed" -> "Blessid")
   // while keeping past-tense verb uses ("He blessed the bread") as one syllable.

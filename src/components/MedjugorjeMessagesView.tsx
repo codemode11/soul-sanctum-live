@@ -957,7 +957,7 @@ export const MedjugorjeMessagesView: React.FC = () => {
               )}
               {latestMessage.originalCroatianExcerpt && (
                 <p className="text-xs font-serif text-slate-600 pt-1">
-                  Original Croatian: <span className="italic">{latestMessage.originalCroatianExcerpt}</span>
+                  Original Croatian: <span className="not-italic">{latestMessage.originalCroatianExcerpt}</span>
                 </p>
               )}
             </div>
@@ -1229,7 +1229,7 @@ export const MedjugorjeMessagesView: React.FC = () => {
                 )}
                 {msg.originalCroatianExcerpt && (
                   <p className="text-[11px] font-serif text-slate-600">
-                    Original Croatian: <span className="italic">{msg.originalCroatianExcerpt}</span>
+                    Original Croatian: <span className="not-italic">{msg.originalCroatianExcerpt}</span>
                   </p>
                 )}
               </div>

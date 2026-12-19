@@ -33,6 +33,8 @@ interface HeaderProps {
   activeEstablishingImageId?: string;
   onSelectEstablishingImage?: (img: NiepokalanowHighResImage) => void;
   scheduledMasthead?: ScheduledMastheadLayout;
+  heroViewMode?: 'dashboard' | 'broadsheet';
+  onToggleHeroViewMode?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -43,6 +45,8 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenAdoration,
   activeEstablishingImageId = 'faith-scholarship-science',
   scheduledMasthead,
+  heroViewMode = 'dashboard',
+  onToggleHeroViewMode,
 }) => {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [voiceToast] = useState<string | null>(null);
@@ -122,13 +126,47 @@ export const Header: React.FC<HeaderProps> = ({
     const useLightStyle = isLightEditorialMasthead && !forceDark;
 
     return (
-      <div className="relative inline-flex items-center">
+      <div className="relative inline-flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => {
+            if (onToggleHeroViewMode) {
+              setIsCalendarOpen(false);
+              onToggleHeroViewMode();
+            } else {
+              setIsCalendarOpen(!isCalendarOpen);
+            }
+          }}
+          title={
+            heroViewMode === 'dashboard'
+              ? 'Toggle Daily Dashboard'
+              : 'Open Daily Dashboard'
+          }
+          aria-label={
+            heroViewMode === 'dashboard'
+              ? 'Toggle Daily Dashboard'
+              : 'Open Daily Dashboard'
+          }
+          aria-pressed={heroViewMode === 'dashboard'}
+          className={`inline-flex items-center justify-center rounded-md p-1 border-0 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6522] transition-colors duration-200 cursor-pointer ${
+            useLightStyle
+              ? heroViewMode === 'dashboard'
+                ? 'bg-indigo-100/80 text-[#8A6522] hover:bg-indigo-200/70'
+                : 'bg-transparent text-[#8A6522] hover:bg-indigo-100/70 hover:text-[#1E1B4B]'
+              : heroViewMode === 'dashboard'
+                ? 'bg-amber-400/25 text-amber-200 hover:bg-amber-400/35'
+                : 'bg-transparent text-amber-300 hover:bg-white/15 hover:text-amber-100 [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.85))]'
+          }`}
+        >
+          <CalendarIcon className="w-3.5 h-3.5 shrink-0" />
+        </button>
+
         <button
           type="button"
           onClick={() => setIsCalendarOpen(!isCalendarOpen)}
           title={`Catholic Liturgical Calendar — ${formattedDate} (${colorMeta.name})`}
           aria-expanded={isCalendarOpen}
-          className={`inline-flex items-center gap-2 border-0 outline-none focus:outline-none bg-transparent shadow-none transition-colors duration-200 cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 border-0 outline-none focus:outline-none bg-transparent shadow-none transition-colors duration-200 cursor-pointer ${
             flushBottom ? 'py-0 leading-tight' : 'py-1'
           } ${
             useLightStyle
@@ -136,11 +174,6 @@ export const Header: React.FC<HeaderProps> = ({
               : 'text-white hover:text-amber-200 [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.85))]'
           }`}
         >
-          <CalendarIcon
-            className={`w-3.5 h-3.5 shrink-0 ${
-              useLightStyle ? 'text-[#8A6522]' : 'text-amber-300'
-            }`}
-          />
           <span className="font-serif font-semibold text-[12.6px] sm:text-[13.65px] whitespace-nowrap leading-none">
             <span className="sm:hidden">{formattedCompactDate}</span>
             <span className="hidden sm:inline">{formattedDate}</span>

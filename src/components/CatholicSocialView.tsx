@@ -549,7 +549,7 @@ export const CatholicSocialView: React.FC = () => {
   const [selectedIgSource, setSelectedIgSource] = useState<CatholicInstagramSource>(CATHOLIC_INSTAGRAM_SOURCES[0]);
   const [igAllShortcodes, setIgAllShortcodes] = useState<string[]>(CATHOLIC_INSTAGRAM_SOURCES[0].defaultShortcodes);
   const [igPageOffset, setIgPageOffset] = useState<number>(0);
-  const [, setIgPosts] = useState<CatholicStaticSocialPost[]>([]);
+  const [igPosts, setIgPosts] = useState<CatholicStaticSocialPost[]>([]);
   const [, setIgProfilePic] = useState<string>('');
   const [isLoadingIg, setIsLoadingIg] = useState<boolean>(false);
   const [customIgInput, setCustomIgInput] = useState<string>('');
@@ -2018,34 +2018,59 @@ export const CatholicSocialView: React.FC = () => {
 
             {/* Single Unified Catholic Instagram Viewer (Two Rows × Three Columns = 6 Posts) */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-              {igShortcodes.slice(0, 6).map((code, idx) => (
-                <div
-                  key={`ig-post-${code}-${igRefreshKey}`}
-                  className="rounded-xl overflow-hidden border border-stone-200 bg-white shadow-md hover:shadow-lg transition-shadow flex flex-col justify-between"
-                >
-                  <iframe
-                    src={`https://www.instagram.com/p/${code.trim()}/embed/captioned/`}
-                    title={`Instagram Post ${idx + 1} from @${selectedIgSource.username}`}
-                    className="w-full h-[580px] border-0"
-                    loading="eager"
-                    allow="encrypted-media"
-                  />
-                  <div className="px-4 py-2.5 bg-stone-50 border-t border-stone-200 flex items-center justify-between text-xs font-serif text-stone-600">
-                    <span className="font-semibold text-stone-700">
-                      @{selectedIgSource.username} • <span className="text-amber-800 font-cinzel text-[11px]">Post {idx + 1} of 6</span>
-                    </span>
+              {igShortcodes.slice(0, 6).map((code, idx) => {
+                const matchedPost = igPosts.find((p) => p.shortcode === code.trim());
+                const caption =
+                  matchedPost?.caption ||
+                  `Verified Catholic post from @${selectedIgSource.username}`;
+                const imgSrc = `/api/social-image-proxy?shortcode=${encodeURIComponent(code.trim())}${
+                  igRefreshKey > 0 ? `&r=${igRefreshKey}` : ''
+                }`;
+                return (
+                  <article
+                    key={`ig-post-${code}-${igRefreshKey}`}
+                    className="rounded-xl overflow-hidden border border-stone-200 bg-white shadow-md hover:shadow-lg transition-shadow flex flex-col justify-between"
+                  >
                     <a
-                      href={`https://www.instagram.com/p/${code}/`}
+                      href={`https://www.instagram.com/p/${code.trim()}/`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-amber-800 hover:text-amber-950 font-semibold"
+                      className="relative block w-full h-72 bg-stone-100 overflow-hidden group"
                     >
-                      <span>View on Instagram</span>
-                      <ExternalLink className="w-3 h-3" />
+                      <img
+                        src={imgSrc}
+                        alt={`Instagram Post ${idx + 1} from @${selectedIgSource.username}`}
+                        loading="eager"
+                        className="w-full h-full object-cover object-[50%_20%] block group-hover:scale-[1.02] transition-transform duration-300"
+                      />
+                      {matchedPost?.isVideo && (
+                        <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-black/70 text-white font-cinzel text-[10px] font-bold uppercase tracking-wider">
+                          Reel
+                        </span>
+                      )}
                     </a>
-                  </div>
-                </div>
-              ))}
+                    <div className="p-3.5 flex-1">
+                      <p className="font-serif text-sm text-stone-800 leading-relaxed line-clamp-3">
+                        {caption}
+                      </p>
+                    </div>
+                    <div className="px-4 py-2.5 bg-stone-50 border-t border-stone-200 flex items-center justify-between text-xs font-serif text-stone-600">
+                      <span className="font-semibold text-stone-700">
+                        @{selectedIgSource.username} • <span className="text-amber-800 font-cinzel text-[11px]">Post {idx + 1} of 6</span>
+                      </span>
+                      <a
+                        href={`https://www.instagram.com/p/${code.trim()}/`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-amber-800 hover:text-amber-950 font-semibold"
+                      >
+                        <span>View on Instagram</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>

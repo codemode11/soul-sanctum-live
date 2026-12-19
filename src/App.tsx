@@ -63,6 +63,12 @@ import { ChurchHistoryInfographicView } from './components/ChurchHistoryInfograp
 import { CatholicLinksView } from './components/CatholicLinksView';
 import { PersonalPietyDashboard } from './components/PersonalPietyDashboard';
 import { PersonalCatholicDashboardView } from './components/PersonalCatholicDashboardView';
+import { HeroDailyDashboard } from './components/HeroDailyDashboard';
+import {
+  HeroViewMode,
+  loadHeroViewMode,
+  saveHeroViewMode,
+} from './data/dailyDashboardWidgets';
 import { InMemoriamView } from './components/InMemoriamView';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PodcastEpisode } from './types';
@@ -493,6 +499,11 @@ export default function App() {
   const [featuredMastheadArticle] = useState<CatholicArticleItem>(
     () => CURATED_CATHOLIC_ARTICLES.find(a => a.id === 'spc-one-who-is-coming-advent-3') || CURATED_CATHOLIC_ARTICLES[0]
   );
+  const [heroViewMode, setHeroViewMode] = useState<HeroViewMode>(() => loadHeroViewMode());
+  const handleChangeHeroViewMode = React.useCallback((mode: HeroViewMode) => {
+    setHeroViewMode(mode);
+    saveHeroViewMode(mode);
+  }, []);
 
   // Audio state for Catholic Podcasts
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
@@ -1581,7 +1592,9 @@ export default function App() {
           onContextMenuCapture={handleHomepageCtrlClick}
           className={`w-full flex flex-col ${
             effectiveEstablishingImageId === 'first-sunday-advent-main-story'
-              ? 'justify-start min-h-0 lg:h-[100dvh] lg:min-h-[600px] pb-4 sm:pb-5 lg:pb-5'
+              ? heroViewMode === 'dashboard'
+                ? 'justify-start min-h-0 lg:min-h-[100dvh] pb-8 sm:pb-10 lg:pb-12'
+                : 'justify-start min-h-0 lg:h-[100dvh] lg:min-h-[600px] pb-4 sm:pb-5 lg:pb-5'
               : effectiveEstablishingImageId === 'christ-the-king-main-story'
                 ? 'justify-start sm:justify-between min-h-0 sm:min-h-[100dvh] pb-4 sm:pb-4'
                 : 'justify-between min-h-[calc(100dvh-74px)] sm:min-h-[92vh] lg:min-h-screen pb-3 sm:pb-10'
@@ -1602,11 +1615,15 @@ export default function App() {
             activeEstablishingImageId={effectiveEstablishingImageId}
             onSelectEstablishingImage={handleSelectEstablishingImage}
             scheduledMasthead={activeScheduledMasthead}
+            heroViewMode={heroViewMode}
+            onToggleHeroViewMode={() =>
+              handleChangeHeroViewMode(heroViewMode === 'dashboard' ? 'broadsheet' : 'dashboard')
+            }
           />
 
           {effectiveEstablishingImageId === 'first-sunday-advent-main-story' ? (
             /* =====================================================================
-               NEW EDITORIAL BROADSHEET HERO: 1 LARGE MAIN STORY + 3 SMALL STORIES
+               SOUL SANCTUM HERO: CUSTOMIZABLE DAILY DASHBOARD (DEFAULT) & BROADSHEET
                ===================================================================== */
             (() => {
               const openMainStory = () => {
@@ -1618,14 +1635,47 @@ export default function App() {
 
               return (
                 <section
-                  aria-label="Featured Sunday Catholic Stories"
-                  className="w-full max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-8 pt-1.5 sm:pt-2 pointer-events-auto lg:flex-1 lg:min-h-0 lg:flex lg:flex-col"
+                  aria-label={
+                    heroViewMode === 'dashboard'
+                      ? 'Soul Sanctum Customizable Daily Dashboard'
+                      : 'Featured Sunday Catholic Stories'
+                  }
+                  className={`w-full max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-8 pt-1.5 sm:pt-2 pointer-events-auto ${
+                    heroViewMode === 'broadsheet' ? 'lg:flex-1 lg:min-h-0 lg:flex lg:flex-col' : ''
+                  }`}
                 >
-                  {/* Clean Editorial Hairline Divider Beneath Masthead */}
+                  {/* Clean Editorial Hairline Divider Beneath Soul Sanctum Masthead */}
                   <div className="shrink-0 border-t border-indigo-200/80 mb-3" aria-hidden="true" />
 
-                  {/* 1 Expansive Main Story (~74%) + 3 Compact Small Stories (~26%) — Fills Full Viewport Cleanly */}
-                  <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,2.75fr)_minmax(270px,1fr)] xl:grid-cols-[minmax(0,2.85fr)_minmax(295px,1fr)] gap-4 lg:gap-6 items-stretch">
+                  {heroViewMode === 'dashboard' ? (
+                    <HeroDailyDashboard
+                      currentDateStr={currentDateStr}
+                      currentMassReading={currentMassReading}
+                      featuredArticle={featuredMastheadArticle}
+                      currentRadioStation={currentRadioStation}
+                      radioStatus={radioStatus}
+                      radioMuted={radioMuted}
+                      favoriteRadioIds={favoriteRadioIds}
+                      onSelectRadioStation={handleSelectRadioStation}
+                      onToggleRadioPlay={handleToggleRadioPlay}
+                      onToggleRadioMute={handleToggleRadioMute}
+                      onToggleRadioFavorite={handleToggleRadioFavorite}
+                      onSelectTab={handleSelectTab}
+                      onOpenAdoration={() => setIsAdorationOpen(true)}
+                      onOpenVaticanNews={(articleId) => {
+                        setActiveVaticanArticleId(articleId || null);
+                        handleSelectTab('vatican-news');
+                      }}
+                      onOpenArticleInSection={(sourceId, articleId, config) => {
+                        setActiveCatholicArticleSourceId(sourceId);
+                        setActiveCatholicArticleId(articleId);
+                        setActiveCatholicArticleConfig(config || null);
+                        handleSelectTab('catholic-articles');
+                      }}
+                    />
+                  ) : (
+                    /* 1 Expansive Main Story (~74%) + 3 Compact Small Stories (~26%) — Fills Full Viewport Cleanly */
+                    <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,2.75fr)_minmax(270px,1fr)] xl:grid-cols-[minmax(0,2.85fr)_minmax(295px,1fr)] gap-4 lg:gap-6 items-stretch">
                     {/* MAIN STORY — LARGE COMMANDING FEATURE (60% IMAGE / 40% TEXT FRAME) */}
                     <article className="group rounded-xl overflow-hidden bg-white border border-[#CFC8DF]/90 hover:border-[#5F527E]/80 shadow-[0_14px_40px_rgba(25,22,45,0.20)] transition-colors flex flex-col lg:h-full lg:min-h-0 lg:grid lg:grid-rows-[3fr_2fr]">
                       <button
@@ -1740,6 +1790,7 @@ export default function App() {
                       </div>
                     </nav>
                   </div>
+                  )}
                 </section>
               );
             })()

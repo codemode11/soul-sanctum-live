@@ -1,31 +1,69 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   BookMarked, 
   Search, 
   Volume2, 
+  Square,
   Sparkles, 
-  Bookmark, 
-  ExternalLink, 
-  Share2, 
   Copy, 
-  Check, 
-  Languages 
+  Check 
 } from 'lucide-react';
 import { CatholicTerm } from '../types';
 import { CATHOLIC_TERMS_DATABASE, getTermOfTheDay } from '../data/terms';
 import { SacredReader } from '../utils/speech';
 import catholicGlossaryBookshelfImg from '../assets/images/catholic_glossary_banner_40.jpg';
 
+function formatScripturalBasisForSpeech(basis: string): string {
+  return basis
+    .replace(/\b(\d+):(\d+)[–-](\d+)\b/g, 'chapter $1, verses $2 to $3')
+    .replace(/\b(\d+):(\d+)\b/g, 'chapter $1, verse $2')
+    .replace(/\s*;\s*/g, '. ');
+}
+
+function buildGlossaryEntrySpeech(term: CatholicTerm): string {
+  const sections: string[] = [
+    `${term.term}.`,
+    term.literalMeaning ? `Literal root: ${term.literalMeaning}.` : '',
+    term.shortDefinition,
+    term.detailedExplanation,
+    term.catechismRef ? `Cross-reference: ${term.catechismRef}.` : '',
+    term.scripturalBasis
+      ? `Scriptural foundation: ${formatScripturalBasisForSpeech(term.scripturalBasis)}.`
+      : '',
+    term.liturgicalContext ? `Liturgical occurrence: ${term.liturgicalContext}.` : '',
+  ].filter(Boolean);
+  return sections.join(' ');
+}
+
 export const CatholicTermView: React.FC = () => {
   const [selectedTerm, setSelectedTerm] = useState<CatholicTerm>(getTermOfTheDay);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [copied, setCopied] = useState(false);
+  const [isReadingEntry, setIsReadingEntry] = useState(false);
 
   const categories = ['All', 'Sacraments', 'Theology and Dogma', 'Liturgy and Worship', 'Spiritual Life', 'Church Hierarchy and Canon Law'];
 
+  useEffect(() => {
+    return () => {
+      SacredReader.stop();
+    };
+  }, []);
+
   const handlePronounce = (term: CatholicTerm) => {
+    setIsReadingEntry(false);
     SacredReader.speak(term.term);
+  };
+
+  const handleToggleReadEntry = (term: CatholicTerm) => {
+    if (isReadingEntry) {
+      SacredReader.stop();
+      setIsReadingEntry(false);
+      return;
+    }
+    setIsReadingEntry(true);
+    const fullSpeech = buildGlossaryEntrySpeech(term);
+    SacredReader.speak(fullSpeech, () => setIsReadingEntry(false));
   };
 
   const handleCopy = (term: CatholicTerm) => {
@@ -117,12 +155,34 @@ Catechism: ${term.catechismRef || 'N/A'}`;
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => handleToggleReadEntry(selectedTerm)}
+              className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-md text-xs font-cinzel font-semibold border transition-colors cursor-pointer backdrop-blur-xs whitespace-nowrap ${
+                isReadingEntry
+                  ? 'bg-amber-700/95 hover:bg-amber-800 text-white border-amber-400/80'
+                  : 'bg-[#1C120C]/90 hover:bg-[#2A1B12] text-[#D4A373] hover:text-[#F7EBE1] border-[#8B5A2B]/55 hover:border-[#D4A373]/70'
+              }`}
+              title="Have the designated reader read this full glossary entry aloud"
+            >
+              {isReadingEntry ? (
+                <>
+                  <Square className="w-3.5 h-3.5 fill-current text-amber-200 shrink-0" />
+                  <span>Stop Reading</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                  <span>Read Aloud</span>
+                </>
+              )}
+            </button>
             <button
               type="button"
               onClick={() => handlePronounce(selectedTerm)}
               className="h-8 inline-flex items-center gap-1.5 px-3 rounded-md bg-[#1C120C]/90 hover:bg-[#2A1B12] text-[#D4A373] hover:text-[#F7EBE1] text-xs font-cinzel font-semibold border border-[#8B5A2B]/55 hover:border-[#D4A373]/70 transition-colors cursor-pointer backdrop-blur-xs whitespace-nowrap"
-              title="Hear pronunciation"
+              title="Hear term pronunciation"
             >
               <Volume2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
               <span>Pronounce</span>
@@ -153,17 +213,31 @@ Catechism: ${term.catechismRef || 'N/A'}`;
           </div>
 
           <div className="space-y-1">
-            <div className="flex items-center gap-3 flex-wrap">
+            <div className="flex items-center gap-2.5 flex-wrap">
               <h3 className="font-cinzel text-2xl sm:text-3xl font-bold text-stone-900 tracking-wide">
                 {selectedTerm.term}
               </h3>
               <button
                 type="button"
-                onClick={() => handlePronounce(selectedTerm)}
-                className="p-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition-colors cursor-pointer"
-                title="Hear pronunciation"
+                onClick={() => handleToggleReadEntry(selectedTerm)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-cinzel font-semibold border transition-colors cursor-pointer ${
+                  isReadingEntry
+                    ? 'bg-amber-900 text-amber-50 border-amber-900'
+                    : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200'
+                }`}
+                title="Read full glossary entry aloud"
               >
-                <Volume2 className="w-4 h-4" />
+                {isReadingEntry ? (
+                  <>
+                    <Square className="w-3.5 h-3.5 fill-current" />
+                    <span>Stop Reading</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="w-4 h-4" />
+                    <span>Read Entry</span>
+                  </>
+                )}
               </button>
             </div>
             <p className="text-sm text-stone-600 font-serif-sacred italic">
@@ -277,6 +351,10 @@ Catechism: ${term.catechismRef || 'N/A'}`;
               <button
                 key={term.id}
                 onClick={() => {
+                  if (isReadingEntry) {
+                    SacredReader.stop();
+                    setIsReadingEntry(false);
+                  }
                   setSelectedTerm(term);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
