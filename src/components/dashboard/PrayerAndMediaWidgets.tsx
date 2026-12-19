@@ -16,6 +16,7 @@ import {
   ArrowLeft,
   ArrowRight,
   RefreshCw,
+  GripVertical,
 } from 'lucide-react';
 import {
   MassReading,
@@ -38,7 +39,7 @@ import { CURATED_CATHOLIC_RADIO_STATIONS } from '../../data/catholicRadio';
 import { HOLY_MASS_LIVESTREAMS } from '../../data/holyMassLiveStreams';
 import { EwtnLiveVideoPlayer } from '../EwtnLiveVideoPlayer';
 import { RosaryAndChapletIcon } from '../SanctumIcons';
-import { DashboardWidgetSize } from '../../data/dailyDashboardWidgets';
+import { DashboardWidgetHeight, DashboardWidgetSize } from '../../data/dailyDashboardWidgets';
 import {
   getDivineOfficeHour,
   getIdealDivineOfficeHour,
@@ -58,13 +59,20 @@ export interface DashboardCardShellProps {
   actionLabel?: string;
   onAction?: () => void;
   isEditing?: boolean;
+  isDragging?: boolean;
+  isDropTarget?: boolean;
+  isAnyDragging?: boolean;
   size?: DashboardWidgetSize;
+  height?: DashboardWidgetHeight;
   canMovePrev?: boolean;
   canMoveNext?: boolean;
   onMovePrev?: () => void;
   onMoveNext?: () => void;
   onCycleSize?: () => void;
+  onToggleHeight?: () => void;
   onHide?: () => void;
+  onHandleDragStart?: (e: React.DragEvent<HTMLElement>) => void;
+  onHandleDragEnd?: () => void;
   headerRight?: React.ReactNode;
   children: React.ReactNode;
 }
@@ -76,22 +84,44 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
   actionLabel,
   onAction,
   isEditing = false,
+  isDragging = false,
+  isDropTarget = false,
+  isAnyDragging = false,
   size = 'third',
+  height = 'full',
   canMovePrev = false,
   canMoveNext = false,
   onMovePrev,
   onMoveNext,
   onCycleSize,
+  onToggleHeight,
   onHide,
+  onHandleDragStart,
+  onHandleDragEnd,
   headerRight,
   children,
 }) => {
   const sizeLabel = size === 'full' ? 'Full' : size === 'half' ? '1/2' : '1/3';
+  const isHalfVertical = height === 'half';
+
+  const handleGripDragStart = (e: React.DragEvent<HTMLElement>) => {
+    if (!onHandleDragStart) return;
+    e.stopPropagation();
+    const card = e.currentTarget.closest('[data-widget-card]');
+    if (card && e.dataTransfer) {
+      e.dataTransfer.setDragImage(card, 24, 24);
+    }
+    onHandleDragStart(e);
+  };
 
   return (
     <article
-      className={`h-full w-full min-w-0 overflow-hidden rounded-xl bg-white/95 border transition-colors flex flex-col shadow-[0_8px_28px_rgba(25,22,45,0.10)] ${
-        isEditing
+      className={`h-full w-full min-w-0 overflow-hidden rounded-xl bg-white/95 border transition-all duration-150 flex flex-col shadow-[0_8px_28px_rgba(25,22,45,0.10)] ${
+        isDropTarget
+          ? 'border-[#8A6522] ring-2 ring-[#8A6522] ring-offset-2 ring-offset-[#F4F1FA] shadow-[0_14px_34px_rgba(138,101,34,0.22)]'
+          : isDragging
+          ? 'opacity-50 scale-[0.985] border-[#8A6522] ring-2 ring-[#8A6522]/40'
+          : isEditing
           ? 'border-[#8A6522]/75 ring-1 ring-[#8A6522]/25'
           : 'border-[#CFC8DF]/90 hover:border-[#8D81AC]/90'
       }`}
@@ -99,8 +129,15 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
       {/* Edit Layout Bar (only shown while customizing on canvas) */}
       {isEditing && (
         <div className="shrink-0 px-3.5 py-2 border-b border-[#EAE5D8] bg-[#FAF8F3] rounded-t-xl flex items-center justify-between gap-2 text-xs">
-          <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A6522] truncate">
-            Arrange Widget
+          <span
+            draggable={Boolean(onHandleDragStart)}
+            onDragStart={handleGripDragStart}
+            onDragEnd={() => onHandleDragEnd?.()}
+            title="Drag to reorder widget"
+            className="inline-flex items-center gap-1.5 font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A6522] truncate cursor-grab active:cursor-grabbing select-none py-0.5 pr-1"
+          >
+            <GripVertical className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Drag or Arrange</span>
           </span>
           <div className="flex items-center gap-1 shrink-0">
             <button
@@ -130,6 +167,24 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
               <Maximize2 className="w-3 h-3 text-[#8A6522]" />
               <span className="tabular-nums">{sizeLabel}</span>
             </button>
+            {onToggleHeight && (
+              <button
+                type="button"
+                onClick={onToggleHeight}
+                title={
+                  isHalfVertical
+                    ? 'Switch to full vertical height'
+                    : 'Switch to 1/2 vertical height'
+                }
+                className={`px-2 py-1 rounded-md text-[10.5px] font-cinzel font-bold flex items-center cursor-pointer transition-colors whitespace-nowrap tabular-nums ${
+                  isHalfVertical
+                    ? 'bg-[#25203B] text-white'
+                    : 'text-[#1A173B] hover:bg-indigo-100/80'
+                }`}
+              >
+                {isHalfVertical ? '1/2 V' : '1x V'}
+              </button>
+            )}
             <button
               type="button"
               onClick={onHide}
@@ -143,19 +198,43 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
       )}
 
       {/* Widget Header — Fixed height so the first horizontal line aligns identically across all widgets */}
-      <div className="shrink-0 h-[84px] px-4 sm:px-5 pt-4 pb-3 border-b border-[#EAE7F1] flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="font-cinzel text-[10px] font-bold tracking-[0.18em] uppercase text-[#8A6522] leading-tight truncate">
-            {kicker}
-          </div>
-          <h3 className="font-serif text-[17px] sm:text-[18px] font-bold text-[#1A173B] leading-snug mt-0.5 truncate">
-            {title}
-          </h3>
-          {subtitle && (
-            <p className="font-serif text-xs text-slate-600 mt-0.5 truncate">
-              {subtitle}
-            </p>
+      <div
+        className={`shrink-0 border-b border-[#EAE7F1] flex items-start justify-between gap-3 ${
+          isHalfVertical
+            ? 'h-[68px] px-4 pt-2.5 pb-2'
+            : 'h-[84px] px-4 sm:px-5 pt-4 pb-3'
+        }`}
+      >
+        <div className="flex items-start gap-1.5 min-w-0">
+          {onHandleDragStart && (
+            <span
+              draggable
+              onDragStart={handleGripDragStart}
+              onDragEnd={() => onHandleDragEnd?.()}
+              title="Drag to reorder widget"
+              aria-label="Drag to reorder widget"
+              className="mt-0.5 -ml-1 p-1 rounded text-slate-400 hover:text-[#8A6522] hover:bg-[#FAF8F3] cursor-grab active:cursor-grabbing shrink-0 select-none transition-colors"
+            >
+              <GripVertical className="w-3.5 h-3.5" />
+            </span>
           )}
+          <div className="min-w-0">
+            <div className="font-cinzel text-[10px] font-bold tracking-[0.18em] uppercase text-[#8A6522] leading-tight truncate">
+              {kicker}
+            </div>
+            <h3
+              className={`font-serif font-bold text-[#1A173B] leading-snug mt-0.5 truncate ${
+                isHalfVertical ? 'text-[16px] sm:text-[17px]' : 'text-[17px] sm:text-[18px]'
+              }`}
+            >
+              {title}
+            </h3>
+            {!isHalfVertical && subtitle && (
+              <p className="font-serif text-xs text-slate-600 mt-0.5 truncate">
+                {subtitle}
+              </p>
+            )}
+          </div>
         </div>
         <div className="flex items-center gap-2 shrink-0 pt-0.5">
           {headerRight}
@@ -173,7 +252,13 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
       </div>
 
       {/* Widget Body */}
-      <div className="p-4 sm:p-5 flex-1 flex flex-col min-h-0 overflow-y-auto">
+      <div
+        className={`flex-1 flex flex-col min-h-0 overflow-y-auto ${
+          isHalfVertical
+            ? 'px-4 py-2.5 sanctum-visible-scrollbar'
+            : 'p-4 sm:p-5'
+        } ${isAnyDragging ? 'pointer-events-none select-none' : ''}`}
+      >
         {children}
       </div>
     </article>
@@ -1403,7 +1488,13 @@ export const CatholicRadioWidget: React.FC<CatholicRadioWidgetProps> = ({
       actionLabel="All Stations"
       onAction={onOpenRadioView}
     >
-      <div className="flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden">
+      <div
+        className={
+          shellProps.height === 'half'
+            ? 'flex flex-col gap-2'
+            : 'flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden'
+        }
+      >
         {/* Active Stream Banner */}
         {currentRadioStation && (
           <div className="shrink-0 pb-2.5 border-b border-[#EAE7F1] flex items-center justify-between gap-2">
@@ -1882,7 +1973,13 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
       actionLabel="Full Breviary"
       onAction={onOpenDivineOffice}
     >
-      <div className="flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden">
+      <div
+        className={
+          shellProps.height === 'half'
+            ? 'flex flex-col gap-2'
+            : 'flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden'
+        }
+      >
         {/* Canonical Hour Selector */}
         <div className="shrink-0 flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-[#EAE7F1] pb-2">
           {DIVINE_OFFICE_HOURS.map((h) => {

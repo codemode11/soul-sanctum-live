@@ -896,7 +896,13 @@ export const MedjugorjeMessagesWidget: React.FC<MedjugorjeMessagesWidgetProps> =
       actionLabel="All Messages"
       onAction={onOpenMedjugorjeView}
     >
-      <div className="flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden">
+      <div
+        className={
+          shellProps.height === 'half'
+            ? 'flex flex-col gap-2'
+            : 'flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden'
+        }
+      >
         {/* Search Bar + Year Selector (1981–2026) */}
         <div className="shrink-0 flex items-center gap-1.5">
           <div className="relative flex-1 min-w-0">
@@ -1116,7 +1122,13 @@ export const CatholicGlossaryWidget: React.FC<CatholicGlossaryWidgetProps> = ({
       actionLabel="Full Lexicon"
       onAction={onOpenGlossaryView}
     >
-      <div className="flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden">
+      <div
+        className={
+          shellProps.height === 'half'
+            ? 'flex flex-col gap-2'
+            : 'flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden'
+        }
+      >
         {/* Search Input */}
         <div className="relative shrink-0">
           <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -1406,7 +1418,13 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
       actionLabel="Open Hub"
       onAction={onOpenCatholicSocial}
     >
-      <div className="flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden">
+      <div
+        className={
+          shellProps.height === 'half'
+            ? 'flex flex-col gap-2'
+            : 'flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden'
+        }
+      >
         {/* Platform Switcher */}
         <div className="shrink-0 flex items-center justify-between gap-2 border-b border-[#EAE7F1] pb-2">
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
@@ -1525,7 +1543,13 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
 
         {/* TAB 2: CATHOLIC INSTAGRAM LIVE PHOTO FEED */}
         {platform === 'instagram' && selectedIgSource && (
-          <div className="flex flex-col gap-2 flex-1 min-h-0 overflow-hidden">
+          <div
+            className={
+              shellProps.height === 'half'
+                ? 'flex flex-col gap-2'
+                : 'flex flex-col gap-2 flex-1 min-h-0 overflow-hidden'
+            }
+          >
             {/* Compact Account Switcher */}
             <div className="shrink-0 flex items-center justify-between gap-2">
               <select

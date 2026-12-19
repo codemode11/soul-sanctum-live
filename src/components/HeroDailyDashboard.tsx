@@ -7,6 +7,7 @@ import {
   ChevronDown,
   X,
   Move,
+  GripVertical,
 } from 'lucide-react';
 import { MassReading } from '../types';
 import { ActiveTab } from './Navigation';
@@ -68,10 +69,18 @@ export interface HeroDailyDashboardProps {
   ) => void;
 }
 
-const SIZE_CLASSES: Record<DashboardWidgetSize, string> = {
-  third: 'col-span-1 md:col-span-3 xl:col-span-4 min-w-0 w-full h-[430px]',
-  half: 'col-span-1 md:col-span-6 xl:col-span-6 min-w-0 w-full h-[440px]',
-  full: 'col-span-1 md:col-span-6 xl:col-span-12 min-w-0 w-full h-[440px]',
+const WIDTH_CLASSES: Record<DashboardWidgetSize, string> = {
+  third: 'col-span-1 md:col-span-3 xl:col-span-4 min-w-0 w-full',
+  half: 'col-span-1 md:col-span-6 xl:col-span-6 min-w-0 w-full',
+  full: 'col-span-1 md:col-span-6 xl:col-span-12 min-w-0 w-full',
+};
+
+const getWidgetGridClasses = (config: DashboardWidgetConfig): string => {
+  const isHalfVertical = config.height === 'half';
+  const heightClasses = isHalfVertical
+    ? 'md:row-span-1 h-[220px] md:h-full'
+    : `md:row-span-2 ${config.size === 'third' ? 'h-[430px]' : 'h-[440px]'} md:h-full`;
+  return `${WIDTH_CLASSES[config.size]} ${heightClasses} flex flex-col`;
 };
 
 const NEXT_SIZE: Record<DashboardWidgetSize, DashboardWidgetSize> = {
@@ -103,6 +112,8 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
   const [isCustomizeOpen, setIsCustomizeOpen] = useState(false);
   const [isArrangeMode, setIsArrangeMode] = useState(false);
   const [activeAudioSource, setActiveAudioSource] = useState<string | null>(null);
+  const [draggedId, setDraggedId] = useState<DashboardWidgetId | null>(null);
+  const [dragOverId, setDragOverId] = useState<DashboardWidgetId | null>(null);
 
   useEffect(() => {
     saveDashboardLayout(widgets);
@@ -137,6 +148,16 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
   const cycleWidgetSize = (id: DashboardWidgetId) => {
     setWidgets((prev) =>
       prev.map((w) => (w.id === id ? { ...w, size: NEXT_SIZE[w.size] } : w))
+    );
+  };
+
+  const toggleWidgetHeight = (id: DashboardWidgetId) => {
+    setWidgets((prev) =>
+      prev.map((w) =>
+        w.id === id
+          ? { ...w, height: w.height === 'half' ? 'full' : 'half' }
+          : w
+      )
     );
   };
 
@@ -175,6 +196,76 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
     });
   };
 
+  const reorderWidget = useCallback(
+    (fromId: DashboardWidgetId, toId: DashboardWidgetId) => {
+      if (fromId === toId) return;
+      setWidgets((prev) => {
+        const fromIdx = prev.findIndex((w) => w.id === fromId);
+        const toIdx = prev.findIndex((w) => w.id === toId);
+        if (fromIdx === -1 || toIdx === -1) return prev;
+        const copy = [...prev];
+        const [moved] = copy.splice(fromIdx, 1);
+        copy.splice(toIdx, 0, moved);
+        return copy;
+      });
+    },
+    []
+  );
+
+  const handleDragStart = useCallback(
+    (id: DashboardWidgetId, e: React.DragEvent<HTMLElement>) => {
+      setDraggedId(id);
+      setDragOverId(null);
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', id);
+      }
+    },
+    []
+  );
+
+  const handleDragOver = useCallback(
+    (targetId: DashboardWidgetId, e: React.DragEvent<HTMLElement>) => {
+      e.preventDefault();
+      if (e.dataTransfer) {
+        e.dataTransfer.dropEffect = 'move';
+      }
+      if (draggedId && draggedId !== targetId && dragOverId !== targetId) {
+        setDragOverId(targetId);
+      }
+    },
+    [draggedId, dragOverId]
+  );
+
+  const handleDragLeave = useCallback(
+    (targetId: DashboardWidgetId, e: React.DragEvent<HTMLElement>) => {
+      if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+        setDragOverId((prev) => (prev === targetId ? null : prev));
+      }
+    },
+    []
+  );
+
+  const handleDrop = useCallback(
+    (targetId: DashboardWidgetId, e: React.DragEvent<HTMLElement>) => {
+      e.preventDefault();
+      const sourceId =
+        draggedId ||
+        (e.dataTransfer?.getData('text/plain') as DashboardWidgetId | '');
+      if (sourceId && sourceId !== targetId) {
+        reorderWidget(sourceId as DashboardWidgetId, targetId);
+      }
+      setDraggedId(null);
+      setDragOverId(null);
+    },
+    [draggedId, reorderWidget]
+  );
+
+  const handleDragEnd = useCallback(() => {
+    setDraggedId(null);
+    setDragOverId(null);
+  }, []);
+
   const applyPreset = (presetWidgets: DashboardWidgetConfig[]) => {
     setWidgets(presetWidgets.map((w) => ({ ...w })));
   };
@@ -188,13 +279,21 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
   const renderWidget = (config: DashboardWidgetConfig, visibleIndex: number) => {
     const shellProps = {
       isEditing: isArrangeMode,
+      isDragging: draggedId === config.id,
+      isDropTarget: dragOverId === config.id && draggedId !== config.id,
+      isAnyDragging: draggedId !== null,
       size: config.size,
+      height: config.height === 'half' ? ('half' as const) : ('full' as const),
       canMovePrev: visibleIndex > 0,
       canMoveNext: visibleIndex < visibleWidgets.length - 1,
       onMovePrev: () => moveVisibleWidget(config.id, -1),
       onMoveNext: () => moveVisibleWidget(config.id, 1),
       onCycleSize: () => cycleWidgetSize(config.id),
+      onToggleHeight: () => toggleWidgetHeight(config.id),
       onHide: () => toggleWidgetVisibility(config.id),
+      onHandleDragStart: (e: React.DragEvent<HTMLElement>) =>
+        handleDragStart(config.id, e),
+      onHandleDragEnd: handleDragEnd,
     };
 
     switch (config.id) {
@@ -437,34 +536,65 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 divide-y divide-[#EAE7F1] lg:divide-y-0">
             {widgets.map((w, idx) => {
               const meta = DASHBOARD_WIDGET_META[w.id];
+              const isRowDragging = draggedId === w.id;
+              const isRowDropTarget = dragOverId === w.id && draggedId !== w.id;
               return (
                 <div
                   key={w.id}
-                  className="py-2.5 flex items-center justify-between gap-3 border-b border-[#EAE7F1]"
+                  data-customizer-row={w.id}
+                  onDragOver={(e) => handleDragOver(w.id, e)}
+                  onDragLeave={(e) => handleDragLeave(w.id, e)}
+                  onDrop={(e) => handleDrop(w.id, e)}
+                  className={`py-2.5 px-1.5 -mx-1.5 rounded-lg flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 border-b border-[#EAE7F1] transition-colors ${
+                    isRowDropTarget
+                      ? 'bg-[#FAF8F3] ring-2 ring-[#8A6522]/70'
+                      : isRowDragging
+                      ? 'opacity-50 bg-indigo-50/40'
+                      : ''
+                  }`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => toggleWidgetVisibility(w.id)}
-                    className="flex items-center gap-2.5 min-w-0 text-left flex-1 cursor-pointer group"
-                  >
+                  <div className="flex items-center gap-2 min-w-0 flex-1">
                     <span
-                      className={`w-5 h-5 rounded flex items-center justify-center border shrink-0 transition-colors ${
-                        w.visible
-                          ? 'bg-[#25203B] border-[#25203B] text-white'
-                          : 'bg-white border-[#CFC8DF] text-transparent group-hover:border-[#25203B]'
-                      }`}
+                      draggable
+                      onDragStart={(e) => {
+                        e.stopPropagation();
+                        const row = e.currentTarget.closest('[data-customizer-row]');
+                        if (row && e.dataTransfer) {
+                          e.dataTransfer.setDragImage(row, 20, 20);
+                        }
+                        handleDragStart(w.id, e);
+                      }}
+                      onDragEnd={handleDragEnd}
+                      title={`Drag to reorder ${meta.title}`}
+                      aria-label={`Drag to reorder ${meta.title}`}
+                      className="p-1 rounded text-slate-400 hover:text-[#8A6522] hover:bg-indigo-50 cursor-grab active:cursor-grabbing shrink-0 select-none transition-colors"
                     >
-                      <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                      <GripVertical className="w-4 h-4" />
                     </span>
-                    <div className="min-w-0">
-                      <div className="font-serif text-sm font-bold text-[#1A173B] truncate">
-                        {meta.title}
+                    <button
+                      type="button"
+                      onClick={() => toggleWidgetVisibility(w.id)}
+                      className="flex items-center gap-2.5 min-w-0 text-left flex-1 cursor-pointer group"
+                    >
+                      <span
+                        className={`w-5 h-5 rounded flex items-center justify-center border shrink-0 transition-colors ${
+                          w.visible
+                            ? 'bg-[#25203B] border-[#25203B] text-white'
+                            : 'bg-white border-[#CFC8DF] text-transparent group-hover:border-[#25203B]'
+                        }`}
+                      >
+                        <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="font-serif text-sm font-bold text-[#1A173B] truncate">
+                          {meta.title}
+                        </div>
+                        <div className="font-serif text-[11.5px] text-slate-500 truncate">
+                          {meta.category}
+                        </div>
                       </div>
-                      <div className="font-serif text-[11.5px] text-slate-500 truncate">
-                        {meta.category}
-                      </div>
-                    </div>
-                  </button>
+                    </button>
+                  </div>
 
                   <div className="flex items-center gap-1.5 shrink-0">
                     {/* Width Selector */}
@@ -484,6 +614,25 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                         </button>
                       ))}
                     </div>
+
+                    {/* 1/2 Vertical Height Toggle */}
+                    <button
+                      type="button"
+                      onClick={() => toggleWidgetHeight(w.id)}
+                      aria-pressed={w.height === 'half'}
+                      title={
+                        w.height === 'half'
+                          ? 'Using 1/2 vertical height (click for full height)'
+                          : 'Switch to 1/2 vertical height'
+                      }
+                      className={`px-2 py-1 rounded-md border text-[10.5px] font-cinzel font-bold cursor-pointer transition-colors tabular-nums whitespace-nowrap ${
+                        w.height === 'half'
+                          ? 'bg-[#25203B] border-[#25203B] text-white'
+                          : 'border-[#CFC8DF] text-slate-600 hover:bg-indigo-50'
+                      }`}
+                    >
+                      1/2 V
+                    </button>
 
                     {/* Up / Down Order Controls */}
                     <button
@@ -514,9 +663,27 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
 
       {/* Main 12-Column Responsive Widget Grid */}
       {visibleWidgets.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-6 xl:grid-cols-12 gap-4 lg:gap-5 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-6 xl:grid-cols-12 md:grid-flow-row-dense md:auto-rows-[212px] xl:auto-rows-[210px] gap-4 lg:gap-5 items-stretch">
           {visibleWidgets.map((config, visibleIndex) => (
-            <div key={config.id} className={`${SIZE_CLASSES[config.size]} flex flex-col`}>
+            <div
+              key={config.id}
+              data-widget-card={config.id}
+              draggable={isArrangeMode}
+              onDragStart={(e) => {
+                if ((e.target as HTMLElement)?.closest('button, a, input, select, textarea')) {
+                  e.preventDefault();
+                  return;
+                }
+                handleDragStart(config.id, e);
+              }}
+              onDragOver={(e) => handleDragOver(config.id, e)}
+              onDragLeave={(e) => handleDragLeave(config.id, e)}
+              onDrop={(e) => handleDrop(config.id, e)}
+              onDragEnd={handleDragEnd}
+              className={`${getWidgetGridClasses(config)} ${
+                isArrangeMode ? 'cursor-grab active:cursor-grabbing' : ''
+              }`}
+            >
               {renderWidget(config, visibleIndex)}
             </div>
           ))}

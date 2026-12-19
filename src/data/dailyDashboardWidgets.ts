@@ -14,11 +14,13 @@ export type DashboardWidgetId =
   | 'divine-office';
 
 export type DashboardWidgetSize = 'third' | 'half' | 'full';
+export type DashboardWidgetHeight = 'full' | 'half';
 
 export interface DashboardWidgetConfig {
   id: DashboardWidgetId;
   visible: boolean;
   size: DashboardWidgetSize;
+  height?: DashboardWidgetHeight;
 }
 
 export interface DashboardWidgetMeta {
@@ -240,10 +242,13 @@ export function loadDashboardLayout(): DashboardWidgetConfig[] {
           item.size === 'third' || item.size === 'half' || item.size === 'full'
             ? item.size
             : DASHBOARD_WIDGET_META[item.id as DashboardWidgetId].defaultSize;
+        const height: DashboardWidgetHeight =
+          item.height === 'half' ? 'half' : 'full';
         cleaned.push({
           id: item.id,
           visible: Boolean(item.visible),
           size,
+          height,
         });
       }
     }
