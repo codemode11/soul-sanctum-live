@@ -10,7 +10,8 @@ export type DashboardWidgetId =
   | 'vatican-news'
   | 'magisterium-ai'
   | 'medjugorje-messages'
-  | 'catholic-glossary';
+  | 'catholic-glossary'
+  | 'divine-office';
 
 export type DashboardWidgetSize = 'third' | 'half' | 'full';
 
@@ -133,11 +134,20 @@ export const DASHBOARD_WIDGET_META: Record<DashboardWidgetId, DashboardWidgetMet
     description: 'Daily theological term with instant search, pronunciation, Latin/Greek root, and Catechism references.',
     defaultSize: 'third',
   },
+  'divine-office': {
+    id: 'divine-office',
+    title: 'Divine Office (Liturgy of the Hours)',
+    shortTitle: 'Divine Office',
+    category: 'Liturgy & Prayer',
+    description: 'Daily Liturgy of the Hours synced to the current hour with psalmody, readings, canticle, collect, and audio.',
+    defaultSize: 'full',
+  },
 };
 
 export const DEFAULT_DASHBOARD_WIDGETS: DashboardWidgetConfig[] = [
   { id: 'mass-readings', visible: true, size: 'half' },
   { id: 'ewtn-media', visible: true, size: 'half' },
+  { id: 'divine-office', visible: true, size: 'full' },
   { id: 'saint-of-the-day', visible: true, size: 'third' },
   { id: 'chaplet-rosary', visible: true, size: 'third' },
   { id: 'catholic-radio', visible: true, size: 'third' },
@@ -154,16 +164,17 @@ export const DASHBOARD_LAYOUT_PRESETS: DashboardLayoutPreset[] = [
   {
     id: 'complete',
     label: 'Complete Sanctum',
-    description: 'All 12 essential daily widgets arranged in balanced rows.',
+    description: 'All 13 essential daily widgets arranged in balanced rows.',
     widgets: DEFAULT_DASHBOARD_WIDGETS,
   },
   {
     id: 'morning-prayer',
     label: 'Morning Prayer',
-    description: 'Focus on Daily Mass Readings, Holy Mass Live, Saint of the Day, Chaplet & Rosary, Adoration, and Medjugorje.',
+    description: 'Focus on Daily Mass Readings, Divine Office, Holy Mass Live, Saint of the Day, Chaplet & Rosary, Adoration, and Medjugorje.',
     widgets: [
       { id: 'mass-readings', visible: true, size: 'half' },
       { id: 'holy-mass-live', visible: true, size: 'half' },
+      { id: 'divine-office', visible: true, size: 'full' },
       { id: 'saint-of-the-day', visible: true, size: 'third' },
       { id: 'chaplet-rosary', visible: true, size: 'third' },
       { id: 'ewtn-media', visible: true, size: 'third' },
@@ -188,6 +199,7 @@ export const DASHBOARD_LAYOUT_PRESETS: DashboardLayoutPreset[] = [
       { id: 'catholic-glossary', visible: true, size: 'half' },
       { id: 'catholic-radio', visible: true, size: 'half' },
       { id: 'mass-readings', visible: false, size: 'half' },
+      { id: 'divine-office', visible: false, size: 'full' },
       { id: 'holy-mass-live', visible: false, size: 'half' },
       { id: 'ewtn-media', visible: false, size: 'half' },
       { id: 'saint-of-the-day', visible: false, size: 'third' },

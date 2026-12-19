@@ -33,6 +33,7 @@ import {
   SaintOfTheDayWidget,
   ChapletRosaryWidget,
   CatholicRadioWidget,
+  DivineOfficeWidget,
 } from './dashboard/PrayerAndMediaWidgets';
 import {
   VaticanNewsWidget,
@@ -247,6 +248,17 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
             onClaimAudio={handleClaimAudio}
             onReleaseAudio={handleReleaseAudio}
             onOpenRosaryView={() => onSelectTab('rosary')}
+            shellProps={shellProps}
+          />
+        );
+      case 'divine-office':
+        return (
+          <DivineOfficeWidget
+            currentDateStr={currentDateStr}
+            activeAudioSource={activeAudioSource}
+            onClaimAudio={handleClaimAudio}
+            onReleaseAudio={handleReleaseAudio}
+            onOpenDivineOffice={() => onSelectTab('divine-office')}
             shellProps={shellProps}
           />
         );

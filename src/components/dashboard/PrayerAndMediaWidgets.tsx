@@ -39,7 +39,14 @@ import { HOLY_MASS_LIVESTREAMS } from '../../data/holyMassLiveStreams';
 import { EwtnLiveVideoPlayer } from '../EwtnLiveVideoPlayer';
 import { RosaryAndChapletIcon } from '../SanctumIcons';
 import { DashboardWidgetSize } from '../../data/dailyDashboardWidgets';
+import {
+  getDivineOfficeHour,
+  getIdealDivineOfficeHour,
+  OfficeHourKey,
+} from '../../data/divineOffice';
+import { toCurvedQuotes } from '../../utils/typography';
 import divineMercyImg from '../../assets/images/divine_mercy_banner_40.jpg';
+import divineOfficeBannerImg from '../../assets/images/divine_office_banner_40.jpg';
 
 /* ============================================================================
    SHARED WIDGET CARD SHELL (Anti-Slop Sacred Editorial Frame)
@@ -983,27 +990,31 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
   return (
     <DashboardCardShell
       {...shellProps}
-      kicker="Daily Marian & Mercy Devotion"
-      title="Chaplet & Holy Rosary"
+      kicker="Daily Marian & Mercy"
+      title="Chaplet & Rosary"
       subtitle={
         devotion === 'rosary'
           ? `Today: ${mysterySet.title}`
-          : '3:00 PM Hour of Great Mercy · St. Faustina'
+          : '3:00 PM Hour of Mercy'
       }
-      actionLabel="Full Guide"
-      onAction={onOpenRosaryView}
-    >
-      <div className="flex flex-col gap-2.5 flex-1 justify-between">
-        {/* Devotion Mode Switch (Marian Dark Blue vs. Divine Mercy Dark Red) */}
-        <div className="flex items-center justify-between gap-2 border-b border-[#EAE7F1] pb-2">
-          <div className="flex items-center gap-1.5">
+      headerRight={
+        <div className="flex flex-col items-end gap-1.5 shrink-0 -mt-0.5">
+          <button
+            type="button"
+            onClick={onOpenRosaryView}
+            className="inline-flex items-center gap-1 text-[11px] font-cinzel font-bold tracking-[0.08em] uppercase text-[#25203B] hover:text-[#8A6522] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#352A46] rounded px-1"
+          >
+            <span>Full Guide</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
+          <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => setDevotion('rosary')}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-cinzel font-bold uppercase tracking-[0.05em] cursor-pointer transition-all border ${
+              className={`px-2 py-0.5 rounded-md text-[10px] font-cinzel font-bold uppercase tracking-[0.04em] cursor-pointer transition-all border whitespace-nowrap ${
                 devotion === 'rosary'
                   ? 'bg-[#172B69] bg-gradient-to-b from-[#1E3A8A] via-[#172B69] to-[#0F1E4D] text-amber-100 border-amber-300 shadow-xs'
-                  : 'bg-[#EAF3FC]/80 text-[#172B69] border-[#BFD4EA] hover:bg-[#DCEBF8]'
+                  : 'bg-[#EAF3FC]/85 text-[#172B69] border-[#BFD4EA] hover:bg-[#DCEBF8]'
               }`}
             >
               Holy Rosary
@@ -1011,41 +1022,26 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
             <button
               type="button"
               onClick={() => setDevotion('chaplet')}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-cinzel font-bold uppercase tracking-[0.05em] cursor-pointer transition-all border ${
+              className={`px-2 py-0.5 rounded-md text-[10px] font-cinzel font-bold uppercase tracking-[0.04em] cursor-pointer transition-all border whitespace-nowrap ${
                 devotion === 'chaplet'
                   ? 'bg-[#6E1414] bg-gradient-to-b from-[#7F1D1D] via-[#651313] to-[#4A0B0B] text-amber-50 border-amber-300 shadow-xs'
-                  : 'bg-red-50/80 text-[#6E1414] border-red-200/80 hover:bg-red-100/80'
+                  : 'bg-red-50/85 text-[#6E1414] border-red-200/80 hover:bg-red-100/85'
               }`}
             >
               Divine Mercy
             </button>
           </div>
-          {devotion === 'rosary' && (
-            <select
-              aria-label="Select Rosary Mystery Set"
-              value={selectedMysteryType}
-              onChange={(e) => {
-                setSelectedMysteryType(e.target.value as RosaryMysteryGroup);
-                setMysteryIdx(0);
-                setRosaryBead(0);
-              }}
-              className="text-xs font-serif text-[#172B69] bg-[#EAF3FC]/70 border border-[#BFD4EA] rounded-md px-1.5 py-1 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
-            >
-              <option value="Joyful">Joyful</option>
-              <option value="Sorrowful">Sorrowful</option>
-              <option value="Glorious">Glorious</option>
-              <option value="Luminous">Luminous</option>
-            </select>
-          )}
         </div>
-
+      }
+    >
+      <div className="flex flex-col gap-2.5 flex-1 justify-between">
         {/* Body */}
         {devotion === 'rosary' ? (
-          <div className="space-y-2">
-            {/* Marian Blue Visual Banner with Our Lady of Medjugorje */}
-            <div className="relative isolate overflow-hidden rounded-lg px-3 py-2.5 bg-gradient-to-br from-[#EAF3FC] via-[#DCEBF8] to-[#D5E6F7] border border-[#BFD4EA]">
+          <div className="space-y-2.5">
+            {/* Expanded Marian Blue Visual Banner with Our Lady of Medjugorje */}
+            <div className="relative isolate overflow-hidden rounded-xl min-h-[132px] sm:min-h-[144px] px-4 py-3.5 bg-gradient-to-br from-[#EAF3FC] via-[#DCEBF8] to-[#D5E6F7] border border-[#BFD4EA] flex flex-col justify-between">
               <div
-                className="pointer-events-none select-none absolute inset-y-0 right-0 w-[38%] overflow-hidden z-0"
+                className="pointer-events-none select-none absolute inset-y-0 right-0 w-[45%] overflow-hidden z-0"
                 aria-hidden="true"
               >
                 <img
@@ -1053,26 +1049,45 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
                   alt="Our Lady of Medjugorje, Queen of Peace"
                   decoding="async"
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-center"
+                  className="h-full w-full object-cover object-top"
                   style={{
                     maskImage:
-                      'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.72) 14%, black 32%)',
+                      'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.72) 16%, black 34%)',
                     WebkitMaskImage:
-                      'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.72) 14%, black 32%)',
+                      'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.72) 16%, black 34%)',
                   }}
                 />
               </div>
 
-              <div className="relative z-10 pr-[36%] space-y-0.5">
-                <div className="flex items-center justify-between gap-1">
-                  <span className="font-cinzel text-[9.5px] font-bold uppercase tracking-[0.11em] text-[#172B69] tabular-nums truncate">
+              <div className="relative z-10 pr-[40%] flex flex-col justify-between flex-1 gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.11em] text-[#172B69] tabular-nums">
                     Mystery {activeMystery.number}/5 · {activeMystery.scriptureCitation}
                   </span>
                 </div>
-                <div className="font-serif text-[14px] font-bold text-stone-900 leading-snug line-clamp-1">
-                  {activeMystery.name}
+
+                <div className="space-y-1">
+                  <div className="font-serif text-[16px] sm:text-[17px] font-bold text-stone-900 leading-snug line-clamp-2">
+                    {activeMystery.name}
+                  </div>
+                  <select
+                    aria-label="Select Rosary Mystery Set"
+                    value={selectedMysteryType}
+                    onChange={(e) => {
+                      setSelectedMysteryType(e.target.value as RosaryMysteryGroup);
+                      setMysteryIdx(0);
+                      setRosaryBead(0);
+                    }}
+                    className="text-[11px] font-serif font-medium text-[#172B69] bg-white/80 hover:bg-white border border-[#BFD4EA] rounded-md px-2 py-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
+                  >
+                    <option value="Joyful">Joyful Mysteries</option>
+                    <option value="Sorrowful">Sorrowful Mysteries</option>
+                    <option value="Glorious">Glorious Mysteries</option>
+                    <option value="Luminous">Luminous Mysteries</option>
+                  </select>
                 </div>
-                <div className="flex items-center gap-1 pt-0.5">
+
+                <div className="flex items-center gap-1.5 pt-0.5">
                   <button
                     type="button"
                     onClick={() => {
@@ -1080,7 +1095,7 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
                       setRosaryBead(0);
                     }}
                     aria-label="Previous mystery"
-                    className="p-0.5 rounded bg-white/75 hover:bg-white text-[#172B69] border border-[#BFD4EA] cursor-pointer transition-colors"
+                    className="p-1 rounded-md bg-white/80 hover:bg-white text-[#172B69] border border-[#BFD4EA] cursor-pointer transition-colors"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                   </button>
@@ -1091,11 +1106,11 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
                       setRosaryBead(0);
                     }}
                     aria-label="Next mystery"
-                    className="p-0.5 rounded bg-white/75 hover:bg-white text-[#172B69] border border-[#BFD4EA] cursor-pointer transition-colors"
+                    className="p-1 rounded-md bg-white/80 hover:bg-white text-[#172B69] border border-[#BFD4EA] cursor-pointer transition-colors"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
-                  <span className="font-cinzel text-[9.5px] font-bold text-[#172B69] ml-1 tabular-nums">
+                  <span className="font-cinzel text-[10px] font-bold text-[#172B69] ml-0.5 tabular-nums">
                     {rosaryBead === 0 ? 'Our Father' : `Hail Mary ${rosaryBead}/10`}
                   </span>
                 </div>
@@ -1174,11 +1189,11 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
             </div>
           </div>
         ) : (
-          <div className="space-y-2">
-            {/* Divine Mercy Crimson Visual Banner with The Divine Mercy */}
-            <div className="relative isolate overflow-hidden rounded-lg px-3 py-2.5 bg-gradient-to-r from-[#450A0A] via-[#240B0C] to-[#121619] border border-red-900/50 text-white">
+          <div className="space-y-2.5">
+            {/* Expanded Divine Mercy Crimson Visual Banner with The Divine Mercy */}
+            <div className="relative isolate overflow-hidden rounded-xl min-h-[132px] sm:min-h-[144px] px-4 py-3.5 bg-gradient-to-r from-[#450A0A] via-[#240B0C] to-[#121619] border border-red-900/50 text-white flex flex-col justify-between">
               <div
-                className="pointer-events-none select-none absolute inset-y-0 right-0 w-[38%] overflow-hidden z-0"
+                className="pointer-events-none select-none absolute inset-y-0 right-0 w-[45%] overflow-hidden z-0"
                 aria-hidden="true"
               >
                 <img
@@ -1186,32 +1201,39 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
                   alt="The Divine Mercy"
                   decoding="async"
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-center brightness-[1.05] contrast-[1.04]"
+                  className="h-full w-full object-cover object-top brightness-[1.06] contrast-[1.05]"
                   style={{
                     maskImage:
-                      'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 14%, black 32%)',
+                      'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.68) 16%, black 34%)',
                     WebkitMaskImage:
-                      'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 14%, black 32%)',
+                      'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.68) 16%, black 34%)',
                   }}
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#240B0C]/35 via-transparent to-[#121619]/40" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#240B0C]/35 via-transparent to-[#121619]/35" />
               </div>
 
-              <div className="relative z-10 pr-[36%] space-y-0.5">
+              <div className="relative z-10 pr-[40%] flex flex-col justify-between flex-1 gap-2">
                 <div className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
-                  <span className="font-cinzel text-[9.5px] font-bold uppercase tracking-[0.11em] text-red-300 tabular-nums truncate">
+                  <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.11em] text-red-300 tabular-nums">
                     Decade {chapletDecade}/5 · {chapletBead === 0 ? 'Large Bead' : `Bead ${chapletBead}/10`}
                   </span>
                 </div>
-                <div className="font-cinzel text-[13px] font-bold text-amber-100 leading-snug truncate">
-                  {chapletBead === 0 ? 'Eternal Father' : 'For the Sake of His Passion'}
+
+                <div className="space-y-0.5">
+                  <div className="font-cinzel text-[15px] sm:text-[16px] font-bold text-amber-100 leading-snug">
+                    {chapletBead === 0 ? 'Eternal Father' : 'For the Sake of His Passion'}
+                  </div>
+                  <div className="font-serif text-[11.5px] text-amber-100/80">
+                    3:00 PM Hour of Great Mercy · St. Faustina
+                  </div>
                 </div>
+
                 <div className="pt-0.5">
                   <button
                     type="button"
                     onClick={handleAdvanceChapletBead}
-                    className="px-2 py-0.5 rounded bg-red-900/80 hover:bg-red-800 text-amber-100 border border-amber-300/45 font-cinzel text-[9.5px] font-bold uppercase tracking-[0.06em] cursor-pointer transition-colors"
+                    className="px-2.5 py-1 rounded-md bg-red-900/85 hover:bg-red-800 text-amber-100 border border-amber-300/45 font-cinzel text-[10px] font-bold uppercase tracking-[0.06em] cursor-pointer transition-colors"
                   >
                     Next Bead
                   </button>
@@ -1732,4 +1754,323 @@ export const HolyMassLiveWidget: React.FC<HolyMassLiveWidgetProps> = ({
     </DashboardCardShell>
   );
 };
+
+/* ============================================================================
+   WIDGET: DIVINE OFFICE (LITURGY OF THE HOURS)
+   ============================================================================ */
+const DIVINE_OFFICE_HOURS: { key: OfficeHourKey; shortLabel: string }[] = [
+  { key: 'invitatory', shortLabel: 'Invitatory' },
+  { key: 'readings', shortLabel: 'Readings' },
+  { key: 'lauds', shortLabel: 'Morning' },
+  { key: 'midmorning', shortLabel: 'Midmorning' },
+  { key: 'midday', shortLabel: 'Midday' },
+  { key: 'midafternoon', shortLabel: 'Midafternoon' },
+  { key: 'vespers', shortLabel: 'Evening' },
+  { key: 'compline', shortLabel: 'Night' },
+];
+
+interface DivineOfficeWidgetProps {
+  currentDateStr: string;
+  activeAudioSource: string | null;
+  onClaimAudio: (sourceId: string) => void;
+  onReleaseAudio: (sourceId: string) => void;
+  onOpenDivineOffice: () => void;
+  shellProps: Omit<DashboardCardShellProps, 'kicker' | 'title' | 'subtitle' | 'actionLabel' | 'onAction' | 'children'>;
+}
+
+export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
+  currentDateStr,
+  activeAudioSource,
+  onClaimAudio,
+  onReleaseAudio,
+  onOpenDivineOffice,
+  shellProps,
+}) => {
+  const AUDIO_ID = 'widget-divine-office';
+  const [selectedHourKey, setSelectedHourKey] = useState<OfficeHourKey>(() =>
+    getIdealDivineOfficeHour(new Date())
+  );
+  const [hasManualSelection, setHasManualSelection] = useState(false);
+
+  // Automatically stay synced to the current canonical hour unless user chose another hour
+  useEffect(() => {
+    const syncHour = () => {
+      if (!hasManualSelection) {
+        setSelectedHourKey(getIdealDivineOfficeHour(new Date()));
+      }
+    };
+    const timer = setInterval(syncHour, 60000);
+    window.addEventListener('focus', syncHour);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('focus', syncHour);
+    };
+  }, [hasManualSelection]);
+
+  // Reset to current canonical hour whenever the calendar date advances
+  useEffect(() => {
+    setHasManualSelection(false);
+    setSelectedHourKey(getIdealDivineOfficeHour(new Date()));
+  }, [currentDateStr]);
+
+  const hourData = useMemo(
+    () => getDivineOfficeHour(currentDateStr, selectedHourKey),
+    [currentDateStr, selectedHourKey]
+  );
+
+  const isPlayingHere = activeAudioSource === AUDIO_ID;
+
+  const stopIfPlayingHere = () => {
+    if (isPlayingHere) {
+      SacredReader.stop();
+      onReleaseAudio(AUDIO_ID);
+    }
+  };
+
+  const handleSelectHour = (key: OfficeHourKey) => {
+    stopIfPlayingHere();
+    setSelectedHourKey(key);
+    setHasManualSelection(key !== getIdealDivineOfficeHour(new Date()));
+  };
+
+  const handleToggleAudio = () => {
+    if (isPlayingHere) {
+      SacredReader.stop();
+      onReleaseAudio(AUDIO_ID);
+      return;
+    }
+    const scriptParts: string[] = [
+      `${hourData.englishTitle}. ${hourData.liturgicalDay}.`,
+      `${hourData.openingVerse}. ${hourData.openingResponse}.`,
+    ];
+    if (hourData.hymnTitle) {
+      scriptParts.push(`Hymn: ${hourData.hymnTitle}.`);
+    }
+    hourData.psalms.slice(0, 2).forEach((p) => {
+      scriptParts.push(`Antiphon: ${p.antiphon}. ${p.citation}, ${p.title}. ${p.verses.join(' ')}`);
+    });
+    if (hourData.shortReadingText) {
+      scriptParts.push(
+        `${hourData.readingSectionLabel || 'Reading'}: ${hourData.shortReadingText}.`
+      );
+    }
+    if (hourData.canticle) {
+      scriptParts.push(
+        `${hourData.canticle.title}. Antiphon: ${hourData.canticle.antiphon}. ${hourData.canticle.text}.`
+      );
+    }
+    if (hourData.collect) {
+      scriptParts.push(`Concluding Prayer: ${hourData.collect}`);
+    }
+    if (hourData.marianAntiphon) {
+      scriptParts.push(`${hourData.marianAntiphon.title}. ${hourData.marianAntiphon.text}`);
+    }
+
+    onClaimAudio(AUDIO_ID);
+    SacredReader.speak(scriptParts.join(' '), () => onReleaseAudio(AUDIO_ID));
+  };
+
+  const firstPsalm = hourData.psalms[0] || null;
+  const isFullWidth = (shellProps.size || 'full') === 'full';
+
+  return (
+    <DashboardCardShell
+      {...shellProps}
+      kicker={`Liturgy of the Hours · ${hourData.liturgicalSeason}`}
+      title="Divine Office"
+      subtitle={`${hourData.englishTitle} · ${hourData.liturgicalPrimaryLine}`}
+      actionLabel="Full Breviary"
+      onAction={onOpenDivineOffice}
+    >
+      <div className="flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden">
+        {/* Canonical Hour Selector */}
+        <div className="shrink-0 flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-[#EAE7F1] pb-2">
+          {DIVINE_OFFICE_HOURS.map((h) => {
+            const isActive = h.key === selectedHourKey;
+            return (
+              <button
+                key={h.key}
+                type="button"
+                onClick={() => handleSelectHour(h.key)}
+                className={`px-2.5 py-1 rounded-md text-[11px] font-cinzel font-bold uppercase tracking-[0.05em] whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
+                  isActive
+                    ? 'bg-[#2C1E14] text-amber-200 border-[#8B5A2B]/80 shadow-xs'
+                    : 'bg-[#FAF6F0] text-[#4A3220] border-[#E3D6C3] hover:bg-[#F1E7D8]'
+                }`}
+              >
+                {h.shortLabel}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Content Grid: Banner + Scrollable Liturgical Text */}
+        <div
+          className={`flex-1 min-h-0 flex flex-col ${
+            isFullWidth ? 'lg:flex-row' : ''
+          } gap-3 overflow-hidden`}
+        >
+          {/* Compact Visual Breviary Banner */}
+          <div
+            className={`relative isolate overflow-hidden rounded-xl bg-gradient-to-r from-[#1E140E] via-[#2B1D14] to-[#1A120C] border border-[#8B5A2B]/45 text-amber-50 px-4 py-3 flex flex-col justify-between shrink-0 ${
+              isFullWidth ? 'lg:w-[34%] min-h-[112px]' : 'min-h-[96px]'
+            }`}
+          >
+            <div
+              className="pointer-events-none select-none absolute inset-y-0 right-0 w-[52%] overflow-hidden z-0"
+              aria-hidden="true"
+            >
+              <img
+                src={divineOfficeBannerImg}
+                alt="Liturgy of the Hours Breviary"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover object-center opacity-90"
+                style={{
+                  maskImage:
+                    'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.72) 22%, black 52%)',
+                  WebkitMaskImage:
+                    'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.72) 22%, black 52%)',
+                }}
+              />
+            </div>
+
+            <div className="relative z-10 pr-[38%] space-y-1">
+              <div className="font-cinzel text-[9.5px] font-bold uppercase tracking-[0.14em] text-amber-300">
+                {hourData.timeHint}
+              </div>
+              <div className="font-cinzel text-[16px] sm:text-[17px] font-bold text-white leading-snug">
+                {hourData.englishTitle}
+              </div>
+              {hourData.latinTitle && (
+                <div className="font-serif text-xs text-amber-200/85">
+                  {hourData.latinTitle}
+                </div>
+              )}
+            </div>
+
+            <div className="relative z-10 pr-[30%] pt-2 space-y-0.5 border-t border-white/10 mt-2">
+              <div className="font-serif text-[11.5px] text-stone-200 line-clamp-1">
+                {hourData.liturgicalDay}
+              </div>
+              <div className="font-serif text-[11px] text-amber-200/80 tabular-nums">
+                {hourData.formattedDate}
+              </div>
+            </div>
+          </div>
+
+          {/* Scrollable Office Preview */}
+          <div className="flex-1 min-h-0 overflow-y-scroll pr-2 sanctum-visible-scrollbar space-y-2.5">
+            {/* Opening Verse & Response */}
+            <div className="p-2.5 rounded-lg bg-[#FAF6F0] border border-[#E6DCCB] font-serif text-[12.5px] text-stone-800 space-y-0.5">
+              <div>
+                <span className="font-cinzel font-bold text-[#8B5A2B] mr-1">V.</span>
+                {hourData.openingVerse}
+              </div>
+              <div>
+                <span className="font-cinzel font-bold text-[#8B5A2B] mr-1">R.</span>
+                {hourData.openingResponse}
+              </div>
+            </div>
+
+            {/* First Psalmody Preview */}
+            {firstPsalm && (
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-baseline justify-between gap-1">
+                  <span className="font-cinzel text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#8B5A2B]">
+                    {firstPsalm.citation} — {firstPsalm.title}
+                  </span>
+                </div>
+                <p className="font-serif text-[12.5px] text-[#1A173B] leading-relaxed">
+                  <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.06em] text-[#8B5A2B] mr-1">
+                    Ant.
+                  </span>
+                  {toCurvedQuotes(firstPsalm.antiphon)}
+                </p>
+                <p className="font-serif text-[12.5px] text-slate-700 leading-relaxed whitespace-pre-line">
+                  {firstPsalm.verses.slice(0, 4).join('\n')}
+                </p>
+              </div>
+            )}
+
+            {/* Short Reading */}
+            {hourData.shortReadingText && (
+              <div className="pt-2 border-t border-[#EAE7F1] space-y-0.5">
+                <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.09em] text-[#8B5A2B]">
+                  {hourData.readingSectionLabel || 'Reading'}
+                  {hourData.shortReadingCitation ? ` · ${hourData.shortReadingCitation}` : ''}
+                </div>
+                <p className="font-serif text-[12.5px] text-slate-800 leading-relaxed">
+                  {toCurvedQuotes(hourData.shortReadingText)}
+                </p>
+              </div>
+            )}
+
+            {/* Gospel Canticle or Marian Antiphon */}
+            {hourData.canticle && (
+              <div className="pt-2 border-t border-[#EAE7F1] space-y-0.5">
+                <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.09em] text-[#8B5A2B]">
+                  {hourData.canticle.title} · {hourData.canticle.citation}
+                </div>
+                <p className="font-serif text-[12.5px] text-slate-700 leading-relaxed line-clamp-3">
+                  {toCurvedQuotes(hourData.canticle.text)}
+                </p>
+              </div>
+            )}
+
+            {/* Concluding Collect */}
+            {hourData.collect && (
+              <div className="pt-2 border-t border-[#EAE7F1] space-y-0.5">
+                <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.09em] text-[#8B5A2B]">
+                  Concluding Prayer
+                </div>
+                <p className="font-serif text-[12.5px] text-slate-800 leading-relaxed">
+                  {toCurvedQuotes(hourData.collect)}
+                </p>
+              </div>
+            )}
+
+            {/* Marian Antiphon (Night Prayer) */}
+            {hourData.marianAntiphon && (
+              <div className="pt-2 border-t border-[#EAE7F1] space-y-0.5">
+                <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.09em] text-[#8B5A2B]">
+                  {hourData.marianAntiphon.title}
+                </div>
+                <p className="font-serif text-[12.5px] text-slate-800 leading-relaxed">
+                  {toCurvedQuotes(hourData.marianAntiphon.text)}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Pinned Footer */}
+        <div className="shrink-0 pt-2 border-t border-[#EAE7F1] flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={handleToggleAudio}
+            className="inline-flex items-center gap-1.5 text-xs font-cinzel font-bold uppercase tracking-[0.08em] text-[#2C1E14] hover:text-[#8B5A2B] cursor-pointer transition-colors"
+          >
+            {isPlayingHere ? (
+              <>
+                <Square className="w-3.5 h-3.5 fill-current text-[#8B5A2B]" />
+                <span>Stop Reading</span>
+              </>
+            ) : (
+              <>
+                <Volume2 className="w-3.5 h-3.5 text-[#8B5A2B]" />
+                <span>Pray Aloud</span>
+              </>
+            )}
+          </button>
+          <span className="font-serif text-[11.5px] text-slate-500 tabular-nums truncate">
+            {hourData.psalms.length} {hourData.psalms.length === 1 ? 'Psalm' : 'Psalms'}
+            {hourData.hymnTitle ? ` · Hymn: ${hourData.hymnTitle}` : ''}
+          </span>
+        </div>
+      </div>
+    </DashboardCardShell>
+  );
+};
+
 
