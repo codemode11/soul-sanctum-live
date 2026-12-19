@@ -36,13 +36,19 @@ interface DailyMassReadingsViewProps {
   onSelectDate: (dateStr: string) => void;
   onOpenArtViewer?: (artId: string) => void;
   onSelectTab?: (tab: any) => void;
+  isSaturdayAnticipatedTime?: boolean;
+  saturdayDateStr?: string;
+  anticipatedSundayDateStr?: string;
 }
 
 export const DailyMassReadingsView: React.FC<DailyMassReadingsViewProps> = ({
   reading,
   onSelectDate,
   onOpenArtViewer,
-  onSelectTab
+  onSelectTab,
+  isSaturdayAnticipatedTime = false,
+  saturdayDateStr,
+  anticipatedSundayDateStr,
 }) => {
   const [fontSize, setFontSize] = useState<'normal' | 'large' | 'xlarge'>(() => {
     if (typeof window !== 'undefined') {
@@ -276,15 +282,23 @@ ${reading.gospel.text}`;
   const [selectedArtIndex, setSelectedArtIndex] = useState(0);
   const pairedArt = featuredArtworks[selectedArtIndex] || featuredArtworks[0];
 
+  const isAnticipatedStripVisible = Boolean(
+    isSaturdayAnticipatedTime &&
+      saturdayDateStr &&
+      anticipatedSundayDateStr &&
+      (reading.date === anticipatedSundayDateStr || reading.date === saturdayDateStr)
+  );
+  const hasBottomBannerPanel = isTopSettingsOpen || isAnticipatedStripVisible;
+
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-12">
       
       {/* Liturgical Day Banner and Date Bar */}
       <div className="bg-white/55 backdrop-blur-xl backdrop-saturate-150 rounded-xl shadow-xs border border-white/70 ring-1 ring-inset ring-white/40 relative z-20">
-        <div className={`sanctum-top-banner relative px-5 pt-4 pb-4 sm:px-6 min-h-[196px] sm:h-[212px] bg-[#1C120C] text-stone-100 flex flex-col justify-between ${isTopSettingsOpen ? 'rounded-t-xl' : 'rounded-xl'}`}>
+        <div className={`sanctum-top-banner relative px-5 pt-4 pb-4 sm:px-6 min-h-[196px] sm:h-[212px] bg-[#1C120C] text-stone-100 flex flex-col justify-between ${hasBottomBannerPanel ? 'rounded-t-xl' : 'rounded-xl'}`}>
           {/* Overflow-clipped Backdrop so Calendar Dropdown Can Extend Outside Banner */}
           <div
-            className={`pointer-events-none select-none absolute inset-0 overflow-hidden ${isTopSettingsOpen ? 'rounded-t-xl' : 'rounded-xl'}`}
+            className={`pointer-events-none select-none absolute inset-0 overflow-hidden ${hasBottomBannerPanel ? 'rounded-t-xl' : 'rounded-xl'}`}
             aria-hidden="true"
           >
             <div className="absolute inset-y-0 right-0 w-[40%] overflow-hidden opacity-100">
@@ -444,6 +458,39 @@ ${reading.gospel.text}`;
             </button>
           </div>
         </div>
+
+        {/* Quiet Anticipated Sunday Mass Strip (shown only Saturday 4:00 PM – 11:59 PM) */}
+        {isSaturdayAnticipatedTime && saturdayDateStr && anticipatedSundayDateStr && (
+          reading.date === anticipatedSundayDateStr ? (
+            <div className={`px-5 py-2.5 sm:px-6 bg-amber-50/75 border-t border-amber-200/70 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-700 ${isTopSettingsOpen ? '' : 'rounded-b-xl'}`}>
+              <span className="font-serif">
+                <strong className="text-amber-950 font-semibold">Anticipated Sunday Mass:</strong>{' '}
+                Sunday’s readings appear automatically beginning Saturday at 4:00 PM.
+              </span>
+              <button
+                type="button"
+                onClick={() => onSelectDate(saturdayDateStr)}
+                className="font-serif font-semibold text-amber-900 hover:text-amber-700 underline underline-offset-2 cursor-pointer whitespace-nowrap"
+              >
+                View Saturday weekday readings
+              </button>
+            </div>
+          ) : reading.date === saturdayDateStr ? (
+            <div className={`px-5 py-2.5 sm:px-6 bg-stone-50/80 border-t border-stone-200/70 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-700 ${isTopSettingsOpen ? '' : 'rounded-b-xl'}`}>
+              <span className="font-serif">
+                <strong className="text-stone-900 font-semibold">Saturday Weekday Readings:</strong>{' '}
+                Sunday Anticipated Mass readings are now available.
+              </span>
+              <button
+                type="button"
+                onClick={() => onSelectDate(anticipatedSundayDateStr)}
+                className="font-serif font-semibold text-amber-900 hover:text-amber-700 underline underline-offset-2 cursor-pointer whitespace-nowrap"
+              >
+                Switch to Sunday Vigil readings
+              </button>
+            </div>
+          ) : null
+        )}
 
         {/* Lector Audio Controls + Secondary Controls: Font Size and Copy */}
         {isTopSettingsOpen && (

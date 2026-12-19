@@ -3524,3 +3524,330 @@ svg.sanctum-doctors-icon:hover .sanctum-doctors-tome path {
     animation: none;
   }
 }
+
+/* ============================================================================
+ * Soul Sanctum Masthead Wordmark Effects (12 Curated Studies)
+ * ============================================================================ */
+@keyframes sanctumWordmarkShimmer {
+  0%, 68% {
+    transform: translateX(-150%) skewX(-22deg);
+    opacity: 0;
+  }
+  76% {
+    opacity: 0.9;
+  }
+  94% {
+    transform: translateX(320%) skewX(-22deg);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(340%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.sanctum-wordmark-shimmer-band {
+  animation: sanctumWordmarkShimmer 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sanctum-wordmark-shimmer-band {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.wordmark-reflection-mask {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.08) 54%, transparent 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.08) 54%, transparent 100%);
+}
+
+/* 01. Classic Baseline */
+.wordmark-fx-classic-light { filter: drop-shadow(0 1px 1px rgba(30, 27, 75, 0.12)); }
+.wordmark-fx-classic-dark { filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.95)) drop-shadow(0 4px 14px rgba(0, 0, 0, 0.78)); }
+
+/* 02. Sanctuary Gold Outer Glow */
+.wordmark-fx-gold-outer-glow-light { filter: drop-shadow(0 0 8px rgba(212, 163, 56, 0.36)) drop-shadow(0 0 20px rgba(212, 163, 56, 0.22)); }
+.wordmark-fx-gold-outer-glow-dark { filter: drop-shadow(0 0 10px rgba(245, 193, 78, 0.58)) drop-shadow(0 0 24px rgba(217, 151, 38, 0.34)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85)); }
+.wordmark-aura-gold-outer-glow-light { background: radial-gradient(ellipse 68% 66% at 50% 52%, rgba(217, 168, 58, 0.22) 0%, rgba(217, 168, 58, 0.08) 52%, transparent 78%); }
+.wordmark-aura-gold-outer-glow-dark { background: radial-gradient(ellipse 72% 70% at 50% 52%, rgba(251, 191, 36, 0.42) 0%, rgba(217, 119, 6, 0.18) 54%, transparent 80%); }
+
+/* 03. Celestial Cross Bloom */
+.wordmark-fx-celestial-cross-aura-light { filter: drop-shadow(0 1px 2px rgba(26, 23, 59, 0.16)) drop-shadow(0 0 6px rgba(212, 163, 56, 0.18)); }
+.wordmark-fx-celestial-cross-aura-dark { filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 14px rgba(251, 191, 36, 0.42)); }
+.wordmark-aura-celestial-cross-aura-light { background: radial-gradient(circle at 77.5% 48%, rgba(218, 165, 45, 0.42) 0%, rgba(235, 192, 86, 0.18) 26%, transparent 56%); }
+.wordmark-aura-celestial-cross-aura-dark { background: radial-gradient(circle at 77.5% 48%, rgba(253, 224, 112, 0.58) 0%, rgba(217, 151, 38, 0.24) 30%, transparent 60%); }
+
+/* 04. Architectural Drop Shadow */
+.wordmark-fx-architectural-drop-shadow-light { filter: drop-shadow(0 2px 2px rgba(26, 23, 59, 0.24)) drop-shadow(0 7px 14px rgba(26, 23, 59, 0.16)); }
+.wordmark-fx-architectural-drop-shadow-dark { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.96)) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.82)); }
+
+/* 05. Carved Marble Letterpress */
+.wordmark-fx-carved-letterpress-light { filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 2px 1px rgba(26, 23, 59, 0.34)) drop-shadow(0 4px 6px rgba(26, 23, 59, 0.12)); }
+.wordmark-fx-carved-letterpress-dark { filter: drop-shadow(0 -1px 0 rgba(255, 244, 214, 0.38)) drop-shadow(0 3px 2px rgba(0, 0, 0, 0.98)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.72)); }
+
+/* 06. Illuminated Manuscript Rim */
+.wordmark-fx-gilded-manuscript-rim-light { filter: drop-shadow(1.5px 1.5px 0 rgba(196, 151, 58, 0.58)) drop-shadow(0 5px 12px rgba(26, 23, 59, 0.16)); }
+.wordmark-fx-gilded-manuscript-rim-dark { filter: drop-shadow(1.5px 1.5px 0 rgba(146, 102, 24, 0.85)) drop-shadow(0 5px 14px rgba(0, 0, 0, 0.88)); }
+
+/* 07. Velvet Indigo Outer Glow */
+.wordmark-fx-velvet-indigo-halo-light { filter: drop-shadow(0 0 7px rgba(59, 47, 118, 0.28)) drop-shadow(0 0 18px rgba(95, 82, 126, 0.18)); }
+.wordmark-fx-velvet-indigo-halo-dark { filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.44)) drop-shadow(0 0 22px rgba(124, 58, 237, 0.28)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85)); }
+.wordmark-aura-velvet-indigo-halo-light { background: radial-gradient(ellipse 68% 64% at 50% 50%, rgba(76, 58, 138, 0.14) 0%, rgba(95, 82, 126, 0.06) 54%, transparent 78%); }
+.wordmark-aura-velvet-indigo-halo-dark { background: radial-gradient(ellipse 70% 66% at 50% 50%, rgba(139, 92, 246, 0.30) 0%, rgba(76, 29, 149, 0.16) 55%, transparent 80%); }
+
+/* 08. Burnished Brass Emboss */
+.wordmark-fx-illuminated-brass-emboss-light { filter: contrast(1.12) saturate(1.26) drop-shadow(0 1px 0 rgba(255, 250, 235, 0.95)) drop-shadow(0 3px 6px rgba(138, 101, 34, 0.26)); }
+.wordmark-fx-illuminated-brass-emboss-dark { filter: contrast(1.12) saturate(1.24) brightness(1.06) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 12px rgba(245, 193, 78, 0.40)); }
+
+/* 09. Basilica Marble Reflection */
+.wordmark-fx-basilica-marble-reflection-light { filter: drop-shadow(0 2px 4px rgba(26, 23, 59, 0.18)); }
+.wordmark-fx-basilica-marble-reflection-dark { filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.9)); }
+
+/* 10. Living Candlelight Shimmer */
+.wordmark-fx-living-gold-shimmer-light { filter: drop-shadow(0 2px 3px rgba(26, 23, 59, 0.18)) drop-shadow(0 0 10px rgba(212, 163, 56, 0.22)); }
+.wordmark-fx-living-gold-shimmer-dark { filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 14px rgba(245, 193, 78, 0.38)); }
+
+/* 11. Vatican Broadsheet Hairlines */
+.wordmark-fx-vatican-hairline-frame-light { filter: drop-shadow(0 1px 2px rgba(26, 23, 59, 0.18)) drop-shadow(0 0 8px rgba(212, 163, 56, 0.16)); }
+.wordmark-fx-vatican-hairline-frame-dark { filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 12px rgba(245, 193, 78, 0.34)); }
+
+/* 12. Chiaroscuro Dual-Tone Halo */
+.wordmark-fx-chiaroscuro-dual-halo-light { filter: drop-shadow(0 2px 3px rgba(26, 23, 59, 0.26)) drop-shadow(0 0 12px rgba(212, 163, 56, 0.34)); }
+.wordmark-fx-chiaroscuro-dual-halo-dark { filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.96)) drop-shadow(0 0 16px rgba(251, 191, 36, 0.48)); }
+.wordmark-aura-chiaroscuro-dual-halo-light { background: radial-gradient(ellipse 66% 64% at 50% 52%, rgba(212, 163, 56, 0.18) 0%, rgba(212, 163, 56, 0.06) 54%, transparent 78%); }
+.wordmark-aura-chiaroscuro-dual-halo-dark { background: radial-gradient(ellipse 70% 68% at 50% 52%, rgba(251, 191, 36, 0.38) 0%, rgba(217, 119, 6, 0.14) 55%, transparent 80%); }
+
+/* 13. Carved Velvet Indigo (No. 5 Carved Marble Letterpress + No. 7 Velvet Indigo Outer Glow) */
+.wordmark-fx-carved-velvet-indigo-light {
+  filter:
+    drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.95))
+    drop-shadow(0 2px 1px rgba(26, 23, 59, 0.34))
+    drop-shadow(0 0 8px rgba(59, 47, 118, 0.26))
+    drop-shadow(0 0 18px rgba(95, 82, 126, 0.16));
+}
+.wordmark-fx-carved-velvet-indigo-dark {
+  filter:
+    drop-shadow(0 -1px 0 rgba(255, 244, 214, 0.38))
+    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.98))
+    drop-shadow(0 0 10px rgba(167, 139, 250, 0.42))
+    drop-shadow(0 0 22px rgba(124, 58, 237, 0.26));
+}
+.wordmark-aura-carved-velvet-indigo-light {
+  background: radial-gradient(ellipse 68% 64% at 50% 50%, rgba(76, 58, 138, 0.14) 0%, rgba(95, 82, 126, 0.06) 54%, transparent 78%);
+}
+.wordmark-aura-carved-velvet-indigo-dark {
+  background: radial-gradient(ellipse 70% 66% at 50% 50%, rgba(139, 92, 246, 0.30) 0%, rgba(76, 29, 149, 0.16) 55%, transparent 80%);
+}
+
+/* ============================================================================
+ * Batch 2 Wordmark Effects (13–24 · Strictly Static, Zero Animations)
+ * ============================================================================ */
+
+/* 13. Deep Royal Relief */
+.wordmark-fx-deep-royal-relief-light {
+  filter:
+    drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.98))
+    drop-shadow(0 1.5px 0.8px rgba(20, 17, 48, 0.44))
+    drop-shadow(0 3px 5px rgba(26, 23, 59, 0.16))
+    drop-shadow(0 0 11px rgba(67, 50, 130, 0.22));
+}
+.wordmark-fx-deep-royal-relief-dark {
+  filter:
+    drop-shadow(0 -1px 0 rgba(255, 246, 222, 0.42))
+    drop-shadow(0 2.5px 1.5px rgba(0, 0, 0, 0.98))
+    drop-shadow(0 0 12px rgba(155, 132, 248, 0.38));
+}
+.wordmark-aura-deep-royal-relief-light {
+  background: radial-gradient(ellipse 62% 56% at 50% 52%, rgba(55, 41, 115, 0.12) 0%, rgba(88, 74, 128, 0.05) 54%, transparent 76%);
+}
+.wordmark-aura-deep-royal-relief-dark {
+  background: radial-gradient(ellipse 64% 58% at 50% 52%, rgba(129, 108, 230, 0.28) 0%, rgba(55, 34, 122, 0.14) 55%, transparent 78%);
+}
+
+/* 14. Antique Gold & Indigo Split Aura */
+.wordmark-fx-gold-indigo-split-aura-light {
+  filter:
+    drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.92))
+    drop-shadow(0 2px 1.5px rgba(26, 23, 59, 0.28))
+    drop-shadow(0 0 9px rgba(95, 82, 126, 0.20));
+}
+.wordmark-fx-gold-indigo-split-aura-dark {
+  filter:
+    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.96))
+    drop-shadow(0 0 12px rgba(245, 193, 78, 0.34));
+}
+.wordmark-aura-gold-indigo-split-aura-light {
+  background:
+    radial-gradient(circle at 77.5% 48%, rgba(212, 160, 44, 0.34) 0%, rgba(226, 184, 78, 0.12) 26%, transparent 52%),
+    radial-gradient(ellipse 64% 60% at 38% 52%, rgba(67, 50, 130, 0.14) 0%, rgba(95, 82, 126, 0.05) 54%, transparent 78%);
+}
+.wordmark-aura-gold-indigo-split-aura-dark {
+  background:
+    radial-gradient(circle at 77.5% 48%, rgba(251, 210, 96, 0.52) 0%, rgba(217, 151, 38, 0.20) 28%, transparent 56%),
+    radial-gradient(ellipse 64% 60% at 38% 52%, rgba(139, 92, 246, 0.28) 0%, rgba(76, 29, 149, 0.14) 55%, transparent 78%);
+}
+
+/* 15. Roman Travertine Intaglio */
+.wordmark-fx-roman-travertine-intaglio-light {
+  filter:
+    drop-shadow(0 -1.5px 0.8px rgba(26, 23, 59, 0.34))
+    drop-shadow(0 1.5px 0 rgba(255, 255, 255, 0.98))
+    drop-shadow(0 2px 3px rgba(212, 196, 164, 0.26));
+}
+.wordmark-fx-roman-travertine-intaglio-dark {
+  filter:
+    drop-shadow(0 -1.5px 1px rgba(0, 0, 0, 0.96))
+    drop-shadow(0 1.2px 0 rgba(255, 235, 184, 0.36))
+    drop-shadow(0 4px 10px rgba(0, 0, 0, 0.72));
+}
+
+/* 16. Cathedral Clerestory Long Shadow */
+.wordmark-fx-cathedral-clerestory-shadow-light {
+  filter:
+    drop-shadow(1.5px 1.5px 0 rgba(26, 23, 59, 0.20))
+    drop-shadow(3.5px 3.5px 1px rgba(26, 23, 59, 0.13))
+    drop-shadow(7px 7px 9px rgba(26, 23, 59, 0.12));
+}
+.wordmark-fx-cathedral-clerestory-shadow-dark {
+  filter:
+    drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.88))
+    drop-shadow(5px 5px 2px rgba(0, 0, 0, 0.65))
+    drop-shadow(9px 9px 14px rgba(0, 0, 0, 0.75));
+}
+
+/* 17. Burnished Gold Leaf Bevel */
+.wordmark-fx-burnished-gold-bevel-light {
+  filter:
+    contrast(1.09)
+    saturate(1.20)
+    drop-shadow(0 -1px 0 rgba(255, 252, 240, 0.96))
+    drop-shadow(0 1.5px 0.8px rgba(122, 86, 22, 0.42))
+    drop-shadow(0 4px 8px rgba(26, 23, 59, 0.16));
+}
+.wordmark-fx-burnished-gold-bevel-dark {
+  filter:
+    contrast(1.10)
+    saturate(1.22)
+    brightness(1.04)
+    drop-shadow(0 -1px 0 rgba(255, 244, 206, 0.44))
+    drop-shadow(0 2.5px 2px rgba(0, 0, 0, 0.96))
+    drop-shadow(0 0 10px rgba(238, 186, 68, 0.34));
+}
+
+/* 18. Cloister Parchment Double-Offset */
+.wordmark-fx-cloister-parchment-offset-light {
+  filter:
+    drop-shadow(1.2px 1.2px 0 rgba(202, 158, 64, 0.56))
+    drop-shadow(2.8px 3.5px 5px rgba(34, 28, 78, 0.20));
+}
+.wordmark-fx-cloister-parchment-offset-dark {
+  filter:
+    drop-shadow(1.2px 1.2px 0 rgba(164, 118, 30, 0.82))
+    drop-shadow(3.5px 4.5px 10px rgba(0, 0, 0, 0.90));
+}
+
+/* 19. Twilight Vespers Horizon Glow */
+.wordmark-fx-twilight-vespers-horizon-light {
+  filter:
+    drop-shadow(0 2px 2px rgba(26, 23, 59, 0.24))
+    drop-shadow(0 6px 12px rgba(76, 58, 138, 0.22));
+}
+.wordmark-fx-twilight-vespers-horizon-dark {
+  filter:
+    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.95))
+    drop-shadow(0 6px 16px rgba(139, 92, 246, 0.36));
+}
+.wordmark-aura-twilight-vespers-horizon-light {
+  background: radial-gradient(ellipse 74% 44% at 50% 82%, rgba(76, 58, 138, 0.16) 0%, rgba(196, 151, 58, 0.09) 46%, transparent 78%);
+}
+.wordmark-aura-twilight-vespers-horizon-dark {
+  background: radial-gradient(ellipse 76% 48% at 50% 82%, rgba(139, 92, 246, 0.34) 0%, rgba(245, 180, 66, 0.20) 48%, transparent 80%);
+}
+
+/* 20. Gilded Vignette Bookplate */
+.wordmark-fx-gilded-vignette-medallion-light {
+  filter:
+    drop-shadow(0 1.5px 1.5px rgba(26, 23, 59, 0.24))
+    drop-shadow(0 0 6px rgba(188, 144, 54, 0.18));
+}
+.wordmark-fx-gilded-vignette-medallion-dark {
+  filter:
+    drop-shadow(0 2px 5px rgba(0, 0, 0, 0.95))
+    drop-shadow(0 0 12px rgba(212, 175, 55, 0.32));
+}
+.wordmark-aura-gilded-vignette-medallion-light {
+  background: radial-gradient(ellipse 78% 74% at 50% 50%, rgba(214, 174, 92, 0.16) 0%, rgba(214, 174, 92, 0.06) 54%, transparent 78%);
+}
+.wordmark-aura-gilded-vignette-medallion-dark {
+  background: radial-gradient(ellipse 78% 74% at 50% 50%, rgba(212, 175, 55, 0.28) 0%, rgba(161, 116, 32, 0.12) 56%, transparent 80%);
+}
+
+/* 21. Florentine Bronze & Slate */
+.wordmark-fx-florentine-bronze-slate-light {
+  filter:
+    sepia(0.14)
+    contrast(1.06)
+    drop-shadow(0 1.5px 1.5px rgba(42, 36, 56, 0.28))
+    drop-shadow(0 5px 11px rgba(42, 36, 56, 0.18));
+}
+.wordmark-fx-florentine-bronze-slate-dark {
+  filter:
+    sepia(0.12)
+    contrast(1.06)
+    drop-shadow(0 2.5px 3px rgba(0, 0, 0, 0.96))
+    drop-shadow(0 8px 18px rgba(0, 0, 0, 0.80));
+}
+
+/* 22. Basilica Colonnade Pedestal */
+.wordmark-fx-basilica-colonnade-pedestal-light {
+  filter:
+    drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.94))
+    drop-shadow(0 2px 2px rgba(26, 23, 59, 0.24))
+    drop-shadow(0 5px 10px rgba(26, 23, 59, 0.12));
+}
+.wordmark-fx-basilica-colonnade-pedestal-dark {
+  filter:
+    drop-shadow(0 -1px 0 rgba(255, 244, 214, 0.34))
+    drop-shadow(0 3px 4px rgba(0, 0, 0, 0.96))
+    drop-shadow(0 7px 14px rgba(0, 0, 0, 0.78));
+}
+
+/* 23. Luminous Alabaster Crown */
+.wordmark-fx-luminous-alabaster-crown-light {
+  filter:
+    drop-shadow(0 -2px 6px rgba(224, 178, 72, 0.30))
+    drop-shadow(0 2px 2px rgba(26, 23, 59, 0.26));
+}
+.wordmark-fx-luminous-alabaster-crown-dark {
+  filter:
+    drop-shadow(0 -2px 10px rgba(253, 224, 112, 0.44))
+    drop-shadow(0 3px 5px rgba(0, 0, 0, 0.96));
+}
+.wordmark-aura-luminous-alabaster-crown-light {
+  background: radial-gradient(ellipse 70% 48% at 50% 18%, rgba(224, 178, 72, 0.24) 0%, rgba(224, 178, 72, 0.07) 52%, transparent 78%);
+}
+.wordmark-aura-luminous-alabaster-crown-dark {
+  background: radial-gradient(ellipse 72% 52% at 50% 18%, rgba(253, 224, 112, 0.38) 0%, rgba(217, 151, 38, 0.15) 54%, transparent 80%);
+}
+
+/* 24. High-Contrast Vatican Ink */
+.wordmark-fx-vatican-archival-ink-light {
+  filter:
+    contrast(1.14)
+    saturate(1.12)
+    drop-shadow(0 -0.8px 0 rgba(255, 255, 255, 0.92))
+    drop-shadow(0 1.5px 1px rgba(18, 15, 44, 0.38))
+    drop-shadow(0 3px 4px rgba(18, 15, 44, 0.12));
+}
+.wordmark-fx-vatican-archival-ink-dark {
+  filter:
+    contrast(1.14)
+    saturate(1.14)
+    brightness(1.05)
+    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.98))
+    drop-shadow(0 4px 10px rgba(0, 0, 0, 0.82));
+}
+
+
+

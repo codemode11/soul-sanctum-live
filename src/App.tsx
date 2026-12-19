@@ -77,6 +77,12 @@ import {
 } from './data/catholicRssArticles';
 
 import { getMassReadingsForDate } from './data/massReadings';
+import {
+  getEffectiveLiturgicalDateStr,
+  getCalendarTodayDateStr,
+  getTomorrowLocalDateStr,
+  isSaturdayAnticipatedWindow,
+} from './utils/liturgicalDate';
 import { LITURGICAL_COLORS_INFO } from './data/liturgicalCalendar';
 import { 
   getSavedEmblem, 
@@ -141,14 +147,6 @@ const analyticsBeforeSend = (event: BeforeSendEvent): BeforeSendEvent | null => 
   return event;
 };
 
-const getTodayDateStr = () => {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-};
-
 const FROSTED_BG_COLOR_STORAGE_KEY = 'sanctum_frosted_bg_color_v1';
 
 const LEGACY_BG_COLOR_MAP: Record<string, FrostedBackgroundColorId> = {
@@ -160,8 +158,12 @@ const LEGACY_BG_COLOR_MAP: Record<string, FrostedBackgroundColorId> = {
 
 export default function App() {
   const [currentDateStr, setCurrentDateStr] = useState<string>(() => {
-    return getTodayDateStr();
+    return getEffectiveLiturgicalDateStr();
   });
+  const [isSaturdayAnticipatedTime, setIsSaturdayAnticipatedTime] = useState<boolean>(() =>
+    isSaturdayAnticipatedWindow()
+  );
+  const lastAutoLiturgicalDateRef = React.useRef<string>(getEffectiveLiturgicalDateStr());
   const [bgColor, setBgColor] = useState<FrostedBackgroundColorId>(() => {
     try {
       const saved =
@@ -233,25 +235,31 @@ export default function App() {
     }
   });
 
-  // Automatically update the day when the calendar date changes
+  // Automatically switch at Saturday 4:00 PM (Anticipated Sunday Mass) and at midnight
   useEffect(() => {
-    const checkDate = () => {
-      const newDateStr = getTodayDateStr();
-      if (newDateStr !== currentDateStr) {
-        setCurrentDateStr(newDateStr);
+    const checkLiturgicalClock = () => {
+      const now = new Date();
+      const nextAutoDate = getEffectiveLiturgicalDateStr(now);
+      const nextAnticipated = isSaturdayAnticipatedWindow(now);
+
+      setIsSaturdayAnticipatedTime((prev) => (prev !== nextAnticipated ? nextAnticipated : prev));
+
+      if (nextAutoDate !== lastAutoLiturgicalDateRef.current) {
+        lastAutoLiturgicalDateRef.current = nextAutoDate;
+        setCurrentDateStr(nextAutoDate);
       }
     };
-    
-    // Check every minute
-    const interval = setInterval(checkDate, 60000);
-    // Check on window focus
-    window.addEventListener('focus', checkDate);
-    
+
+    // Check every 30 seconds so Saturday 4:00 PM and midnight transitions trigger promptly
+    const interval = setInterval(checkLiturgicalClock, 30000);
+    // Check immediately when returning to the tab
+    window.addEventListener('focus', checkLiturgicalClock);
+
     return () => {
       clearInterval(interval);
-      window.removeEventListener('focus', checkDate);
+      window.removeEventListener('focus', checkLiturgicalClock);
     };
-  }, [currentDateStr]);
+  }, []);
 
   // Listen for Google Maps Platform quota-exceeded events at top-level App scope
   useEffect(() => {
@@ -1992,6 +2000,9 @@ export default function App() {
                 onSelectDate={(date) => setCurrentDateStr(date)}
                 onOpenArtViewer={handleOpenArtFromReadings}
                 onSelectTab={handleSelectTab}
+                isSaturdayAnticipatedTime={isSaturdayAnticipatedTime}
+                saturdayDateStr={isSaturdayAnticipatedTime ? getCalendarTodayDateStr() : undefined}
+                anticipatedSundayDateStr={isSaturdayAnticipatedTime ? getTomorrowLocalDateStr() : undefined}
               />
             )}
 
@@ -2297,7 +2308,7 @@ export default function App() {
                     />
                     <span className="sr-only">Soul Sanctum</span>
                     <img
-                      src="/images/soul-sanctum-masthead-gold.png?v=7"
+                      src="/images/soul-sanctum-masthead-gold.png?v=8"
                       alt="Soul Sanctum"
                       width={1415}
                       height={152}

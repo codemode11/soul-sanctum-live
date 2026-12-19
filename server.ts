@@ -1526,7 +1526,7 @@ function registerStandaloneReelRoutes(cfg: {
     </div>
     <div class="side">
       <a href="/" style="display:inline-flex;align-items:center;text-decoration:none;width:fit-content;" title="Return to Soul Sanctum">
-        <img src="/images/soul-sanctum-masthead-gold.png?v=7" alt="Soul Sanctum" style="height:28px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.8));" />
+        <img src="/images/soul-sanctum-masthead-gold.png?v=8" alt="Soul Sanctum" style="height:28px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.8));" />
       </a>
       <div class="eyebrow">${esc(cfg.eyebrow)}</div>
       <h1>${esc(cfg.heading)}</h1>
@@ -5230,6 +5230,36 @@ app.get('/alcoy-reel', (_req, res) => {
 });
 
 registerStandaloneReelRoutes({
+  slug: 'scala-eucharistic-miracle-reel',
+  mp4Name: 'scala-eucharistic-miracle-reel.mp4',
+  posterName: 'scala-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Scala-1732-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Scala-1732-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Scala (1732) — The Signs of the Passion in the Host | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Animated Short Video 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Scala (1732)',
+  summaryHtml: 'Animated short video from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Anton Bruckner’s <em>Locus Iste</em></strong> with ambient golden embers, continuous camera motion, and seamless dissolves—recounting September 1732 at the Monastery of the Most Holy Redeemer in Scala when St. Alphonsus Liguori, Bishop Tommaso Falcoia, and the Redemptoristine nuns beheld the signs of Christ’s Passion glowing within the exposed consecrated Host.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 27s • 13.0 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Scala, Italy (1732) — The Signs of the Passion in the Host
+
+In September 1732, high above the Amalfi Coast at the Monastery of the Most Holy Redeemer in Scala, Bishop Tommaso Falcoia, St. Alphonsus Liguori, and the Redemptoristine nuns knelt in silent adoration before the exposed Blessed Sacrament.
+
+Suddenly, within the golden monstrance, the consecrated Host shone with living light—revealing the Cross, the crown of thorns, and the sacred signs of Christ’s Passion repeatedly over three months. St. Alphonsus Liguori recorded the miracle in sworn letters preserved to this day.
+
+Closing Prayer:
+Lord Jesus Christ, who revealed the signs of Your Passion in the consecrated Host at Scala before St. Alphonsus Liguori, awaken in our hearts a burning love for Your Real Presence, and keep us faithful at Your altar. Amen.
+
+Music: Anton Bruckner — Locus Iste (WAB 23)
+
+#EucharisticMiraclesOfTheWorld #Scala #Italy #StAlphonsusLiguori #LocusIste #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/scala-reel', (_req, res) => {
+  res.redirect(302, '/scala-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
   slug: 'volterra-eucharistic-miracle-reel',
   mp4Name: 'volterra-eucharistic-miracle-reel.mp4',
   posterName: 'volterra-eucharistic-miracle-poster.jpg',
@@ -5383,8 +5413,106 @@ app.get('/marseille-reel', (_req, res) => {
   res.redirect(302, '/marseille-en-beauvaisis-eucharistic-miracle-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'san-mauro-la-bruca-eucharistic-miracle-reel',
+  mp4Name: 'san-mauro-la-bruca-eucharistic-miracle-reel.mp4',
+  posterName: 'san-mauro-la-bruca-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-San-Mauro-La-Bruca-1969-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-San-Mauro-La-Bruca-1969-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of San Mauro La Bruca (1969) — The Incorrupt Hosts on the Village Road | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of San Mauro La Bruca (1969)',
+  summaryHtml: 'Documentary reel from <em>The Eucharistic Miracles of the World</em> underscored by <strong>W. A. Mozart’s <em>Ave Verum Corpus</em></strong> with still Baroque sacred art plates and quiet fades—recounting July 25, 1969 in Campania, Italy, when sixty-three consecrated Hosts stolen from Santa Eufemia church and cast onto a village road were found spotless at dawn and have remained miraculously incorrupt for decades.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 41s • 6.1 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of San Mauro La Bruca, Italy (1969) — The Incorrupt Hosts on the Village Road
+
+On the night of July 25, 1969, thieves broke into the parish church of Santa Eufemia in San Mauro La Bruca, stole the silver ciborium, and scattered sixty-three consecrated Hosts along a dusty country road.
+
+At daybreak, a young girl found the pure white Hosts spotless upon the earth, and Father Pasquale Allegro knelt in tears of reparation to gather every particle back to the tabernacle. Though ordinary unleavened bread soon decays, the rescued Hosts have remained intact and incorrupt for decades under the official recognition of the Diocese of Vallo della Lucania.
+
+Closing Prayer:
+Lord Jesus Christ, who preserved Your consecrated Hosts along the humble road of San Mauro La Bruca, receive our love in reparation for every indifference, and keep our hearts steadfast in Your Real Presence. Amen.
+
+Music: W. A. Mozart — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #SanMauroLaBruca #Italy #AveVerumCorpus #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/san-mauro-la-bruca-reel', (_req, res) => {
+  res.redirect(302, '/san-mauro-la-bruca-eucharistic-miracle-reel');
+});
+
+app.get('/san-mauro-reel', (_req, res) => {
+  res.redirect(302, '/san-mauro-la-bruca-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'silla-eucharistic-miracle-reel',
+  mp4Name: 'silla-eucharistic-miracle-reel.mp4',
+  posterName: 'silla-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Silla-1907-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Silla-1907-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Silla, Spain (1907) — The Hosts Sheltered in the Stone Wall | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Silla, Spain (1907)',
+  summaryHtml: 'Documentary reel from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> with still Baroque sacred art plates and quiet fades—recounting March 25, 1907 in Valencia, Spain, when consecrated Hosts stolen from Our Lady of the Angels parish were discovered spotless inside an orchard stone wall and remain miraculously incorrupt more than a century later.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 34s • 5.4 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Silla, Spain (1907) — The Hosts Sheltered in the Stone Wall
+
+On March 25, 1907—the Feast of the Annunciation—thieves forced open the tabernacle of Our Lady of the Angels parish in Silla, Valencia, and stole the silver pyx containing the consecrated Hosts.
+
+Two days later, townsman José Gómez discovered the stolen Hosts gleaming spotless and dry inside a crevice of an old dry-stone orchard wall. Examined and sealed by two Archbishops of Valencia, the Sacred Hosts of Silla remain miraculously preserved in solemn adoration more than a century later.
+
+Closing Prayer:
+Lord Jesus Christ, who remained spotless and unharmed within the stone wall of Silla, guard our faith amid the shadows of the world, and make our hearts a worthy tabernacle of Your love. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #Silla #Spain #Valencia #PanisAngelicus #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/silla-reel', (_req, res) => {
+  res.redirect(302, '/silla-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'zaragoza-eucharistic-miracle-reel',
+  mp4Name: 'zaragoza-eucharistic-miracle-reel.mp4',
+  posterName: 'zaragoza-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Zaragoza-1427-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Zaragoza-1427-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Zaragoza (1427) — La Santa Forma & The Radiant Child | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Zaragoza (1427)',
+  summaryHtml: 'Documentary reel from <em>The Eucharistic Miracles of the World</em> underscored by <strong>Gabriel Fauré’s <em>Cantique de Jean Racine</em></strong> with still Baroque sacred art plates and quiet fades—recounting 1427 in Aragon, Spain, when a stolen consecrated Host hidden in a wooden chest poured rays of heavenly light through its seams and revealed a radiant vision of the Infant Jesus before Archbishop Dalmau de Mur.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 39s • 5.3 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Zaragoza, Spain (1427) — La Santa Forma & The Radiant Child
+
+In 1427 in Zaragoza, Spain, a consecrated Host stolen from the church of San Miguel de los Navarros was hidden inside a small wooden chest—until brilliant rays of heavenly light poured through the closed seams.
+
+Trembling with remorse, the thief carried the glowing chest to the clergy. Opened in prayer before Archbishop Dalmau de Mur, the Host revealed a luminous vision of the Infant Jesus before returning to the appearance of bread, inspiring deep repentance and solemn Eucharistic veneration across Aragon.
+
+Closing Prayer:
+Lord Jesus Christ, who shone forth with tender glory from the chest in Zaragoza, pierce every shadow of unbelief with Your light, and draw every straying soul home to Your merciful altar. Amen.
+
+Music: Gabriel Fauré — Cantique de Jean Racine
+
+#EucharisticMiraclesOfTheWorld #Zaragoza #LaSantaForma #Spain #CantiqueDeJeanRacine #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/zaragoza-reel', (_req, res) => {
+  res.redirect(302, '/zaragoza-eucharistic-miracle-reel');
+});
+
 app.get('/eucharistic-miracles-reels', (_req, res) => {
   const allItems = [
+    { slug: 'san-mauro-la-bruca-eucharistic-miracle-reel', title: 'San Mauro La Bruca, Italy (1969)', sub: 'The Incorrupt Hosts on the Village Road • Mozart Ave Verum Corpus', poster: '/downloads/san-mauro-la-bruca-eucharistic-miracle-poster.jpg?v=1', mp4File: 'san-mauro-la-bruca-eucharistic-miracle-reel.mp4', meta: '1m 41s • 6.1 MB' },
+    { slug: 'silla-eucharistic-miracle-reel', title: 'Silla, Spain (1907)', sub: 'The Hosts Sheltered in the Stone Wall • Franck Panis Angelicus', poster: '/downloads/silla-eucharistic-miracle-poster.jpg?v=1', mp4File: 'silla-eucharistic-miracle-reel.mp4', meta: '1m 34s • 5.4 MB' },
+    { slug: 'zaragoza-eucharistic-miracle-reel', title: 'Zaragoza, Spain (1427)', sub: 'La Santa Forma & The Radiant Child • Fauré Cantique de Jean Racine', poster: '/downloads/zaragoza-eucharistic-miracle-poster.jpg?v=1', mp4File: 'zaragoza-eucharistic-miracle-reel.mp4', meta: '1m 39s • 5.3 MB' },
+    { slug: 'scala-eucharistic-miracle-reel', title: 'Scala, Italy (1732)', sub: 'The Signs of the Passion in the Host • Bruckner Locus Iste', poster: '/downloads/scala-eucharistic-miracle-poster.jpg?v=1', mp4File: 'scala-eucharistic-miracle-reel.mp4', meta: '1m 27s • 13.0 MB' },
     { slug: 'volterra-eucharistic-miracle-reel', title: 'Volterra, Italy (1472)', sub: 'The Elevated Hosts • Fauré Cantique de Jean Racine', poster: '/downloads/volterra-eucharistic-miracle-poster.jpg?v=1', mp4File: 'volterra-eucharistic-miracle-reel.mp4', meta: '1m 03s • 18.2 MB' },
     { slug: 'ponferrada-eucharistic-miracle-reel', title: 'Ponferrada, Spain (1533)', sub: 'Lights Over the Brambles • Byrd Ave Verum Corpus', poster: '/downloads/ponferrada-eucharistic-miracle-poster.jpg?v=1', mp4File: 'ponferrada-eucharistic-miracle-reel.mp4', meta: '1m 07s • 11.4 MB' },
     { slug: 'erding-eucharistic-miracle-reel', title: 'Erding, Germany (1417)', sub: 'The Hovering Host • Bach Air on the G String', poster: '/downloads/erding-eucharistic-miracle-poster.jpg?v=1', mp4File: 'erding-eucharistic-miracle-reel.mp4', meta: '1m 03s • 8.8 MB' },
@@ -5524,6 +5652,778 @@ app.get('/eucharistic-miracles-reels', (_req, res) => {
 </header>
 <section class="grid">${cardsHtml}</section>
 </div></body></html>`);
+});
+
+app.get('/wordmark-lab', (_req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soul Sanctum — Wordmark Effects Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F9F8F5;
+      --ink: #1A173B;
+      --muted: #5A556E;
+      --gold: #9A7026;
+      --indigo: #1E1B4B;
+      --border: #E7E3DA;
+      --surface: #FFFFFF;
+      --surface-ink: #1E1B4B;
+      --surface-gold: #8A6522;
+      --surface-border: #ECE9E2;
+    }
+    body.dark-stage {
+      --surface: #0F0D1D;
+      --surface-ink: #F5F2EB;
+      --surface-gold: #D4AF37;
+      --surface-border: rgba(212, 175, 55, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(249, 248, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      padding: 2px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Lora', Georgia, serif;
+      font-size: 13px;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .seg button.active {
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+    .btn {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 13px;
+      padding: 8px 15px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .btn:hover { border-color: var(--indigo); }
+    .btn.primary {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+    .btn.primary:hover { background: #2D286B; }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+    .intro {
+      max-width: 740px;
+      margin-bottom: 32px;
+    }
+    .kicker {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .intro h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 4.2vw, 46px);
+      line-height: 1.08;
+      margin: 0 0 12px;
+      font-weight: 600;
+      color: var(--indigo);
+    }
+    .intro p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* Live Masthead Stage */
+    .stage-wrap {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      padding: 28px 32px 22px;
+      margin-bottom: 44px;
+      transition: background 240ms ease, border-color 240ms ease;
+      box-shadow: 0 12px 32px rgba(26, 23, 59, 0.05);
+    }
+    .stage-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 20px;
+      padding-bottom: 18px;
+    }
+    @media (max-width: 820px) {
+      .stage-header {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+      .stage-left, .stage-right { display: none; }
+    }
+    .stage-left {
+      font-size: 13px;
+      color: var(--surface-ink);
+      opacity: 0.88;
+    }
+    .stage-right {
+      text-align: right;
+      font-size: 13px;
+      color: var(--surface-ink);
+      opacity: 0.88;
+    }
+    .stage-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .stage-motto {
+      font-size: 14px;
+      color: var(--surface-ink);
+      letter-spacing: 0.015em;
+    }
+    .stage-motto span {
+      color: var(--surface-gold);
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    .stage-rule {
+      height: 1px;
+      background: var(--surface-border);
+      margin-bottom: 14px;
+    }
+    .stage-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--surface-ink);
+      opacity: 0.9;
+    }
+    .stage-meta strong { color: var(--surface-gold); }
+    .stage-status {
+      font-size: 12.5px;
+      color: var(--surface-gold);
+      letter-spacing: 0.04em;
+    }
+
+    /* Specimen Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+    .card:hover {
+      border-color: #B9974B;
+      box-shadow: 0 10px 26px rgba(26, 23, 59, 0.06);
+      transform: translateY(-1px);
+    }
+    .card.selected {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 1px var(--indigo), 0 14px 32px rgba(26, 23, 59, 0.09);
+    }
+    .specimen-canvas {
+      background: var(--surface);
+      padding: 46px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 142px;
+      border-bottom: 1px solid var(--surface-border);
+      position: relative;
+      transition: background 240ms ease;
+    }
+    .card-body {
+      padding: 20px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-meta-line {
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      line-height: 1.15;
+      margin: 0;
+      font-weight: 600;
+      color: var(--indigo);
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid #F2EFE9;
+    }
+    .select-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--indigo);
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      font-family: 'Lora', Georgia, serif;
+    }
+    .select-link:hover { text-decoration: underline; }
+
+    /* Wordmark Effect Engine */
+    .wm-stack {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      isolation: isolate;
+    }
+    .wm-core {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wm-aura {
+      position: absolute;
+      inset: -14px -26px;
+      filter: blur(14px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wm-fx-wrap {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+    .wm-clip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+    .wm-clip.has-shimmer {
+      overflow: hidden;
+    }
+    .wm-img {
+      height: 37px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+    }
+    @media (max-width: 640px) {
+      .wm-img { height: 26px; }
+    }
+    .wm-shimmer {
+      position: absolute;
+      inset: 0;
+      width: 36%;
+      background: linear-gradient(90deg, transparent, rgba(254, 240, 180, 0.72), transparent);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      animation: wmShimmer 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes wmShimmer {
+      0%, 68% { transform: translateX(-150%) skewX(-22deg); opacity: 0; }
+      76% { opacity: 0.9; }
+      94% { transform: translateX(320%) skewX(-22deg); opacity: 0.75; }
+      100% { transform: translateX(340%) skewX(-22deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wm-shimmer { animation: none; opacity: 0; }
+    }
+    .wm-reflection {
+      height: 37px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      transform: scaleY(-1);
+      opacity: 0.22;
+      margin-top: -5px;
+      filter: blur(0.45px);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.08) 54%, transparent 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.08) 54%, transparent 100%);
+      pointer-events: none;
+      user-select: none;
+    }
+    @media (max-width: 640px) {
+      .wm-reflection { height: 26px; }
+    }
+    .wm-rule-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      color: var(--surface-gold);
+    }
+    .wm-rule-top span.line { flex: 1; height: 1px; background: currentColor; opacity: 0.45; }
+    .wm-rule-top span.diamond { width: 6px; height: 6px; transform: rotate(45deg); background: currentColor; opacity: 0.78; }
+    .wm-rule-bottom {
+      width: 100%;
+      height: 1px;
+      margin-top: 7px;
+      background: var(--surface-gold);
+      opacity: 0.45;
+    }
+    .wm-pedestal {
+      width: 92%;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 7px;
+    }
+    .wm-pedestal .bar-primary {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background: var(--surface-ink);
+      opacity: 0.65;
+    }
+    .wm-pedestal .bar-gold {
+      display: block;
+      width: 100%;
+      height: 1px;
+      background: var(--surface-gold);
+      opacity: 0.78;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-label">Soul Sanctum · Wordmark Effects Studio</div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Study batch">
+          <button type="button" id="btnBatch2" class="active">Batch 2 (13–24)</button>
+          <button type="button" id="btnBatch1">Batch 1 (01–12 &amp; 5+7)</button>
+        </div>
+        <div class="seg" role="group" aria-label="Surface backdrop">
+          <button type="button" id="btnLight" class="active">Light Broadsheet</button>
+          <button type="button" id="btnDark">Dark Sanctuary</button>
+        </div>
+        <button type="button" id="btnReset" class="btn">Reset to Active (5+7)</button>
+        <button type="button" id="btnApplyLive" class="btn primary">Preview Selected on Live Homepage →</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div class="kicker" id="batchKicker">Batch 2 · 12 Static Typography Studies (No Animations)</div>
+      <h1 id="batchHeading">Soul Sanctum Wordmark Effects — Batch 2</h1>
+      <p id="batchDesc">Twelve new, strictly static studies designed around your newly cleaned solid-gold Cross and royal-indigo broadsheet aesthetic—zero motion or animations. Your current active choice (<strong>Carved Velvet Indigo, 5+7</strong>) stays live until you tell me which study or combination to lock in.</p>
+    </section>
+
+    <section class="stage-wrap" aria-label="Live masthead preview">
+      <div class="stage-header">
+        <div class="stage-left">Late Advent Weekday</div>
+        <div class="stage-center">
+          <div id="liveWordmarkMount"></div>
+          <div class="stage-motto">Pray without ceasing. <span>1 Thessalonians 5:17</span></div>
+        </div>
+        <div class="stage-right">Friday, December 18, 2026</div>
+      </div>
+      <div class="stage-rule"></div>
+      <div class="stage-meta">
+        <div>Selected: <strong id="stageTitle">13. Deep Royal Relief</strong> · <span id="stageCat">Refined 5+7 · Tighter Carved Depth</span></div>
+        <div class="stage-status" id="stageStatus">Click “Preview Selected on Live Homepage” to test on /</div>
+      </div>
+    </section>
+
+    <section class="grid" id="effectsGrid" aria-label="Wordmark effect options"></section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'sanctum_wordmark_effect_v2';
+    const DEFAULT_ID = 'carved-velvet-indigo';
+    const EFFECTS = [
+      // Batch 2 (13–24 · Strictly Static, Zero Animations)
+      {
+        batch: 2, id: 'deep-royal-relief', index: '13', name: 'Deep Royal Relief', category: 'Refined 5+7 · Tighter Carved Depth',
+        description: 'Refines your current 5+7 treatment with a sharper chisel highlight, a deeper obsidian-indigo contact shadow, and a tighter royal-violet aura.',
+        lightFilter: 'drop-shadow(0 -1px 0 rgba(255,255,255,0.98)) drop-shadow(0 1.5px 0.8px rgba(20,17,48,0.44)) drop-shadow(0 3px 5px rgba(26,23,59,0.16)) drop-shadow(0 0 11px rgba(67,50,130,0.22))',
+        darkFilter: 'drop-shadow(0 -1px 0 rgba(255,246,222,0.42)) drop-shadow(0 2.5px 1.5px rgba(0,0,0,0.98)) drop-shadow(0 0 12px rgba(155,132,248,0.38))',
+        lightAura: 'radial-gradient(ellipse 62% 56% at 50% 52%, rgba(55,41,115,0.12) 0%, rgba(88,74,128,0.05) 54%, transparent 76%)',
+        darkAura: 'radial-gradient(ellipse 64% 58% at 50% 52%, rgba(129,108,230,0.28) 0%, rgba(55,34,122,0.14) 55%, transparent 78%)'
+      },
+      {
+        batch: 2, id: 'gold-indigo-split-aura', index: '14', name: 'Antique Gold & Indigo Split Aura', category: 'Dual-Zone Halo · Cross & Lettering',
+        description: 'Pairs a soft velvet-indigo bloom behind the indigo letters with a warm antique-gold sunburst halo centered behind the solid golden Cross “T”.',
+        lightFilter: 'drop-shadow(0 -1px 0 rgba(255,255,255,0.92)) drop-shadow(0 2px 1.5px rgba(26,23,59,0.28)) drop-shadow(0 0 9px rgba(95,82,126,0.20))',
+        darkFilter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.96)) drop-shadow(0 0 12px rgba(245,193,78,0.34))',
+        lightAura: 'radial-gradient(circle at 77.5% 48%, rgba(212,160,44,0.34) 0%, rgba(226,184,78,0.12) 26%, transparent 52%), radial-gradient(ellipse 64% 60% at 38% 52%, rgba(67,50,130,0.14) 0%, rgba(95,82,126,0.05) 54%, transparent 78%)',
+        darkAura: 'radial-gradient(circle at 77.5% 48%, rgba(251,210,96,0.52) 0%, rgba(217,151,38,0.20) 28%, transparent 56%), radial-gradient(ellipse 64% 60% at 38% 52%, rgba(139,92,246,0.28) 0%, rgba(76,29,149,0.14) 55%, transparent 78%)'
+      },
+      {
+        batch: 2, id: 'roman-travertine-intaglio', index: '15', name: 'Roman Travertine Intaglio', category: 'Recessed Engraving · Inverted Relief',
+        description: 'An inverted letterpress cut—subtle dark shadow along the upper ridge and bright alabaster highlight underneath—so the letters read as carved into stone.',
+        lightFilter: 'drop-shadow(0 -1.5px 0.8px rgba(26,23,59,0.34)) drop-shadow(0 1.5px 0 rgba(255,255,255,0.98)) drop-shadow(0 2px 3px rgba(212,196,164,0.26))',
+        darkFilter: 'drop-shadow(0 -1.5px 1px rgba(0,0,0,0.96)) drop-shadow(0 1.2px 0 rgba(255,235,184,0.36)) drop-shadow(0 4px 10px rgba(0,0,0,0.72))'
+      },
+      {
+        batch: 2, id: 'cathedral-clerestory-shadow', index: '16', name: 'Cathedral Clerestory Long Shadow', category: 'Angled Cast · Morning Light',
+        description: 'A serene 45° architectural cast shadow inspired by morning sunlight slanting across a Roman basilica nave.',
+        lightFilter: 'drop-shadow(1.5px 1.5px 0 rgba(26,23,59,0.20)) drop-shadow(3.5px 3.5px 1px rgba(26,23,59,0.13)) drop-shadow(7px 7px 9px rgba(26,23,59,0.12))',
+        darkFilter: 'drop-shadow(2px 2px 0 rgba(0,0,0,0.88)) drop-shadow(5px 5px 2px rgba(0,0,0,0.65)) drop-shadow(9px 9px 14px rgba(0,0,0,0.75))'
+      },
+      {
+        batch: 2, id: 'burnished-gold-bevel', index: '17', name: 'Burnished Gold Leaf Bevel', category: 'Chiseled Metallic · Rich Contrast',
+        description: 'Crisp upper specular highlight, warm bronze base shadow, and slightly richer saturation so the solid golden Cross gleams like forged 24k gold leaf.',
+        lightFilter: 'contrast(1.09) saturate(1.20) drop-shadow(0 -1px 0 rgba(255,252,240,0.96)) drop-shadow(0 1.5px 0.8px rgba(122,86,22,0.42)) drop-shadow(0 4px 8px rgba(26,23,59,0.16))',
+        darkFilter: 'contrast(1.10) saturate(1.22) brightness(1.04) drop-shadow(0 -1px 0 rgba(255,244,206,0.44)) drop-shadow(0 2.5px 2px rgba(0,0,0,0.96)) drop-shadow(0 0 10px rgba(238,186,68,0.34))'
+      },
+      {
+        batch: 2, id: 'cloister-parchment-offset', index: '18', name: 'Cloister Parchment Double-Offset', category: 'Fine-Press Print · Two-Tone Relief',
+        description: 'Layers a crisp offset antique-gold registration edge directly behind a soft indigo drop shadow, recalling illuminated monastery presswork.',
+        lightFilter: 'drop-shadow(1.2px 1.2px 0 rgba(202,158,64,0.56)) drop-shadow(2.8px 3.5px 5px rgba(34,28,78,0.20))',
+        darkFilter: 'drop-shadow(1.2px 1.2px 0 rgba(164,118,30,0.82)) drop-shadow(3.5px 4.5px 10px rgba(0,0,0,0.90))'
+      },
+      {
+        batch: 2, id: 'twilight-vespers-horizon', index: '19', name: 'Twilight Vespers Horizon Glow', category: 'Baseline Mist · Lower Ambient Lift',
+        description: 'Rests a gentle royal-indigo and warm-amber mist strictly along the lower baseline of the lettering, keeping the upper masthead completely open.',
+        lightFilter: 'drop-shadow(0 2px 2px rgba(26,23,59,0.24)) drop-shadow(0 6px 12px rgba(76,58,138,0.22))',
+        darkFilter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.95)) drop-shadow(0 6px 16px rgba(139,92,246,0.36))',
+        lightAura: 'radial-gradient(ellipse 74% 44% at 50% 82%, rgba(76,58,138,0.16) 0%, rgba(196,151,58,0.09) 46%, transparent 78%)',
+        darkAura: 'radial-gradient(ellipse 76% 48% at 50% 82%, rgba(139,92,246,0.34) 0%, rgba(245,180,66,0.20) 48%, transparent 80%)'
+      },
+      {
+        batch: 2, id: 'gilded-vignette-medallion', index: '20', name: 'Gilded Vignette Bookplate', category: 'Archival Wash · Soft Framing',
+        description: 'A whisper-soft warm parchment-gold radial wash tucked behind the mark with a clean marble contact shadow, like an engraved classical ex-libris.',
+        lightFilter: 'drop-shadow(0 1.5px 1.5px rgba(26,23,59,0.24)) drop-shadow(0 0 6px rgba(188,144,54,0.18))',
+        darkFilter: 'drop-shadow(0 2px 5px rgba(0,0,0,0.95)) drop-shadow(0 0 12px rgba(212,175,55,0.32))',
+        lightAura: 'radial-gradient(ellipse 78% 74% at 50% 50%, rgba(214,174,92,0.16) 0%, rgba(214,174,92,0.06) 54%, transparent 78%)',
+        darkAura: 'radial-gradient(ellipse 78% 74% at 50% 50%, rgba(212,175,55,0.28) 0%, rgba(161,116,32,0.12) 56%, transparent 80%)'
+      },
+      {
+        batch: 2, id: 'florentine-bronze-slate', index: '21', name: 'Florentine Bronze & Slate', category: 'Old-Master Patina · Velvety Depth',
+        description: 'Warms the tone ever so slightly toward archival Florentine patina and adds a smooth, velvety slate drop shadow.',
+        lightFilter: 'sepia(0.14) contrast(1.06) drop-shadow(0 1.5px 1.5px rgba(42,36,56,0.28)) drop-shadow(0 5px 11px rgba(42,36,56,0.18))',
+        darkFilter: 'sepia(0.12) contrast(1.06) drop-shadow(0 2.5px 3px rgba(0,0,0,0.96)) drop-shadow(0 8px 18px rgba(0,0,0,0.80))'
+      },
+      {
+        batch: 2, id: 'basilica-colonnade-pedestal', index: '22', name: 'Basilica Colonnade Pedestal', category: 'Editorial Double-Rule · Architectural',
+        description: 'Grounds the wordmark on a crisp double broadsheet rule (deep indigo over antique gold) with elevated gallery shadow and zero top clutter.',
+        lightFilter: 'drop-shadow(0 -1px 0 rgba(255,255,255,0.94)) drop-shadow(0 2px 2px rgba(26,23,59,0.24)) drop-shadow(0 5px 10px rgba(26,23,59,0.12))',
+        darkFilter: 'drop-shadow(0 -1px 0 rgba(255,244,214,0.34)) drop-shadow(0 3px 4px rgba(0,0,0,0.96)) drop-shadow(0 7px 14px rgba(0,0,0,0.78))',
+        hasPedestalRule: true
+      },
+      {
+        batch: 2, id: 'luminous-alabaster-crown', index: '23', name: 'Luminous Alabaster Crown', category: 'Upper Radiance · Grounded Base',
+        description: 'A subtle warm-gold crown of light rising softly above the upper edge of the Cross and lettering, anchored by a crisp dark-indigo shadow underneath.',
+        lightFilter: 'drop-shadow(0 -2px 6px rgba(224,178,72,0.30)) drop-shadow(0 2px 2px rgba(26,23,59,0.26))',
+        darkFilter: 'drop-shadow(0 -2px 10px rgba(253,224,112,0.44)) drop-shadow(0 3px 5px rgba(0,0,0,0.96))',
+        lightAura: 'radial-gradient(ellipse 70% 48% at 50% 18%, rgba(224,178,72,0.24) 0%, rgba(224,178,72,0.07) 52%, transparent 78%)',
+        darkAura: 'radial-gradient(ellipse 72% 52% at 50% 18%, rgba(253,224,112,0.38) 0%, rgba(217,151,38,0.15) 54%, transparent 80%)'
+      },
+      {
+        batch: 2, id: 'vatican-archival-ink', index: '24', name: 'High-Contrast Vatican Ink', category: 'Crisp Print Precision · Ultra-Clean',
+        description: 'Sharpens contrast and richness with a razor-tight micro-shadow and subtle bevel so every serif reads with authoritative print clarity.',
+        lightFilter: 'contrast(1.14) saturate(1.12) drop-shadow(0 -0.8px 0 rgba(255,255,255,0.92)) drop-shadow(0 1.5px 1px rgba(18,15,44,0.38)) drop-shadow(0 3px 4px rgba(18,15,44,0.12))',
+        darkFilter: 'contrast(1.14) saturate(1.14) brightness(1.05) drop-shadow(0 2px 3px rgba(0,0,0,0.98)) drop-shadow(0 4px 10px rgba(0,0,0,0.82))'
+      },
+
+      // Batch 1 (Active 5+7 & 01–12 for reference)
+      {
+        batch: 1, id: 'carved-velvet-indigo', index: '5+7', name: 'Carved Velvet Indigo (No. 5 + No. 7)', category: 'Sculpted Letterpress + Royal Indigo Glow · Active',
+        description: 'Combines the crisp upper highlight and engraved relief of Carved Marble Letterpress (No. 5) with the ethereal royal-indigo bloom of Velvet Indigo Outer Glow (No. 7).',
+        lightFilter: 'drop-shadow(0 -1px 0 rgba(255,255,255,0.95)) drop-shadow(0 2px 1px rgba(26,23,59,0.34)) drop-shadow(0 0 8px rgba(59,47,118,0.26)) drop-shadow(0 0 18px rgba(95,82,126,0.16))',
+        darkFilter: 'drop-shadow(0 -1px 0 rgba(255,244,214,0.38)) drop-shadow(0 3px 2px rgba(0,0,0,0.98)) drop-shadow(0 0 10px rgba(167,139,250,0.42)) drop-shadow(0 0 22px rgba(124,58,237,0.26))',
+        lightAura: 'radial-gradient(ellipse 68% 64% at 50% 50%, rgba(76,58,138,0.14) 0%, rgba(95,82,126,0.06) 54%, transparent 78%)',
+        darkAura: 'radial-gradient(ellipse 70% 66% at 50% 50%, rgba(139,92,246,0.30) 0%, rgba(76,29,149,0.16) 55%, transparent 80%)'
+      },
+      {
+        batch: 1, id: 'classic', index: '01', name: 'Current Classic Baseline', category: 'Minimalist · Contact Shadow',
+        description: 'Your original understated broadsheet treatment with a whisper-soft indigo contact shadow for reference.',
+        lightFilter: 'drop-shadow(0 1px 1px rgba(30,27,75,0.12))',
+        darkFilter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.95)) drop-shadow(0 4px 14px rgba(0,0,0,0.78))'
+      },
+      {
+        batch: 1, id: 'gold-outer-glow', index: '02', name: 'Sanctuary Gold Outer Glow', category: 'Outer Glow · Candlelight Halo',
+        description: 'A warm antique-gold luminescence softly radiating behind the lettering, evoking beeswax sanctuary light.',
+        lightFilter: 'drop-shadow(0 0 8px rgba(212,163,56,0.36)) drop-shadow(0 0 20px rgba(212,163,56,0.22))',
+        darkFilter: 'drop-shadow(0 0 10px rgba(245,193,78,0.58)) drop-shadow(0 0 24px rgba(217,151,38,0.34)) drop-shadow(0 2px 6px rgba(0,0,0,0.85))',
+        lightAura: 'radial-gradient(ellipse 68% 66% at 50% 52%, rgba(217,168,58,0.22) 0%, rgba(217,168,58,0.08) 52%, transparent 78%)',
+        darkAura: 'radial-gradient(ellipse 72% 70% at 50% 52%, rgba(251,191,36,0.42) 0%, rgba(217,119,6,0.18) 54%, transparent 80%)'
+      },
+      {
+        batch: 1, id: 'celestial-cross-aura', index: '03', name: 'Celestial Cross Bloom', category: 'Focused Glow · Liturgical Accent',
+        description: 'Concentrates a soft golden sunburst halo directly behind the gilded Cross “T” while keeping the indigo letters razor crisp.',
+        lightFilter: 'drop-shadow(0 1px 2px rgba(26,23,59,0.16)) drop-shadow(0 0 6px rgba(212,163,56,0.18))',
+        darkFilter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.92)) drop-shadow(0 0 14px rgba(251,191,36,0.42))',
+        lightAura: 'radial-gradient(circle at 77.5% 48%, rgba(218,165,45,0.42) 0%, rgba(235,192,86,0.18) 26%, transparent 56%)',
+        darkAura: 'radial-gradient(circle at 77.5% 48%, rgba(253,224,112,0.58) 0%, rgba(217,151,38,0.24) 30%, transparent 60%)'
+      },
+      {
+        batch: 1, id: 'architectural-drop-shadow', index: '04', name: 'Architectural Drop Shadow', category: 'Drop Shadow · Elevated Relief',
+        description: 'Dual-stage gallery shadow that gently lifts the wordmark off the alabaster masthead with clean editorial depth.',
+        lightFilter: 'drop-shadow(0 2px 2px rgba(26,23,59,0.24)) drop-shadow(0 7px 14px rgba(26,23,59,0.16))',
+        darkFilter: 'drop-shadow(0 3px 3px rgba(0,0,0,0.96)) drop-shadow(0 10px 22px rgba(0,0,0,0.82))'
+      },
+      {
+        batch: 1, id: 'carved-letterpress', index: '05', name: 'Carved Marble Letterpress', category: 'Sculpted · Engraved Stone',
+        description: 'Pairs a tight upper highlight with a crisp lower shadow so the letters read like classical basilica stone carving.',
+        lightFilter: 'drop-shadow(0 -1px 0 rgba(255,255,255,0.95)) drop-shadow(0 2px 1px rgba(26,23,59,0.34)) drop-shadow(0 4px 6px rgba(26,23,59,0.12))',
+        darkFilter: 'drop-shadow(0 -1px 0 rgba(255,244,214,0.38)) drop-shadow(0 3px 2px rgba(0,0,0,0.98)) drop-shadow(0 6px 10px rgba(0,0,0,0.72))'
+      },
+      {
+        batch: 1, id: 'gilded-manuscript-rim', index: '06', name: 'Illuminated Manuscript Rim', category: 'Layered Shadow · Gold Edge',
+        description: 'An offset antique-gold rim shadow tucked right behind the deep indigo letters, inspired by medieval illuminated psalters.',
+        lightFilter: 'drop-shadow(1.5px 1.5px 0 rgba(196,151,58,0.58)) drop-shadow(0 5px 12px rgba(26,23,59,0.16))',
+        darkFilter: 'drop-shadow(1.5px 1.5px 0 rgba(146,102,24,0.85)) drop-shadow(0 5px 14px rgba(0,0,0,0.88))'
+      },
+      {
+        batch: 1, id: 'velvet-indigo-halo', index: '07', name: 'Velvet Indigo Outer Glow', category: 'Outer Glow · Liturgical Violet',
+        description: 'An ethereal royal-indigo bloom harmonizing directly with the Advent and Lenten broadsheet palette.',
+        lightFilter: 'drop-shadow(0 0 7px rgba(59,47,118,0.28)) drop-shadow(0 0 18px rgba(95,82,126,0.18))',
+        darkFilter: 'drop-shadow(0 0 10px rgba(167,139,250,0.44)) drop-shadow(0 0 22px rgba(124,58,237,0.28)) drop-shadow(0 2px 6px rgba(0,0,0,0.85))',
+        lightAura: 'radial-gradient(ellipse 68% 64% at 50% 50%, rgba(76,58,138,0.14) 0%, rgba(95,82,126,0.06) 54%, transparent 78%)',
+        darkAura: 'radial-gradient(ellipse 70% 66% at 50% 50%, rgba(139,92,246,0.30) 0%, rgba(76,29,149,0.16) 55%, transparent 80%)'
+      },
+      {
+        batch: 1, id: 'illuminated-brass-emboss', index: '08', name: 'Burnished Brass Emboss', category: 'Metallic · High-Contrast Sheen',
+        description: 'Richer contrast and warm metallic saturation with a crisp specular rim so the Cross gleams like hammered altar brass.',
+        lightFilter: 'contrast(1.12) saturate(1.26) drop-shadow(0 1px 0 rgba(255,250,235,0.95)) drop-shadow(0 3px 6px rgba(138,101,34,0.26))',
+        darkFilter: 'contrast(1.12) saturate(1.24) brightness(1.06) drop-shadow(0 2px 4px rgba(0,0,0,0.95)) drop-shadow(0 0 12px rgba(245,193,78,0.40))'
+      },
+      {
+        batch: 1, id: 'basilica-marble-reflection', index: '09', name: 'Basilica Marble Reflection', category: 'Specular · Polished Floor',
+        description: 'Clean architectural shadow above a faint, softly fading mirror reflection reminiscent of polished Roman basilica marble.',
+        lightFilter: 'drop-shadow(0 2px 4px rgba(26,23,59,0.18))',
+        darkFilter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.9))',
+        hasReflection: true
+      },
+      {
+        batch: 1, id: 'vatican-hairline-frame', index: '11', name: 'Vatican Broadsheet Hairlines', category: 'Editorial · Gilded Rules',
+        description: 'Frames the wordmark with whisper-thin antique gold horizontal rules and a subtle central diamond accent for timeless newspaper gravitas.',
+        lightFilter: 'drop-shadow(0 1px 2px rgba(26,23,59,0.18)) drop-shadow(0 0 8px rgba(212,163,56,0.16))',
+        darkFilter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.92)) drop-shadow(0 0 12px rgba(245,193,78,0.34))',
+        hasHairlineFrame: true
+      },
+      {
+        batch: 1, id: 'chiaroscuro-dual-halo', index: '12', name: 'Chiaroscuro Dual-Tone Halo', category: 'Drop Shadow + Outer Glow · Signature',
+        description: 'Combines a crisp architectural drop shadow for sharp legibility with a warm golden outer glow radiating quietly behind the mark.',
+        lightFilter: 'drop-shadow(0 2px 3px rgba(26,23,59,0.26)) drop-shadow(0 0 12px rgba(212,163,56,0.34))',
+        darkFilter: 'drop-shadow(0 3px 5px rgba(0,0,0,0.96)) drop-shadow(0 0 16px rgba(251,191,36,0.48))',
+        lightAura: 'radial-gradient(ellipse 66% 64% at 50% 52%, rgba(212,163,56,0.18) 0%, rgba(212,163,56,0.06) 54%, transparent 78%)',
+        darkAura: 'radial-gradient(ellipse 70% 68% at 50% 52%, rgba(251,191,36,0.38) 0%, rgba(217,119,6,0.14) 55%, transparent 80%)'
+      }
+    ];
+
+    let isDark = false;
+    let activeBatch = 2;
+    let selectedId = 'deep-royal-relief';
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const match = EFFECTS.find(e => e.id === saved);
+        if (match && match.batch === 2) selectedId = saved;
+      }
+    } catch {}
+
+    function renderWordmarkHtml(fx) {
+      const src = isDark
+        ? '/images/soul-sanctum-masthead-gold-classic.png?v=5'
+        : '/images/soul-sanctum-masthead-indigo-gold.png?v=5';
+      const filter = isDark ? fx.darkFilter : fx.lightFilter;
+      const aura = isDark ? (fx.darkAura || '') : (fx.lightAura || '');
+      return \`
+        <div class="wm-stack">
+          \${fx.hasHairlineFrame ? '<div class="wm-rule-top" aria-hidden="true"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>' : ''}
+          <div class="wm-core">
+            \${aura ? \`<div class="wm-aura" style="background:\${aura}"></div>\` : ''}
+            <div class="wm-fx-wrap" style="filter:\${filter}">
+              <div class="wm-clip">
+                <img class="wm-img" src="\${src}" alt="Soul Sanctum" draggable="false" />
+              </div>
+            </div>
+          </div>
+          \${fx.hasReflection ? \`<img class="wm-reflection" src="\${src}" alt="" aria-hidden="true" draggable="false" />\` : ''}
+          \${fx.hasHairlineFrame ? '<div class="wm-rule-bottom" aria-hidden="true"></div>' : ''}
+          \${fx.hasPedestalRule ? '<div class="wm-pedestal" aria-hidden="true"><span class="bar-primary"></span><span class="bar-gold"></span></div>' : ''}
+        </div>
+      \`;
+    }
+
+    function renderAll() {
+      document.body.classList.toggle('dark-stage', isDark);
+      document.getElementById('btnLight').classList.toggle('active', !isDark);
+      document.getElementById('btnDark').classList.toggle('active', isDark);
+      document.getElementById('btnBatch2').classList.toggle('active', activeBatch === 2);
+      document.getElementById('btnBatch1').classList.toggle('active', activeBatch === 1);
+
+      document.getElementById('batchKicker').textContent = activeBatch === 2
+        ? 'Batch 2 · 12 Static Typography Studies (No Animations)'
+        : 'Batch 1 Archive · Original Studies & Active 5+7 Combination';
+      document.getElementById('batchHeading').textContent = activeBatch === 2
+        ? 'Soul Sanctum Wordmark Effects — Batch 2'
+        : 'Soul Sanctum Wordmark Effects — Batch 1';
+      document.getElementById('batchDesc').innerHTML = activeBatch === 2
+        ? 'Twelve new, strictly static studies designed around your newly cleaned solid-gold Cross and royal-indigo broadsheet aesthetic—zero motion or animations. Your current active choice (<strong>Carved Velvet Indigo, 5+7</strong>) stays live until you tell me which study or combination to lock in.'
+        : 'Your original Batch 1 studies (excluding animations) plus your currently active <strong>Carved Velvet Indigo (No. 5 + No. 7)</strong> combination for direct side-by-side comparison.';
+
+      const visibleEffects = EFFECTS.filter(e => e.batch === activeBatch);
+      const active = EFFECTS.find(e => e.id === selectedId) || visibleEffects[0];
+      document.getElementById('liveWordmarkMount').innerHTML = renderWordmarkHtml(active);
+      document.getElementById('stageTitle').textContent = active.index + '. ' + active.name;
+      document.getElementById('stageCat').textContent = active.category;
+
+      let savedId = DEFAULT_ID;
+      try { savedId = localStorage.getItem(STORAGE_KEY) || DEFAULT_ID; } catch {}
+      document.getElementById('stageStatus').textContent =
+        savedId === active.id ? 'Active on your live homepage' : 'Click “Preview Selected on Live Homepage” to test on /';
+
+      const grid = document.getElementById('effectsGrid');
+      grid.innerHTML = visibleEffects.map(fx => \`
+        <article class="card \${fx.id === selectedId ? 'selected' : ''}" data-id="\${fx.id}">
+          <div class="specimen-canvas">\${renderWordmarkHtml(fx)}</div>
+          <div class="card-body">
+            <div class="card-meta-line">\${fx.index} · \${fx.category}</div>
+            <h2 class="card-title">\${fx.name}</h2>
+            <p class="card-desc">\${fx.description}</p>
+            <div class="card-actions">
+              <button type="button" class="select-link" data-pick="\${fx.id}">\${fx.id === selectedId ? 'Selected in Stage Above' : 'Inspect in Masthead Stage'}</button>
+              <button type="button" class="btn" data-try="\${fx.id}">Try on Homepage</button>
+            </div>
+          </div>
+        </article>
+      \`).join('');
+
+      grid.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          const tryBtn = e.target.closest('[data-try]');
+          if (tryBtn) {
+            const id = tryBtn.getAttribute('data-try');
+            try { localStorage.setItem(STORAGE_KEY, id); } catch {}
+            window.location.href = '/';
+            return;
+          }
+          selectedId = card.getAttribute('data-id');
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    document.getElementById('btnBatch2').addEventListener('click', () => {
+      activeBatch = 2;
+      if (!EFFECTS.some(e => e.batch === 2 && e.id === selectedId)) selectedId = 'deep-royal-relief';
+      renderAll();
+    });
+    document.getElementById('btnBatch1').addEventListener('click', () => {
+      activeBatch = 1;
+      if (!EFFECTS.some(e => e.batch === 1 && e.id === selectedId)) selectedId = DEFAULT_ID;
+      renderAll();
+    });
+    document.getElementById('btnLight').addEventListener('click', () => { isDark = false; renderAll(); });
+    document.getElementById('btnDark').addEventListener('click', () => { isDark = true; renderAll(); });
+    document.getElementById('btnReset').addEventListener('click', () => {
+      selectedId = DEFAULT_ID;
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      renderAll();
+    });
+    document.getElementById('btnApplyLive').addEventListener('click', () => {
+      try { localStorage.setItem(STORAGE_KEY, selectedId); } catch {}
+      window.location.href = '/';
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>`);
 });
 
 registerStandaloneReelRoutes({
@@ -9661,6 +10561,8 @@ if ('serviceWorker' in navigator) {
           watch: {
             ignored: [
               '**/public/downloads/**',
+              '**/tmp/**',
+              '**/.eucharistic_hymns/**',
               '**/dist/**',
               '**/node_modules/**',
               '**/.git/**',
@@ -9705,6 +10607,14 @@ if ('serviceWorker' in navigator) {
     console.log(`Soul Sanctum Server running at http://0.0.0.0:${PORT}`);
   });
 }
+
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled promise rejection in Soul Sanctum server:', reason);
+});
+
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught exception in Soul Sanctum server:', err);
+});
 
 startServer().catch(err => {
   console.error('Failed to start server:', err);

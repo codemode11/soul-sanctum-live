@@ -1256,7 +1256,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                       <ShieldCheck className="w-5 h-5 text-amber-400 shrink-0" />
                       <span className="sr-only">Soul Sanctum</span>
                       <img
-                        src="/images/soul-sanctum-masthead-gold.png?v=7"
+                        src="/images/soul-sanctum-masthead-gold.png?v=8"
                         alt="Soul Sanctum"
                         width={1415}
                         height={152}

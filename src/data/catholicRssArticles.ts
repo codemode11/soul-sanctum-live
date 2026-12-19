@@ -223,45 +223,45 @@ export interface HeroRightArticleConfig {
 export const HERO_RIGHT_ARTICLES: HeroRightArticleConfig[] = [
   {
     id: 'ewtn-jubilee-year-our-lady-of-guadalupe',
-    sourceId: 'ewtn-news',
-    sourceName: 'EWTN News',
-    title: '8 things to know about the Jubilee Year of Our Lady of Guadalupe',
-    author: 'Francesca Pollio Fenton',
-    byline: 'by Francesca Pollio Fenton',
-    link: 'https://www.ewtnnews.com/world/americas/8-things-to-know-about-the-jubilee-year-of-our-lady-of-guadalupe',
-    publishedDate: 'December 12, 2026',
+    sourceId: 'catholic-exchange',
+    sourceName: 'Catholic Exchange',
+    title: 'God’s Radical Humility and the Manger',
+    author: 'Catholic Exchange',
+    byline: 'by Catholic Exchange',
+    link: 'https://catholicexchange.com/gods-radical-humility-and-the-manger/',
+    publishedDate: 'December 16, 2026',
     readTime: '5 min read',
     summary: 'Pope Leo XIV has granted a special Jubilee Year honoring Our Lady of Guadalupe, marking the 50th anniversary of the basilica’s dedication and offering the faithful plenary indulgences and spiritual renewal.',
-    imageUrl: '/images/sunday-stories/guadalupe-jubilee-year.jpg',
+    imageUrl: 'https://catholicexchange.com/wp-content/uploads/2026/12/Bartolome_Esteban_Murillo_-_The_Nativity_-_Google_Art_Project-1024x532.jpg',
     imagePosition: 'object-center',
     isLead: true
   },
   {
     id: 'wof-american-marvel-miguel-cabrera-tilma',
-    sourceId: 'word-on-fire',
-    sourceName: 'Word on Fire',
-    title: 'American Marvel: Miguel Cabrera and the Tilma of Our Lady of Guadalupe',
+    sourceId: 'ewtn-news',
+    sourceName: 'EWTN News',
+    title: 'The hidden message in the ancient ‘O Antiphons’ of Advent',
     author: 'Margaret Peppiatt',
-    byline: 'by Margaret Peppiatt',
-    link: 'https://www.wordonfire.org/articles/american-marvel-miguel-cabrera-and-the-tilma-of-our-lady-of-guadalupe/',
-    publishedDate: 'December 12, 2026',
+    byline: 'by Katie Yoder',
+    link: 'https://www.ewtnnews.com/world/us/the-hidden-message-in-the-ancient-o-antiphons-of-advent',
+    publishedDate: 'December 17, 2026',
     readTime: '6 min read',
     summary: 'In 1751, master Baroque painter Miguel Cabrera and six fellow artists inspected St. Juan Diego’s tilma up close—and concluded its inexplicable beauty and preservation exceeded all human artistry.',
-    imageUrl: '/images/sunday-stories/miguel-cabrera-tilma.jpg',
+    imageUrl: 'https://cdn.ewtn.com/v1/images/shutterstock-333608246?w=3840&h=2160&fit=cover&f=auto&q=80',
     imagePosition: 'object-top'
   },
   {
     id: 'ewtn-mother-mary-magdalene-virgin-mary-zero-ad',
-    sourceId: 'ewtn-news',
-    sourceName: 'EWTN News',
-    title: 'Her mother played Mary Magdalene in ‘The Passion,’ now she plays the Virgin Mary in ‘Zero A.D.’',
-    author: 'Aaron Phillips',
-    byline: 'by Aaron Phillips',
-    link: 'https://www.ewtnnews.com/world/us/her-mother-played-mary-magdalene-in-the-passion-now-she-plays-the-virgin-mary-in-zero-a-d',
-    publishedDate: 'December 12, 2026',
+    sourceId: 'aleteia',
+    sourceName: 'Aleteia',
+    title: 'Russia and Ukraine agree to Christmas ceasefires',
+    author: 'Daniel Esparza',
+    byline: 'by Daniel Esparza',
+    link: 'https://aleteia.org/2026/12/15/russia-and-ukraine-agree-to-christmas-ceasefires/',
+    publishedDate: 'December 15, 2026',
     readTime: '4 min read',
     summary: 'Actress Deva Cassel—whose mother, Monica Bellucci, portrayed Mary Magdalene in Mel Gibson’s The Passion of the Christ—reflects on portraying the Blessed Virgin Mary in Zero A.D.: The Birth of Christ.',
-    imageUrl: '/images/sunday-stories/zero-ad-virgin-mary.jpg',
+    imageUrl: 'https://img.aleteia.org/tr:w-1200,h-675,q-75/2026/09/000_B73H89E-scaled.jpg',
     imagePosition: 'object-center'
   }
 ];
@@ -932,25 +932,29 @@ When humanity forgets that its existence, reason, and relational capacity are gi
     id: 'spc-one-who-is-coming-advent-3',
     sourceId: 'st-paul-center',
     sourceName: 'St. Paul Center',
-    title: 'One Who is Coming: Scott Hahn Reflects on the Third Sunday of Advent',
+    title: 'The Mystery Kept Secret: Scott Hahn Reflects on the Fourth Sunday of Advent',
     author: 'Dr. Scott Hahn',
-    publishedDate: 'December 12, 2026',
+    publishedDate: 'December 18, 2026',
     readTime: '5 min read',
-    summary: 'As we light the rose candle of Gaudete Sunday, Dr. Scott Hahn reflects on John the Baptist’s humble witness to the One who is coming—already standing in our midst.',
-    content: `The mysterious figure of John the Baptist, introduced in last week’s readings, comes into sharper focus on this Third Sunday of Advent—Gaudete Sunday, when the Church lights the rose candle of joy on the Advent wreath and summons every heart to rejoice because the Lord is near.
+    summary: 'What is announced to Mary in today’s Gospel is the revelation of all that the prophets had spoken—the mystery kept secret since before the foundation of the world.',
+    content: `Readings: 2 Samuel 7:1–5, 8–11, 16 Psalm 89:2–5, 27, 29 Romans 16:25–27 Luke 1:26–38
 
-Who John is, we see in today’s Gospel, is best understood by who he isn’t. He is not Elijah returned from the heavens, even though he dresses like the prophet and ministers in the spirit and power of Elijah. He is not the prophet Moses foretold, though he speaks the Word of God with fearless clarity. Above all, he is not the Messiah, though he was sanctified and filled with the Holy Spirit even from his mother’s womb.
+What is announced to Mary in today’s Gospel is the revelation of all that the prophets had spoken. It is, as Paul declares in today’s Epistle, the mystery kept secret since before the foundation of the world (see Ephesians 1:9; 3:3–9).
 
-Instead, John’s entire identity is summed up in a single mission: he is the voice crying out in the wilderness to prepare the way of the Lord. He exists to testify to the light, to point away from himself, and to direct all eyes toward the One who is coming after him—whose sandal strap he is not worthy to untie.
+Mary is the virgin prophesied to bear a son of the house of David (see Isaiah 7:13–14). And nearly every word the angel speaks to her today evokes and echoes the long history of salvation recorded in the Bible.
 
-In today’s First Reading from Isaiah 61, we hear the anointed Messenger proclaim the Jubilee year of the Lord’s favor: bringing glad tidings to the poor, healing the brokenhearted, proclaiming liberty to captives, and clothing God’s people in the garments of salvation. When Jesus steps forward in the Gospels, He fulfills every syllable of this prophecy—opening blind eyes, lifting up the downcast, and announcing the arrival of God’s Kingdom.
+Mary is hailed as the “daughter Jerusalem,” called to rejoice that her king, the Lord God, has come into her midst as a mighty savior (see Zephaniah 3:14–17).
 
-Like Mary in today’s responsorial song—the Magnificat—the Church rejoices in God our Savior, who fills the hungry with good things and keeps the promise made to our ancestors forever. Saint Paul echoes that same Gaudete summons in our Second Reading: “Rejoice always. Pray without ceasing. In all circumstances give thanks.”
+The One whom Mary is to bear will be Son of “the Most High”—an ancient divine title first used to describe the God of the priest-king Melchizedek, who brought out bread and wine to bless Abraham at the dawn of salvation history (see Genesis 14:18–19).
 
-We are not left merely waiting for a distant future event. The One whom John heralded already stands among us—unrecognized by the world, yet truly present in His Church, in His Word, and above all in the Most Holy Eucharist. As the third candle glows warmly in the Advent darkness, let us welcome the One who is coming with grateful, vigilant, and joyful hearts.`,
-    link: 'https://stpaulcenter.com/posts/one-who-is-coming-scott-hahn-reflects-on-the-third-sunday-of-advent',
-    imageUrl: '/images/sunday-stories/advent-main-story.jpg?v=3',
-    categories: ['Third Sunday of Advent', 'Gaudete Sunday', 'Scott Hahn', 'Biblical Theology'],
+He will fulfill the covenant God makes with His chosen one, David, in today’s First Reading. As we sing in today’s Psalm, He will reign forever as highest of the kings of the earth, and He will call God “my Father.” As Daniel saw the Most High grant everlasting dominion to the Son of Man (see Daniel 4:34–35; 7:14), His kingdom will have no end.
+
+He is to rule over the house of Jacob—the title God used in making His covenant with Israel at Sinai (see Exodus 19:3) and again used in promising that all nations would worship the God of Jacob (see Isaiah 2:1–5).
+
+Jesus has been made known, Paul says today, to bring all nations to the obedience of faith. We are called with Mary today to marvel at all that the Lord has done throughout the ages for our salvation. And we, too, must respond to this annunciation with humble obedience—that His will be done, that our lives be lived according to His word.`,
+    link: 'https://stpaulcenter.com/posts/the-mystery-kept-secret-scott-hahn-reflects-on-the-fourth-sunday-of-advent',
+    imageUrl: 'https://static.independent.co.uk/s3fs-public/thumbnails/image/2010/07/15/15/414081.jpg?quality=75&width=1250&crop=3%3A2%2Csmart&auto=webp',
+    categories: ['Fourth Sunday of Advent', 'The Annunciation', 'Scott Hahn', 'Biblical Theology'],
     isFullContentLoaded: true
   },
   // Hero Right Story 1 — EWTN News (Francesca Pollio Fenton)

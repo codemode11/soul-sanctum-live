@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ChevronDown,
   Calendar as CalendarIcon,
@@ -12,6 +12,11 @@ import {
 import { LiturgicalCalendarPicker } from './LiturgicalCalendarPicker';
 import { NIEPOKALANOW_HIGH_RES_IMAGES, NiepokalanowHighResImage } from '../data/sacredArt';
 import { ScheduledMastheadLayout } from '../data/mastheadSchedule';
+import {
+  getSavedWordmarkEffect,
+  WORDMARK_EFFECT_STORAGE_KEY,
+  WordmarkEffectSpec,
+} from '../data/wordmarkEffects';
 
 interface HeaderProps {
   currentDateStr: string;
@@ -41,6 +46,27 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [voiceToast] = useState<string | null>(null);
+  const [wordmarkEffect, setWordmarkEffect] = useState<WordmarkEffectSpec>(() =>
+    getSavedWordmarkEffect()
+  );
+
+  useEffect(() => {
+    const syncWordmarkEffect = () => {
+      setWordmarkEffect(getSavedWordmarkEffect());
+    };
+    const handleStorage = (e: StorageEvent) => {
+      if (!e.key || e.key === WORDMARK_EFFECT_STORAGE_KEY) {
+        syncWordmarkEffect();
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+    window.addEventListener('focus', syncWordmarkEffect);
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+      window.removeEventListener('focus', syncWordmarkEffect);
+    };
+  }, []);
+
   const colorMeta = LITURGICAL_COLORS_INFO[liturgicalColor] || LITURGICAL_COLORS_INFO.white;
 
   const currentDateObj = new Date(currentDateStr + 'T12:00:00Z');
@@ -176,7 +202,7 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <span className="sr-only">Soul Sanctum</span>
                   <img
-                    src="/images/soul-sanctum-masthead-gold-classic.png?v=4"
+                    src="/images/soul-sanctum-masthead-gold-classic.png?v=5"
                     alt="Soul Sanctum"
                     width={1415}
                     height={152}
@@ -220,7 +246,7 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <span className="sr-only">Soul Sanctum</span>
                   <img
-                    src="/images/soul-sanctum-masthead-gold-classic.png?v=4"
+                    src="/images/soul-sanctum-masthead-gold-classic.png?v=5"
                     alt="Soul Sanctum"
                     width={1415}
                     height={152}
@@ -296,38 +322,110 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* Center Zone: Soul Sanctum Wordmark + Motto & Scripture Citation */}
             <div className="flex flex-col items-center justify-center text-center min-w-0 md:row-start-1 md:col-start-2 md:justify-self-center md:self-end">
-              <div className="relative inline-flex items-center justify-center isolate">
-                {!isLightEditorialMasthead && (
-                  <div
-                    className="absolute -inset-x-4 sm:-inset-x-5 -inset-y-1.5 sm:-inset-y-2 bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.45)_0%,rgba(245,158,11,0.22)_50%,transparent_78%)] blur-xl pointer-events-none z-0"
-                    aria-hidden="true"
-                  />
-                )}
-                <h1
-                  className="relative z-10 select-none transition-all duration-300 flex items-center justify-center text-center"
-                  title="Soul Sanctum — Catholic Sanctuary"
-                >
-                  <span className="sr-only">Soul Sanctum</span>
-                  <img
-                    src={
-                      isLightEditorialMasthead
-                        ? '/images/soul-sanctum-masthead-indigo-gold.png?v=4'
-                        : '/images/soul-sanctum-masthead-gold-classic.png?v=4'
-                    }
-                    alt="Soul Sanctum"
-                    width={1415}
-                    height={152}
-                    draggable={false}
-                    className={`w-auto object-contain object-center ${
-                      isLightEditorialMasthead
-                        ? 'h-[23.75px] sm:h-[28.5px] lg:h-[33.25px] xl:h-[37px] max-w-[78vw] sm:max-w-[323px] xl:max-w-[370px] [filter:drop-shadow(0_1px_1px_rgba(30,27,75,0.12))]'
-                        : isEditorialMasthead
-                          ? 'h-[23.75px] sm:h-[28.5px] lg:h-[33.25px] xl:h-[37px] max-w-[78vw] sm:max-w-[323px] xl:max-w-[366px] [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.95))_drop-shadow(0_4px_12px_rgba(0,0,0,0.78))]'
-                          : 'h-[28.5px] sm:h-[33.25px] md:h-[39px] lg:h-[42.75px] max-w-[82vw] sm:max-w-[356px] md:max-w-[408px] [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.95))_drop-shadow(0_4px_14px_rgba(0,0,0,0.78))]'
-                    }`}
-                  />
-                </h1>
-              </div>
+              {(() => {
+                const surfaceKey = isLightEditorialMasthead ? 'light' : 'dark';
+                const fxClass = `wordmark-fx-${wordmarkEffect.id}-${surfaceKey}`;
+                const hasCustomAura = Boolean(
+                  isLightEditorialMasthead ? wordmarkEffect.lightAuraStyle : wordmarkEffect.darkAuraStyle
+                );
+                const auraClass = hasCustomAura
+                  ? `wordmark-aura-${wordmarkEffect.id}-${surfaceKey}`
+                  : !isLightEditorialMasthead
+                    ? 'bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.45)_0%,rgba(245,158,11,0.22)_50%,transparent_78%)]'
+                    : '';
+                const imgSrc = isLightEditorialMasthead
+                  ? '/images/soul-sanctum-masthead-indigo-gold.png?v=5'
+                  : '/images/soul-sanctum-masthead-gold-classic.png?v=5';
+                const sizeClass = isLightEditorialMasthead
+                  ? 'h-[23.75px] sm:h-[28.5px] lg:h-[33.25px] xl:h-[37px] max-w-[78vw] sm:max-w-[323px] xl:max-w-[370px]'
+                  : isEditorialMasthead
+                    ? 'h-[23.75px] sm:h-[28.5px] lg:h-[33.25px] xl:h-[37px] max-w-[78vw] sm:max-w-[323px] xl:max-w-[366px]'
+                    : 'h-[28.5px] sm:h-[33.25px] md:h-[39px] lg:h-[42.75px] max-w-[82vw] sm:max-w-[356px] md:max-w-[408px]';
+
+                return (
+                  <div className="relative inline-flex flex-col items-center justify-center isolate">
+                    {wordmarkEffect.hasHairlineFrame && (
+                      <div
+                        className={`w-full flex items-center gap-2 mb-1.5 ${
+                          isLightEditorialMasthead ? 'text-[#B58932]' : 'text-[#D4AF37]'
+                        }`}
+                        aria-hidden="true"
+                      >
+                        <span className="flex-1 h-px bg-current opacity-45" />
+                        <span className="w-1.5 h-1.5 rotate-45 bg-current opacity-75" />
+                        <span className="flex-1 h-px bg-current opacity-45" />
+                      </div>
+                    )}
+
+                    <div className="relative inline-flex items-center justify-center">
+                      {auraClass && (
+                        <div
+                          className={`absolute -inset-x-5 -inset-y-2.5 blur-lg pointer-events-none z-0 ${auraClass}`}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <h1
+                        className={`relative z-10 select-none transition-all duration-300 flex items-center justify-center text-center overflow-visible ${fxClass}`}
+                        title="Soul Sanctum — Catholic Sanctuary"
+                      >
+                        <span className="sr-only">Soul Sanctum</span>
+                        <span className={`relative inline-flex items-center justify-center ${wordmarkEffect.hasShimmer ? 'overflow-hidden' : 'overflow-visible'}`}>
+                          <img
+                            src={imgSrc}
+                            alt="Soul Sanctum"
+                            width={1415}
+                            height={152}
+                            draggable={false}
+                            referrerPolicy="no-referrer"
+                            className={`w-auto object-contain object-center ${sizeClass}`}
+                          />
+                          {wordmarkEffect.hasShimmer && (
+                            <span
+                              className="sanctum-wordmark-shimmer-band pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-amber-200/60 to-transparent mix-blend-screen"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </span>
+                      </h1>
+                    </div>
+
+                    {wordmarkEffect.hasReflection && (
+                      <img
+                        src={imgSrc}
+                        alt=""
+                        aria-hidden="true"
+                        draggable={false}
+                        referrerPolicy="no-referrer"
+                        className={`pointer-events-none select-none w-auto object-contain object-center -scale-y-100 opacity-20 -mt-1.5 blur-[0.4px] wordmark-reflection-mask ${sizeClass}`}
+                      />
+                    )}
+
+                    {wordmarkEffect.hasHairlineFrame && (
+                      <div
+                        className={`w-full h-px mt-1.5 opacity-45 ${
+                          isLightEditorialMasthead ? 'bg-[#B58932]' : 'bg-[#D4AF37]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    )}
+
+                    {wordmarkEffect.hasPedestalRule && (
+                      <div className="w-[92%] flex flex-col gap-[2px] mt-1.5" aria-hidden="true">
+                        <span
+                          className={`block w-full h-[1.5px] opacity-65 ${
+                            isLightEditorialMasthead ? 'bg-[#1E1B4B]' : 'bg-[#F5F2EB]'
+                          }`}
+                        />
+                        <span
+                          className={`block w-full h-px opacity-75 ${
+                            isLightEditorialMasthead ? 'bg-[#B58932]' : 'bg-[#D4AF37]'
+                          }`}
+                        />
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
 
               {/* Motto & Bible Reference Centered Directly Below Soul Sanctum */}
               <div className={`flex items-baseline justify-center flex-wrap gap-x-2 leading-tight ${
