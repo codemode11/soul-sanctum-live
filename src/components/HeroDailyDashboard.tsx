@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   SlidersHorizontal,
   RotateCcw,
@@ -8,6 +8,7 @@ import {
   X,
   Move,
   GripVertical,
+  Settings,
 } from 'lucide-react';
 import { MassReading } from '../types';
 import { ActiveTab } from './Navigation';
@@ -27,6 +28,11 @@ import {
   loadDashboardLayout,
   saveDashboardLayout,
 } from '../data/dailyDashboardWidgets';
+import {
+  DASHBOARD_BACKGROUND_OPTIONS,
+  DashboardBackgroundId,
+  getDashboardBackgroundOption,
+} from '../data/dashboardBackgrounds';
 import { SacredReader } from '../utils/speech';
 import {
   MassReadingsPlayerWidget,
@@ -69,6 +75,8 @@ export interface HeroDailyDashboardProps {
     articleId: string,
     config?: HeroRightArticleConfig | null
   ) => void;
+  backgroundId: DashboardBackgroundId;
+  onSelectBackground: (id: DashboardBackgroundId) => void;
 }
 
 const WIDTH_CLASSES: Record<DashboardWidgetSize, string> = {
@@ -116,19 +124,43 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
   onOpenAdoration,
   onOpenVaticanNews,
   onOpenArticleInSection,
+  backgroundId,
+  onSelectBackground,
 }) => {
   const [widgets, setWidgets] = useState<DashboardWidgetConfig[]>(() =>
     loadDashboardLayout()
   );
   const [isCustomizeOpen, setIsCustomizeOpen] = useState(false);
   const [isArrangeMode, setIsArrangeMode] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const settingsMenuRef = useRef<HTMLDivElement | null>(null);
   const [activeAudioSource, setActiveAudioSource] = useState<string | null>(null);
   const [draggedId, setDraggedId] = useState<DashboardWidgetId | null>(null);
   const [dragOverId, setDragOverId] = useState<DashboardWidgetId | null>(null);
 
+  const activeBackground = getDashboardBackgroundOption(backgroundId);
+
   useEffect(() => {
     saveDashboardLayout(widgets);
   }, [widgets]);
+
+  useEffect(() => {
+    if (!isSettingsOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (settingsMenuRef.current && !settingsMenuRef.current.contains(e.target as Node)) {
+        setIsSettingsOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsSettingsOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isSettingsOpen]);
 
   useEffect(() => {
     return () => {
@@ -474,39 +506,177 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
       {/* Compact Dashboard Utility Toolbar directly below the hairline divider */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 min-w-0">
-          <span className="font-cinzel text-[11px] font-bold uppercase tracking-[0.18em] text-[#1A173B]">
+          <span
+            className={`font-cinzel text-[11px] font-bold uppercase tracking-[0.18em] ${
+              activeBackground.topIsDark
+                ? 'text-amber-100/95 [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.75))]'
+                : 'text-[#1A173B]'
+            }`}
+          >
             Daily Dashboard
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {/* Arrange on Canvas button */}
-          <button
-            type="button"
-            onClick={() => setIsArrangeMode((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-cinzel font-bold uppercase tracking-[0.08em] border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              isArrangeMode
-                ? 'bg-[#8A6522] text-white border-[#8A6522]'
-                : 'bg-white/90 text-[#1A173B] border-[#CFC8DF] hover:border-[#25203B]'
-            }`}
-          >
-            <Move className="w-3.5 h-3.5" />
-            <span>{isArrangeMode ? 'Done Arranging' : 'Arrange'}</span>
-          </button>
+        <div className="flex items-center gap-2 shrink-0">
+          {isArrangeMode && (
+            <button
+              type="button"
+              onClick={() => setIsArrangeMode(false)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-cinzel font-bold uppercase tracking-[0.08em] bg-[#8A6522] text-white border border-[#8A6522] hover:bg-[#75551B] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Move className="w-3.5 h-3.5" />
+              <span>Done Arranging</span>
+            </button>
+          )}
 
-          {/* Customize Widgets drawer toggle */}
-          <button
-            type="button"
-            onClick={() => setIsCustomizeOpen((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-cinzel font-bold uppercase tracking-[0.08em] border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              isCustomizeOpen
-                ? 'bg-[#25203B] text-white border-[#25203B]'
-                : 'bg-white/90 text-[#1A173B] border-[#CFC8DF] hover:border-[#25203B]'
-            }`}
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
-            <span>Customize</span>
-          </button>
+          {/* Settings Dropdown Menu (Arrange, Customize & Dashboard Background) */}
+          <div ref={settingsMenuRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setIsSettingsOpen((prev) => !prev)}
+              aria-expanded={isSettingsOpen}
+              aria-haspopup="menu"
+              aria-label="Dashboard settings"
+              title="Dashboard settings"
+              className={`inline-flex items-center justify-center p-1.5 rounded-lg border transition-colors cursor-pointer shrink-0 ${
+                isSettingsOpen || isCustomizeOpen
+                  ? 'bg-[#25203B] text-white border-[#25203B]'
+                  : 'bg-white/90 text-[#1A173B] border-[#CFC8DF] hover:border-[#25203B]'
+              }`}
+            >
+              <Settings className="w-4 h-4" />
+            </button>
+
+            {isSettingsOpen && (
+              <div
+                role="menu"
+                aria-label="Dashboard settings"
+                className="absolute right-0 mt-2 w-[300px] sm:w-[320px] rounded-xl bg-white/98 backdrop-blur-md border border-[#CFC8DF] shadow-[0_18px_46px_rgba(20,16,38,0.24)] p-2 z-50"
+              >
+                {/* Layout Controls */}
+                <div className="flex flex-col gap-1 pb-2 mb-1.5 border-b border-[#EAE7F1]">
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setIsArrangeMode((prev) => !prev);
+                      setIsSettingsOpen(false);
+                    }}
+                    className={`w-full flex items-center gap-3 px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer ${
+                      isArrangeMode
+                        ? 'bg-[#FAF5E9] ring-1 ring-[#8A6522]/60 text-[#6B4E19]'
+                        : 'hover:bg-[#F8F6FB] text-[#1A173B]'
+                    }`}
+                  >
+                    <span
+                      className={`w-7 h-7 rounded-md flex items-center justify-center border shrink-0 ${
+                        isArrangeMode
+                          ? 'bg-[#8A6522] border-[#8A6522] text-white'
+                          : 'bg-[#FAF8F3] border-[#E5D8C3] text-[#8A6522]'
+                      }`}
+                    >
+                      <Move className="w-3.5 h-3.5" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="font-serif text-[13.5px] font-bold leading-tight">
+                        {isArrangeMode ? 'Done Arranging' : 'Arrange'}
+                      </div>
+                      <div className="font-serif text-[11.5px] text-slate-500 leading-snug mt-0.5">
+                        Drag widgets to reorder on canvas
+                      </div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setIsCustomizeOpen((prev) => !prev);
+                      setIsSettingsOpen(false);
+                    }}
+                    className={`w-full flex items-center gap-3 px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer ${
+                      isCustomizeOpen
+                        ? 'bg-[#F4F0F9] ring-1 ring-[#25203B]/35 text-[#1A173B]'
+                        : 'hover:bg-[#F8F6FB] text-[#1A173B]'
+                    }`}
+                  >
+                    <span
+                      className={`w-7 h-7 rounded-md flex items-center justify-center border shrink-0 ${
+                        isCustomizeOpen
+                          ? 'bg-[#25203B] border-[#25203B] text-white'
+                          : 'bg-[#F4F0F9] border-[#CFC8DF] text-[#25203B]'
+                      }`}
+                    >
+                      <SlidersHorizontal className="w-3.5 h-3.5" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="font-serif text-[13.5px] font-bold leading-tight">
+                        Customize
+                      </div>
+                      <div className="font-serif text-[11.5px] text-slate-500 leading-snug mt-0.5">
+                        Show, hide, and resize widgets
+                      </div>
+                    </div>
+                  </button>
+                </div>
+
+                {/* Dashboard Background Gradients */}
+                <div className="px-2.5 pt-1 pb-2 border-b border-[#EAE7F1]">
+                  <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.16em] text-[#8A6522]">
+                    Dashboard Background
+                  </div>
+                  <p className="font-serif text-[12px] text-slate-600 mt-0.5">
+                    Select a vertical gradient backdrop
+                  </p>
+                </div>
+
+                <div className="mt-1.5 flex flex-col gap-1">
+                  {DASHBOARD_BACKGROUND_OPTIONS.map((option) => {
+                    const isSelected = option.id === activeBackground.id;
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={isSelected}
+                        onClick={() => {
+                          onSelectBackground(option.id);
+                          setIsSettingsOpen(false);
+                        }}
+                        className={`w-full flex items-center gap-3 px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#F4F0F9] ring-1 ring-[#8A6522]/60'
+                            : 'hover:bg-[#F8F6FB]'
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`w-7 h-10 rounded-md border border-black/15 shadow-inner shrink-0 ${option.swatchClass}`}
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="font-serif text-[13.5px] font-bold text-[#1A173B] leading-tight">
+                            {option.label}
+                          </div>
+                          <div className="font-serif text-[11.5px] text-slate-500 leading-snug mt-0.5 truncate">
+                            {option.description}
+                          </div>
+                        </div>
+                        <span
+                          className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                            isSelected
+                              ? 'bg-[#25203B] text-white'
+                              : 'text-transparent'
+                          }`}
+                        >
+                          <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 

@@ -35,6 +35,7 @@ interface HeaderProps {
   scheduledMasthead?: ScheduledMastheadLayout;
   heroViewMode?: 'dashboard' | 'broadsheet';
   onToggleHeroViewMode?: () => void;
+  forceDarkBackdrop?: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -47,6 +48,7 @@ export const Header: React.FC<HeaderProps> = ({
   scheduledMasthead,
   heroViewMode = 'dashboard',
   onToggleHeroViewMode,
+  forceDarkBackdrop = false,
 }) => {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [voiceToast] = useState<string | null>(null);
@@ -116,10 +118,12 @@ export const Header: React.FC<HeaderProps> = ({
   const calloutLine1 = scheduledMasthead?.calloutLine1 || 'Source and summit';
   const calloutLine2 = scheduledMasthead?.calloutLine2 || 'of Christian life';
 
-  const isLightEditorialMasthead =
+  const isFrontPageMasthead =
     activeEstablishingImageId === 'first-sunday-advent-main-story';
+  const isLightEditorialMasthead =
+    isFrontPageMasthead && !forceDarkBackdrop;
   const isEditorialMasthead =
-    isLightEditorialMasthead ||
+    isFrontPageMasthead ||
     activeEstablishingImageId === 'christ-the-king-main-story';
 
   const renderCalendarTrigger = (forceDark = false, flushBottom = false) => {
@@ -229,10 +233,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="absolute -inset-x-5 -inset-y-2 bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.45)_0%,rgba(245,158,11,0.22)_50%,transparent_78%)] blur-xl pointer-events-none z-0"
                   aria-hidden="true"
                 />
-                <h1
-                  className="relative z-10 select-none flex items-center justify-center"
-                  title="Soul Sanctum — Catholic Sanctuary"
-                >
+                <h1 className="relative z-10 select-none flex items-center justify-center">
                   <span className="sr-only">Soul Sanctum</span>
                   <img
                     src="/images/soul-sanctum-masthead-gold-classic.png?v=5"
@@ -273,10 +274,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-black/25 backdrop-blur-[2px] border border-white/15 rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 shadow-2xl">
             <div className="flex items-center">
               <div>
-                <h1
-                  className="select-none flex items-center"
-                  title="Soul Sanctum — Catholic Sanctuary"
-                >
+                <h1 className="select-none flex items-center">
                   <span className="sr-only">Soul Sanctum</span>
                   <img
                     src="/images/soul-sanctum-masthead-gold-classic.png?v=5"
@@ -399,7 +397,6 @@ export const Header: React.FC<HeaderProps> = ({
                       )}
                       <h1
                         className={`relative z-10 select-none transition-all duration-300 flex items-center justify-center text-center overflow-visible ${fxClass}`}
-                        title="Soul Sanctum — Catholic Sanctuary"
                       >
                         <span className="sr-only">Soul Sanctum</span>
                         <span className={`relative inline-flex items-center justify-center ${wordmarkEffect.hasShimmer ? 'overflow-hidden' : 'overflow-visible'}`}>

@@ -2043,9 +2043,9 @@ ${commentary.practicalApplication}`;
           {activeTab === 'all' && commentary.scriptureText && (
             <div className="rounded-lg bg-[#F8F5FB] border border-[#E2DCEB] p-3.5 space-y-1.5">
               <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A6522]">
-                Sacred Scripture · {commentary.scriptureReference}
+                Holy Gospel · {commentary.scriptureReference}
               </div>
-              <p className="font-serif italic text-[15px] text-[#1A173B] leading-relaxed whitespace-pre-line">
+              <p className="font-serif not-italic text-[15px] text-[#1A173B] leading-relaxed whitespace-pre-line">
                 {toCurvedQuotes(commentary.scriptureText)}
               </p>
             </div>

@@ -663,7 +663,7 @@ ${selectedCommentary.practicalApplication}`;
           </div>
           <div className="space-y-0.5">
             <span className="text-[10px] font-bold uppercase tracking-wider text-amber-900 font-cinzel block">
-              Sacred Scripture ({selectedCommentary.scriptureReference})
+              Holy Gospel ({selectedCommentary.scriptureReference})
             </span>
             <p 
               className="font-serif-sacred text-stone-900 italic transition-all duration-200"

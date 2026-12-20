@@ -102,6 +102,12 @@ import {
 import {
   getActiveScheduledMastheadForDate
 } from './data/mastheadSchedule';
+import {
+  DashboardBackgroundId,
+  getDashboardBackgroundOption,
+  loadDashboardBackgroundId,
+  saveDashboardBackgroundId,
+} from './data/dashboardBackgrounds';
 import { Sparkles } from 'lucide-react';
 import { MaryAndBlessedSacramentIcon, GoldenMonstranceIcon } from './components/SanctumIcons';
 import { NIEPOKALANOW_HIGH_RES_IMAGES, NiepokalanowHighResImage } from './data/sacredArt';
@@ -504,6 +510,14 @@ export default function App() {
     setHeroViewMode(mode);
     saveHeroViewMode(mode);
   }, []);
+  const [dashboardBgId, setDashboardBgId] = useState<DashboardBackgroundId>(() =>
+    loadDashboardBackgroundId()
+  );
+  const handleSelectDashboardBg = React.useCallback((id: DashboardBackgroundId) => {
+    setDashboardBgId(id);
+    saveDashboardBackgroundId(id);
+  }, []);
+  const activeDashboardBg = getDashboardBackgroundOption(dashboardBgId);
 
   // Audio state for Catholic Podcasts
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
@@ -1415,7 +1429,7 @@ export default function App() {
         {/* Full-Bleed Ambient Backdrop for Editorial Front-Page Layouts: Pure White Behind Masthead Flowing Smoothly Down to Fourth-Candle Dark Indigo */}
         {activeEstablishingImage.id === 'first-sunday-advent-main-story' && (
           <div
-            className="absolute inset-0 overflow-hidden pointer-events-none bg-[linear-gradient(180deg,#FFFFFF_0%,#FFFFFF_9%,#F8F7FA_18%,#EAE7F1_29%,#CFC8DF_42%,#9B8FB8_56%,#5F527E_70%,#352A46_83%,#221D36_93%,#111022_100%)]"
+            className={`absolute inset-0 overflow-hidden pointer-events-none transition-all duration-300 ${activeDashboardBg.bgClass}`}
             aria-hidden="true"
           />
         )}
@@ -1594,7 +1608,7 @@ export default function App() {
             effectiveEstablishingImageId === 'first-sunday-advent-main-story'
               ? heroViewMode === 'dashboard'
                 ? 'justify-start min-h-0 lg:min-h-[100dvh] pb-8 sm:pb-10 lg:pb-12'
-                : 'justify-start min-h-0 lg:h-[100dvh] lg:min-h-[600px] pb-4 sm:pb-5 lg:pb-5'
+                : 'justify-start min-h-0 lg:min-h-[100dvh] pb-6 sm:pb-8 lg:pb-10'
               : effectiveEstablishingImageId === 'christ-the-king-main-story'
                 ? 'justify-start sm:justify-between min-h-0 sm:min-h-[100dvh] pb-4 sm:pb-4'
                 : 'justify-between min-h-[calc(100dvh-74px)] sm:min-h-[92vh] lg:min-h-screen pb-3 sm:pb-10'
@@ -1619,6 +1633,7 @@ export default function App() {
             onToggleHeroViewMode={() =>
               handleChangeHeroViewMode(heroViewMode === 'dashboard' ? 'broadsheet' : 'dashboard')
             }
+            forceDarkBackdrop={activeDashboardBg.topIsDark}
           />
 
           {effectiveEstablishingImageId === 'first-sunday-advent-main-story' ? (
@@ -1640,12 +1655,15 @@ export default function App() {
                       ? 'Soul Sanctum Customizable Daily Dashboard'
                       : 'Featured Sunday Catholic Stories'
                   }
-                  className={`w-full max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-8 pt-1.5 sm:pt-2 pointer-events-auto ${
-                    heroViewMode === 'broadsheet' ? 'lg:flex-1 lg:min-h-0 lg:flex lg:flex-col' : ''
-                  }`}
+                  className="w-full max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-8 pt-1.5 sm:pt-2 pointer-events-auto"
                 >
                   {/* Clean Editorial Hairline Divider Beneath Soul Sanctum Masthead */}
-                  <div className="shrink-0 border-t border-indigo-200/80 mb-3" aria-hidden="true" />
+                  <div
+                    className={`shrink-0 border-t mb-3 ${
+                      activeDashboardBg.topIsDark ? 'border-amber-200/35' : 'border-indigo-200/80'
+                    }`}
+                    aria-hidden="true"
+                  />
 
                   {heroViewMode === 'dashboard' ? (
                     <HeroDailyDashboard
@@ -1672,16 +1690,18 @@ export default function App() {
                         setActiveCatholicArticleConfig(config || null);
                         handleSelectTab('catholic-articles');
                       }}
+                      backgroundId={dashboardBgId}
+                      onSelectBackground={handleSelectDashboardBg}
                     />
                   ) : (
-                    /* 1 Expansive Main Story (~74%) + 3 Compact Small Stories (~26%) — Fills Full Viewport Cleanly */
-                    <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,2.75fr)_minmax(270px,1fr)] xl:grid-cols-[minmax(0,2.85fr)_minmax(295px,1fr)] gap-4 lg:gap-6 items-stretch">
-                    {/* MAIN STORY — LARGE COMMANDING FEATURE (60% IMAGE / 40% TEXT FRAME) */}
-                    <article className="group rounded-xl overflow-hidden bg-white border border-[#CFC8DF]/90 hover:border-[#5F527E]/80 shadow-[0_14px_40px_rgba(25,22,45,0.20)] transition-colors flex flex-col lg:h-full lg:min-h-0 lg:grid lg:grid-rows-[3fr_2fr]">
+                    /* 1 Expansive Main Story (~74%) + 3 Matching Edge-to-Edge Other Stories (~26%) */
+                    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2.75fr)_minmax(270px,1fr)] xl:grid-cols-[minmax(0,2.85fr)_minmax(295px,1fr)] gap-4 lg:gap-6 items-start">
+                    {/* MAIN STORY — LARGE COMMANDING FEATURE */}
+                    <article className="group rounded-xl overflow-hidden bg-white border border-[#CFC8DF]/90 hover:border-[#5F527E]/80 shadow-[0_14px_40px_rgba(25,22,45,0.20)] transition-colors flex flex-col lg:sticky lg:top-4">
                       <button
                         type="button"
                         onClick={openMainStory}
-                        className="relative w-full aspect-[16/10] lg:aspect-auto lg:h-full min-h-0 overflow-hidden bg-[#19162D] block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#352A46]"
+                        className="relative w-full aspect-[16/10] lg:aspect-auto lg:h-[clamp(280px,42dvh,420px)] shrink-0 overflow-hidden bg-[#19162D] block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#352A46]"
                         title={`Read "${featuredMastheadArticle.title}"`}
                       >
                         <img
@@ -1728,66 +1748,58 @@ export default function App() {
                       </div>
                     </article>
 
-                    {/* THREE OTHER STORIES — GENEROUS IMAGE & TITLE SPACE FILLING FULL VIEWPORT */}
+                    {/* THREE OTHER STORIES — FIRST IMAGE LEVEL WITH MAIN STORY; ALL THREE EDGE-TO-EDGE & IDENTICAL DIMENSIONS */}
                     <nav
-                      aria-label="Featured Catholic Articles"
-                      className="rounded-xl bg-white/85 backdrop-blur-xs border border-[#CFC8DF]/85 shadow-[0_14px_40px_rgba(25,22,45,0.18)] p-3.5 sm:p-4 flex flex-col gap-3 lg:h-full lg:min-h-0"
+                      aria-label="Other Articles"
+                      className="grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-col gap-4 lg:gap-5 items-stretch"
                     >
-                      <div className="shrink-0 flex items-baseline justify-between gap-2 pb-2 border-b border-[#CFC8DF]/80">
-                        <span className="font-cinzel text-[10px] font-bold tracking-[0.18em] uppercase text-[#25203B]">
-                          Other Articles
-                        </span>
-                      </div>
+                      {HERO_RIGHT_ARTICLES.map((item, idx) => {
+                        const posClass =
+                          item.imagePosition === 'object-bottom'
+                            ? 'object-bottom'
+                            : item.imagePosition === 'object-top'
+                              ? 'object-top'
+                              : 'object-center';
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setActiveCatholicArticleSourceId(item.sourceId);
+                              setActiveCatholicArticleId(item.id);
+                              setActiveCatholicArticleConfig(item);
+                              handleSelectTab('catholic-articles');
+                            }}
+                            title={`Read "${item.title}" in Catholic Articles (${item.sourceName})`}
+                            className="group w-full text-left rounded-xl overflow-hidden bg-white border border-[#CFC8DF]/90 hover:border-[#5F527E]/80 shadow-[0_14px_40px_rgba(25,22,45,0.18)] flex flex-col cursor-pointer transition-colors"
+                          >
+                            {/* Flush Edge-to-Edge Image Level With Main Story Image */}
+                            <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:h-[clamp(280px,42dvh,420px)] shrink-0 overflow-hidden bg-indigo-950/10">
+                              <img
+                                src={item.imageUrl || '/images/sunday-stories/advent-watch-for-him.jpg'}
+                                alt={item.title}
+                                decoding="async"
+                                referrerPolicy="no-referrer"
+                                className={`absolute inset-0 w-full h-full object-cover ${posClass} group-hover:scale-[1.03] transition-transform duration-300`}
+                              />
+                            </div>
 
-                      <div className="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-col gap-3 lg:gap-3.5">
-                        {HERO_RIGHT_ARTICLES.map((item) => {
-                          const posClass =
-                            item.imagePosition === 'object-bottom'
-                              ? 'object-bottom'
-                              : item.imagePosition === 'object-top'
-                                ? 'object-top'
-                                : 'object-center';
-                          return (
-                            <button
-                              key={item.id}
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setActiveCatholicArticleSourceId(item.sourceId);
-                                setActiveCatholicArticleId(item.id);
-                                setActiveCatholicArticleConfig(item);
-                                handleSelectTab('catholic-articles');
-                              }}
-                              title={`Read "${item.title}" in Catholic Articles (${item.sourceName})`}
-                              className="group w-full lg:flex-1 lg:min-h-0 text-left rounded-lg overflow-hidden bg-white border border-indigo-100 hover:border-indigo-400/80 shadow-xs flex flex-col cursor-pointer transition-colors"
-                            >
-                              {/* Roomy Proportionally Scaled Image Above Title */}
-                              <div className="relative w-full aspect-[16/9] lg:aspect-auto lg:flex-1 lg:min-h-[96px] overflow-hidden bg-indigo-950/10">
-                                <img
-                                  src={item.imageUrl || '/images/sunday-stories/advent-watch-for-him.jpg'}
-                                  alt={item.title}
-                                  decoding="async"
-                                  referrerPolicy="no-referrer"
-                                  className={`absolute inset-0 w-full h-full object-cover ${posClass} group-hover:scale-[1.03] transition-transform duration-300`}
-                                />
-                              </div>
-
-                              {/* Spacious Story Headline & Metadata on Crisp White Background */}
-                              <div className="min-w-0 shrink-0 flex flex-col gap-1 px-3 py-2.5 lg:px-3.5 lg:py-2.5 bg-white">
-                                <span className="font-cinzel text-[9px] font-bold tracking-[0.15em] uppercase text-[#8A6522] leading-tight">
-                                  {item.sourceName}
-                                </span>
-                                <h3 className="font-serif text-[13.5px] xl:text-[15px] font-bold text-[#1A173B] group-hover:text-[#312E81] leading-[1.26] line-clamp-2 transition-colors">
-                                  {item.title}
-                                </h3>
-                                <span className="font-serif italic text-[11px] xl:text-[11.5px] text-slate-500 group-hover:text-slate-700 leading-tight transition-colors">
-                                  {item.byline}
-                                </span>
-                              </div>
-                            </button>
-                          );
-                        })}
-                      </div>
+                            {/* Story Headline & Metadata on Crisp White Background */}
+                            <div className="min-w-0 flex-1 flex flex-col gap-1 px-3.5 py-3 lg:px-4 lg:py-3.5 bg-white">
+                              <span className="font-cinzel text-[9.5px] font-bold tracking-[0.16em] uppercase text-[#8A6522] leading-tight">
+                                {idx === 0 ? `Other Articles · ${item.sourceName}` : item.sourceName}
+                              </span>
+                              <h3 className="font-serif text-[14px] xl:text-[15.5px] font-bold text-[#1A173B] group-hover:text-[#312E81] leading-[1.28] line-clamp-2 transition-colors">
+                                {item.title}
+                              </h3>
+                              <span className="font-serif italic text-[11.5px] xl:text-[12px] text-slate-500 group-hover:text-slate-700 leading-tight transition-colors">
+                                {item.byline}
+                              </span>
+                            </div>
+                          </button>
+                        );
+                      })}
                     </nav>
                   </div>
                   )}

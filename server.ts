@@ -5507,8 +5507,43 @@ app.get('/zaragoza-reel', (_req, res) => {
   res.redirect(302, '/zaragoza-eucharistic-miracle-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'st-joan-de-les-abadesses-eucharistic-miracle-reel',
+  mp4Name: 'st-joan-de-les-abadesses-eucharistic-miracle-reel.mp4',
+  posterName: 'st-joan-de-les-abadesses-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-St-Joan-de-les-Abadesses-1251-1426-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-St-Joan-de-les-Abadesses-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of St. Joan de les Abadesses (1251–1426) — Santíssim Misteri | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of St. Joan de les Abadesses (1251–1426)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>six bespoke Caravaggio-style sacred oil paintings</strong>—recounting the Santíssim Misteri of Catalonia: the consecrated Host sealed within the forehead of the 1251 cherry-wood Descent from the Cross (<em>El Davallament</em>), rediscovered completely uncorrupted 175 years later under Abbot Arnau de Vilalba in July 1426, and closing with the prominent <strong>Soul Sanctum</strong> gold masthead prayer frame.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 3m 30s • 12.6 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of St. Joan de les Abadesses (1251–1426) — Santíssim Misteri
+
+High in the misty valleys of the Catalan Pyrenees, in 1251, a consecrated Host wrapped in pure white linen was sealed beneath a small metal plate inside the carved forehead of El Davallament—the polychrome cherry-wood Descent from the Cross.
+
+Across generations, the secret passed out of living memory. One hundred and seventy-five years later, in July 1426, during restoration under Abbot Arnau de Vilalba, workers lifted the small seal and discovered the Sacred Host completely intact and uncorrupted. Matched to the 1251 archives, it was venerated amid joyful tears as the "Santíssim Misteri"—Most Holy Mystery—and endures nearly six centuries later.
+
+Closing Prayer:
+Lord Jesus, Who stayed hidden yet unbroken for 175 years, remain untouched in our hearts, and awaken our awe before Your Real Presence. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #SantJoanDeLesAbadesses #SantissimMisteri #ElDavallament #Catalonia #EucharisticMiracle #RealPresence #AveVerumCorpus #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/st-joan-reel', (_req, res) => {
+  res.redirect(302, '/st-joan-de-les-abadesses-eucharistic-miracle-reel');
+});
+
+app.get('/sant-joan-reel', (_req, res) => {
+  res.redirect(302, '/st-joan-de-les-abadesses-eucharistic-miracle-reel');
+});
+
 app.get('/eucharistic-miracles-reels', (_req, res) => {
   const allItems = [
+    { slug: 'st-joan-de-les-abadesses-eucharistic-miracle-reel', title: 'St. Joan de les Abadesses, Spain (1251–1426)', sub: 'Santíssim Misteri • Host Preserved 175 Years • Byrd Ave Verum Corpus', poster: '/downloads/st-joan-de-les-abadesses-eucharistic-miracle-poster.jpg?v=1', mp4File: 'st-joan-de-les-abadesses-eucharistic-miracle-reel.mp4', meta: '3m 30s • 12.6 MB' },
     { slug: 'san-mauro-la-bruca-eucharistic-miracle-reel', title: 'San Mauro La Bruca, Italy (1969)', sub: 'The Incorrupt Hosts on the Village Road • Mozart Ave Verum Corpus', poster: '/downloads/san-mauro-la-bruca-eucharistic-miracle-poster.jpg?v=2', mp4File: 'san-mauro-la-bruca-eucharistic-miracle-reel.mp4', meta: '1m 41s • 6.3 MB' },
     { slug: 'silla-eucharistic-miracle-reel', title: 'Silla, Spain (1907)', sub: 'The Hosts Sheltered in the Stone Wall • Franck Panis Angelicus', poster: '/downloads/silla-eucharistic-miracle-poster.jpg?v=2', mp4File: 'silla-eucharistic-miracle-reel.mp4', meta: '1m 34s • 6.2 MB' },
     { slug: 'zaragoza-eucharistic-miracle-reel', title: 'Zaragoza, Spain (1427)', sub: 'La Santa Forma & The Radiant Child • Fauré Cantique de Jean Racine', poster: '/downloads/zaragoza-eucharistic-miracle-poster.jpg?v=2', mp4File: 'zaragoza-eucharistic-miracle-reel.mp4', meta: '1m 39s • 5.9 MB' },
