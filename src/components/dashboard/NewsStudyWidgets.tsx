@@ -131,11 +131,11 @@ export const VaticanNewsWidget: React.FC<VaticanNewsWidgetProps> = ({
                 {story.date}
               </span>
             </div>
-            <h4 className="font-serif text-[14.5px] font-bold text-[#1A173B] group-hover:text-[#312E81] leading-snug mt-0.5 line-clamp-2 transition-colors">
+            <h4 className="font-serif text-[16px] font-bold text-[#1A173B] group-hover:text-[#312E81] leading-snug mt-0.5 transition-colors">
               {toCurvedQuotes(story.title)}
             </h4>
-            {idx === 0 && (
-              <p className="font-serif text-[12.5px] text-slate-600 leading-relaxed mt-1 line-clamp-2">
+            {story.summary && (
+              <p className="font-serif text-[14.5px] text-slate-600 leading-relaxed mt-1 whitespace-pre-line">
                 {toCurvedQuotes(story.summary)}
               </p>
             )}
@@ -256,10 +256,10 @@ export const CatholicArticlesReaderWidget: React.FC<CatholicArticlesReaderWidget
 
   const readerTextClass =
     readerFontScale === -1
-      ? 'text-[13px]'
+      ? 'text-[15px]'
       : readerFontScale === 1
-        ? 'text-[16.5px]'
-        : 'text-[14.5px]';
+        ? 'text-[18.5px]'
+        : 'text-[16.5px]';
 
   return (
     <DashboardCardShell
@@ -414,7 +414,7 @@ export const CatholicArticlesReaderWidget: React.FC<CatholicArticlesReaderWidget
                   <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A6522]">
                     {article.sourceName} · {article.readTime}
                   </div>
-                  <h4 className="font-serif text-[14.5px] font-bold text-[#1A173B] group-hover:text-[#312E81] leading-snug mt-0.5 line-clamp-2 transition-colors">
+                  <h4 className="font-serif text-[16px] font-bold text-[#1A173B] group-hover:text-[#312E81] leading-snug mt-0.5 line-clamp-2 transition-colors">
                     {toCurvedQuotes(article.title)}
                   </h4>
                   <div className="font-serif italic text-xs text-slate-500 mt-0.5 truncate">
@@ -616,7 +616,7 @@ export const MagisteriumAIWidget: React.FC<MagisteriumAIWidgetProps> = ({
                 Q: {lastAsked}
               </div>
             )}
-            <div className="flex-1 min-h-0 overflow-y-auto pr-1 font-serif text-[13px] text-slate-800 leading-relaxed whitespace-pre-line">
+            <div className="flex-1 min-h-0 overflow-y-auto pr-1 font-serif text-[15px] text-slate-800 leading-relaxed whitespace-pre-line">
               {answer.replace(/\*\*/g, '')}
             </div>
             {citations.length > 0 && (
@@ -675,7 +675,7 @@ export const MagisteriumAIWidget: React.FC<MagisteriumAIWidgetProps> = ({
                   key={prompt}
                   type="button"
                   onClick={() => submitQuery(prompt)}
-                  className="w-full text-left py-2 font-serif text-[13px] text-[#1A173B] hover:text-[#8A6522] cursor-pointer transition-colors block"
+                  className="w-full text-left py-2 font-serif text-[14.5px] text-[#1A173B] hover:text-[#8A6522] cursor-pointer transition-colors block"
                 >
                   {prompt}
                 </button>
@@ -984,7 +984,7 @@ export const MedjugorjeMessagesWidget: React.FC<MedjugorjeMessagesWidgetProps> =
         {/* Scrollable Message Content */}
         {activeMessage ? (
           <div className="flex-1 min-h-0 overflow-y-scroll pr-2 sanctum-visible-scrollbar space-y-2">
-            <p className="font-serif not-italic font-normal text-[13.5px] text-[#1A173B] leading-relaxed">
+            <p className="font-serif not-italic font-normal text-[15.5px] text-[#1A173B] leading-relaxed">
               “{toCurvedQuotes(activeMessage.messageText)}”
             </p>
 
@@ -1188,9 +1188,33 @@ export const CatholicGlossaryWidget: React.FC<CatholicGlossaryWidgetProps> = ({
               )}
             </div>
 
-            <p className="font-serif text-[13px] text-slate-700 leading-relaxed">
+            <p className="font-serif text-[15px] text-slate-700 leading-relaxed">
               {activeTerm.shortDefinition}
             </p>
+
+            {activeTerm.detailedExplanation && (
+              <p className="font-serif text-[15px] text-slate-700 leading-relaxed whitespace-pre-line pt-2 border-t border-[#EAE7F1]">
+                {activeTerm.detailedExplanation}
+              </p>
+            )}
+
+            {activeTerm.scripturalBasis && (
+              <p className="font-serif text-[13px] text-slate-600 leading-relaxed pt-2 border-t border-[#EAE7F1]">
+                <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.08em] text-[#8A6522] mr-1">
+                  Scripture:
+                </span>
+                {activeTerm.scripturalBasis}
+              </p>
+            )}
+
+            {activeTerm.liturgicalContext && (
+              <p className="font-serif text-[13px] text-slate-600 leading-relaxed">
+                <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.08em] text-[#8A6522] mr-1">
+                  Liturgy:
+                </span>
+                {activeTerm.liturgicalContext}
+              </p>
+            )}
 
             <div className="font-serif text-[11.5px] text-slate-500 pt-1">
               <span className="font-cinzel font-bold text-[#8A6522] uppercase tracking-[0.06em]">
@@ -1514,7 +1538,7 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
                         />
                       </a>
                       {post.text && (
-                        <p className="px-2.5 py-2 font-serif text-[12px] text-slate-700 leading-relaxed line-clamp-2">
+                        <p className="px-2.5 py-2 font-serif text-[14px] text-slate-700 leading-relaxed whitespace-pre-line">
                           {post.text}
                         </p>
                       )}
@@ -1531,7 +1555,7 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
                       />
                     </div>
                   ) : (
-                    <p className="px-2.5 py-2 font-serif text-[12px] text-slate-700 leading-relaxed line-clamp-3">
+                    <p className="px-2.5 py-2 font-serif text-[14px] text-slate-700 leading-relaxed whitespace-pre-line">
                       {post.text}
                     </p>
                   )}
@@ -1633,7 +1657,7 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
                     )}
 
                     {post.caption && (
-                      <p className="px-2.5 py-2 font-serif text-[12px] text-slate-700 leading-relaxed line-clamp-2">
+                      <p className="px-2.5 py-2 font-serif text-[14px] text-slate-700 leading-relaxed whitespace-pre-line">
                         {post.caption}
                       </p>
                     )}

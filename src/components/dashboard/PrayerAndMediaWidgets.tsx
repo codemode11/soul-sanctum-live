@@ -17,6 +17,7 @@ import {
   ArrowRight,
   RefreshCw,
   GripVertical,
+  ArrowUpDown,
 } from 'lucide-react';
 import {
   MassReading,
@@ -102,6 +103,8 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
   children,
 }) => {
   const sizeLabel = size === 'full' ? 'Full' : size === 'half' ? '1/2' : '1/3';
+  const heightLabel =
+    height === 'double' ? '2× V' : height === 'half' ? '1/2 V' : '1× V';
   const isHalfVertical = height === 'half';
 
   const handleGripDragStart = (e: React.DragEvent<HTMLElement>) => {
@@ -171,18 +174,15 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
               <button
                 type="button"
                 onClick={onToggleHeight}
-                title={
-                  isHalfVertical
-                    ? 'Switch to full vertical height'
-                    : 'Switch to 1/2 vertical height'
-                }
-                className={`px-2 py-1 rounded-md text-[10.5px] font-cinzel font-bold flex items-center cursor-pointer transition-colors whitespace-nowrap tabular-nums ${
-                  isHalfVertical
+                title="Cycle vertical height (1× V, 2× V, 1/2 V)"
+                className={`px-2 py-1 rounded-md text-[10.5px] font-cinzel font-bold flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap tabular-nums ${
+                  height !== 'full'
                     ? 'bg-[#25203B] text-white'
                     : 'text-[#1A173B] hover:bg-indigo-100/80'
                 }`}
               >
-                {isHalfVertical ? '1/2 V' : '1x V'}
+                <ArrowUpDown className="w-3 h-3 shrink-0" />
+                <span>{heightLabel}</span>
               </button>
             )}
             <button
@@ -253,9 +253,9 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
 
       {/* Widget Body */}
       <div
-        className={`flex-1 flex flex-col min-h-0 overflow-y-auto ${
+        className={`flex-1 flex flex-col min-h-0 overflow-y-auto sanctum-visible-scrollbar ${
           isHalfVertical
-            ? 'px-4 py-2.5 sanctum-visible-scrollbar'
+            ? 'px-4 py-2.5'
             : 'p-4 sm:p-5'
         } ${isAnyDragging ? 'pointer-events-none select-none' : ''}`}
       >
@@ -413,7 +413,12 @@ export const MassReadingsPlayerWidget: React.FC<MassReadingsPlayerWidgetProps> =
       return {
         label: 'Responsorial Psalm',
         citation: reading.responsorialPsalm.citation,
-        text: `R. ${reading.responsorialPsalm.antiphon} — ${reading.responsorialPsalm.verses[0] || ''}`,
+        text: [
+          `R. ${reading.responsorialPsalm.antiphon}`,
+          ...reading.responsorialPsalm.verses,
+        ]
+          .filter(Boolean)
+          .join('\n\n'),
       };
     }
     if (selectedPart === 'second' && reading.secondReading) {
@@ -446,9 +451,15 @@ export const MassReadingsPlayerWidget: React.FC<MassReadingsPlayerWidgetProps> =
       actionLabel="Full Readings"
       onAction={onOpenFullReadings}
     >
-      <div className="flex flex-col gap-4 flex-1">
+      <div
+        className={
+          shellProps.height === 'half'
+            ? 'flex flex-col gap-3'
+            : 'flex flex-col gap-3 flex-1 min-h-0'
+        }
+      >
         {/* Part Selector Bar — Equal upper (body pt-4 sm:pt-5) and lower (pb-4 sm:pb-5) spacing */}
-        <div className="flex flex-wrap items-center gap-1 pb-4 sm:pb-5 border-b border-[#EAE7F1]">
+        <div className="shrink-0 flex flex-wrap items-center gap-1 pb-3 border-b border-[#EAE7F1]">
           {partOptions.map((opt) => {
             const active = selectedPart === opt.id;
             return (
@@ -474,7 +485,7 @@ export const MassReadingsPlayerWidget: React.FC<MassReadingsPlayerWidgetProps> =
         </div>
 
         {/* Audio Player Bar */}
-        <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#EAE7F1]">
+        <div className="shrink-0 flex items-center justify-between gap-3 pb-3 border-b border-[#EAE7F1]">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
@@ -513,8 +524,14 @@ export const MassReadingsPlayerWidget: React.FC<MassReadingsPlayerWidgetProps> =
           </div>
         </div>
 
-        {/* Reading Excerpt */}
-        <div className="space-y-1.5 flex-1">
+        {/* Complete Reading Text (Scrollable to End) */}
+        <div
+          className={
+            shellProps.height === 'half'
+              ? 'space-y-1.5'
+              : 'space-y-1.5 flex-1 min-h-0 overflow-y-auto pr-2 sanctum-visible-scrollbar'
+          }
+        >
           <div className="flex items-baseline justify-between gap-2 text-xs">
             <span className="font-cinzel font-bold uppercase tracking-[0.12em] text-[#25203B]">
               {previewInfo.label}
@@ -523,7 +540,7 @@ export const MassReadingsPlayerWidget: React.FC<MassReadingsPlayerWidgetProps> =
               {previewInfo.citation}
             </span>
           </div>
-          <p className="font-serif text-[13.5px] text-slate-700 leading-relaxed line-clamp-5">
+          <p className="font-serif text-[15.5px] text-slate-700 leading-relaxed whitespace-pre-line">
             {previewInfo.text}
           </p>
         </div>
@@ -587,6 +604,7 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
 }) => {
   const [mediaTab, setMediaTab] = useState<EwtnMediaTab>('tv');
   const [isTvStreaming, setIsTvStreaming] = useState(false);
+  const [startTvFullscreen, setStartTvFullscreen] = useState(false);
   const [isAdorationStreaming, setIsAdorationStreaming] = useState(false);
   const [tvChannelIndex, setTvChannelIndex] = useState(0);
   const [adorationIndex, setAdorationIndex] = useState(0);
@@ -655,40 +673,60 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
             <div className="relative w-full aspect-[16/9] max-h-[210px] rounded-lg overflow-hidden bg-[#141126] border border-[#CFC8DF]/70">
               {isTvStreaming ? (
                 <EwtnLiveVideoPlayer
-                  key={activeTv.id}
+                  key={`${activeTv.id}-${startTvFullscreen ? 'fs' : 'inline'}`}
                   embedUrl={`${activeTv.videoEmbedUrl}?autoplay=1&rel=0`}
                   title={activeTv.name}
                   subtitle={activeTv.sanctuary}
                   portalUrl={activeTv.fallbackStreamUrl || activeTv.youtubeLiveUrl}
                   autoPlay={true}
+                  fillParent={true}
+                  startFullscreen={startTvFullscreen}
                 />
               ) : (
-                <button
-                  type="button"
-                  onClick={() => setIsTvStreaming(true)}
-                  className="group relative w-full h-full block text-left cursor-pointer"
-                >
-                  <img
-                    src={activeTv.thumbnailUrl}
-                    alt={activeTv.name}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover opacity-80 group-hover:opacity-95 transition-opacity"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#141126]/90 via-[#141126]/35 to-transparent" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="w-12 h-12 rounded-full bg-white/95 text-[#1A173B] group-hover:scale-105 transition-transform flex items-center justify-center shadow-lg">
-                      <Play className="w-5 h-5 fill-current ml-0.5" />
-                    </span>
-                  </div>
-                  <div className="absolute bottom-2.5 left-3 right-3 text-white">
-                    <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.16em] text-amber-300">
-                      Click to Watch Live
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStartTvFullscreen(false);
+                      setIsTvStreaming(true);
+                    }}
+                    className="group relative w-full h-full block text-left cursor-pointer"
+                  >
+                    <img
+                      src={activeTv.thumbnailUrl}
+                      alt={activeTv.name}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover opacity-80 group-hover:opacity-95 transition-opacity"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#141126]/90 via-[#141126]/35 to-transparent" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="w-12 h-12 rounded-full bg-white/95 text-[#1A173B] group-hover:scale-105 transition-transform flex items-center justify-center shadow-lg">
+                        <Play className="w-5 h-5 fill-current ml-0.5" />
+                      </span>
                     </div>
-                    <div className="font-serif text-sm font-bold leading-snug line-clamp-1">
-                      {activeTv.name}
+                    <div className="absolute bottom-2.5 left-3 right-3 text-white">
+                      <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.16em] text-amber-300">
+                        Click to Watch Live
+                      </div>
+                      <div className="font-serif text-sm font-bold leading-snug line-clamp-1">
+                        {activeTv.name}
+                      </div>
                     </div>
-                  </div>
-                </button>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setStartTvFullscreen(true);
+                      setIsTvStreaming(true);
+                    }}
+                    className="absolute top-2 right-2 z-20 p-2 rounded-md bg-black/65 hover:bg-amber-500 text-amber-200 hover:text-stone-950 border border-amber-400/50 cursor-pointer transition-colors shadow-md"
+                    title="Full Screen"
+                    aria-label="Watch EWTN TV in Full Screen"
+                  >
+                    <Maximize2 className="w-4 h-4" />
+                  </button>
+                </>
               )}
             </div>
 
@@ -715,7 +753,10 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
               {isTvStreaming && (
                 <button
                   type="button"
-                  onClick={() => setIsTvStreaming(false)}
+                  onClick={() => {
+                    setIsTvStreaming(false);
+                    setStartTvFullscreen(false);
+                  }}
                   className="text-[11px] font-cinzel font-bold uppercase text-slate-500 hover:text-[#1A173B] cursor-pointer shrink-0"
                 >
                   Stop
@@ -746,7 +787,7 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
                   {radioMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                 </button>
               </div>
-              <p className="font-serif text-sm text-slate-700 leading-relaxed">
+              <p className="font-serif text-[15.5px] text-slate-700 leading-relaxed">
                 Live teaching, daily Holy Mass audio, Holy Rosary, Divine Mercy Chaplet, and Catholic call-in broadcasts from EWTN Global Catholic Radio.
               </p>
             </div>
@@ -806,6 +847,7 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
                   subtitle="24/7 Perpetual Eucharistic Adoration"
                   portalUrl={activeAdoration.portalUrl}
                   autoPlay={true}
+                  fillParent={true}
                 />
               ) : (
                 <button
@@ -937,39 +979,67 @@ export const SaintOfTheDayWidget: React.FC<SaintOfTheDayWidgetProps> = ({
       actionLabel="Biography"
       onAction={onOpenSaintView}
     >
-      <div className="flex flex-col gap-3 flex-1 justify-between">
-        <div className="flex items-start gap-3.5">
-          {saint.imageUrl && !imgError ? (
-            <img
-              src={saint.imageUrl}
-              alt={saint.name}
-              onError={() => setImgError(true)}
-              className="w-20 h-24 rounded-lg object-cover object-top border border-[#CFC8DF] shrink-0 bg-indigo-950/5"
-            />
-          ) : (
-            <div className="w-20 h-24 rounded-lg border border-[#CFC8DF] bg-[#F4F1FA] text-[#8A6522] flex items-center justify-center shrink-0">
-              <Sparkles className="w-6 h-6" />
+      <div
+        className={
+          shellProps.height === 'half'
+            ? 'flex flex-col gap-3'
+            : 'flex flex-col gap-3 flex-1 min-h-0'
+        }
+      >
+        <div
+          className={
+            shellProps.height === 'half'
+              ? 'space-y-3'
+              : 'flex-1 min-h-0 overflow-y-auto pr-2 sanctum-visible-scrollbar space-y-3'
+          }
+        >
+          <div className="flex items-start gap-3.5">
+            {saint.imageUrl && !imgError ? (
+              <img
+                src={saint.imageUrl}
+                alt={saint.name}
+                onError={() => setImgError(true)}
+                className="w-20 h-24 rounded-lg object-cover object-top border border-[#CFC8DF] shrink-0 bg-indigo-950/5"
+              />
+            ) : (
+              <div className="w-20 h-24 rounded-lg border border-[#CFC8DF] bg-[#F4F1FA] text-[#8A6522] flex items-center justify-center shrink-0">
+                <Sparkles className="w-6 h-6" />
+              </div>
+            )}
+            <div className="min-w-0 space-y-1.5">
+              {saint.patronage.length > 0 && (
+                <p className="font-serif text-[12px] text-slate-500 leading-snug">
+                  <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.08em] text-[#8A6522] mr-1">
+                    Patron of
+                  </span>
+                  {saint.patronage.join(', ')}
+                </p>
+              )}
+              <p className="font-serif text-[15px] text-slate-700 leading-relaxed whitespace-pre-line">
+                {saint.biography}
+              </p>
+            </div>
+          </div>
+
+          {saint.quote?.text && (
+            <p className="font-serif italic text-[14.5px] text-[#25203B] leading-relaxed pt-2.5 border-t border-[#EAE7F1]">
+              “{saint.quote.text}”
+            </p>
+          )}
+
+          {saint.prayer && (
+            <div className="pt-2.5 border-t border-[#EAE7F1] space-y-1">
+              <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.12em] text-[#8A6522]">
+                Prayer
+              </div>
+              <p className="font-serif text-[14.5px] text-slate-700 leading-relaxed whitespace-pre-line">
+                {saint.prayer}
+              </p>
             </div>
           )}
-          <div className="min-w-0 space-y-1.5">
-            <p className="font-serif text-[13px] text-slate-700 leading-relaxed line-clamp-4">
-              {saint.biography}
-            </p>
-            {saint.patronage.length > 0 && (
-              <p className="font-serif text-[11.5px] text-slate-500 truncate">
-                Patron of {saint.patronage.slice(0, 3).join(', ')}
-              </p>
-            )}
-          </div>
         </div>
 
-        {saint.quote?.text && (
-          <p className="font-serif italic text-[12.5px] text-[#25203B] leading-snug pt-2.5 border-t border-[#EAE7F1] line-clamp-2">
-            “{saint.quote.text}”
-          </p>
-        )}
-
-        <div className="pt-2 border-t border-[#EAE7F1] flex items-center justify-between gap-2">
+        <div className="shrink-0 pt-2 border-t border-[#EAE7F1] flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleToggleAudio}
@@ -1266,7 +1336,7 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
               </div>
             </div>
 
-            <p className="font-serif text-[12px] text-slate-700 leading-relaxed line-clamp-2">
+            <p className="font-serif text-[14.5px] text-slate-700 leading-relaxed">
               {activeMystery.meditation}
             </p>
             <div className="font-serif text-[11.5px] text-slate-500 truncate">
@@ -1390,7 +1460,7 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
               </div>
             </div>
 
-            <p className="font-serif italic text-[12.5px] text-stone-800 leading-relaxed line-clamp-2">
+            <p className="font-serif italic text-[14.5px] text-stone-800 leading-relaxed">
               “{chapletBead === 0 ? DIVINE_MERCY_DECADE_PRAYERS.eternalFather : DIVINE_MERCY_DECADE_PRAYERS.sorrowfulPassion}”
             </p>
             <p className="font-serif text-[11px] text-stone-500 truncate">
@@ -1579,7 +1649,7 @@ export const CatholicRadioWidget: React.FC<CatholicRadioWidgetProps> = ({
                     )}
                   </span>
                   <div className="min-w-0">
-                    <div className="font-serif text-[13.5px] font-bold text-[#1A173B] group-hover:text-[#312E81] truncate">
+                    <div className="font-serif text-[15px] font-bold text-[#1A173B] group-hover:text-[#312E81] truncate">
                       {station.name}
                     </div>
                     <div className="font-serif text-[11.5px] text-slate-500 truncate">
@@ -1961,7 +2031,6 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
     SacredReader.speak(scriptParts.join(' '), () => onReleaseAudio(AUDIO_ID));
   };
 
-  const firstPsalm = hourData.psalms[0] || null;
   const isFullWidth = (shellProps.size || 'full') === 'full';
 
   return (
@@ -2003,9 +2072,13 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
 
         {/* Content Grid: Banner + Scrollable Liturgical Text */}
         <div
-          className={`flex-1 min-h-0 flex flex-col ${
-            isFullWidth ? 'lg:flex-row' : ''
-          } gap-3 overflow-hidden`}
+          className={
+            shellProps.height === 'half'
+              ? `flex flex-col ${isFullWidth ? 'lg:flex-row' : ''} gap-2.5`
+              : `flex-1 min-h-0 flex flex-col ${
+                  isFullWidth ? 'lg:flex-row' : ''
+                } gap-3 overflow-hidden`
+          }
         >
           {/* Compact Visual Breviary Banner */}
           <div
@@ -2057,9 +2130,15 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
           </div>
 
           {/* Scrollable Office Preview */}
-          <div className="flex-1 min-h-0 overflow-y-scroll pr-2 sanctum-visible-scrollbar space-y-2.5">
+          <div
+            className={
+              shellProps.height === 'half'
+                ? 'flex-1 min-w-0 space-y-2.5'
+                : 'flex-1 min-h-0 overflow-y-scroll pr-2 sanctum-visible-scrollbar space-y-2.5'
+            }
+          >
             {/* Opening Verse & Response */}
-            <div className="p-2.5 rounded-lg bg-[#FAF6F0] border border-[#E6DCCB] font-serif text-[12.5px] text-stone-800 space-y-0.5">
+            <div className="p-2.5 rounded-lg bg-[#FAF6F0] border border-[#E6DCCB] font-serif text-[15px] text-stone-800 space-y-0.5 leading-relaxed">
               <div>
                 <span className="font-cinzel font-bold text-[#8B5A2B] mr-1">V.</span>
                 {hourData.openingVerse}
@@ -2070,25 +2149,28 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
               </div>
             </div>
 
-            {/* First Psalmody Preview */}
-            {firstPsalm && (
-              <div className="space-y-1">
+            {/* Full Psalmody */}
+            {hourData.psalms.map((psalm, pIdx) => (
+              <div
+                key={`${psalm.citation}-${pIdx}`}
+                className={`space-y-1 ${pIdx > 0 ? 'pt-2 border-t border-[#EAE7F1]' : ''}`}
+              >
                 <div className="flex flex-wrap items-baseline justify-between gap-1">
                   <span className="font-cinzel text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#8B5A2B]">
-                    {firstPsalm.citation} — {firstPsalm.title}
+                    {psalm.citation} — {psalm.title}
                   </span>
                 </div>
-                <p className="font-serif text-[12.5px] text-[#1A173B] leading-relaxed">
+                <p className="font-serif text-[15px] text-[#1A173B] leading-relaxed">
                   <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.06em] text-[#8B5A2B] mr-1">
                     Ant.
                   </span>
-                  {toCurvedQuotes(firstPsalm.antiphon)}
+                  {toCurvedQuotes(psalm.antiphon)}
                 </p>
-                <p className="font-serif text-[12.5px] text-slate-700 leading-relaxed whitespace-pre-line">
-                  {firstPsalm.verses.slice(0, 4).join('\n')}
+                <p className="font-serif text-[15px] text-slate-700 leading-relaxed whitespace-pre-line">
+                  {psalm.verses.join('\n\n')}
                 </p>
               </div>
-            )}
+            ))}
 
             {/* Short Reading */}
             {hourData.shortReadingText && (
@@ -2097,7 +2179,7 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
                   {hourData.readingSectionLabel || 'Reading'}
                   {hourData.shortReadingCitation ? ` · ${hourData.shortReadingCitation}` : ''}
                 </div>
-                <p className="font-serif text-[12.5px] text-slate-800 leading-relaxed">
+                <p className="font-serif text-[15px] text-slate-800 leading-relaxed whitespace-pre-line">
                   {toCurvedQuotes(hourData.shortReadingText)}
                 </p>
               </div>
@@ -2109,7 +2191,7 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
                 <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.09em] text-[#8B5A2B]">
                   {hourData.canticle.title} · {hourData.canticle.citation}
                 </div>
-                <p className="font-serif text-[12.5px] text-slate-700 leading-relaxed line-clamp-3">
+                <p className="font-serif text-[15px] text-slate-700 leading-relaxed whitespace-pre-line">
                   {toCurvedQuotes(hourData.canticle.text)}
                 </p>
               </div>
@@ -2121,7 +2203,7 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
                 <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.09em] text-[#8B5A2B]">
                   Concluding Prayer
                 </div>
-                <p className="font-serif text-[12.5px] text-slate-800 leading-relaxed">
+                <p className="font-serif text-[15px] text-slate-800 leading-relaxed">
                   {toCurvedQuotes(hourData.collect)}
                 </p>
               </div>
@@ -2133,7 +2215,7 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
                 <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.09em] text-[#8B5A2B]">
                   {hourData.marianAntiphon.title}
                 </div>
-                <p className="font-serif text-[12.5px] text-slate-800 leading-relaxed">
+                <p className="font-serif text-[15px] text-slate-800 leading-relaxed">
                   {toCurvedQuotes(hourData.marianAntiphon.text)}
                 </p>
               </div>

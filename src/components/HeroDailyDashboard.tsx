@@ -21,6 +21,7 @@ import {
   DASHBOARD_WIDGET_META,
   DEFAULT_DASHBOARD_WIDGETS,
   DashboardWidgetConfig,
+  DashboardWidgetHeight,
   DashboardWidgetId,
   DashboardWidgetSize,
   loadDashboardLayout,
@@ -76,10 +77,13 @@ const WIDTH_CLASSES: Record<DashboardWidgetSize, string> = {
 };
 
 const getWidgetGridClasses = (config: DashboardWidgetConfig): string => {
-  const isHalfVertical = config.height === 'half';
-  const heightClasses = isHalfVertical
-    ? 'md:row-span-1 h-[220px] md:h-full'
-    : `md:row-span-2 ${config.size === 'third' ? 'h-[430px]' : 'h-[440px]'} md:h-full`;
+  const height = config.height || 'full';
+  const heightClasses =
+    height === 'double'
+      ? 'md:row-span-4 h-[860px] md:h-full'
+      : height === 'half'
+      ? 'md:row-span-1 h-[220px] md:h-full'
+      : `md:row-span-2 ${config.size === 'third' ? 'h-[430px]' : 'h-[440px]'} md:h-full`;
   return `${WIDTH_CLASSES[config.size]} ${heightClasses} flex flex-col`;
 };
 
@@ -87,6 +91,12 @@ const NEXT_SIZE: Record<DashboardWidgetSize, DashboardWidgetSize> = {
   third: 'half',
   half: 'full',
   full: 'third',
+};
+
+const NEXT_HEIGHT: Record<DashboardWidgetHeight, DashboardWidgetHeight> = {
+  full: 'double',
+  double: 'half',
+  half: 'full',
 };
 
 export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
@@ -151,11 +161,20 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
     );
   };
 
-  const toggleWidgetHeight = (id: DashboardWidgetId) => {
+  const setWidgetHeight = (
+    id: DashboardWidgetId,
+    height: DashboardWidgetHeight
+  ) => {
+    setWidgets((prev) =>
+      prev.map((w) => (w.id === id ? { ...w, height } : w))
+    );
+  };
+
+  const cycleWidgetHeight = (id: DashboardWidgetId) => {
     setWidgets((prev) =>
       prev.map((w) =>
         w.id === id
-          ? { ...w, height: w.height === 'half' ? 'full' : 'half' }
+          ? { ...w, height: NEXT_HEIGHT[w.height || 'full'] }
           : w
       )
     );
@@ -283,13 +302,13 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
       isDropTarget: dragOverId === config.id && draggedId !== config.id,
       isAnyDragging: draggedId !== null,
       size: config.size,
-      height: config.height === 'half' ? ('half' as const) : ('full' as const),
+      height: (config.height || 'full') as DashboardWidgetHeight,
       canMovePrev: visibleIndex > 0,
       canMoveNext: visibleIndex < visibleWidgets.length - 1,
       onMovePrev: () => moveVisibleWidget(config.id, -1),
       onMoveNext: () => moveVisibleWidget(config.id, 1),
       onCycleSize: () => cycleWidgetSize(config.id),
-      onToggleHeight: () => toggleWidgetHeight(config.id),
+      onToggleHeight: () => cycleWidgetHeight(config.id),
       onHide: () => toggleWidgetVisibility(config.id),
       onHandleDragStart: (e: React.DragEvent<HTMLElement>) =>
         handleDragStart(config.id, e),
@@ -491,7 +510,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                 Personalize Your Hero Sanctuary
               </div>
               <h3 className="font-serif text-base font-bold text-[#1A173B]">
-                Choose, reorder, and resize your daily widgets
+                Choose, drag to reorder, and resize width or vertical height (1/2, 1×, 2× V)
               </h3>
             </div>
             <div className="flex items-center gap-2">
@@ -596,14 +615,25 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                     </button>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                     {/* Width Selector */}
-                    <div className="inline-flex items-center rounded-md border border-[#CFC8DF] overflow-hidden text-[10.5px] font-cinzel font-bold">
+                    <div
+                      role="group"
+                      aria-label={`Width for ${meta.title}`}
+                      className="inline-flex items-center rounded-md border border-[#CFC8DF] overflow-hidden text-[10.5px] font-cinzel font-bold"
+                    >
+                      <span
+                        title="Widget width"
+                        className="px-1.5 py-1 bg-[#FAF8F3] text-[#8A6522] border-r border-[#EAE5D8] select-none"
+                      >
+                        W
+                      </span>
                       {(['third', 'half', 'full'] as DashboardWidgetSize[]).map((sz) => (
                         <button
                           key={sz}
                           type="button"
                           onClick={() => setWidgetSize(w.id, sz)}
+                          aria-pressed={w.size === sz}
                           className={`px-2 py-1 cursor-pointer transition-colors tabular-nums ${
                             w.size === sz
                               ? 'bg-[#25203B] text-white'
@@ -615,24 +645,44 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                       ))}
                     </div>
 
-                    {/* 1/2 Vertical Height Toggle */}
-                    <button
-                      type="button"
-                      onClick={() => toggleWidgetHeight(w.id)}
-                      aria-pressed={w.height === 'half'}
-                      title={
-                        w.height === 'half'
-                          ? 'Using 1/2 vertical height (click for full height)'
-                          : 'Switch to 1/2 vertical height'
-                      }
-                      className={`px-2 py-1 rounded-md border text-[10.5px] font-cinzel font-bold cursor-pointer transition-colors tabular-nums whitespace-nowrap ${
-                        w.height === 'half'
-                          ? 'bg-[#25203B] border-[#25203B] text-white'
-                          : 'border-[#CFC8DF] text-slate-600 hover:bg-indigo-50'
-                      }`}
+                    {/* Vertical Height Selector */}
+                    <div
+                      role="group"
+                      aria-label={`Vertical height for ${meta.title}`}
+                      className="inline-flex items-center rounded-md border border-[#CFC8DF] overflow-hidden text-[10.5px] font-cinzel font-bold"
                     >
-                      1/2 V
-                    </button>
+                      <span
+                        title="Widget vertical height"
+                        className="px-1.5 py-1 bg-[#FAF8F3] text-[#8A6522] border-r border-[#EAE5D8] select-none"
+                      >
+                        H
+                      </span>
+                      {(
+                        [
+                          { id: 'half', label: '1/2', title: 'Half vertical height (1/2 V)' },
+                          { id: 'full', label: '1×', title: 'Standard vertical height (1× V)' },
+                          { id: 'double', label: '2×', title: 'Double vertical height (2× V)' },
+                        ] as { id: DashboardWidgetHeight; label: string; title: string }[]
+                      ).map((ht) => {
+                        const isActive = (w.height || 'full') === ht.id;
+                        return (
+                          <button
+                            key={ht.id}
+                            type="button"
+                            onClick={() => setWidgetHeight(w.id, ht.id)}
+                            aria-pressed={isActive}
+                            title={ht.title}
+                            className={`px-2 py-1 cursor-pointer transition-colors tabular-nums whitespace-nowrap ${
+                              isActive
+                                ? 'bg-[#25203B] text-white'
+                                : 'text-slate-600 hover:bg-indigo-50'
+                            }`}
+                          >
+                            {ht.label}
+                          </button>
+                        );
+                      })}
+                    </div>
 
                     {/* Up / Down Order Controls */}
                     <button

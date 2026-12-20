@@ -11,6 +11,8 @@ interface EwtnLiveVideoPlayerProps {
   portalUrl?: string;
   autoPlay?: boolean;
   playSignal?: number;
+  fillParent?: boolean;
+  startFullscreen?: boolean;
   onPlayingChange?: (playing: boolean) => void;
 }
 
@@ -23,6 +25,8 @@ export const EwtnLiveVideoPlayer: React.FC<EwtnLiveVideoPlayerProps> = ({
   portalUrl = 'https://www.ewtn.com/live/tv',
   autoPlay = false,
   playSignal = 0,
+  fillParent = false,
+  startFullscreen = false,
   onPlayingChange
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -41,7 +45,7 @@ export const EwtnLiveVideoPlayer: React.FC<EwtnLiveVideoPlayerProps> = ({
   const [hasError, setHasError] = useState(false);
   const [reloadNonce, setReloadNonce] = useState(0);
   const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
-  const [isOverlayFullscreen, setIsOverlayFullscreen] = useState(false);
+  const [isOverlayFullscreen, setIsOverlayFullscreen] = useState(startFullscreen);
 
   const isEffectiveFullScreen = isNativeFullscreen || isOverlayFullscreen;
 
@@ -329,7 +333,18 @@ export const EwtnLiveVideoPlayer: React.FC<EwtnLiveVideoPlayerProps> = ({
   // If no HLS stream is active (or HLS failed and embedUrl fallback is available), render the live horizontal 16:9 iframe player
   if ((!activeHlsUrl || hasError) && embedUrl) {
     return (
-      <div className="relative w-full aspect-video bg-black overflow-hidden">
+      <div
+        ref={containerRef}
+        className={
+          isOverlayFullscreen
+            ? 'fixed inset-0 z-[9999] w-screen h-[100dvh] bg-black overflow-hidden'
+            : isNativeFullscreen
+              ? 'relative w-full h-full bg-black overflow-hidden'
+              : fillParent
+                ? 'relative w-full h-full bg-black overflow-hidden'
+                : 'relative w-full aspect-video bg-black overflow-hidden'
+        }
+      >
         <iframe
           key={`${embedUrl}-${reloadNonce}`}
           src={embedUrl}
@@ -339,6 +354,17 @@ export const EwtnLiveVideoPlayer: React.FC<EwtnLiveVideoPlayerProps> = ({
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
+        <button
+          type="button"
+          onClick={handleFullscreen}
+          className={`absolute z-30 p-2 rounded-md bg-black/65 hover:bg-amber-500 text-amber-200 hover:text-stone-950 border border-amber-400/50 cursor-pointer transition-colors shadow-md ${
+            isEffectiveFullScreen ? 'top-3 right-3' : 'top-2 right-2'
+          }`}
+          title={isEffectiveFullScreen ? 'Exit Full Screen' : 'Full Screen'}
+          aria-label={isEffectiveFullScreen ? 'Exit Full Screen' : 'Full Screen'}
+        >
+          {isEffectiveFullScreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+        </button>
       </div>
     );
   }

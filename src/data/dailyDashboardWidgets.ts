@@ -14,7 +14,7 @@ export type DashboardWidgetId =
   | 'divine-office';
 
 export type DashboardWidgetSize = 'third' | 'half' | 'full';
-export type DashboardWidgetHeight = 'full' | 'half';
+export type DashboardWidgetHeight = 'half' | 'full' | 'double';
 
 export interface DashboardWidgetConfig {
   id: DashboardWidgetId;
@@ -243,7 +243,9 @@ export function loadDashboardLayout(): DashboardWidgetConfig[] {
             ? item.size
             : DASHBOARD_WIDGET_META[item.id as DashboardWidgetId].defaultSize;
         const height: DashboardWidgetHeight =
-          item.height === 'half' ? 'half' : 'full';
+          item.height === 'half' || item.height === 'double'
+            ? item.height
+            : 'full';
         cleaned.push({
           id: item.id,
           visible: Boolean(item.visible),
