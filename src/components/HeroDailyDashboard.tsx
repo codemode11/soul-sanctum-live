@@ -551,7 +551,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
               <div
                 role="menu"
                 aria-label="Dashboard settings"
-                className="absolute right-0 mt-2 w-[300px] sm:w-[320px] rounded-xl bg-white/98 backdrop-blur-md border border-[#CFC8DF] shadow-[0_18px_46px_rgba(20,16,38,0.24)] p-2 z-50"
+                className="absolute right-0 mt-2 w-[300px] sm:w-[320px] max-h-[75vh] overflow-y-auto rounded-xl bg-white/98 backdrop-blur-md border border-[#CFC8DF] shadow-[0_18px_46px_rgba(20,16,38,0.24)] p-2 z-50"
               >
                 {/* Layout Controls */}
                 <div className="flex flex-col gap-1 pb-2 mb-1.5 border-b border-[#EAE7F1]">
@@ -626,7 +626,7 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
                     Dashboard Background
                   </div>
                   <p className="font-serif text-[12px] text-slate-600 mt-0.5">
-                    Select a vertical gradient backdrop
+                    Select a gradient or frosted glass backdrop
                   </p>
                 </div>
 

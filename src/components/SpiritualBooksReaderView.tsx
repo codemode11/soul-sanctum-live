@@ -260,12 +260,12 @@ export const SpiritualBooksReaderView: React.FC = () => {
   const getFontFamilyStyle = () => {
     switch (fontFamily) {
       case 'roman':
-        return { fontFamily: "'Playfair Display', 'Cinzel', serif" };
+        return { fontFamily: "'Cinzel', serif" };
       case 'sans':
-        return { fontFamily: "'Playfair Display', ui-sans-serif, system-ui, sans-serif" };
+        return { fontFamily: "ui-sans-serif, system-ui, sans-serif" };
       case 'serif':
       default:
-        return { fontFamily: "'Playfair Display', 'Cinzel', 'Merriweather', 'Georgia', serif" };
+        return { fontFamily: "'Cormorant Garamond', 'EB Garamond', 'Merriweather', 'Georgia', serif" };
     }
   };
 

@@ -4,7 +4,8 @@ export type DashboardBackgroundId =
   | 'dark-brown-parchment'
   | 'parchment-white'
   | 'midnight-parchment'
-  | 'burgundy-ivory';
+  | 'burgundy-ivory'
+  | 'frosted-glass';
 
 export interface DashboardBackgroundOption {
   id: DashboardBackgroundId;
@@ -16,6 +17,8 @@ export interface DashboardBackgroundOption {
   swatchClass: string;
   /** True when the upper edge behind the masthead is dark so header text switches to light/gold. */
   topIsDark: boolean;
+  /** True when layered frosted glass refraction, sheen, and etched grain should render. */
+  isFrostedGlass?: boolean;
 }
 
 export const DASHBOARD_BACKGROUND_STORAGE_KEY = 'soul_sanctum_dashboard_bg_v1';
@@ -82,6 +85,17 @@ export const DASHBOARD_BACKGROUND_OPTIONS: DashboardBackgroundOption[] = [
     swatchClass:
       'bg-[linear-gradient(180deg,#FFFFFF_0%,#E2CBC7_38%,#7D3B44_72%,#2D0C14_100%)]',
     topIsDark: false,
+  },
+  {
+    id: 'frosted-glass',
+    label: 'Light Limestone',
+    description: 'Pale limestone with smooth frosted glass effect',
+    bgClass:
+      'bg-[linear-gradient(180deg,#F7F5F0_0%,#EFECE5_28%,#E5E1D8_64%,#DAD5CA_100%)]',
+    swatchClass:
+      'bg-[linear-gradient(135deg,#FAF9F5_0%,#EAE6DC_42%,#DCD7CC_72%,#CFC9BC_100%)] ring-1 ring-inset ring-white/80',
+    topIsDark: false,
+    isFrostedGlass: true,
   },
 ];
 
