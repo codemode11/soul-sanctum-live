@@ -3615,10 +3615,10 @@ svg.sanctum-doctors-icon:hover .sanctum-doctors-tome path {
 .wordmark-fx-gilded-manuscript-rim-dark { filter: drop-shadow(1.5px 1.5px 0 rgba(146, 102, 24, 0.85)) drop-shadow(0 5px 14px rgba(0, 0, 0, 0.88)); }
 
 /* 07. Velvet Indigo Outer Glow */
-.wordmark-fx-velvet-indigo-halo-light { filter: drop-shadow(0 0 7px rgba(168, 126, 86, 0.34)) drop-shadow(0 0 18px rgba(196, 158, 118, 0.24)); }
-.wordmark-fx-velvet-indigo-halo-dark { filter: drop-shadow(0 0 10px rgba(212, 174, 134, 0.46)) drop-shadow(0 0 22px rgba(176, 132, 88, 0.30)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85)); }
-.wordmark-aura-velvet-indigo-halo-light { background: radial-gradient(ellipse 68% 64% at 50% 50%, rgba(182, 140, 98, 0.20) 0%, rgba(204, 168, 130, 0.09) 54%, transparent 78%); }
-.wordmark-aura-velvet-indigo-halo-dark { background: radial-gradient(ellipse 70% 66% at 50% 50%, rgba(196, 154, 110, 0.32) 0%, rgba(140, 98, 60, 0.18) 55%, transparent 80%); }
+.wordmark-fx-velvet-indigo-halo-light { filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9)); }
+.wordmark-fx-velvet-indigo-halo-dark { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85)); }
+.wordmark-aura-velvet-indigo-halo-light { background: transparent; }
+.wordmark-aura-velvet-indigo-halo-dark { background: transparent; }
 
 /* 08. Burnished Brass Emboss */
 .wordmark-fx-illuminated-brass-emboss-light { filter: contrast(1.12) saturate(1.26) drop-shadow(0 1px 0 rgba(255, 250, 235, 0.95)) drop-shadow(0 3px 6px rgba(138, 101, 34, 0.26)); }
@@ -3642,26 +3642,22 @@ svg.sanctum-doctors-icon:hover .sanctum-doctors-tome path {
 .wordmark-aura-chiaroscuro-dual-halo-light { background: radial-gradient(ellipse 66% 64% at 50% 52%, rgba(212, 163, 56, 0.18) 0%, rgba(212, 163, 56, 0.06) 54%, transparent 78%); }
 .wordmark-aura-chiaroscuro-dual-halo-dark { background: radial-gradient(ellipse 70% 68% at 50% 52%, rgba(251, 191, 36, 0.38) 0%, rgba(217, 119, 6, 0.14) 55%, transparent 80%); }
 
-/* 13. Carved Light Brown Halo (No. 5 Carved Marble Letterpress + Light Brown Outer Glow) */
+/* 13. Carved Letterpress (Clean Crisp Relief, Zero Outer Glow) */
 .wordmark-fx-carved-velvet-indigo-light {
   filter:
     drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.95))
-    drop-shadow(0 2px 1px rgba(54, 31, 18, 0.34))
-    drop-shadow(0 0 8px rgba(168, 126, 86, 0.34))
-    drop-shadow(0 0 18px rgba(196, 158, 118, 0.24));
+    drop-shadow(0 2px 1px rgba(54, 31, 18, 0.34));
 }
 .wordmark-fx-carved-velvet-indigo-dark {
   filter:
     drop-shadow(0 -1px 0 rgba(255, 244, 214, 0.38))
-    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.98))
-    drop-shadow(0 0 10px rgba(212, 174, 134, 0.46))
-    drop-shadow(0 0 22px rgba(176, 132, 88, 0.28));
+    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.98));
 }
 .wordmark-aura-carved-velvet-indigo-light {
-  background: radial-gradient(ellipse 68% 64% at 50% 50%, rgba(182, 140, 98, 0.20) 0%, rgba(204, 168, 130, 0.09) 54%, transparent 78%);
+  background: transparent;
 }
 .wordmark-aura-carved-velvet-indigo-dark {
-  background: radial-gradient(ellipse 70% 66% at 50% 50%, rgba(196, 154, 110, 0.32) 0%, rgba(140, 98, 60, 0.18) 55%, transparent 80%);
+  background: transparent;
 }
 
 /* ============================================================================
