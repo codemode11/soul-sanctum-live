@@ -127,9 +127,10 @@ export const VaticanNewsWidget: React.FC<VaticanNewsWidgetProps> = ({
           disabled={isRefreshing}
           aria-label="Refresh Vatican News"
           title="Refresh live Vatican News"
-          className="p-1.5 rounded-md bg-black/50 hover:bg-black/75 border border-amber-300/35 text-amber-200 hover:text-amber-100 backdrop-blur-[2px] cursor-pointer transition-colors disabled:opacity-50"
+          className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[#CFC8DF] bg-white hover:border-[#25203B] text-[#1A173B] text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] cursor-pointer transition-colors disabled:opacity-50"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`w-3 h-3 text-[#8A6522] ${isRefreshing ? 'animate-spin' : ''}`} />
+          <span>Refresh</span>
         </button>
       }
     >
@@ -310,7 +311,7 @@ export const CatholicArticlesReaderWidget: React.FC<CatholicArticlesReaderWidget
       banner={{
         borderClassName: 'border-amber-900/40',
         customMedia: (
-          <div className="relative w-full h-[70px]">
+          <div className="relative w-full h-[74px]">
             <div className="absolute left-[0%] top-1/2 -translate-y-1/2 w-[30%] aspect-[3/4] overflow-hidden border border-amber-200/25 shadow-[-4px_3px_8px_rgba(0,0,0,0.68)] z-10 brightness-[0.86]">
               <img src="/assets/aistudio/image_b7c5319b.png" alt="" decoding="async" className="h-full w-full object-cover object-top" />
             </div>
@@ -1338,6 +1339,7 @@ interface WidgetInstagramPost {
   shortcode: string;
   isVideo?: boolean;
   imageUrl: string;
+  fallbackImageUrl?: string;
   caption: string;
   likesCount?: number;
   commentsCount?: number;
@@ -1377,7 +1379,7 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
     const first = CATHOLIC_INSTAGRAM_SOURCES[0];
     return first ? buildFallbackIgPosts(first.username, first.defaultShortcodes) : [];
   });
-  const [failedIgImages, setFailedIgImages] = useState<Record<string, boolean>>({});
+  const [igImgStage, setIgImgStage] = useState<Record<string, number>>({});
   const [isLoadingIg, setIsLoadingIg] = useState(false);
   const [embedRefreshKey, setEmbedRefreshKey] = useState(0);
 
@@ -1419,7 +1421,7 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
 
   const fetchInstagram = useCallback(async (username: string, fallbackCodes: string[]) => {
     setIsLoadingIg(true);
-    setFailedIgImages({});
+    setIgImgStage({});
     const fallbackPosts = buildFallbackIgPosts(username, fallbackCodes);
     setIgPosts(fallbackPosts);
     try {
@@ -1431,19 +1433,26 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
         if (Array.isArray(data.posts) && data.posts.length > 0) {
           const normalized: WidgetInstagramPost[] = data.posts
             .filter((p: any) => p && p.shortcode && !BROKEN_IG_SHORTCODES.has(p.shortcode))
-            .map((p: any) => ({
-              id: String(p.id || p.shortcode),
-              shortcode: String(p.shortcode),
-              isVideo: Boolean(p.isVideo),
-              imageUrl: `/api/social-image-proxy?shortcode=${encodeURIComponent(String(p.shortcode))}`,
-              caption: String(p.caption || `Latest post from @${username}`),
-              likesCount: typeof p.likesCount === 'number' ? p.likesCount : undefined,
-              commentsCount: typeof p.commentsCount === 'number' ? p.commentsCount : undefined,
-              postUrl:
-                typeof p.postUrl === 'string' && p.postUrl
-                  ? p.postUrl
-                  : `https://www.instagram.com/p/${p.shortcode}/`,
-            }));
+            .map((p: any) => {
+              const code = String(p.shortcode);
+              const rawImg = typeof p.imageUrl === 'string' ? p.imageUrl.trim() : '';
+              const directFallback =
+                rawImg.startsWith('https://') ? rawImg : undefined;
+              return {
+                id: String(p.id || code),
+                shortcode: code,
+                isVideo: Boolean(p.isVideo),
+                imageUrl: `/api/social-image-proxy?shortcode=${encodeURIComponent(code)}`,
+                fallbackImageUrl: directFallback,
+                caption: String(p.caption || `Latest post from @${username}`),
+                likesCount: typeof p.likesCount === 'number' ? p.likesCount : undefined,
+                commentsCount: typeof p.commentsCount === 'number' ? p.commentsCount : undefined,
+                postUrl:
+                  typeof p.postUrl === 'string' && p.postUrl
+                    ? p.postUrl
+                    : `https://www.instagram.com/p/${code}/`,
+              };
+            });
           if (normalized.length > 0) {
             setIgPosts(normalized);
           }
@@ -1665,11 +1674,30 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
             {/* Scrollable Live Instagram Photo Cards */}
             <div
               aria-label={`Instagram posts from ${selectedIgSource.name}`}
-              className="space-y-3 flex-1 min-h-0 overflow-y-scroll pr-2 sanctum-visible-scrollbar"
+              className={
+                shellProps.height === 'half'
+                  ? 'space-y-3'
+                  : 'space-y-3 flex-1 min-h-0 overflow-y-scroll pr-2 sanctum-visible-scrollbar'
+              }
             >
               {igPosts.map((post) => {
-                const imgFailed = Boolean(failedIgImages[post.id]);
+                const stage = igImgStage[post.id] || 0;
                 const cacheBust = embedRefreshKey > 0 ? `&r=${embedRefreshKey}` : '';
+                const useEmbedFallback = stage >= (post.fallbackImageUrl ? 3 : 2);
+                const resolvedSrc =
+                  stage === 0
+                    ? `${post.imageUrl}${cacheBust}`
+                    : stage === 1
+                      ? `${post.imageUrl}${cacheBust}&retry=1`
+                      : post.fallbackImageUrl || '';
+                const advanceStage = () => {
+                  setIgImgStage((prev) => {
+                    const current = prev[post.id] || 0;
+                    const maxStage = post.fallbackImageUrl ? 3 : 2;
+                    if (current >= maxStage) return prev;
+                    return { ...prev, [post.id]: current + 1 };
+                  });
+                };
                 return (
                   <article
                     key={`${post.id}-${embedRefreshKey}`}
@@ -1695,21 +1723,21 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
                       </a>
                     </div>
 
-                    {!imgFailed && (
+                    {!useEmbedFallback && resolvedSrc ? (
                       <a
                         href={post.postUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="relative block w-full bg-[#ECEAEF] overflow-hidden group"
+                        className="relative block w-full h-44 bg-[#ECEAEF] overflow-hidden group"
                       >
                         <img
-                          src={`${post.imageUrl}${cacheBust}`}
+                          key={`${post.id}-stage-${stage}-${embedRefreshKey}`}
+                          src={resolvedSrc}
                           alt={post.caption || `Instagram post from @${selectedIgSource.username}`}
                           loading="eager"
-                          onError={() =>
-                            setFailedIgImages((prev) => ({ ...prev, [post.id]: true }))
-                          }
-                          className="w-full h-44 object-cover object-[50%_20%] block"
+                          referrerPolicy="no-referrer"
+                          onError={advanceStage}
+                          className="w-full h-full object-cover object-[50%_20%] block"
                         />
                         {post.isVideo && (
                           <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/70 text-white font-cinzel text-[9.5px] font-bold uppercase tracking-[0.06em]">
@@ -1717,6 +1745,17 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
                           </span>
                         )}
                       </a>
+                    ) : (
+                      <div className="w-full bg-white overflow-hidden">
+                        <iframe
+                          key={`${post.id}-ig-embed-${embedRefreshKey}`}
+                          src={`https://www.instagram.com/p/${encodeURIComponent(post.shortcode)}/embed/`}
+                          title={post.caption || `Instagram post from @${selectedIgSource.username}`}
+                          className="w-full h-[360px] border-0 bg-white block"
+                          loading="lazy"
+                          scrolling="no"
+                        />
+                      </div>
                     )}
 
                     {post.caption && (

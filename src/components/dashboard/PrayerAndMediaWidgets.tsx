@@ -282,12 +282,14 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
           ? 'bg-slate-900/75 hover:bg-slate-700 border border-slate-500/70 text-[#EAE2D3] px-2 py-1 rounded-md backdrop-blur-[2px]'
           : 'bg-black/50 hover:bg-black/75 border border-amber-300/40 text-amber-100 px-2 py-1 rounded-md backdrop-blur-[2px]';
 
+        const hasRightMedia = Boolean(banner && (banner.imageSrc || banner.customMedia));
+
         return (
           <div
-            className={`relative overflow-hidden shrink-0 border-b flex items-start justify-between gap-2.5 ${headerSurfaceClass} ${
+            className={`relative overflow-hidden shrink-0 border-b flex items-stretch justify-between ${headerSurfaceClass} ${
               isHalfVertical
-                ? 'h-[68px] px-4 pt-2.5 pb-2'
-                : 'h-[84px] px-4 sm:px-5 pt-4 pb-3'
+                ? 'h-[64px]'
+                : 'h-[88px]'
             }`}
           >
             {/* Ambient Glows for Marian Banners */}
@@ -301,10 +303,10 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
               <div className="pointer-events-none absolute -right-8 -bottom-8 w-44 h-28 bg-[#EAE2D3]/15 rounded-full blur-2xl z-0" aria-hidden="true" />
             )}
 
-            {/* Right-Side Miniature Counterpart Banner Media */}
+            {/* Right-Side Miniature Counterpart Banner Media — 100% uncovered */}
             {banner?.customMedia ? (
               <div
-                className="pointer-events-none select-none absolute inset-y-0 right-0 w-[44%] overflow-hidden z-0 flex items-center"
+                className="pointer-events-none select-none absolute inset-y-0 right-0 w-[40%] overflow-hidden z-0 flex items-center"
                 style={{ maskImage: maskStyle, WebkitMaskImage: maskStyle }}
                 aria-hidden="true"
               >
@@ -313,7 +315,7 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
             ) : (
               banner?.imageSrc && (
                 <div
-                  className={`pointer-events-none select-none absolute inset-y-0 right-0 w-[44%] overflow-hidden z-0 ${
+                  className={`pointer-events-none select-none absolute inset-y-0 right-0 w-[40%] overflow-hidden z-0 ${
                     banner.imageWrapperClassName || ''
                   }`}
                   aria-hidden="true"
@@ -332,73 +334,62 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
               )
             )}
 
-            {/* Readability Scrim over Banner Photo */}
-            {banner && (banner.imageSrc || banner.customMedia) && (
-              <>
-                <div
-                  className={`pointer-events-none absolute inset-0 z-0 ${scrimClass}`}
-                  aria-hidden="true"
-                />
-                {!isLightMarian && !isSlateMarian && (
-                  <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/15 z-0"
-                    aria-hidden="true"
-                  />
-                )}
-              </>
+            {/* Subtle left-edge blend scrim — never darkens or covers the photo */}
+            {hasRightMedia && (
+              <div
+                className={`pointer-events-none absolute inset-y-0 left-0 w-[62%] z-0 ${scrimClass}`}
+                aria-hidden="true"
+              />
             )}
 
-            {/* Left Column: Grip Handle + Kicker / Title / Subtitle */}
-            <div className="relative z-10 flex items-start gap-1.5 min-w-0">
-              {onHandleDragStart && (
-                <span
-                  draggable
-                  onDragStart={handleGripDragStart}
-                  onDragEnd={() => onHandleDragEnd?.()}
-                  title="Drag to reorder widget"
-                  aria-label="Drag to reorder widget"
-                  className={`mt-0.5 -ml-1 p-1 rounded cursor-grab active:cursor-grabbing shrink-0 select-none transition-colors ${gripClass}`}
-                >
-                  <GripVertical className="w-3.5 h-3.5" />
-                </span>
-              )}
-              <div className="min-w-0">
-                <div
-                  className={`font-cinzel text-[10px] font-bold tracking-[0.16em] uppercase leading-tight truncate flex items-center gap-1.5 ${kickerClass}`}
-                >
-                  {banner?.showLiveDot && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse shrink-0" />
-                  )}
-                  <span className="truncate">{kicker}</span>
-                </div>
-                <h3
-                  className={`font-serif font-bold leading-snug mt-0.5 truncate ${titleClass} ${
-                    isHalfVertical ? 'text-[16px] sm:text-[17px]' : 'text-[17px] sm:text-[18px]'
-                  }`}
-                >
-                  {title}
-                </h3>
-                {!isHalfVertical && subtitle && (
-                  <p className={`font-serif text-xs mt-0.5 truncate ${subtitleClass}`}>
-                    {subtitle}
-                  </p>
+            {/* Left Column: Clean title & subtitle, zero buttons covering the banner */}
+            <div
+              className={`relative z-10 min-w-0 flex items-center ${
+                hasRightMedia
+                  ? 'w-[60%] max-w-[60%] pr-2'
+                  : 'w-full flex-1'
+              } ${
+                isHalfVertical
+                  ? 'px-3.5 py-2'
+                  : 'px-4 sm:px-5 py-3'
+              }`}
+            >
+              <div className="flex items-start gap-1.5 min-w-0 w-full">
+                {onHandleDragStart && (
+                  <span
+                    draggable
+                    onDragStart={handleGripDragStart}
+                    onDragEnd={() => onHandleDragEnd?.()}
+                    title="Drag to reorder widget"
+                    aria-label="Drag to reorder widget"
+                    className={`mt-0.5 -ml-1 p-0.5 rounded cursor-grab active:cursor-grabbing shrink-0 select-none transition-colors ${gripClass}`}
+                  >
+                    <GripVertical className="w-3.5 h-3.5" />
+                  </span>
                 )}
+                <div className="min-w-0 flex-1">
+                  <div
+                    className={`font-cinzel text-[9.5px] font-bold tracking-[0.15em] uppercase leading-tight truncate flex items-center gap-1.5 ${kickerClass}`}
+                  >
+                    {banner?.showLiveDot && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse shrink-0" />
+                    )}
+                    <span className="truncate">{kicker}</span>
+                  </div>
+                  <h3
+                    className={`font-serif font-bold leading-snug mt-0.5 truncate ${titleClass} ${
+                      isHalfVertical ? 'text-[15.5px] sm:text-[16.5px]' : 'text-[17px] sm:text-[18px]'
+                    }`}
+                  >
+                    {title}
+                  </h3>
+                  {!isHalfVertical && subtitle && (
+                    <p className={`font-serif text-[11.5px] mt-0.5 truncate ${subtitleClass}`}>
+                      {subtitle}
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
-
-            {/* Right Column: Optional Header Controls + Action Button */}
-            <div className="relative z-10 flex items-center gap-2 shrink-0 pt-0.5">
-              {headerRight}
-              {actionLabel && onAction && (
-                <button
-                  type="button"
-                  onClick={onAction}
-                  className={`inline-flex items-center gap-1 text-[11px] font-cinzel font-bold tracking-[0.08em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70 ${actionBtnClass}`}
-                >
-                  <span>{actionLabel}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
-              )}
             </div>
           </div>
         );
@@ -414,6 +405,29 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
       >
         {children}
       </div>
+
+      {/* Widget Footer — All banner controls & action links live cleanly at the bottom */}
+      {(headerRight || (actionLabel && onAction)) && (
+        <div
+          className={`shrink-0 border-t border-[#EAE7F1] bg-[#FAF8F3] flex items-center justify-between gap-2 ${
+            isHalfVertical ? 'px-3.5 py-1.5' : 'px-4 sm:px-5 py-2'
+          }`}
+        >
+          <div className="flex items-center flex-wrap gap-1.5 min-w-0">
+            {headerRight}
+          </div>
+          {actionLabel && onAction && (
+            <button
+              type="button"
+              onClick={onAction}
+              className="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#CFC8DF] bg-white hover:bg-[#25203B] hover:border-[#25203B] text-[#1A173B] hover:text-white text-[10.5px] font-cinzel font-bold tracking-[0.08em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6522]/50"
+            >
+              <span>{actionLabel}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+      )}
     </article>
   );
 };
@@ -808,7 +822,7 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
     >
       <div className="flex flex-col gap-3 flex-1">
         {/* 3-Mode Switcher */}
-        <div className="flex items-center gap-1 border-b border-[#EAE7F1] pb-2.5 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1 border-b border-[#EAE7F1] pb-2 overflow-x-auto no-scrollbar">
           {[
             { id: 'tv' as EwtnMediaTab, label: 'EWTN TV' },
             { id: 'radio' as EwtnMediaTab, label: 'EWTN Radio' },
@@ -1338,101 +1352,67 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
               imageClassName: 'object-top',
             }
       }
+      actionLabel="Full Guide"
+      onAction={onOpenRosaryView}
       headerRight={
-        <div className="flex flex-col items-end gap-1.5 shrink-0 -mt-0.5">
+        <div className="flex items-center gap-1 min-w-0">
           <button
             type="button"
-            onClick={onOpenRosaryView}
-            className={`inline-flex items-center gap-1 text-[10.5px] font-cinzel font-bold tracking-[0.08em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70 rounded-md px-2 py-0.5 border ${
+            onClick={() => setDevotion('rosary')}
+            className={`px-2 py-1 rounded-md text-[10px] font-cinzel font-bold uppercase tracking-[0.05em] cursor-pointer transition-all border whitespace-nowrap ${
               devotion === 'rosary'
-                ? 'bg-white/80 hover:bg-white border-[#BFD4EA] text-[#172B69]'
-                : 'bg-black/50 hover:bg-red-950/90 border-amber-300/40 text-amber-100'
+                ? 'bg-[#172B69] bg-gradient-to-b from-[#1E3A8A] via-[#172B69] to-[#0F1E4D] text-amber-100 border-amber-300 shadow-xs'
+                : 'bg-white text-[#172B69] border-[#BFD4EA] hover:bg-[#EAF3FC]'
             }`}
           >
-            <span>Full Guide</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            Holy Rosary
           </button>
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setDevotion('rosary')}
-              className={`px-2 py-0.5 rounded-md text-[10px] font-cinzel font-bold uppercase tracking-[0.04em] cursor-pointer transition-all border whitespace-nowrap ${
-                devotion === 'rosary'
-                  ? 'bg-[#172B69] bg-gradient-to-b from-[#1E3A8A] via-[#172B69] to-[#0F1E4D] text-amber-100 border-amber-300 shadow-xs'
-                  : 'bg-white/75 text-[#172B69] border-white/60 hover:bg-white'
-              }`}
-            >
-              Holy Rosary
-            </button>
-            <button
-              type="button"
-              onClick={() => setDevotion('chaplet')}
-              className={`px-2 py-0.5 rounded-md text-[10px] font-cinzel font-bold uppercase tracking-[0.04em] cursor-pointer transition-all border whitespace-nowrap ${
-                devotion === 'chaplet'
-                  ? 'bg-[#6E1414] bg-gradient-to-b from-[#7F1D1D] via-[#651313] to-[#4A0B0B] text-amber-50 border-amber-300 shadow-xs'
-                  : 'bg-white/75 text-[#6E1414] border-[#BFD4EA] hover:bg-white'
-              }`}
-            >
-              Divine Mercy
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setDevotion('chaplet')}
+            className={`px-2 py-1 rounded-md text-[10px] font-cinzel font-bold uppercase tracking-[0.05em] cursor-pointer transition-all border whitespace-nowrap ${
+              devotion === 'chaplet'
+                ? 'bg-[#6E1414] bg-gradient-to-b from-[#7F1D1D] via-[#651313] to-[#4A0B0B] text-amber-50 border-amber-300 shadow-xs'
+                : 'bg-white text-[#6E1414] border-red-200 hover:bg-red-50'
+            }`}
+          >
+            Divine Mercy
+          </button>
         </div>
       }
     >
       <div className="flex flex-col gap-2.5 flex-1 justify-between">
         {/* Body */}
         {devotion === 'rosary' ? (
-          <div className="space-y-2.5">
-            {/* Expanded Marian Blue Visual Banner with Our Lady of Medjugorje */}
-            <div className="relative isolate overflow-hidden rounded-xl min-h-[132px] sm:min-h-[144px] px-4 py-3.5 bg-gradient-to-br from-[#EAF3FC] via-[#DCEBF8] to-[#D5E6F7] border border-[#BFD4EA] flex flex-col justify-between">
-              <div
-                className="pointer-events-none select-none absolute inset-y-0 right-0 w-[45%] overflow-hidden z-0"
-                aria-hidden="true"
-              >
-                <img
-                  src="/assets/aistudio/our_lady_medjugorje_banner_wide.jpg"
-                  alt="Our Lady of Medjugorje, Queen of Peace"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-top"
-                  style={{
-                    maskImage:
-                      'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.72) 16%, black 34%)',
-                    WebkitMaskImage:
-                      'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.72) 16%, black 34%)',
+          <div className="space-y-3">
+            {/* Compact Mystery Header (no duplicate image) */}
+            <div className="space-y-2 pb-2.5 border-b border-[#DCE8F5]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.13em] text-[#172B69] tabular-nums">
+                  Mystery {activeMystery.number}/5 · {activeMystery.scriptureCitation}
+                </span>
+                <select
+                  aria-label="Select Rosary Mystery Set"
+                  value={selectedMysteryType}
+                  onChange={(e) => {
+                    setSelectedMysteryType(e.target.value as RosaryMysteryGroup);
+                    setMysteryIdx(0);
+                    setRosaryBead(0);
                   }}
-                />
+                  className="text-[11px] font-serif font-medium text-[#172B69] bg-[#F3F8FD] hover:bg-[#EAF3FC] border border-[#BFD4EA] rounded-md px-2 py-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
+                >
+                  <option value="Joyful">Joyful Mysteries</option>
+                  <option value="Sorrowful">Sorrowful Mysteries</option>
+                  <option value="Glorious">Glorious Mysteries</option>
+                  <option value="Luminous">Luminous Mysteries</option>
+                </select>
               </div>
 
-              <div className="relative z-10 pr-[40%] flex flex-col justify-between flex-1 gap-2">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.11em] text-[#172B69] tabular-nums">
-                    Mystery {activeMystery.number}/5 · {activeMystery.scriptureCitation}
-                  </span>
-                </div>
-
-                <div className="space-y-1">
-                  <div className="font-serif text-[16px] sm:text-[17px] font-bold text-stone-900 leading-snug line-clamp-2">
-                    {activeMystery.name}
-                  </div>
-                  <select
-                    aria-label="Select Rosary Mystery Set"
-                    value={selectedMysteryType}
-                    onChange={(e) => {
-                      setSelectedMysteryType(e.target.value as RosaryMysteryGroup);
-                      setMysteryIdx(0);
-                      setRosaryBead(0);
-                    }}
-                    className="text-[11px] font-serif font-medium text-[#172B69] bg-white/80 hover:bg-white border border-[#BFD4EA] rounded-md px-2 py-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
-                  >
-                    <option value="Joyful">Joyful Mysteries</option>
-                    <option value="Sorrowful">Sorrowful Mysteries</option>
-                    <option value="Glorious">Glorious Mysteries</option>
-                    <option value="Luminous">Luminous Mysteries</option>
-                  </select>
-                </div>
-
-                <div className="flex items-center gap-1.5 pt-0.5">
+              <div className="flex items-start justify-between gap-2">
+                <h4 className="font-serif text-[18px] font-bold text-[#172B69] leading-snug">
+                  {activeMystery.name}
+                </h4>
+                <div className="flex items-center gap-1 shrink-0 pt-0.5">
                   <button
                     type="button"
                     onClick={() => {
@@ -1440,7 +1420,7 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
                       setRosaryBead(0);
                     }}
                     aria-label="Previous mystery"
-                    className="p-1 rounded-md bg-white/80 hover:bg-white text-[#172B69] border border-[#BFD4EA] cursor-pointer transition-colors"
+                    className="p-1 rounded-md bg-[#F3F8FD] hover:bg-[#DCEBF8] text-[#172B69] border border-[#BFD4EA] cursor-pointer transition-colors"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                   </button>
@@ -1451,56 +1431,58 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
                       setRosaryBead(0);
                     }}
                     aria-label="Next mystery"
-                    className="p-1 rounded-md bg-white/80 hover:bg-white text-[#172B69] border border-[#BFD4EA] cursor-pointer transition-colors"
+                    className="p-1 rounded-md bg-[#F3F8FD] hover:bg-[#DCEBF8] text-[#172B69] border border-[#BFD4EA] cursor-pointer transition-colors"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
-                  <span className="font-cinzel text-[10px] font-bold text-[#172B69] ml-0.5 tabular-nums">
-                    {rosaryBead === 0 ? 'Our Father' : `Hail Mary ${rosaryBead}/10`}
-                  </span>
                 </div>
               </div>
             </div>
 
             {/* Marian Blue Interactive Bead Chain Cue */}
-            <div className="px-2.5 py-1.5 rounded-lg bg-[#E2EEFA]/85 border border-[#BFD4EA]/85 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1">
-                {[1, 2, 3, 4, 5].map((dec) => {
-                  const isCurrentDec = mysteryIdx === dec - 1;
-                  return (
-                    <button
-                      key={dec}
-                      type="button"
-                      onClick={() => {
-                        setMysteryIdx(dec - 1);
-                        setRosaryBead(0);
-                      }}
-                      className={`px-1 py-0.5 rounded font-cinzel text-[9.5px] font-bold cursor-pointer transition-colors ${
-                        isCurrentDec
-                          ? 'bg-[#172B69] text-amber-100'
-                          : 'text-[#172B69] hover:bg-blue-200/70'
-                      }`}
-                      title={`Decade ${dec}: ${mysterySet.mysteries[dec - 1]?.name}`}
-                    >
-                      D{dec}
-                    </button>
-                  );
-                })}
+            <div className="px-3 py-2 rounded-lg bg-[#EAF3FC]/85 border border-[#BFD4EA]/90 space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1">
+                  {[1, 2, 3, 4, 5].map((dec) => {
+                    const isCurrentDec = mysteryIdx === dec - 1;
+                    return (
+                      <button
+                        key={dec}
+                        type="button"
+                        onClick={() => {
+                          setMysteryIdx(dec - 1);
+                          setRosaryBead(0);
+                        }}
+                        className={`px-1.5 py-0.5 rounded font-cinzel text-[9.5px] font-bold cursor-pointer transition-colors ${
+                          isCurrentDec
+                            ? 'bg-[#172B69] text-amber-100'
+                            : 'text-[#172B69] hover:bg-blue-200/70'
+                        }`}
+                        title={`Decade ${dec}: ${mysterySet.mysteries[dec - 1]?.name}`}
+                      >
+                        D{dec}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="font-cinzel text-[10px] font-bold text-[#172B69] tabular-nums">
+                  {rosaryBead === 0 ? 'Our Father' : `Hail Mary ${rosaryBead}/10`}
+                </span>
               </div>
-              <div className="flex items-center gap-1">
+              <div className="flex items-center justify-center gap-1.5 pt-0.5">
                 {/* Large Bead: Our Father */}
                 <button
                   type="button"
                   onClick={() => setRosaryBead(0)}
                   aria-label="Our Father large bead"
                   title={`Decade ${mysteryIdx + 1}: Our Father (Large Bead)`}
-                  className={`w-3 h-3 rounded-full cursor-pointer transition-all ${
+                  className={`w-3.5 h-3.5 rounded-full cursor-pointer transition-all ${
                     rosaryBead === 0
                       ? 'bg-[#1E3A8A] scale-115 ring-2 ring-sky-400'
                       : 'bg-[#172B69]'
                   }`}
                 />
-                <div className="flex items-center gap-0.5">
+                <div className="flex items-center gap-1">
                   {Array.from({ length: 10 }).map((_, i) => {
                     const beadNum = i + 1;
                     const isCurrent = rosaryBead === beadNum;
@@ -1512,7 +1494,7 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
                         onClick={() => setRosaryBead(beadNum)}
                         aria-label={`Hail Mary bead ${beadNum}`}
                         title={`Decade ${mysteryIdx + 1}, Hail Mary ${beadNum} of 10`}
-                        className={`w-2 h-2 rounded-full cursor-pointer transition-all ${
+                        className={`w-2.5 h-2.5 rounded-full cursor-pointer transition-all ${
                           isCurrent
                             ? 'bg-[#1E3A8A] scale-125 ring-2 ring-sky-400'
                             : isDone
@@ -1526,105 +1508,89 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
               </div>
             </div>
 
-            <p className="font-serif text-[14.5px] text-slate-700 leading-relaxed">
+            <p className="font-serif text-[15px] text-slate-800 leading-relaxed">
               {activeMystery.meditation}
             </p>
-            <div className="font-serif text-[11.5px] text-slate-500 truncate">
-              Fruit: <span className="text-[#172B69] font-medium">{activeMystery.fruitOfTheMystery}</span>
+            <div className="rounded-lg bg-[#F3F8FD] border border-[#DCE8F5] px-3 py-2 font-serif text-[12.5px] text-slate-700">
+              <span className="font-cinzel text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#172B69] mr-1.5">
+                Fruit of the Mystery:
+              </span>
+              <span className="text-[#172B69] font-semibold">
+                {activeMystery.fruitOfTheMystery}
+              </span>
             </div>
           </div>
         ) : (
-          <div className="space-y-2.5">
-            {/* Expanded Divine Mercy Crimson Visual Banner with The Divine Mercy */}
-            <div className="relative isolate overflow-hidden rounded-xl min-h-[132px] sm:min-h-[144px] px-4 py-3.5 bg-gradient-to-r from-[#450A0A] via-[#240B0C] to-[#121619] border border-red-900/50 text-white flex flex-col justify-between">
-              <div
-                className="pointer-events-none select-none absolute inset-y-0 right-0 w-[45%] overflow-hidden z-0"
-                aria-hidden="true"
-              >
-                <img
-                  src={divineMercyImg}
-                  alt="The Divine Mercy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-top brightness-[1.06] contrast-[1.05]"
-                  style={{
-                    maskImage:
-                      'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.68) 16%, black 34%)',
-                    WebkitMaskImage:
-                      'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.68) 16%, black 34%)',
-                  }}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#240B0C]/35 via-transparent to-[#121619]/35" />
-              </div>
-
-              <div className="relative z-10 pr-[40%] flex flex-col justify-between flex-1 gap-2">
+          <div className="space-y-3">
+            {/* Compact Chaplet Header (no duplicate image) */}
+            <div className="space-y-1.5 pb-2.5 border-b border-red-100">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
-                  <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.11em] text-red-300 tabular-nums">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#6E1414] shrink-0" />
+                  <span className="font-cinzel text-[10px] font-bold uppercase tracking-[0.12em] text-[#6E1414] tabular-nums">
                     Decade {chapletDecade}/5 · {chapletBead === 0 ? 'Large Bead' : `Bead ${chapletBead}/10`}
                   </span>
                 </div>
-
-                <div className="space-y-0.5">
-                  <div className="font-cinzel text-[15px] sm:text-[16px] font-bold text-amber-100 leading-snug">
-                    {chapletBead === 0 ? 'The Divine Mercy Chaplet' : 'For the Sake of His Passion'}
-                  </div>
-                  <div className="font-serif text-[11.5px] text-amber-100/80">
-                    3:00 PM Hour of Great Mercy · St. Faustina
-                  </div>
-                </div>
-
-                <div className="pt-0.5">
-                  <button
-                    type="button"
-                    onClick={handleAdvanceChapletBead}
-                    className="px-2.5 py-1 rounded-md bg-red-900/85 hover:bg-red-800 text-amber-100 border border-amber-300/45 font-cinzel text-[10px] font-bold uppercase tracking-[0.06em] cursor-pointer transition-colors"
-                  >
-                    Next Bead
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={handleAdvanceChapletBead}
+                  className="px-2.5 py-1 rounded-md bg-[#6E1414] hover:bg-[#520E0E] text-amber-50 border border-amber-300/45 font-cinzel text-[10px] font-bold uppercase tracking-[0.07em] cursor-pointer transition-colors"
+                >
+                  Next Bead
+                </button>
               </div>
+              <h4 className="font-serif text-[18px] font-bold text-[#4A0B0B] leading-snug">
+                {chapletBead === 0 ? 'The Divine Mercy Chaplet' : 'For the Sake of His Passion'}
+              </h4>
+              <p className="font-serif text-[12px] text-stone-500">
+                3:00 PM Hour of Great Mercy · St. Faustina
+              </p>
             </div>
 
             {/* Divine Mercy Crimson Interactive Bead Chain Cue */}
-            <div className="px-2.5 py-1.5 rounded-lg bg-stone-100 border border-stone-200 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1">
-                {[1, 2, 3, 4, 5].map((dec) => {
-                  const isCurrentDec = chapletDecade === dec;
-                  return (
-                    <button
-                      key={dec}
-                      type="button"
-                      onClick={() => {
-                        setChapletDecade(dec);
-                        setChapletBead(0);
-                      }}
-                      className={`px-1 py-0.5 rounded font-cinzel text-[9.5px] font-bold cursor-pointer transition-colors ${
-                        isCurrentDec
-                          ? 'bg-red-100 text-red-900 ring-1 ring-red-400'
-                          : 'text-stone-600 hover:bg-stone-200'
-                      }`}
-                      title={`Divine Mercy Decade ${dec}`}
-                    >
-                      D{dec}
-                    </button>
-                  );
-                })}
+            <div className="px-3 py-2 rounded-lg bg-[#FAF5F4] border border-red-200/75 space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1">
+                  {[1, 2, 3, 4, 5].map((dec) => {
+                    const isCurrentDec = chapletDecade === dec;
+                    return (
+                      <button
+                        key={dec}
+                        type="button"
+                        onClick={() => {
+                          setChapletDecade(dec);
+                          setChapletBead(0);
+                        }}
+                        className={`px-1.5 py-0.5 rounded font-cinzel text-[9.5px] font-bold cursor-pointer transition-colors ${
+                          isCurrentDec
+                            ? 'bg-[#6E1414] text-amber-50'
+                            : 'text-stone-700 hover:bg-red-100'
+                        }`}
+                        title={`Divine Mercy Decade ${dec}`}
+                      >
+                        D{dec}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="font-cinzel text-[10px] font-bold text-[#6E1414] tabular-nums">
+                  {chapletBead === 0 ? 'Eternal Father' : `Bead ${chapletBead}/10`}
+                </span>
               </div>
-              <div className="flex items-center gap-1">
-                {/* Large Bead: Eternal Father */}
+              <div className="flex items-center justify-center gap-1.5 pt-0.5">
+                {/* Large Bead */}
                 <button
                   type="button"
                   onClick={() => setChapletBead(0)}
                   aria-label="Eternal Father large bead"
                   title={`Decade ${chapletDecade}: Eternal Father (Large Bead)`}
-                  className={`w-3 h-3 rounded-full cursor-pointer transition-all ${
+                  className={`w-3.5 h-3.5 rounded-full cursor-pointer transition-all ${
                     chapletBead === 0
                       ? 'bg-red-600 scale-115 ring-2 ring-red-400 shadow-xs'
                       : 'bg-red-900'
                   }`}
                 />
-                <div className="flex items-center gap-0.5">
+                <div className="flex items-center gap-1">
                   {Array.from({ length: 10 }).map((_, i) => {
                     const beadNum = i + 1;
                     const isCurrent = chapletBead === beadNum;
@@ -1636,7 +1602,7 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
                         onClick={() => setChapletBead(beadNum)}
                         aria-label={`Sorrowful Passion bead ${beadNum}`}
                         title={`Decade ${chapletDecade}, Bead ${beadNum} of 10: Sorrowful Passion`}
-                        className={`w-2 h-2 rounded-full cursor-pointer transition-all ${
+                        className={`w-2.5 h-2.5 rounded-full cursor-pointer transition-all ${
                           isCurrent
                             ? 'bg-red-500 scale-125 ring-2 ring-red-300'
                             : isDone
@@ -1650,10 +1616,12 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
               </div>
             </div>
 
-            <p className="font-serif italic text-[14.5px] text-stone-800 leading-relaxed">
-              “{chapletBead === 0 ? DIVINE_MERCY_DECADE_PRAYERS.eternalFather : DIVINE_MERCY_DECADE_PRAYERS.sorrowfulPassion}”
-            </p>
-            <p className="font-serif text-[11px] text-stone-500 truncate">
+            <div className="rounded-lg bg-[#FAF6F4] border border-red-200/70 p-3.5">
+              <p className="font-serif italic text-[15.5px] text-stone-800 leading-relaxed">
+                “{chapletBead === 0 ? DIVINE_MERCY_DECADE_PRAYERS.eternalFather : DIVINE_MERCY_DECADE_PRAYERS.sorrowfulPassion}”
+              </p>
+            </div>
+            <p className="font-serif text-[13px] text-stone-600 leading-relaxed">
               {DIVINE_MERCY_OPENING_PRAYERS.bloodAndWater}
             </p>
           </div>
@@ -1904,6 +1872,7 @@ export const HolyMassLiveWidget: React.FC<HolyMassLiveWidgetProps> = ({
   const [category, setCategory] = useState<LiveStreamCategory>('mass');
   const [selectedStreamId, setSelectedStreamId] = useState<string>(HOLY_MASS_LIVESTREAMS[0].id);
   const [isStreaming, setIsStreaming] = useState(false);
+  const [startFullscreen, setStartFullscreen] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [streamKey, setStreamKey] = useState(0);
 
@@ -1961,6 +1930,7 @@ export const HolyMassLiveWidget: React.FC<HolyMassLiveWidgetProps> = ({
       setSelectedStreamId(first.id);
     }
     setIsStreaming(false);
+    setStartFullscreen(false);
   };
 
   const handleStepStream = (delta: -1 | 1) => {
@@ -1985,7 +1955,7 @@ export const HolyMassLiveWidget: React.FC<HolyMassLiveWidgetProps> = ({
         showLiveDot: true,
       }}
     >
-      <div className="flex flex-col gap-2.5 flex-1">
+      <div className="flex flex-col gap-3 flex-1">
         {/* Category Switcher + Refresh */}
         <div className="flex items-center justify-between gap-2 border-b border-[#EAE7F1] pb-2">
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
@@ -2023,47 +1993,66 @@ export const HolyMassLiveWidget: React.FC<HolyMassLiveWidgetProps> = ({
           </button>
         </div>
 
-        {/* Video Stage */}
-        <div className="relative w-full aspect-[16/9] max-h-[205px] rounded-lg overflow-hidden bg-[#141126] border border-[#CFC8DF]/70">
+        {/* Video Stage (exact same initial width, height, and top-right full screen icon as EWTN TV) */}
+        <div className="relative w-full aspect-[16/9] max-h-[210px] rounded-lg overflow-hidden bg-[#141126] border border-[#CFC8DF]/70">
           {isStreaming ? (
-            <iframe
-              key={`${activeStream.id}-${streamKey}`}
-              src={buildLiveEmbedSrc(activeStream.videoEmbedUrl)}
+            <EwtnLiveVideoPlayer
+              key={`${activeStream.id}-${streamKey}-${startFullscreen ? 'fs' : 'inline'}`}
+              embedUrl={buildLiveEmbedSrc(activeStream.videoEmbedUrl)}
               title={activeStream.name}
-              className="w-full h-full border-0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
+              subtitle={activeStream.sanctuary}
+              portalUrl={activeStream.fallbackStreamUrl || activeStream.youtubeLiveUrl}
+              autoPlay={true}
+              fillParent={true}
+              startFullscreen={startFullscreen}
             />
           ) : (
-            <button
-              type="button"
-              onClick={() => setIsStreaming(true)}
-              className="group relative w-full h-full block text-left cursor-pointer"
-            >
-              {activeStream.thumbnailUrl && (
-                <img
-                  src={activeStream.thumbnailUrl}
-                  alt={activeStream.sanctuary}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover opacity-80 group-hover:opacity-95 transition-opacity"
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141126]/92 via-[#141126]/35 to-transparent" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="w-12 h-12 rounded-full bg-white/95 text-[#25203B] group-hover:scale-105 transition-transform flex items-center justify-center shadow-lg">
-                  <Play className="w-5 h-5 fill-current ml-0.5" />
-                </span>
-              </div>
-              <div className="absolute bottom-2.5 left-3 right-3 text-white">
-                <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.16em] text-amber-300 truncate">
-                  {activeStream.nextMassTimeLocal || 'Watch Live Sanctuary'}
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  setStartFullscreen(false);
+                  setIsStreaming(true);
+                }}
+                className="group relative w-full h-full block text-left cursor-pointer"
+              >
+                {activeStream.thumbnailUrl && (
+                  <img
+                    src={activeStream.thumbnailUrl}
+                    alt={activeStream.sanctuary}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover opacity-80 group-hover:opacity-95 transition-opacity"
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#141126]/92 via-[#141126]/35 to-transparent" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="w-12 h-12 rounded-full bg-white/95 text-[#25203B] group-hover:scale-105 transition-transform flex items-center justify-center shadow-lg">
+                    <Play className="w-5 h-5 fill-current ml-0.5" />
+                  </span>
                 </div>
-                <div className="font-serif text-sm font-bold leading-snug line-clamp-1">
-                  {activeStream.sanctuary}
+                <div className="absolute bottom-2.5 left-3 right-3 text-white">
+                  <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.16em] text-amber-300 truncate">
+                    {activeStream.nextMassTimeLocal || 'Watch Live Sanctuary'}
+                  </div>
+                  <div className="font-serif text-sm font-bold leading-snug line-clamp-1">
+                    {activeStream.sanctuary}
+                  </div>
                 </div>
-              </div>
-            </button>
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setStartFullscreen(true);
+                  setIsStreaming(true);
+                }}
+                className="absolute top-2 right-2 z-20 p-2 rounded-md bg-black/65 hover:bg-amber-500 text-amber-200 hover:text-stone-950 border border-amber-400/50 cursor-pointer transition-colors shadow-md"
+                title="Full Screen"
+                aria-label="Watch Holy Mass Live in Full Screen"
+              >
+                <Maximize2 className="w-4 h-4" />
+              </button>
+            </>
           )}
         </div>
 
@@ -2104,7 +2093,10 @@ export const HolyMassLiveWidget: React.FC<HolyMassLiveWidgetProps> = ({
           {isStreaming ? (
             <button
               type="button"
-              onClick={() => setIsStreaming(false)}
+              onClick={() => {
+                setIsStreaming(false);
+                setStartFullscreen(false);
+              }}
               className="text-[11px] font-cinzel font-bold uppercase text-slate-500 hover:text-[#1A173B] cursor-pointer shrink-0"
             >
               Stop
@@ -2289,32 +2281,13 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
                 } gap-3 overflow-hidden`
           }
         >
-          {/* Compact Visual Breviary Banner */}
+          {/* Compact Liturgical Hour Summary (no duplicate banner image) */}
           <div
-            className={`relative isolate overflow-hidden rounded-xl bg-gradient-to-r from-[#1E140E] via-[#2B1D14] to-[#1A120C] border border-[#8B5A2B]/45 text-amber-50 px-4 py-3 flex flex-col justify-between shrink-0 ${
-              isFullWidth ? 'lg:w-[34%] min-h-[112px]' : 'min-h-[96px]'
+            className={`rounded-xl bg-gradient-to-br from-[#1E140E] via-[#2B1D14] to-[#1A120C] border border-[#8B5A2B]/45 text-amber-50 px-4 py-3 flex flex-col justify-between shrink-0 ${
+              isFullWidth ? 'lg:w-[30%]' : ''
             }`}
           >
-            <div
-              className="pointer-events-none select-none absolute inset-y-0 right-0 w-[52%] overflow-hidden z-0"
-              aria-hidden="true"
-            >
-              <img
-                src={divineOfficeBannerImg}
-                alt="Liturgy of the Hours Breviary"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover object-center opacity-90"
-                style={{
-                  maskImage:
-                    'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.72) 22%, black 52%)',
-                  WebkitMaskImage:
-                    'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.72) 22%, black 52%)',
-                }}
-              />
-            </div>
-
-            <div className="relative z-10 pr-[38%] space-y-1">
+            <div className="space-y-1">
               <div className="font-cinzel text-[9.5px] font-bold uppercase tracking-[0.14em] text-amber-300">
                 {hourData.timeHint}
               </div>
@@ -2328,8 +2301,8 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
               )}
             </div>
 
-            <div className="relative z-10 pr-[30%] pt-2 space-y-0.5 border-t border-white/10 mt-2">
-              <div className="font-serif text-[11.5px] text-stone-200 line-clamp-1">
+            <div className="pt-2 space-y-0.5 border-t border-white/10 mt-2">
+              <div className="font-serif text-[12px] text-stone-200 leading-snug">
                 {hourData.liturgicalDay}
               </div>
               <div className="font-serif text-[11px] text-amber-200/80 tabular-nums">
