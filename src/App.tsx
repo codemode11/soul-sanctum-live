@@ -1628,7 +1628,7 @@ export default function App() {
             effectiveEstablishingImageId === 'first-sunday-advent-main-story'
               ? heroViewMode === 'dashboard'
                 ? 'justify-start min-h-0 lg:min-h-[100dvh] pb-8 sm:pb-10 lg:pb-12'
-                : 'justify-start min-h-0 lg:min-h-[100dvh] pb-6 sm:pb-8 lg:pb-10'
+                : 'justify-start min-h-0 lg:h-[100dvh] lg:overflow-hidden pb-6 sm:pb-8 lg:pb-6'
               : effectiveEstablishingImageId === 'christ-the-king-main-story'
                 ? 'justify-start sm:justify-between min-h-0 sm:min-h-[100dvh] pb-4 sm:pb-4'
                 : 'justify-between min-h-[calc(100dvh-74px)] sm:min-h-[92vh] lg:min-h-screen pb-3 sm:pb-10'
@@ -1675,7 +1675,9 @@ export default function App() {
                       ? 'Soul Sanctum Customizable Daily Dashboard'
                       : 'Featured Sunday Catholic Stories'
                   }
-                  className="w-full max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-8 pt-1.5 sm:pt-2 pointer-events-auto"
+                  className={`w-full max-w-[1420px] mx-auto px-4 sm:px-6 lg:px-8 pt-1.5 sm:pt-2 pointer-events-auto ${
+                    heroViewMode === 'broadsheet' ? 'lg:flex-1 lg:min-h-0 flex flex-col' : ''
+                  }`}
                 >
                   {/* Clean Editorial Hairline Divider Beneath Soul Sanctum Masthead */}
                   <div
@@ -1714,14 +1716,14 @@ export default function App() {
                       onSelectBackground={handleSelectDashboardBg}
                     />
                   ) : (
-                    /* 1 Expansive Main Story (~74%) + 3 Matching Edge-to-Edge Other Stories (~26%) */
-                    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2.75fr)_minmax(270px,1fr)] xl:grid-cols-[minmax(0,2.85fr)_minmax(295px,1fr)] gap-4 lg:gap-6 items-start">
+                    /* 1 Expansive Main Story (~74%) + 3 Equal-Height Other Stories (~26%) Fitted Inside Hero Viewport */
+                    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2.75fr)_minmax(270px,1fr)] xl:grid-cols-[minmax(0,2.85fr)_minmax(295px,1fr)] gap-4 lg:gap-5 xl:gap-6 items-stretch lg:flex-1 lg:min-h-0">
                     {/* MAIN STORY — LARGE COMMANDING FEATURE */}
-                    <article className="group rounded-xl overflow-hidden bg-white border border-[#CFC8DF]/90 hover:border-[#5F527E]/80 shadow-[0_14px_40px_rgba(25,22,45,0.20)] transition-colors flex flex-col lg:sticky lg:top-4">
+                    <article className="group rounded-xl overflow-hidden bg-white border border-[#CFC8DF]/90 hover:border-[#5F527E]/80 shadow-[0_14px_40px_rgba(25,22,45,0.20)] transition-colors flex flex-col lg:h-full lg:min-h-0">
                       <button
                         type="button"
                         onClick={openMainStory}
-                        className="relative w-full aspect-[16/10] lg:aspect-auto lg:h-[clamp(280px,42dvh,420px)] shrink-0 overflow-hidden bg-[#19162D] block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#352A46]"
+                        className="relative w-full aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-0 overflow-hidden bg-[#19162D] block text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#352A46]"
                         title={`Read "${featuredMastheadArticle.title}"`}
                       >
                         <img
@@ -1733,15 +1735,15 @@ export default function App() {
                         />
                       </button>
 
-                      <div className="min-h-0 p-4 sm:p-5 lg:px-7 lg:py-5 xl:px-8 xl:py-6 flex flex-col justify-between gap-3 bg-white">
-                        <div className="space-y-2 sm:space-y-2.5">
+                      <div className="shrink-0 p-4 sm:p-5 lg:px-6 lg:py-4 xl:px-8 xl:py-5 flex flex-col justify-between gap-2.5 lg:gap-3 bg-white">
+                        <div className="space-y-1.5 sm:space-y-2">
                           <div className="font-cinzel text-[10.5px] font-bold tracking-[0.2em] uppercase text-[#8A6522]">
                             Main Story · {featuredMastheadArticle.sourceName}
                           </div>
 
                           <h2
                             onClick={openMainStory}
-                            className="font-serif text-xl sm:text-2xl lg:text-[32px] xl:text-[38px] font-bold text-[#1A173B] group-hover:text-[#312E81] leading-[1.13] tracking-tight text-balance cursor-pointer transition-colors"
+                            className="font-serif text-xl sm:text-2xl lg:text-[28px] xl:text-[34px] font-bold text-[#1A173B] group-hover:text-[#312E81] leading-[1.12] tracking-tight text-balance cursor-pointer transition-colors"
                           >
                             {featuredMastheadArticle.title}
                           </h2>
@@ -1755,7 +1757,7 @@ export default function App() {
                           </p>
                         </div>
 
-                        <div className="pt-3 border-t border-[#EAE7F1] flex items-center justify-end gap-3">
+                        <div className="pt-2.5 border-t border-[#EAE7F1] flex items-center justify-end gap-3">
                           <button
                             type="button"
                             onClick={openMainStory}
@@ -1768,10 +1770,10 @@ export default function App() {
                       </div>
                     </article>
 
-                    {/* THREE OTHER STORIES — FIRST IMAGE LEVEL WITH MAIN STORY; ALL THREE EDGE-TO-EDGE & IDENTICAL DIMENSIONS */}
+                    {/* THREE OTHER STORIES — TOP OF ARTICLE 1 LEVEL WITH MAIN STORY; ALL THREE EQUAL; BOTTOM OF ARTICLE 3 LEVEL WITH MAIN STORY */}
                     <nav
                       aria-label="Other Articles"
-                      className="grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-col gap-4 lg:gap-5 items-stretch"
+                      className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3 lg:h-full lg:min-h-0 gap-4 lg:gap-3.5 xl:gap-4 items-stretch"
                     >
                       {HERO_RIGHT_ARTICLES.map((item, idx) => {
                         const posClass =
@@ -1792,10 +1794,10 @@ export default function App() {
                               handleSelectTab('catholic-articles');
                             }}
                             title={`Read "${item.title}" in Catholic Articles (${item.sourceName})`}
-                            className="group w-full text-left rounded-xl overflow-hidden bg-white border border-[#CFC8DF]/90 hover:border-[#5F527E]/80 shadow-[0_14px_40px_rgba(25,22,45,0.18)] flex flex-col cursor-pointer transition-colors"
+                            className="group w-full lg:h-full lg:min-h-0 text-left rounded-xl overflow-hidden bg-white border border-[#CFC8DF]/90 hover:border-[#5F527E]/80 shadow-[0_14px_40px_rgba(25,22,45,0.18)] flex flex-col cursor-pointer transition-colors"
                           >
-                            {/* Flush Edge-to-Edge Image Level With Main Story Image */}
-                            <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:h-[clamp(280px,42dvh,420px)] shrink-0 overflow-hidden bg-indigo-950/10">
+                            {/* Flush Edge-to-Edge Image — Equal Height Across All Three Cards */}
+                            <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-0 overflow-hidden bg-indigo-950/10">
                               <img
                                 src={item.imageUrl || '/images/sunday-stories/advent-watch-for-him.jpg'}
                                 alt={item.title}
@@ -1805,15 +1807,15 @@ export default function App() {
                               />
                             </div>
 
-                            {/* Story Headline & Metadata on Crisp White Background */}
-                            <div className="min-w-0 flex-1 flex flex-col gap-1 px-3.5 py-3 lg:px-4 lg:py-3.5 bg-white">
-                              <span className="font-cinzel text-[9.5px] font-bold tracking-[0.16em] uppercase text-[#8A6522] leading-tight">
+                            {/* Story Headline & Metadata — Uniform Fixed Height on Desktop */}
+                            <div className="min-w-0 shrink-0 flex flex-col justify-center gap-0.5 px-3.5 py-2.5 lg:px-3.5 lg:py-2 xl:px-4 xl:py-2.5 lg:h-[78px] xl:h-[86px] bg-white">
+                              <span className="font-cinzel text-[9px] xl:text-[9.5px] font-bold tracking-[0.15em] uppercase text-[#8A6522] leading-tight truncate">
                                 {idx === 0 ? `Other Articles · ${item.sourceName}` : item.sourceName}
                               </span>
-                              <h3 className="font-serif text-[14px] xl:text-[15.5px] font-bold text-[#1A173B] group-hover:text-[#312E81] leading-[1.28] line-clamp-2 transition-colors">
+                              <h3 className="font-serif text-[13px] xl:text-[14.5px] font-bold text-[#1A173B] group-hover:text-[#312E81] leading-[1.2] line-clamp-2 transition-colors">
                                 {item.title}
                               </h3>
-                              <span className="font-serif italic text-[11.5px] xl:text-[12px] text-slate-500 group-hover:text-slate-700 leading-tight transition-colors">
+                              <span className="font-serif italic text-[11px] xl:text-[11.5px] text-slate-500 group-hover:text-slate-700 leading-tight truncate transition-colors">
                                 {item.byline}
                               </span>
                             </div>
