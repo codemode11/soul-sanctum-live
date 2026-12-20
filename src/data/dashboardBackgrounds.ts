@@ -35,6 +35,7 @@ export const DASHBOARD_BACKGROUND_OPTIONS: DashboardBackgroundOption[] = [
     swatchClass:
       'bg-[linear-gradient(180deg,#FFFFFF_0%,#E2D7CB_34%,#7A5D47_70%,#1C120C_100%)]',
     topIsDark: false,
+    isFrostedGlass: true,
   },
   {
     id: 'dark-brown-parchment',
@@ -45,6 +46,7 @@ export const DASHBOARD_BACKGROUND_OPTIONS: DashboardBackgroundOption[] = [
     swatchClass:
       'bg-[linear-gradient(180deg,#F4ECE0_0%,#CBB597_40%,#634630_76%,#1C120C_100%)]',
     topIsDark: false,
+    isFrostedGlass: true,
   },
   {
     id: 'parchment-white',
@@ -55,6 +57,7 @@ export const DASHBOARD_BACKGROUND_OPTIONS: DashboardBackgroundOption[] = [
     swatchClass:
       'bg-[linear-gradient(180deg,#FFFFFF_0%,#F2E9DA_55%,#DECBA9_100%)]',
     topIsDark: false,
+    isFrostedGlass: true,
   },
   {
     id: 'white-indigo',
@@ -65,6 +68,7 @@ export const DASHBOARD_BACKGROUND_OPTIONS: DashboardBackgroundOption[] = [
     swatchClass:
       'bg-[linear-gradient(180deg,#FFFFFF_0%,#CFC8DF_42%,#5F527E_74%,#111022_100%)]',
     topIsDark: false,
+    isFrostedGlass: true,
   },
   {
     id: 'midnight-parchment',
@@ -75,6 +79,7 @@ export const DASHBOARD_BACKGROUND_OPTIONS: DashboardBackgroundOption[] = [
     swatchClass:
       'bg-[linear-gradient(180deg,#FFFFFF_0%,#CFD8EE_36%,#3152A0_72%,#071642_100%)]',
     topIsDark: false,
+    isFrostedGlass: true,
   },
   {
     id: 'burgundy-ivory',
@@ -85,6 +90,7 @@ export const DASHBOARD_BACKGROUND_OPTIONS: DashboardBackgroundOption[] = [
     swatchClass:
       'bg-[linear-gradient(180deg,#FFFFFF_0%,#E2CBC7_38%,#7D3B44_72%,#2D0C14_100%)]',
     topIsDark: false,
+    isFrostedGlass: true,
   },
   {
     id: 'frosted-glass',

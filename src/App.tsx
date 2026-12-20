@@ -1426,7 +1426,7 @@ export default function App() {
           ? 'px-0'
           : 'px-4 sm:px-6 lg:px-8'
       }`}>
-        {/* Full-Bleed Ambient Backdrop for Editorial Front-Page Layouts: Pure White Behind Masthead Flowing Smoothly Down to Fourth-Candle Dark Indigo */}
+        {/* Full-Bleed Ambient Backdrop for Editorial Front-Page Layouts */}
         {activeEstablishingImage.id === 'first-sunday-advent-main-story' && (
           <div
             className={`absolute inset-0 overflow-hidden pointer-events-none transition-all duration-300 ${activeDashboardBg.bgClass}`}
@@ -1434,21 +1434,14 @@ export default function App() {
           >
             {activeDashboardBg.isFrostedGlass && (
               <>
-                {/* Soft diffused Light Limestone tonal pools behind the frosted glass */}
-                <div className="absolute -top-[10%] -right-[8%] w-[56vw] h-[56vw] max-w-[780px] max-h-[780px] rounded-full bg-[radial-gradient(circle,rgba(247,245,238,0.85)_0%,rgba(234,230,220,0.42)_48%,transparent_74%)] blur-3xl" />
-                <div className="absolute top-[16%] -left-[10%] w-[58vw] h-[58vw] max-w-[800px] max-h-[800px] rounded-full bg-[radial-gradient(circle,rgba(214,209,197,0.72)_0%,rgba(227,223,213,0.34)_48%,transparent_74%)] blur-3xl" />
-                <div className="absolute top-[36%] right-[6%] w-[52vw] h-[52vw] max-w-[740px] max-h-[740px] rounded-full bg-[radial-gradient(circle,rgba(202,197,184,0.68)_0%,rgba(222,218,208,0.32)_50%,transparent_74%)] blur-3xl" />
-                <div className="absolute -bottom-[14%] left-[14%] w-[62vw] h-[62vw] max-w-[860px] max-h-[860px] rounded-full bg-[radial-gradient(circle,rgba(228,224,214,0.78)_0%,rgba(239,236,229,0.36)_50%,transparent_74%)] blur-3xl" />
-                <div className="absolute -bottom-[8%] -right-[10%] w-[50vw] h-[50vw] max-w-[700px] max-h-[700px] rounded-full bg-[radial-gradient(circle,rgba(196,191,179,0.66)_0%,rgba(218,214,204,0.32)_48%,transparent_74%)] blur-3xl" />
-
                 {/* Smooth frosted glass pane (no texture) */}
-                <div className="absolute inset-0 bg-[#F7F5F0]/38 backdrop-blur-[64px] backdrop-saturate-110" />
+                <div className="absolute inset-0 bg-white/35 backdrop-blur-[64px] backdrop-saturate-125" />
 
                 {/* Soft diagonal frosted glass sheen */}
-                <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.60)_0%,rgba(247,245,240,0.16)_48%,rgba(226,221,210,0.28)_100%)]" />
+                <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.52)_0%,rgba(255,255,255,0.12)_48%,rgba(255,255,255,0.24)_100%)]" />
 
                 {/* Clean luminous top fade behind the masthead */}
-                <div className="absolute inset-x-0 top-0 h-[22%] bg-gradient-to-b from-white/82 via-[#F7F5F0]/36 to-transparent" />
+                <div className="absolute inset-x-0 top-0 h-[22%] bg-gradient-to-b from-white/88 via-white/40 to-transparent" />
               </>
             )}
           </div>
