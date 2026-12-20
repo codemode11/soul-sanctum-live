@@ -1281,7 +1281,7 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
   shellProps,
 }) => {
   const AUDIO_ID = 'widget-chaplet-rosary';
-  const [devotion, setDevotion] = useState<'rosary' | 'chaplet'>('rosary');
+  const [devotion, setDevotion] = useState<'rosary' | 'chaplet'>('chaplet');
   const todayMysteryType = useMemo(() => getRosaryMysteryForDateStr(currentDateStr), [currentDateStr]);
   const [selectedMysteryType, setSelectedMysteryType] = useState<RosaryMysteryGroup>(todayMysteryType);
   const [mysteryIdx, setMysteryIdx] = useState(0);
@@ -1358,17 +1358,6 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
         <div className="flex items-center gap-1 min-w-0">
           <button
             type="button"
-            onClick={() => setDevotion('rosary')}
-            className={`px-2 py-1 rounded-md text-[10px] font-cinzel font-bold uppercase tracking-[0.05em] cursor-pointer transition-all border whitespace-nowrap ${
-              devotion === 'rosary'
-                ? 'bg-[#172B69] bg-gradient-to-b from-[#1E3A8A] via-[#172B69] to-[#0F1E4D] text-amber-100 border-amber-300 shadow-xs'
-                : 'bg-white text-[#172B69] border-[#BFD4EA] hover:bg-[#EAF3FC]'
-            }`}
-          >
-            Holy Rosary
-          </button>
-          <button
-            type="button"
             onClick={() => setDevotion('chaplet')}
             className={`px-2 py-1 rounded-md text-[10px] font-cinzel font-bold uppercase tracking-[0.05em] cursor-pointer transition-all border whitespace-nowrap ${
               devotion === 'chaplet'
@@ -1377,6 +1366,17 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
             }`}
           >
             Divine Mercy
+          </button>
+          <button
+            type="button"
+            onClick={() => setDevotion('rosary')}
+            className={`px-2 py-1 rounded-md text-[10px] font-cinzel font-bold uppercase tracking-[0.05em] cursor-pointer transition-all border whitespace-nowrap ${
+              devotion === 'rosary'
+                ? 'bg-[#172B69] bg-gradient-to-b from-[#1E3A8A] via-[#172B69] to-[#0F1E4D] text-amber-100 border-amber-300 shadow-xs'
+                : 'bg-white text-[#172B69] border-[#BFD4EA] hover:bg-[#EAF3FC]'
+            }`}
+          >
+            Holy Rosary
           </button>
         </div>
       }
@@ -2232,9 +2232,8 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
   return (
     <DashboardCardShell
       {...shellProps}
-      kicker={`Liturgy of the Hours · ${hourData.liturgicalSeason}`}
+      kicker="Liturgy of the Hours"
       title="Divine Office"
-      subtitle={`${hourData.englishTitle} · ${hourData.liturgicalPrimaryLine}`}
       actionLabel="Full Breviary"
       onAction={onOpenDivineOffice}
       banner={{
@@ -2288,9 +2287,6 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
             }`}
           >
             <div className="space-y-1">
-              <div className="font-cinzel text-[9.5px] font-bold uppercase tracking-[0.14em] text-amber-300">
-                {hourData.timeHint}
-              </div>
               <div className="font-cinzel text-[16px] sm:text-[17px] font-bold text-white leading-snug">
                 {hourData.englishTitle}
               </div>
