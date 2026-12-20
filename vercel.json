@@ -46,6 +46,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/social-image-proxy",
+      "destination": "/api/catholic-instagram?mode=image-proxy"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/$1"
     },

@@ -23,6 +23,7 @@ import {
 } from '../data/medjugorjeMessages';
 import { SacredReader } from '../utils/speech';
 import { toCurvedQuotes } from '../utils/smartQuotes';
+import catholicProphecyBannerImg from '../assets/images/catholic_prophecy_banner_40.jpg';
 
 interface ArchiveMedjugorjeRecord {
   id: string;
@@ -762,61 +763,84 @@ export const MedjugorjeMessagesView: React.FC = () => {
   return (
     <div className="space-y-6 pb-8 animate-fadeIn text-slate-900">
 
-      {/* Marian Header Banner — Slate Gray & Bleached Sand */}
-      <div className="sanctum-top-banner px-5 py-3.5 sm:px-6 min-h-[196px] sm:min-h-[212px] rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-700/80 shadow-md flex flex-col justify-between gap-2 relative overflow-hidden text-[#F9F6F0]">
-        <div className="pointer-events-none absolute -right-12 -bottom-12 w-60 h-44 bg-[#EAE2D3]/15 rounded-full blur-3xl" />
+      {/* Marian Header Banner — Dark Brown (#1C120C) & Catholic Prophecy Artwork */}
+      <div className="sanctum-top-banner px-5 pt-4 pb-4 sm:px-6 min-h-[196px] sm:min-h-[212px] rounded-xl bg-[#1C120C] border border-amber-500/30 shadow-md flex flex-col justify-between gap-2 relative overflow-hidden text-[#F9F6F0]">
+        {/* Right-Side Catholic Prophecy / Our Lady of Medjugorje Banner Image (40% width, uncovered) */}
+        <div
+          className="pointer-events-none select-none absolute inset-y-0 right-0 w-[40%] overflow-hidden z-0 opacity-100"
+          aria-hidden="true"
+        >
+          <img
+            src={catholicProphecyBannerImg}
+            alt="Colorized photograph of the Medjugorje visionaries praying with Our Lady of Medjugorje appearing in heavenly mist at the left"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-cover object-center brightness-[1.02] contrast-[1.03]"
+            style={{
+              maskImage:
+                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 5%, black 12%)',
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 5%, black 12%)',
+            }}
+          />
+        </div>
 
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
+        {/* Subtle bottom dark brown depth feathering */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1C120C]/25 via-transparent to-transparent z-0"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 space-y-1.5 w-[60%] pr-3 sm:pr-5">
           <div className="flex items-center gap-2">
-            <span className="p-1 rounded-lg bg-slate-800/90 text-[#EAE2D3] border border-slate-600/70">
+            <span className="p-1 rounded-lg bg-[#2B1D14]/90 text-amber-200 border border-amber-500/35 shrink-0">
               <Star className="w-3.5 h-3.5" />
             </span>
-            <span className="font-cinzel text-[11px] font-bold text-[#DFD5C3] tracking-wider uppercase">
+            <span className="font-cinzel text-[10.5px] sm:text-[11px] font-bold text-[#DFD5C3] tracking-wider uppercase drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
               Queen of Peace • Kraljica Mira • Medjugorje ({oldestYear} – {newestYear})
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              onClick={syncLatestMessages}
-              disabled={isSyncing}
-              className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-[11px] font-cinzel font-bold transition-colors cursor-pointer border bg-slate-800/90 hover:bg-slate-700 border-slate-600/70 text-[#EAE2D3] disabled:opacity-60"
-              title="Check for latest official messages from Medjugorje"
-            >
-              <RefreshCw className={`w-3 h-3 ${isSyncing ? 'animate-spin' : ''}`} />
-              <span>Refresh</span>
-            </button>
-            <button
-              onClick={() => setShowFiveStones(!showFiveStones)}
-              className={`h-7 px-2.5 rounded-lg text-[11px] font-cinzel font-bold transition-colors cursor-pointer border ${
-                showFiveStones
-                  ? 'bg-[#F4EFE6] text-slate-900 border-[#DFD5C3]'
-                  : 'bg-slate-800/90 hover:bg-slate-700 border-slate-600/70 text-[#EAE2D3]'
-              }`}
-            >
-              5 Spiritual Stones
-            </button>
-            <button
-              onClick={() => setShowVaticanNote(!showVaticanNote)}
-              className={`h-7 px-2.5 rounded-lg text-[11px] font-cinzel font-bold transition-colors cursor-pointer border ${
-                showVaticanNote
-                  ? 'bg-[#F4EFE6] text-slate-900 border-[#DFD5C3]'
-                  : 'bg-slate-800/90 hover:bg-slate-700 border-slate-600/70 text-[#EAE2D3]'
-              }`}
-            >
-              Vatican Nihil Obstat
-            </button>
-          </div>
-        </div>
-
-        <div className="relative z-10 space-y-1">
-          <h2 className="font-cinzel text-lg sm:text-2xl font-bold text-[#FBF9F5] tracking-wide leading-tight">
+          <h2 className="font-cinzel text-lg sm:text-2xl font-bold text-[#FBF9F5] tracking-wide leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
             Messages of Our Lady to the Seers of Medjugorje
           </h2>
 
-          <p className="text-[11px] sm:text-xs text-[#EAE2D3] font-serif max-w-3xl leading-[1.3]">
+          <p className="text-[11px] sm:text-xs text-[#EAE2D3] font-serif leading-[1.34] drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
             &ldquo;Peace, peace, peace and only peace! Peace must reign between God and man and between men!&rdquo; Complete archive from June 24, 1981 through the latest monthly and annual messages.
           </p>
+        </div>
+
+        {/* Lower-Left Banner Controls (clear of right-side image) */}
+        <div className="relative z-10 flex flex-wrap items-center justify-start gap-1.5 sm:gap-2 mt-auto pt-2 shrink-0 w-[60%] pr-3 sm:pr-5">
+          <button
+            onClick={syncLatestMessages}
+            disabled={isSyncing}
+            className="h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-[11px] font-cinzel font-bold transition-colors cursor-pointer border bg-[#2B1D14]/90 hover:bg-[#3A271B] border-amber-500/35 text-amber-100 disabled:opacity-60"
+            title="Check for latest official messages from Medjugorje"
+          >
+            <RefreshCw className={`w-3 h-3 ${isSyncing ? 'animate-spin' : ''}`} />
+            <span>Refresh</span>
+          </button>
+          <button
+            onClick={() => setShowFiveStones(!showFiveStones)}
+            className={`h-7 px-2.5 rounded-lg text-[11px] font-cinzel font-bold transition-colors cursor-pointer border ${
+              showFiveStones
+                ? 'bg-[#F4EFE6] text-[#1C120C] border-[#DFD5C3]'
+                : 'bg-[#2B1D14]/90 hover:bg-[#3A271B] border-amber-500/35 text-amber-100'
+            }`}
+          >
+            5 Spiritual Stones
+          </button>
+          <button
+            onClick={() => setShowVaticanNote(!showVaticanNote)}
+            className={`h-7 px-2.5 rounded-lg text-[11px] font-cinzel font-bold transition-colors cursor-pointer border ${
+              showVaticanNote
+                ? 'bg-[#F4EFE6] text-[#1C120C] border-[#DFD5C3]'
+                : 'bg-[#2B1D14]/90 hover:bg-[#3A271B] border-amber-500/35 text-amber-100'
+            }`}
+          >
+            Vatican Nihil Obstat
+          </button>
         </div>
       </div>
 

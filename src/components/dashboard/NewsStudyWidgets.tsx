@@ -55,6 +55,7 @@ import magisteriumBannerImg from '../../assets/images/magisterium_banner_40.jpg'
 import catholicGlossaryBannerImg from '../../assets/images/catholic_glossary_banner_40.jpg';
 import catholicSocialBannerImg from '../../assets/images/catholic_social_banner_40.jpg';
 import bibleCommentaryBannerImg from '../../assets/images/bible_commentary_banner_40.jpg';
+import catholicProphecyBannerImg from '../../assets/images/catholic_prophecy_banner_40.jpg';
 import { DashboardCardShell, DashboardCardShellProps } from './PrayerAndMediaWidgets';
 
 type ShellPassthrough = Omit<
@@ -946,7 +947,11 @@ export const MedjugorjeMessagesWidget: React.FC<MedjugorjeMessagesWidgetProps> =
       actionLabel="All Messages"
       onAction={onOpenMedjugorjeView}
       banner={{
-        tone: 'slate-marian',
+        imageSrc: catholicProphecyBannerImg,
+        imageAlt: 'Our Lady of Medjugorje with the visionaries',
+        imageClassName: 'object-center',
+        bgClassName: 'bg-[#1C120C]',
+        borderClassName: 'border-amber-500/30',
       }}
     >
       <div
