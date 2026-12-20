@@ -1158,10 +1158,10 @@ export const SaintOfTheDayWidget: React.FC<SaintOfTheDayWidgetProps> = ({
       actionLabel="Biography"
       onAction={onOpenSaintView}
       banner={{
-        imageSrc: saint.imageUrl && !imgError ? saint.imageUrl : undefined,
-        imageAlt: saint.name,
-        imageClassName: 'object-[50%_18%]',
-        bgClassName: 'bg-gradient-to-r from-[#2A1B11] via-[#1C120C] to-[#1C120C]',
+        imageSrc: '/assets/aistudio/DOCTORS_OF_THE_CHURCH_626e581b.jpg',
+        imageAlt: 'Doctors of the Church gathered with their sacred works',
+        imageClassName: 'object-[50%_14%] brightness-[1.05] contrast-[1.04]',
+        bgClassName: 'bg-gradient-to-r from-[#1C1511] via-[#19120E] to-[#130E0A]',
       }}
     >
       <div

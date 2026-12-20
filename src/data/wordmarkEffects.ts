@@ -108,9 +108,9 @@ export const WORDMARK_EFFECTS: WordmarkEffectSpec[] = [
     description:
       'An ethereal royal-indigo bloom harmonizing directly with the Advent and Lenten broadsheet palette.',
     lightAuraStyle:
-      'radial-gradient(ellipse 68% 64% at 50% 50%, rgba(76,58,138,0.14) 0%, rgba(95,82,126,0.06) 54%, transparent 78%)',
+      'radial-gradient(ellipse 68% 64% at 50% 50%, rgba(182,140,98,0.20) 0%, rgba(204,168,130,0.09) 54%, transparent 78%)',
     darkAuraStyle:
-      'radial-gradient(ellipse 70% 66% at 50% 50%, rgba(139,92,246,0.30) 0%, rgba(76,29,149,0.16) 55%, transparent 80%)',
+      'radial-gradient(ellipse 70% 66% at 50% 50%, rgba(196,154,110,0.32) 0%, rgba(140,98,60,0.18) 55%, transparent 80%)',
   },
   {
     id: 'illuminated-brass-emboss',
@@ -162,14 +162,14 @@ export const WORDMARK_EFFECTS: WordmarkEffectSpec[] = [
   {
     id: 'carved-velvet-indigo',
     index: '5+7',
-    name: 'Carved Velvet Indigo (No. 5 + No. 7)',
-    category: 'Sculpted Letterpress + Royal Indigo Glow · Active',
+    name: 'Carved Light Brown (No. 5 + Light Brown Glow)',
+    category: 'Sculpted Letterpress + Light Brown Glow · Active',
     description:
-      'Combines the crisp upper highlight and engraved relief of Carved Marble Letterpress (No. 5) with the ethereal royal-indigo bloom of Velvet Indigo Outer Glow (No. 7).',
+      'Combines the crisp upper highlight and engraved relief of Carved Marble Letterpress (No. 5) with a warm light-brown outer glow.',
     lightAuraStyle:
-      'radial-gradient(ellipse 68% 64% at 50% 50%, rgba(76,58,138,0.14) 0%, rgba(95,82,126,0.06) 54%, transparent 78%)',
+      'radial-gradient(ellipse 68% 64% at 50% 50%, rgba(182,140,98,0.20) 0%, rgba(204,168,130,0.09) 54%, transparent 78%)',
     darkAuraStyle:
-      'radial-gradient(ellipse 70% 66% at 50% 50%, rgba(139,92,246,0.30) 0%, rgba(76,29,149,0.16) 55%, transparent 80%)',
+      'radial-gradient(ellipse 70% 66% at 50% 50%, rgba(196,154,110,0.32) 0%, rgba(140,98,60,0.18) 55%, transparent 80%)',
   },
   {
     id: 'deep-royal-relief',

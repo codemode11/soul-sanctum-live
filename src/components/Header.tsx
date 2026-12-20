@@ -365,7 +365,7 @@ export const Header: React.FC<HeaderProps> = ({
                     ? 'bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.45)_0%,rgba(245,158,11,0.22)_50%,transparent_78%)]'
                     : '';
                 const imgSrc = isLightEditorialMasthead
-                  ? '/images/soul-sanctum-masthead-indigo-gold.png?v=5'
+                  ? '/images/soul-sanctum-masthead-brown-gold.png?v=1'
                   : '/images/soul-sanctum-masthead-gold-classic.png?v=5';
                 const sizeClass = isLightEditorialMasthead
                   ? 'h-[23.75px] sm:h-[28.5px] lg:h-[33.25px] xl:h-[37px] max-w-[78vw] sm:max-w-[323px] xl:max-w-[370px]'
