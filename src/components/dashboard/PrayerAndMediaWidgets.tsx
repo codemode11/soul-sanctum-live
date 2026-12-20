@@ -49,6 +49,22 @@ import {
 import { toCurvedQuotes } from '../../utils/typography';
 import divineMercyImg from '../../assets/images/divine_mercy_banner_40.jpg';
 import divineOfficeBannerImg from '../../assets/images/divine_office_banner_40.jpg';
+import massReadingsBannerImg from '../../assets/images/mass_readings_banner_40.jpg';
+import catholicRadioBannerImg from '../../assets/images/catholic_radio_banner_40.jpg';
+import lancianoMonstranceImg from '../../assets/images/lanciano_monstrance_centered_1796669562966.jpg';
+import holyMassLiveBannerImg from '../../assets/images/vatican_english_bible_mass_1796473831961.jpg';
+
+export interface DashboardBannerConfig {
+  imageSrc?: string;
+  imageAlt?: string;
+  imageClassName?: string;
+  imageWrapperClassName?: string;
+  customMedia?: React.ReactNode;
+  bgClassName?: string;
+  borderClassName?: string;
+  tone?: 'dark' | 'light-marian' | 'slate-marian' | 'crimson';
+  showLiveDot?: boolean;
+}
 
 /* ============================================================================
    SHARED WIDGET CARD SHELL (Anti-Slop Sacred Editorial Frame)
@@ -75,6 +91,7 @@ export interface DashboardCardShellProps {
   onHandleDragStart?: (e: React.DragEvent<HTMLElement>) => void;
   onHandleDragEnd?: () => void;
   headerRight?: React.ReactNode;
+  banner?: DashboardBannerConfig;
   children: React.ReactNode;
 }
 
@@ -100,6 +117,7 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
   onHandleDragStart,
   onHandleDragEnd,
   headerRight,
+  banner,
   children,
 }) => {
   const sizeLabel = size === 'full' ? 'Full' : size === 'half' ? '1/2' : '1/3';
@@ -197,59 +215,194 @@ export const DashboardCardShell: React.FC<DashboardCardShellProps> = ({
         </div>
       )}
 
-      {/* Widget Header — Fixed height so the first horizontal line aligns identically across all widgets */}
-      <div
-        className={`shrink-0 border-b border-[#EAE7F1] flex items-start justify-between gap-3 ${
-          isHalfVertical
-            ? 'h-[68px] px-4 pt-2.5 pb-2'
-            : 'h-[84px] px-4 sm:px-5 pt-4 pb-3'
-        }`}
-      >
-        <div className="flex items-start gap-1.5 min-w-0">
-          {onHandleDragStart && (
-            <span
-              draggable
-              onDragStart={handleGripDragStart}
-              onDragEnd={() => onHandleDragEnd?.()}
-              title="Drag to reorder widget"
-              aria-label="Drag to reorder widget"
-              className="mt-0.5 -ml-1 p-1 rounded text-slate-400 hover:text-[#8A6522] hover:bg-[#FAF8F3] cursor-grab active:cursor-grabbing shrink-0 select-none transition-colors"
-            >
-              <GripVertical className="w-3.5 h-3.5" />
-            </span>
-          )}
-          <div className="min-w-0">
-            <div className="font-cinzel text-[10px] font-bold tracking-[0.18em] uppercase text-[#8A6522] leading-tight truncate">
-              {kicker}
-            </div>
-            <h3
-              className={`font-serif font-bold text-[#1A173B] leading-snug mt-0.5 truncate ${
-                isHalfVertical ? 'text-[16px] sm:text-[17px]' : 'text-[17px] sm:text-[18px]'
-              }`}
-            >
-              {title}
-            </h3>
-            {!isHalfVertical && subtitle && (
-              <p className="font-serif text-xs text-slate-600 mt-0.5 truncate">
-                {subtitle}
-              </p>
+      {/* Widget Header — Miniature counterpart of the main feature banner */}
+      {(() => {
+        const tone = banner?.tone || 'dark';
+        const isLightMarian = tone === 'light-marian';
+        const isSlateMarian = tone === 'slate-marian';
+        const isCrimson = tone === 'crimson';
+
+        const headerSurfaceClass = banner
+          ? isLightMarian
+            ? 'bg-gradient-to-br from-[#EAF3FC] via-[#DCEBF8] to-[#D5E6F7] border-[#BFD4EA]/90 text-stone-900'
+            : isSlateMarian
+            ? 'bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border-slate-700/80 text-[#F9F6F0]'
+            : isCrimson
+            ? 'bg-gradient-to-r from-[#450A0A] via-[#240B0C] to-[#121619] border-red-900/50 text-white'
+            : `${banner.bgClassName || 'bg-[#1C120C]'} ${banner.borderClassName || 'border-amber-500/30'} text-stone-100`
+          : 'border-[#EAE7F1]';
+
+        const scrimClass = isLightMarian
+          ? 'bg-gradient-to-r from-[#EAF3FC] via-[#DCEBF8]/78 to-transparent'
+          : isCrimson
+          ? 'bg-gradient-to-r from-[#450A0A]/92 via-[#240B0C]/62 to-transparent'
+          : 'bg-gradient-to-r from-[#1C120C]/92 via-[#1C120C]/58 to-transparent';
+
+        const maskStyle = isLightMarian
+          ? 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.72) 10%, black 22%)'
+          : 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 8%, black 18%)';
+
+        const gripClass = !banner
+          ? 'text-slate-400 hover:text-[#8A6522] hover:bg-[#FAF8F3]'
+          : isLightMarian
+          ? 'text-[#172B69]/65 hover:text-[#172B69] hover:bg-white/60'
+          : isSlateMarian
+          ? 'text-[#DFD5C3]/75 hover:text-white hover:bg-white/10'
+          : 'text-amber-200/75 hover:text-amber-100 hover:bg-white/10';
+
+        const kickerClass = !banner
+          ? 'text-[#8A6522]'
+          : isLightMarian
+          ? 'text-[#172B69]'
+          : isSlateMarian
+          ? 'text-[#DFD5C3]'
+          : 'text-amber-300/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]';
+
+        const titleClass = !banner
+          ? 'text-[#1A173B]'
+          : isLightMarian
+          ? 'text-[#172B69]'
+          : isSlateMarian
+          ? 'text-[#F9F6F0] drop-shadow-[0_1px_6px_rgba(0,0,0,0.7)]'
+          : 'text-amber-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]';
+
+        const subtitleClass = !banner
+          ? 'text-slate-600'
+          : isLightMarian
+          ? 'text-slate-700'
+          : isSlateMarian
+          ? 'text-[#DFD5C3]/85'
+          : 'text-amber-100/80 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]';
+
+        const actionBtnClass = !banner
+          ? 'text-[#25203B] hover:text-[#8A6522] px-1 py-0.5'
+          : isLightMarian
+          ? 'bg-white/80 hover:bg-white border border-[#BFD4EA] text-[#172B69] px-2 py-1 rounded-md shadow-xs backdrop-blur-[2px]'
+          : isSlateMarian
+          ? 'bg-slate-900/75 hover:bg-slate-700 border border-slate-500/70 text-[#EAE2D3] px-2 py-1 rounded-md backdrop-blur-[2px]'
+          : 'bg-black/50 hover:bg-black/75 border border-amber-300/40 text-amber-100 px-2 py-1 rounded-md backdrop-blur-[2px]';
+
+        return (
+          <div
+            className={`relative overflow-hidden shrink-0 border-b flex items-start justify-between gap-2.5 ${headerSurfaceClass} ${
+              isHalfVertical
+                ? 'h-[68px] px-4 pt-2.5 pb-2'
+                : 'h-[84px] px-4 sm:px-5 pt-4 pb-3'
+            }`}
+          >
+            {/* Ambient Glows for Marian Banners */}
+            {isLightMarian && (
+              <>
+                <div className="pointer-events-none absolute -top-10 -left-10 w-44 h-44 rounded-full bg-sky-300/45 blur-2xl z-0" aria-hidden="true" />
+                <div className="pointer-events-none absolute -bottom-10 -right-8 w-36 h-28 rounded-full bg-amber-200/35 blur-2xl z-0" aria-hidden="true" />
+              </>
             )}
+            {isSlateMarian && (
+              <div className="pointer-events-none absolute -right-8 -bottom-8 w-44 h-28 bg-[#EAE2D3]/15 rounded-full blur-2xl z-0" aria-hidden="true" />
+            )}
+
+            {/* Right-Side Miniature Counterpart Banner Media */}
+            {banner?.customMedia ? (
+              <div
+                className="pointer-events-none select-none absolute inset-y-0 right-0 w-[44%] overflow-hidden z-0 flex items-center"
+                style={{ maskImage: maskStyle, WebkitMaskImage: maskStyle }}
+                aria-hidden="true"
+              >
+                {banner.customMedia}
+              </div>
+            ) : (
+              banner?.imageSrc && (
+                <div
+                  className={`pointer-events-none select-none absolute inset-y-0 right-0 w-[44%] overflow-hidden z-0 ${
+                    banner.imageWrapperClassName || ''
+                  }`}
+                  aria-hidden="true"
+                >
+                  <img
+                    src={banner.imageSrc}
+                    alt={banner.imageAlt || ''}
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className={`h-full w-full object-cover brightness-[1.03] contrast-[1.04] ${
+                      banner.imageClassName || 'object-center'
+                    }`}
+                    style={{ maskImage: maskStyle, WebkitMaskImage: maskStyle }}
+                  />
+                </div>
+              )
+            )}
+
+            {/* Readability Scrim over Banner Photo */}
+            {banner && (banner.imageSrc || banner.customMedia) && (
+              <>
+                <div
+                  className={`pointer-events-none absolute inset-0 z-0 ${scrimClass}`}
+                  aria-hidden="true"
+                />
+                {!isLightMarian && !isSlateMarian && (
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/15 z-0"
+                    aria-hidden="true"
+                  />
+                )}
+              </>
+            )}
+
+            {/* Left Column: Grip Handle + Kicker / Title / Subtitle */}
+            <div className="relative z-10 flex items-start gap-1.5 min-w-0">
+              {onHandleDragStart && (
+                <span
+                  draggable
+                  onDragStart={handleGripDragStart}
+                  onDragEnd={() => onHandleDragEnd?.()}
+                  title="Drag to reorder widget"
+                  aria-label="Drag to reorder widget"
+                  className={`mt-0.5 -ml-1 p-1 rounded cursor-grab active:cursor-grabbing shrink-0 select-none transition-colors ${gripClass}`}
+                >
+                  <GripVertical className="w-3.5 h-3.5" />
+                </span>
+              )}
+              <div className="min-w-0">
+                <div
+                  className={`font-cinzel text-[10px] font-bold tracking-[0.16em] uppercase leading-tight truncate flex items-center gap-1.5 ${kickerClass}`}
+                >
+                  {banner?.showLiveDot && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse shrink-0" />
+                  )}
+                  <span className="truncate">{kicker}</span>
+                </div>
+                <h3
+                  className={`font-serif font-bold leading-snug mt-0.5 truncate ${titleClass} ${
+                    isHalfVertical ? 'text-[16px] sm:text-[17px]' : 'text-[17px] sm:text-[18px]'
+                  }`}
+                >
+                  {title}
+                </h3>
+                {!isHalfVertical && subtitle && (
+                  <p className={`font-serif text-xs mt-0.5 truncate ${subtitleClass}`}>
+                    {subtitle}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Right Column: Optional Header Controls + Action Button */}
+            <div className="relative z-10 flex items-center gap-2 shrink-0 pt-0.5">
+              {headerRight}
+              {actionLabel && onAction && (
+                <button
+                  type="button"
+                  onClick={onAction}
+                  className={`inline-flex items-center gap-1 text-[11px] font-cinzel font-bold tracking-[0.08em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70 ${actionBtnClass}`}
+                >
+                  <span>{actionLabel}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
           </div>
-        </div>
-        <div className="flex items-center gap-2 shrink-0 pt-0.5">
-          {headerRight}
-          {actionLabel && onAction && (
-            <button
-              type="button"
-              onClick={onAction}
-              className="inline-flex items-center gap-1 text-xs font-cinzel font-bold tracking-[0.08em] uppercase text-[#25203B] hover:text-[#8A6522] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#352A46] rounded px-1 py-0.5"
-            >
-              <span>{actionLabel}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
-      </div>
+        );
+      })()}
 
       {/* Widget Body */}
       <div
@@ -450,6 +603,11 @@ export const MassReadingsPlayerWidget: React.FC<MassReadingsPlayerWidgetProps> =
       subtitle={`${reading.firstReading.citation} · ${reading.gospel.citation}`}
       actionLabel="Full Readings"
       onAction={onOpenFullReadings}
+      banner={{
+        imageSrc: massReadingsBannerImg,
+        imageAlt: 'Daily Mass Readings',
+        imageClassName: 'object-[50%_38%]',
+      }}
     >
       <div
         className={
@@ -640,6 +798,13 @@ export const EwtnMediaWidget: React.FC<EwtnMediaWidgetProps> = ({
       subtitle="Live Television · Global Catholic Radio · 24/7 Blessed Sacrament"
       actionLabel={mediaTab === 'adoration' ? 'Open Chapel' : 'All Streams'}
       onAction={mediaTab === 'adoration' ? onOpenAdoration : onOpenHolyMassLive}
+      banner={{
+        imageSrc: lancianoMonstranceImg,
+        imageAlt: 'Eucharistic Adoration Monstrance',
+        imageClassName: 'object-[50%_30%]',
+        bgClassName: 'bg-gradient-to-r from-stone-900 via-[#1C120C] to-stone-900',
+        showLiveDot: true,
+      }}
     >
       <div className="flex flex-col gap-3 flex-1">
         {/* 3-Mode Switcher */}
@@ -969,7 +1134,7 @@ export const SaintOfTheDayWidget: React.FC<SaintOfTheDayWidgetProps> = ({
         <>
           <span>{saint.name}</span>
           {saint.birthYear && saint.deathYear && (
-            <span className="ml-1.5 font-serif text-[11.5px] font-normal text-slate-500 tabular-nums">
+            <span className="ml-1.5 font-serif text-[11.5px] font-normal text-amber-200/80 tabular-nums">
               {saint.birthYear}–{saint.deathYear}
             </span>
           )}
@@ -978,6 +1143,12 @@ export const SaintOfTheDayWidget: React.FC<SaintOfTheDayWidgetProps> = ({
       subtitle={saint.title}
       actionLabel="Biography"
       onAction={onOpenSaintView}
+      banner={{
+        imageSrc: saint.imageUrl && !imgError ? saint.imageUrl : undefined,
+        imageAlt: saint.name,
+        imageClassName: 'object-[50%_18%]',
+        bgClassName: 'bg-gradient-to-r from-[#2A1B11] via-[#1C120C] to-[#1C120C]',
+      }}
     >
       <div
         className={
@@ -1152,12 +1323,31 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
           ? `Today: ${mysterySet.title}`
           : '3:00 PM Hour of Mercy'
       }
+      banner={
+        devotion === 'rosary'
+          ? {
+              tone: 'light-marian',
+              imageSrc: '/assets/aistudio/our_lady_medjugorje_banner_wide.jpg',
+              imageAlt: 'Our Lady of Medjugorje, Queen of Peace',
+              imageClassName: 'object-center',
+            }
+          : {
+              tone: 'crimson',
+              imageSrc: divineMercyImg,
+              imageAlt: 'The Divine Mercy',
+              imageClassName: 'object-top',
+            }
+      }
       headerRight={
         <div className="flex flex-col items-end gap-1.5 shrink-0 -mt-0.5">
           <button
             type="button"
             onClick={onOpenRosaryView}
-            className="inline-flex items-center gap-1 text-[11px] font-cinzel font-bold tracking-[0.08em] uppercase text-[#25203B] hover:text-[#8A6522] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#352A46] rounded px-1"
+            className={`inline-flex items-center gap-1 text-[10.5px] font-cinzel font-bold tracking-[0.08em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70 rounded-md px-2 py-0.5 border ${
+              devotion === 'rosary'
+                ? 'bg-white/80 hover:bg-white border-[#BFD4EA] text-[#172B69]'
+                : 'bg-black/50 hover:bg-red-950/90 border-amber-300/40 text-amber-100'
+            }`}
           >
             <span>Full Guide</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1169,7 +1359,7 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
               className={`px-2 py-0.5 rounded-md text-[10px] font-cinzel font-bold uppercase tracking-[0.04em] cursor-pointer transition-all border whitespace-nowrap ${
                 devotion === 'rosary'
                   ? 'bg-[#172B69] bg-gradient-to-b from-[#1E3A8A] via-[#172B69] to-[#0F1E4D] text-amber-100 border-amber-300 shadow-xs'
-                  : 'bg-[#EAF3FC]/85 text-[#172B69] border-[#BFD4EA] hover:bg-[#DCEBF8]'
+                  : 'bg-white/75 text-[#172B69] border-white/60 hover:bg-white'
               }`}
             >
               Holy Rosary
@@ -1180,7 +1370,7 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
               className={`px-2 py-0.5 rounded-md text-[10px] font-cinzel font-bold uppercase tracking-[0.04em] cursor-pointer transition-all border whitespace-nowrap ${
                 devotion === 'chaplet'
                   ? 'bg-[#6E1414] bg-gradient-to-b from-[#7F1D1D] via-[#651313] to-[#4A0B0B] text-amber-50 border-amber-300 shadow-xs'
-                  : 'bg-red-50/85 text-[#6E1414] border-red-200/80 hover:bg-red-100/85'
+                  : 'bg-white/75 text-[#6E1414] border-[#BFD4EA] hover:bg-white'
               }`}
             >
               Divine Mercy
@@ -1377,7 +1567,7 @@ export const ChapletRosaryWidget: React.FC<ChapletRosaryWidgetProps> = ({
 
                 <div className="space-y-0.5">
                   <div className="font-cinzel text-[15px] sm:text-[16px] font-bold text-amber-100 leading-snug">
-                    {chapletBead === 0 ? 'Eternal Father' : 'For the Sake of His Passion'}
+                    {chapletBead === 0 ? 'The Divine Mercy Chaplet' : 'For the Sake of His Passion'}
                   </div>
                   <div className="font-serif text-[11.5px] text-amber-100/80">
                     3:00 PM Hour of Great Mercy · St. Faustina
@@ -1557,6 +1747,13 @@ export const CatholicRadioWidget: React.FC<CatholicRadioWidgetProps> = ({
       }
       actionLabel="All Stations"
       onAction={onOpenRadioView}
+      banner={{
+        imageSrc: catholicRadioBannerImg,
+        imageAlt: 'Catholic Radio',
+        imageClassName: 'object-center',
+        borderClassName: 'border-[#8B5A2B]/40',
+        showLiveDot: isLivePlaying,
+      }}
     >
       <div
         className={
@@ -1780,6 +1977,13 @@ export const HolyMassLiveWidget: React.FC<HolyMassLiveWidgetProps> = ({
       subtitle={`${activeStream.location} · ${activeStream.language}`}
       actionLabel="All Streams"
       onAction={onOpenHolyMassLive}
+      banner={{
+        imageSrc: holyMassLiveBannerImg,
+        imageAlt: 'Holy Mass Live',
+        imageClassName: 'object-[50%_25%]',
+        bgClassName: 'bg-gradient-to-r from-stone-900 via-[#1C120C] to-stone-900',
+        showLiveDot: true,
+      }}
     >
       <div className="flex flex-col gap-2.5 flex-1">
         {/* Category Switcher + Refresh */}
@@ -2041,6 +2245,11 @@ export const DivineOfficeWidget: React.FC<DivineOfficeWidgetProps> = ({
       subtitle={`${hourData.englishTitle} · ${hourData.liturgicalPrimaryLine}`}
       actionLabel="Full Breviary"
       onAction={onOpenDivineOffice}
+      banner={{
+        imageSrc: divineOfficeBannerImg,
+        imageAlt: 'Divine Office Liturgy of the Hours',
+        imageClassName: 'object-center',
+      }}
     >
       <div
         className={

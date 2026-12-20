@@ -11,7 +11,8 @@ export type DashboardWidgetId =
   | 'magisterium-ai'
   | 'medjugorje-messages'
   | 'catholic-glossary'
-  | 'divine-office';
+  | 'divine-office'
+  | 'bible-commentary';
 
 export type DashboardWidgetSize = 'third' | 'half' | 'full';
 export type DashboardWidgetHeight = 'half' | 'full' | 'double';
@@ -144,11 +145,20 @@ export const DASHBOARD_WIDGET_META: Record<DashboardWidgetId, DashboardWidgetMet
     description: 'Daily Liturgy of the Hours synced to the current hour with psalmody, readings, canticle, collect, and audio.',
     defaultSize: 'full',
   },
+  'bible-commentary': {
+    id: 'bible-commentary',
+    title: 'Bible Commentary',
+    shortTitle: 'Bible Commentary',
+    category: 'Study & Devotion',
+    description: 'Daily Gospel commentary from the Church Fathers, Catena Aurea, Cornelius à Lapide, and the Magisterium with audio.',
+    defaultSize: 'full',
+  },
 };
 
 export const DEFAULT_DASHBOARD_WIDGETS: DashboardWidgetConfig[] = [
   { id: 'mass-readings', visible: true, size: 'half' },
   { id: 'ewtn-media', visible: true, size: 'half' },
+  { id: 'bible-commentary', visible: true, size: 'full' },
   { id: 'divine-office', visible: true, size: 'full' },
   { id: 'saint-of-the-day', visible: true, size: 'third' },
   { id: 'chaplet-rosary', visible: true, size: 'third' },
@@ -166,7 +176,7 @@ export const DASHBOARD_LAYOUT_PRESETS: DashboardLayoutPreset[] = [
   {
     id: 'complete',
     label: 'Complete Sanctum',
-    description: 'All 13 essential daily widgets arranged in balanced rows.',
+    description: 'All 14 essential daily widgets arranged in balanced rows.',
     widgets: DEFAULT_DASHBOARD_WIDGETS,
   },
   {
@@ -176,6 +186,7 @@ export const DASHBOARD_LAYOUT_PRESETS: DashboardLayoutPreset[] = [
     widgets: [
       { id: 'mass-readings', visible: true, size: 'half' },
       { id: 'holy-mass-live', visible: true, size: 'half' },
+      { id: 'bible-commentary', visible: true, size: 'full' },
       { id: 'divine-office', visible: true, size: 'full' },
       { id: 'saint-of-the-day', visible: true, size: 'third' },
       { id: 'chaplet-rosary', visible: true, size: 'third' },
@@ -194,6 +205,7 @@ export const DASHBOARD_LAYOUT_PRESETS: DashboardLayoutPreset[] = [
     label: 'News & Study',
     description: 'Vatican News, Catholic Articles Reader, Catholic Social, Magisterium AI, Catholic Radio, and Glossary.',
     widgets: [
+      { id: 'bible-commentary', visible: true, size: 'full' },
       { id: 'catholic-articles', visible: true, size: 'half' },
       { id: 'vatican-news', visible: true, size: 'half' },
       { id: 'catholic-social', visible: true, size: 'half' },

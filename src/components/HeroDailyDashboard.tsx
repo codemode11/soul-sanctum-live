@@ -44,6 +44,7 @@ import {
   MedjugorjeMessagesWidget,
   CatholicGlossaryWidget,
   CatholicSocialWidget,
+  BibleCommentaryWidget,
 } from './dashboard/NewsStudyWidgets';
 
 export interface HeroDailyDashboardProps {
@@ -449,6 +450,17 @@ export const HeroDailyDashboard: React.FC<HeroDailyDashboardProps> = ({
             onClaimAudio={handleClaimAudio}
             onReleaseAudio={handleReleaseAudio}
             onOpenGlossaryView={() => onSelectTab('catholic-glossary')}
+            shellProps={shellProps}
+          />
+        );
+      case 'bible-commentary':
+        return (
+          <BibleCommentaryWidget
+            currentReading={currentMassReading}
+            activeAudioSource={activeAudioSource}
+            onClaimAudio={handleClaimAudio}
+            onReleaseAudio={handleReleaseAudio}
+            onOpenCommentaryView={() => onSelectTab('bible-study')}
             shellProps={shellProps}
           />
         );

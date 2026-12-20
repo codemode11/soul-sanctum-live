@@ -16,7 +16,7 @@ import {
   Minus,
   Plus,
 } from 'lucide-react';
-import { CatholicNewsItem } from '../../types';
+import { CatholicNewsItem, MassReading } from '../../types';
 import {
   fetchLiveVaticanNews,
   getDailyFiveVaticanStories,
@@ -42,8 +42,19 @@ import {
   CATHOLIC_INSTAGRAM_SOURCES,
   CatholicFacebookPost,
 } from '../../data/catholicSocial';
+import {
+  getDailyGospelCommentaries,
+  getThreeMonthDailyCommentaries,
+} from '../../data/commentary';
+import { parseStructuredCommentary } from '../StructuredCommentary';
 import { SacredReader } from '../../utils/speech';
 import { toCurvedQuotes } from '../../utils/typography';
+import vaticanNewsBannerImg from '../../assets/images/vatican_news_banner_40.jpg';
+import catholicAnswersCoverImg from '../../assets/images/catholic_answers_cover_clean.jpg';
+import magisteriumBannerImg from '../../assets/images/magisterium_banner_40.jpg';
+import catholicGlossaryBannerImg from '../../assets/images/catholic_glossary_banner_40.jpg';
+import catholicSocialBannerImg from '../../assets/images/catholic_social_banner_40.jpg';
+import bibleCommentaryBannerImg from '../../assets/images/bible_commentary_banner_40.jpg';
 import { DashboardCardShell, DashboardCardShellProps } from './PrayerAndMediaWidgets';
 
 type ShellPassthrough = Omit<
@@ -102,6 +113,13 @@ export const VaticanNewsWidget: React.FC<VaticanNewsWidgetProps> = ({
       subtitle="Papal addresses, Apostolic journeys, and Universal Church reports"
       actionLabel="All News"
       onAction={() => onOpenVaticanNews()}
+      banner={{
+        imageSrc: vaticanNewsBannerImg,
+        imageAlt: 'Vatican News',
+        imageClassName: 'object-[50%_14%]',
+        borderClassName: 'border-amber-900/40',
+        showLiveDot: isLiveFeed,
+      }}
       headerRight={
         <button
           type="button"
@@ -109,7 +127,7 @@ export const VaticanNewsWidget: React.FC<VaticanNewsWidgetProps> = ({
           disabled={isRefreshing}
           aria-label="Refresh Vatican News"
           title="Refresh live Vatican News"
-          className="p-1.5 rounded-md text-slate-500 hover:text-[#1A173B] hover:bg-indigo-50 cursor-pointer transition-colors disabled:opacity-50"
+          className="p-1.5 rounded-md bg-black/50 hover:bg-black/75 border border-amber-300/35 text-amber-200 hover:text-amber-100 backdrop-blur-[2px] cursor-pointer transition-colors disabled:opacity-50"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
         </button>
@@ -288,6 +306,31 @@ export const CatholicArticlesReaderWidget: React.FC<CatholicArticlesReaderWidget
             null
           );
         }
+      }}
+      banner={{
+        borderClassName: 'border-amber-900/40',
+        customMedia: (
+          <div className="relative w-full h-[70px]">
+            <div className="absolute left-[0%] top-1/2 -translate-y-1/2 w-[30%] aspect-[3/4] overflow-hidden border border-amber-200/25 shadow-[-4px_3px_8px_rgba(0,0,0,0.68)] z-10 brightness-[0.86]">
+              <img src="/assets/aistudio/image_b7c5319b.png" alt="" decoding="async" className="h-full w-full object-cover object-top" />
+            </div>
+            <div className="absolute left-[14%] top-1/2 -translate-y-1/2 w-[30%] aspect-[3/4] overflow-hidden border border-amber-200/30 shadow-[-5px_3px_9px_rgba(0,0,0,0.74)] z-20 brightness-[0.90]">
+              <img src="/assets/aistudio/image_a4bdeb02.png" alt="" decoding="async" className="h-full w-full object-cover object-top" />
+            </div>
+            <div className="absolute left-[28%] top-1/2 -translate-y-1/2 w-[30%] aspect-[3/4] overflow-hidden border border-amber-200/35 shadow-[-5px_3px_10px_rgba(0,0,0,0.78)] z-30 brightness-[0.94]">
+              <img src="/assets/aistudio/image_9aad468b.png" alt="" decoding="async" className="h-full w-full object-cover object-top" />
+            </div>
+            <div className="absolute left-[42%] top-1/2 -translate-y-1/2 w-[30%] aspect-[3/4] overflow-hidden border border-amber-200/45 shadow-[-6px_3px_11px_rgba(0,0,0,0.82)] z-40">
+              <img src="/assets/aistudio/image_6b7ae47f.png" alt="" decoding="async" className="h-full w-full object-cover object-top" />
+            </div>
+            <div className="absolute left-[56%] top-1/2 -translate-y-1/2 w-[30%] aspect-[3/4] overflow-hidden border border-amber-200/55 shadow-[-6px_3px_12px_rgba(0,0,0,0.86)] z-50">
+              <img src="/assets/aistudio/image_332d1a4e.png" alt="" decoding="async" className="h-full w-full object-cover object-top" />
+            </div>
+            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[30%] aspect-[3/4] overflow-hidden border border-amber-300/75 shadow-[-7px_3px_14px_rgba(0,0,0,0.92)] z-[60]">
+              <img src={catholicAnswersCoverImg} alt="" decoding="async" className="h-full w-full object-cover object-top" />
+            </div>
+          </div>
+        ),
       }}
     >
       {activeReaderArticle ? (
@@ -573,6 +616,12 @@ export const MagisteriumAIWidget: React.FC<MagisteriumAIWidgetProps> = ({
       subtitle="Grounded Catholic doctrinal inquiry with citations"
       actionLabel="Full Studio"
       onAction={onOpenMagisteriumStudio}
+      banner={{
+        imageSrc: magisteriumBannerImg,
+        imageAlt: 'Magisterium AI',
+        imageClassName: 'object-center brightness-[1.06] contrast-[1.05]',
+        imageWrapperClassName: 'mix-blend-lighten',
+      }}
     >
       <div className="flex flex-col gap-3 flex-1 justify-between">
         <form
@@ -895,6 +944,9 @@ export const MedjugorjeMessagesWidget: React.FC<MedjugorjeMessagesWidgetProps> =
       }
       actionLabel="All Messages"
       onAction={onOpenMedjugorjeView}
+      banner={{
+        tone: 'slate-marian',
+      }}
     >
       <div
         className={
@@ -1121,6 +1173,12 @@ export const CatholicGlossaryWidget: React.FC<CatholicGlossaryWidgetProps> = ({
       subtitle="Daily theological term and instant sacred lexicon search"
       actionLabel="Full Lexicon"
       onAction={onOpenGlossaryView}
+      banner={{
+        imageSrc: catholicGlossaryBannerImg,
+        imageAlt: 'Catholic Glossary',
+        imageClassName: 'object-center',
+        borderClassName: 'border-[#8B5A2B]/40',
+      }}
     >
       <div
         className={
@@ -1441,6 +1499,11 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
       subtitle="Catholic Facebook · Verified Instagram"
       actionLabel="Open Hub"
       onAction={onOpenCatholicSocial}
+      banner={{
+        imageSrc: catholicSocialBannerImg,
+        imageAlt: 'Catholic Social',
+        imageClassName: 'object-center',
+      }}
     >
       <div
         className={
@@ -1684,6 +1747,360 @@ export const CatholicSocialWidget: React.FC<CatholicSocialWidgetProps> = ({
               : `${igPosts.length} photos · ${CATHOLIC_INSTAGRAM_SOURCES.length} feeds`}
           </span>
           <span>Verified Catholic Feeds</span>
+        </div>
+      </div>
+    </DashboardCardShell>
+  );
+};
+
+/* ============================================================================
+   WIDGET 14: BIBLE COMMENTARY WIDGET
+   ============================================================================ */
+type CommentarySectionTab = 'all' | 'homily' | 'catena' | 'lapide' | 'magisterium';
+
+interface BibleCommentaryWidgetProps {
+  currentReading: MassReading;
+  activeAudioSource: string | null;
+  onClaimAudio: (sourceId: string) => void;
+  onReleaseAudio: (sourceId: string) => void;
+  onOpenCommentaryView: () => void;
+  shellProps: ShellPassthrough;
+}
+
+export const BibleCommentaryWidget: React.FC<BibleCommentaryWidgetProps> = ({
+  currentReading,
+  activeAudioSource,
+  onClaimAudio,
+  onReleaseAudio,
+  onOpenCommentaryView,
+  shellProps,
+}) => {
+  const AUDIO_ID = 'widget-bible-commentary';
+  const ninetyTwoCommentaries = useMemo(
+    () => getThreeMonthDailyCommentaries(),
+    []
+  );
+
+  const commentary = useMemo(() => {
+    if (currentReading?.date) {
+      const match = ninetyTwoCommentaries.find(
+        (c) => c.dateKey === currentReading.date
+      );
+      if (match) return match;
+      const dynamicList = getDailyGospelCommentaries(currentReading);
+      if (dynamicList && dynamicList.length > 0) return dynamicList[0];
+    }
+    return ninetyTwoCommentaries[0];
+  }, [currentReading, ninetyTwoCommentaries]);
+
+  const parsed = useMemo(
+    () => parseStructuredCommentary(commentary.commentaryText),
+    [commentary.commentaryText]
+  );
+
+  const [activeTab, setActiveTab] = useState<CommentarySectionTab>('all');
+  const [copied, setCopied] = useState(false);
+  const [speakingLabel, setSpeakingLabel] = useState<string | null>(null);
+
+  const isPlayingHere = activeAudioSource === AUDIO_ID;
+
+  useEffect(() => {
+    setActiveTab('all');
+    setSpeakingLabel(null);
+  }, [commentary.id]);
+
+  const availableTabs = useMemo(() => {
+    const tabs: { id: CommentarySectionTab; label: string }[] = [
+      { id: 'all', label: 'All' },
+    ];
+    if (parsed.homilyParagraphs.length > 0) {
+      tabs.push({ id: 'homily', label: 'Homily' });
+    }
+    if (parsed.catenaAureaParagraphs.length > 0) {
+      tabs.push({ id: 'catena', label: 'Catena Aurea' });
+    }
+    if (parsed.lapideParagraphs.length > 0) {
+      tabs.push({ id: 'lapide', label: 'à Lapide' });
+    }
+    if (parsed.magisteriumParagraphs.length > 0) {
+      tabs.push({ id: 'magisterium', label: 'Magisterium' });
+    }
+    return tabs;
+  }, [parsed]);
+
+  const handleToggleAudio = () => {
+    if (isPlayingHere) {
+      SacredReader.stop();
+      setSpeakingLabel(null);
+      onReleaseAudio(AUDIO_ID);
+      return;
+    }
+    onClaimAudio(AUDIO_ID);
+    SacredReader.speakCommentaryBySaints(
+      commentary,
+      (section) => {
+        setSpeakingLabel(section.saintName || null);
+      },
+      () => {
+        setSpeakingLabel(null);
+        onReleaseAudio(AUDIO_ID);
+      }
+    );
+  };
+
+  const handleCopy = () => {
+    const fullText = `CATHOLIC BIBLE COMMENTARY
+Passage: ${commentary.scriptureReference}
+Source: ${commentary.sourceName} (${commentary.author}) — ${commentary.sourceEra}
+
+SCRIPTURE:
+${commentary.scriptureText}
+
+COMMENTARY:
+${commentary.commentaryText}
+
+APPLICATION:
+${commentary.practicalApplication}`;
+    navigator.clipboard?.writeText(fullText).catch(() => {});
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
+  const renderLabeledParagraph = (para: string, key: string) => {
+    const colonIdx = para.indexOf(':');
+    const hasHeading = colonIdx !== -1 && colonIdx < 90;
+    const heading = hasHeading ? para.substring(0, colonIdx).trim() : '';
+    const body = hasHeading ? para.substring(colonIdx + 1).trim() : para;
+    return (
+      <div
+        key={key}
+        className="rounded-lg bg-[#FAF8F3] border border-[#EAE5D8] p-3"
+      >
+        <p className="font-serif text-[15px] text-slate-800 leading-relaxed whitespace-pre-line">
+          {heading && (
+            <strong className="font-bold text-[#1A173B] mr-1">
+              {toCurvedQuotes(heading)}:
+            </strong>
+          )}
+          {toCurvedQuotes(body)}
+        </p>
+      </div>
+    );
+  };
+
+  const showHomily = activeTab === 'all' || activeTab === 'homily';
+  const showCatena = activeTab === 'all' || activeTab === 'catena';
+  const showLapide = activeTab === 'all' || activeTab === 'lapide';
+  const showMagisterium = activeTab === 'all' || activeTab === 'magisterium';
+
+  return (
+    <DashboardCardShell
+      {...shellProps}
+      kicker={`Gospel Commentary · ${commentary.scriptureReference}`}
+      title="Bible Commentary"
+      subtitle={
+        commentary.sourceEra ||
+        'Patristic Exegesis, Catena Aurea & Magisterium'
+      }
+      actionLabel="Full Study"
+      onAction={onOpenCommentaryView}
+      banner={{
+        imageSrc: bibleCommentaryBannerImg,
+        imageAlt: 'Bible Commentary',
+        imageClassName: 'object-[50%_45%]',
+      }}
+    >
+      <div
+        className={
+          shellProps.height === 'half'
+            ? 'flex flex-col gap-2.5'
+            : 'flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden'
+        }
+      >
+        {/* Pinned Section Tabs + Audio & Copy Controls */}
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#EAE7F1]">
+          <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+            {availableTabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-2.5 py-1 rounded-md text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] cursor-pointer transition-colors whitespace-nowrap ${
+                  activeTab === tab.id
+                    ? 'bg-[#25203B] text-white'
+                    : 'bg-[#F5F2F8] text-[#1A173B] hover:bg-indigo-100/80'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleCopy}
+              title="Copy full commentary"
+              aria-label="Copy full commentary"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[#CFC8DF] hover:border-[#25203B] text-[10.5px] font-cinzel font-bold uppercase tracking-[0.06em] text-[#1A173B] cursor-pointer transition-colors"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-3 h-3 text-emerald-700" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3 h-3 text-[#8A6522]" />
+                  <span>Copy</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleToggleAudio}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10.5px] font-cinzel font-bold uppercase tracking-[0.08em] cursor-pointer transition-colors whitespace-nowrap ${
+                isPlayingHere
+                  ? 'bg-[#8A6522] text-white'
+                  : 'bg-[#25203B] hover:bg-[#161329] text-white'
+              }`}
+            >
+              {isPlayingHere ? (
+                <>
+                  <Square className="w-3 h-3 fill-current" />
+                  <span>Stop</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="w-3.5 h-3.5" />
+                  <span>Listen</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Full Scrollable Commentary Body */}
+        <div
+          className={
+            shellProps.height === 'half'
+              ? 'space-y-4'
+              : 'flex-1 min-h-0 overflow-y-auto pr-2 sanctum-visible-scrollbar space-y-4'
+          }
+        >
+          {isPlayingHere && speakingLabel && (
+            <div className="px-3 py-1.5 rounded-lg bg-[#FAF8F3] border border-[#E2D6BE] font-cinzel text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#8A6522]">
+              Now Reading: {speakingLabel}
+            </div>
+          )}
+
+          {/* Gospel Scripture Text */}
+          {activeTab === 'all' && commentary.scriptureText && (
+            <div className="rounded-lg bg-[#F8F5FB] border border-[#E2DCEB] p-3.5 space-y-1.5">
+              <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A6522]">
+                Sacred Scripture · {commentary.scriptureReference}
+              </div>
+              <p className="font-serif italic text-[15px] text-[#1A173B] leading-relaxed whitespace-pre-line">
+                {toCurvedQuotes(commentary.scriptureText)}
+              </p>
+            </div>
+          )}
+
+          {/* Patristic Homily */}
+          {showHomily && parsed.homilyParagraphs.length > 0 && (
+            <section className="space-y-2.5">
+              <div className="pb-1 border-b border-[#EAE7F1]">
+                <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A6522]">
+                  Patristic Homily
+                </div>
+                {parsed.homilyTitle && (
+                  <h4 className="font-serif text-[16px] font-bold text-[#1A173B] leading-snug mt-0.5">
+                    {toCurvedQuotes(parsed.homilyTitle)}
+                  </h4>
+                )}
+              </div>
+              <div className="space-y-3">
+                {parsed.homilyParagraphs.map((para, idx) => (
+                  <p
+                    key={`homily-${idx}`}
+                    className="font-serif text-[15.5px] text-slate-800 leading-relaxed whitespace-pre-line"
+                  >
+                    {toCurvedQuotes(para)}
+                  </p>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Catena Aurea */}
+          {showCatena && parsed.catenaAureaParagraphs.length > 0 && (
+            <section className="space-y-2.5">
+              <div className="font-cinzel text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8A6522] pb-1 border-b border-[#EAE7F1]">
+                Catena Aurea
+              </div>
+              <div className="space-y-2.5">
+                {parsed.catenaAureaParagraphs.map((para, idx) =>
+                  renderLabeledParagraph(para, `catena-${idx}`)
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* Cornelius à Lapide */}
+          {showLapide && parsed.lapideParagraphs.length > 0 && (
+            <section className="space-y-2.5">
+              <div className="font-cinzel text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8A6522] pb-1 border-b border-[#EAE7F1]">
+                Cornelius à Lapide, S.J.
+              </div>
+              <div className="space-y-2.5">
+                {parsed.lapideParagraphs.map((para, idx) => {
+                  const cleanPara = para
+                    .replace(
+                      /^(?:CORNELIUS\s+[ÀA]\s+LAPIDE|FR\.\s+LAPIDE|LAPIDE)(?:,\s*S\.?J\.?)?:\s*/i,
+                      ''
+                    )
+                    .trim();
+                  return (
+                    <div
+                      key={`lapide-${idx}`}
+                      className="rounded-lg bg-[#FAF8F3] border border-[#E5D8C3] p-3"
+                    >
+                      <p className="font-serif text-[15px] text-slate-800 leading-relaxed whitespace-pre-line">
+                        {toCurvedQuotes(cleanPara)}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {/* Notes from the Magisterium */}
+          {showMagisterium && parsed.magisteriumParagraphs.length > 0 && (
+            <section className="space-y-2.5">
+              <div className="font-cinzel text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8A6522] pb-1 border-b border-[#EAE7F1]">
+                Notes from the Magisterium
+              </div>
+              <div className="space-y-2.5">
+                {parsed.magisteriumParagraphs.map((para, idx) =>
+                  renderLabeledParagraph(para, `magisterium-${idx}`)
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* Practical Application */}
+          {activeTab === 'all' && commentary.practicalApplication && (
+            <section className="rounded-lg bg-[#F5F2F8] border border-[#DFD8EC] p-3.5 space-y-1">
+              <div className="font-cinzel text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A6522]">
+                Spiritual Fruit & Practical Living
+              </div>
+              <p className="font-serif text-[15px] text-[#1A173B] leading-relaxed whitespace-pre-line">
+                “{toCurvedQuotes(commentary.practicalApplication)}”
+              </p>
+            </section>
+          )}
         </div>
       </div>
     </DashboardCardShell>
