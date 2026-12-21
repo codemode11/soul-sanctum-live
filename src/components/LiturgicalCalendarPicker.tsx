@@ -10,6 +10,7 @@ import {
   CloudLightning,
   RefreshCw,
   MapPin,
+  Settings,
 } from 'lucide-react';
 import {
   getLiturgicalDayInfo,
@@ -104,21 +105,16 @@ function getColorBarClass(color: LiturgicalColor): string {
   }
 }
 
-const LITURGICAL_BAR_KEY_ROWS: Array<
-  Array<{
-    color: LiturgicalColor;
-    label: string;
-  }>
-> = [
-  [
-    { color: 'green', label: 'Ordinary' },
-    { color: 'white', label: 'Feast' },
-    { color: 'violet', label: 'Advent / Lent' },
-  ],
-  [
-    { color: 'red', label: 'Martyr / Spirit' },
-    { color: 'rose', label: 'Gaudete / Laetare' },
-  ],
+const LITURGICAL_BAR_ITEMS: Array<{
+  color: LiturgicalColor;
+  label: string;
+  meaning: string;
+}> = [
+  { color: 'green', label: 'Ordinary', meaning: 'Ordinary Time' },
+  { color: 'white', label: 'Feast', meaning: 'Solemnities & Feasts' },
+  { color: 'violet', label: 'Advent / Lent', meaning: 'Penance & Preparation' },
+  { color: 'red', label: 'Martyr/Holy Spirit', meaning: 'Martyrs, Passion & Pentecost' },
+  { color: 'rose', label: 'Gaudete / Laetare', meaning: 'Sundays of Joy' },
 ];
 
 function normalizeAllCapsTitle(raw: string): string {
@@ -226,6 +222,8 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
   align = 'right',
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const settingsMenuRef = useRef<HTMLDivElement>(null);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   const [selectedYear, selectedMonth, selectedDay] = selectedDateStr
     .split('-')
@@ -234,6 +232,26 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
   const [viewMonth, setViewMonth] = useState<number>(
     selectedMonth ? selectedMonth - 1 : 0
   ); // 0-indexed
+
+  useEffect(() => {
+    if (!isOpen) setIsSettingsOpen(false);
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isSettingsOpen) return;
+    const handleOutsideSettings = (e: MouseEvent) => {
+      if (
+        settingsMenuRef.current &&
+        !settingsMenuRef.current.contains(e.target as Node)
+      ) {
+        setIsSettingsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideSettings);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideSettings);
+    };
+  }, [isSettingsOpen]);
 
   const [weatherCityId, setWeatherCityId] = useState<string>(() => {
     try {
@@ -546,7 +564,16 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
     <div
       ref={containerRef}
       data-liturgical-calendar-popover="true"
-      onMouseDown={(e) => e.stopPropagation()}
+      onMouseDown={(e) => {
+        e.stopPropagation();
+        if (
+          isSettingsOpen &&
+          settingsMenuRef.current &&
+          !settingsMenuRef.current.contains(e.target as Node)
+        ) {
+          setIsSettingsOpen(false);
+        }
+      }}
       className={`absolute top-full mt-2 lg:mt-0 lg:top-[var(--sanctum-hero-right-top,calc(100%+0.5rem))] z-50 ${
         align === 'left'
           ? 'left-0 right-auto'
@@ -561,6 +588,57 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
           </h3>
         </div>
         <div className="flex items-center gap-1">
+          <div ref={settingsMenuRef} className="relative">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsSettingsOpen((prev) => !prev);
+              }}
+              aria-label="Calendar Settings"
+              aria-expanded={isSettingsOpen}
+              title="Calendar Settings"
+              className={`p-1.5 rounded-lg border cursor-pointer transition-colors ${
+                isSettingsOpen
+                  ? 'border-[#4A2A17] bg-[#F4EFE6] text-[#4A2A17]'
+                  : 'border-stone-300 text-stone-700 hover:bg-stone-100'
+              }`}
+            >
+              <Settings className="w-4 h-4" />
+            </button>
+
+            {isSettingsOpen && (
+              <div
+                onMouseDown={(e) => e.stopPropagation()}
+                className="absolute right-0 top-full mt-1.5 z-50 w-56 rounded-xl bg-white border border-stone-200 p-3 shadow-[0_14px_32px_rgba(28,18,12,0.18)] font-sans animate-fadeIn"
+                aria-label="Liturgical colors"
+              >
+                <div className="space-y-2">
+                  {LITURGICAL_BAR_ITEMS.map((item) => (
+                    <div
+                      key={item.color}
+                      title={LITURGICAL_COLORS_INFO[item.color].meaning}
+                      className="flex items-center gap-2.5"
+                    >
+                      <span
+                        className={`w-4 h-1 rounded-full shrink-0 ${getColorBarClass(
+                          item.color
+                        )}`}
+                      />
+                      <div className="min-w-0 leading-tight">
+                        <div className="text-xs font-semibold text-stone-800">
+                          {item.label}
+                        </div>
+                        <div className="text-[10px] text-stone-500">
+                          {item.meaning}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
           <button
             type="button"
             onClick={handlePrevMonth}
@@ -666,36 +744,8 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
         </div>
       )}
 
-      {/* Liturgical Color Bars Key (Two Left-Aligned Rows Above Weather) */}
-      <div
-        className="shrink-0 mt-2 space-y-1 font-sans"
-        aria-label="Liturgical colors"
-      >
-        {LITURGICAL_BAR_KEY_ROWS.map((row, rowIndex) => (
-          <div
-            key={rowIndex}
-            className="flex flex-wrap items-center justify-start gap-x-3 gap-y-1"
-          >
-            {row.map((item) => (
-              <span
-                key={item.color}
-                title={LITURGICAL_COLORS_INFO[item.color].meaning}
-                className="inline-flex items-center gap-1 text-[10px] text-stone-500 leading-tight"
-              >
-                <span
-                  className={`w-3 h-0.5 rounded-full shrink-0 ${getColorBarClass(
-                    item.color
-                  )}`}
-                />
-                <span>{item.label}</span>
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
-
       {/* Weather Summary */}
-      <div className="shrink-0 mt-2 pt-2 border-t border-stone-200 font-sans">
+      <div className="shrink-0 mt-2.5 pt-2.5 border-t border-stone-200 font-sans">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 min-w-0">
             {renderWeatherIcon(weather.weatherCode)}
