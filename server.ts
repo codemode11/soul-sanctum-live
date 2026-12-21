@@ -10790,7 +10790,8 @@ if ('serviceWorker' in navigator) {
           hmr: false,
           watch: {
             ignored: [
-              '**/public/downloads/**',
+              '**/public/**',
+              '**/src/assets/**',
               '**/tmp/**',
               '**/.eucharistic_hymns/**',
               '**/dist/**',

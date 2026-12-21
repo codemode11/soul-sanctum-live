@@ -130,7 +130,10 @@ export const Header: React.FC<HeaderProps> = ({
     const useLightStyle = isLightEditorialMasthead && !forceDark;
 
     return (
-      <div className="relative inline-flex items-center gap-1.5">
+      <div
+        className="relative inline-flex items-center gap-1.5"
+        data-liturgical-calendar-trigger="true"
+      >
         <button
           type="button"
           onClick={() => {
@@ -155,8 +158,8 @@ export const Header: React.FC<HeaderProps> = ({
           className={`inline-flex items-center justify-center rounded-md p-1 border-0 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6522] transition-colors duration-200 cursor-pointer ${
             useLightStyle
               ? heroViewMode === 'dashboard'
-                ? 'bg-indigo-100/80 text-[#8A6522] hover:bg-indigo-200/70'
-                : 'bg-transparent text-[#8A6522] hover:bg-indigo-100/70 hover:text-[#1E1B4B]'
+                ? 'bg-amber-100/80 text-[#7A5D47] hover:bg-amber-200/70'
+                : 'bg-transparent text-[#7A5D47] hover:bg-amber-100/70 hover:text-[#452F20]'
               : heroViewMode === 'dashboard'
                 ? 'bg-amber-400/25 text-amber-200 hover:bg-amber-400/35'
                 : 'bg-transparent text-amber-300 hover:bg-white/15 hover:text-amber-100 [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.85))]'
@@ -174,7 +177,7 @@ export const Header: React.FC<HeaderProps> = ({
             flushBottom ? 'py-0 leading-tight' : 'py-1'
           } ${
             useLightStyle
-              ? 'text-[#1E1B4B] hover:text-[#3730A3]'
+              ? 'text-[#7A5D47] hover:text-[#5A4333]'
               : 'text-white hover:text-amber-200 [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.85))]'
           }`}
         >
@@ -185,7 +188,7 @@ export const Header: React.FC<HeaderProps> = ({
           <ChevronDown
             className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
               isCalendarOpen ? 'rotate-180' : ''
-            } ${useLightStyle ? 'text-indigo-700/80' : 'text-amber-200/90'}`}
+            } ${useLightStyle ? 'text-[#7A5D47]/80' : 'text-amber-200/90'}`}
           />
         </button>
 
@@ -311,7 +314,7 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="flex flex-col items-start text-left min-w-0">
                 <span className={`font-serif font-semibold text-[12.6px] leading-tight ${
                   isLightEditorialMasthead
-                    ? 'text-[#1E1B4B]'
+                    ? 'text-[#7A5D47]'
                     : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
                 }`}>
                   {mainTitlePart}
@@ -319,7 +322,7 @@ export const Header: React.FC<HeaderProps> = ({
                 {memorialPart && (
                   <span className={`font-serif font-semibold not-italic text-[12.6px] leading-tight ${
                     isLightEditorialMasthead
-                      ? 'text-[#1E1B4B]'
+                      ? 'text-[#7A5D47]'
                       : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
                   }`}>
                     {memorialPart}
@@ -335,7 +338,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="hidden md:flex flex-col items-start gap-0.5 text-left md:row-start-1 md:col-start-1 md:justify-self-start md:self-end min-w-0">
               <span className={`font-serif font-semibold text-[13.65px] leading-tight ${
                 isLightEditorialMasthead
-                  ? 'text-[#1E1B4B]'
+                  ? 'text-[#7A5D47]'
                   : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
               }`}>
                 {mainTitlePart}
@@ -343,7 +346,7 @@ export const Header: React.FC<HeaderProps> = ({
               {memorialPart && (
                 <span className={`font-serif font-semibold not-italic text-[13.65px] leading-tight ${
                   isLightEditorialMasthead
-                    ? 'text-[#1E1B4B]'
+                    ? 'text-[#7A5D47]'
                     : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
                 }`}>
                   {memorialPart}
@@ -365,7 +368,7 @@ export const Header: React.FC<HeaderProps> = ({
                     ? 'bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.45)_0%,rgba(245,158,11,0.22)_50%,transparent_78%)]'
                     : '';
                 const imgSrc = isLightEditorialMasthead
-                  ? '/images/soul-sanctum-masthead-brown-gold.png?v=1'
+                  ? '/images/soul-sanctum-masthead-brown-gold.png?v=2'
                   : '/images/soul-sanctum-masthead-gold-classic.png?v=5';
                 const sizeClass = isLightEditorialMasthead
                   ? 'h-[23.75px] sm:h-[28.5px] lg:h-[33.25px] xl:h-[37px] max-w-[78vw] sm:max-w-[323px] xl:max-w-[370px]'
@@ -463,7 +466,7 @@ export const Header: React.FC<HeaderProps> = ({
               }`}>
                 <span className={`font-serif not-italic tracking-wide leading-tight ${
                   isLightEditorialMasthead
-                    ? 'text-[12.6px] sm:text-[14.7px] text-[#1E1B4B] font-medium'
+                    ? 'text-[12.6px] sm:text-[14.7px] text-[#7A5D47] font-medium'
                     : isEditorialMasthead
                       ? 'text-[12.6px] sm:text-[14.7px] text-white font-medium drop-shadow-md'
                       : 'text-[14.7px] sm:text-[18.9px] md:text-[21px] text-white font-semibold drop-shadow-md'

@@ -1,16 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  ChevronLeft, 
-  ChevronRight, 
-  Calendar as CalendarIcon, 
-  Sparkles, 
-  X, 
-  Check, 
-  Clock, 
-  Sun
-} from 'lucide-react';
-import { getLiturgicalMonth, LITURGICAL_COLORS_INFO } from '../data/liturgicalCalendar';
-import { LiturgicalDayInfo, LiturgicalColor } from '../types';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  getLiturgicalDayInfo,
+  getLiturgicalMonth,
+  LITURGICAL_COLORS_INFO,
+} from '../data/liturgicalCalendar';
+import { getSaintForDate } from '../data/saints';
+import { LiturgicalColor, LiturgicalDayInfo } from '../types';
 
 interface LiturgicalCalendarPickerProps {
   selectedDateStr: string; // YYYY-MM-DD
@@ -20,21 +16,148 @@ interface LiturgicalCalendarPickerProps {
   align?: 'left' | 'right';
 }
 
+const ROSARY_MYSTERY_BY_WEEKDAY: Record<number, string> = {
+  0: 'The Glorious Mysteries',
+  1: 'The Joyful Mysteries',
+  2: 'The Sorrowful Mysteries',
+  3: 'The Glorious Mysteries',
+  4: 'The Luminous Mysteries',
+  5: 'The Sorrowful Mysteries',
+  6: 'The Joyful Mysteries',
+};
+
+function getColorBarClass(color: LiturgicalColor): string {
+  switch (color) {
+    case 'green':
+      return 'bg-emerald-700';
+    case 'white':
+      return 'bg-amber-500';
+    case 'violet':
+      return 'bg-purple-700';
+    case 'rose':
+      return 'bg-rose-500';
+    case 'black':
+      return 'bg-stone-700';
+    case 'red':
+    default:
+      return 'bg-red-700';
+  }
+}
+
+function normalizeAllCapsTitle(raw: string): string {
+  const letters = raw.replace(/[^A-Za-z]/g, '');
+  if (!letters || letters !== letters.toUpperCase()) return raw;
+  const minorWords = new Set(['of', 'the', 'and', 'in', 'to', 'for', 'a', 'an', 'on', 'at', 'by', 'or']);
+  return raw
+    .toLowerCase()
+    .replace(/\b([a-z']+)/g, (word, _match, offset) => {
+      if (offset > 0 && minorWords.has(word)) return word;
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    });
+}
+
+function stripLiturgicalPrefix(label: string): string {
+  return label
+    .replace(/^(optional\s+memorial|memorial|commemoration|solemnity|feast)\s+of\s+/i, '')
+    .trim();
+}
+
+const GENERIC_DAY_PATTERN =
+  /^(monday|tuesday|wednesday|thursday|friday|saturday|sunday|late advent weekday|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth|twenty-|thirtieth|thirty-)/i;
+
+function getSelectedCommemoration(
+  dayInfo: LiturgicalDayInfo,
+  month: number,
+  day: number
+): string {
+  const rawTitle = (dayInfo.title || '').trim();
+  const lower = rawTitle.toLowerCase();
+
+  // 1. Named moveable religious events & major solemnities
+  if (lower.includes('ash wednesday')) return 'Ash Wednesday';
+  if (lower.includes('palm sunday')) return 'Palm Sunday of the Passion of the Lord';
+  if (lower.includes('holy thursday')) return "Holy Thursday — Evening Mass of the Lord's Supper";
+  if (lower.includes('good friday') || lower.includes('passion of the lord')) {
+    return 'Good Friday (Passion of the Lord)';
+  }
+  if (lower.includes('holy saturday') || lower.includes('easter vigil')) {
+    return 'Holy Saturday — The Easter Vigil';
+  }
+  if (lower.includes('easter sunday')) return 'Easter Sunday of the Resurrection of the Lord';
+  if (lower.includes('divine mercy')) return 'Divine Mercy Sunday';
+  if (lower.includes('ascension of the lord')) return 'The Ascension of the Lord';
+  if (lower.includes('pentecost sunday')) return 'Pentecost Sunday';
+  if (lower.includes('mother of the church')) return 'Blessed Virgin Mary, Mother of the Church';
+  if (lower.includes('most holy trinity')) return 'The Most Holy Trinity';
+  if (lower.includes('corpus christi')) return 'Corpus Christi (Most Holy Body and Blood of Christ)';
+  if (lower.includes('most sacred heart of jesus')) return 'The Most Sacred Heart of Jesus';
+  if (lower.includes('immaculate heart')) return 'The Immaculate Heart of the Blessed Virgin Mary';
+  if (lower.includes('king of the universe')) return 'Our Lord Jesus Christ, King of the Universe';
+  if (lower.includes('holy family')) return 'The Holy Family of Jesus, Mary, and Joseph';
+  if (lower.includes('baptism of the lord')) return 'The Baptism of the Lord';
+  if (lower.includes('nativity of the lord')) return 'The Nativity of the Lord (Christmas)';
+  if (lower.includes('epiphany of the lord')) return 'The Epiphany of the Lord';
+  if (lower.includes('mary, the holy mother of god')) return 'Mary, the Holy Mother of God';
+
+  // 2. Fixed Solemnities & Feasts (excluding generic octave weekdays)
+  const isGenericOctaveOrWeekday =
+    /within the octave of|of the .* week|late advent weekday|of christmas time|of holy week/i.test(
+      rawTitle
+    );
+
+  if (
+    (dayInfo.rank === 'Solemnity' || dayInfo.rank === 'Feast') &&
+    !isGenericOctaveOrWeekday &&
+    !GENERIC_DAY_PATTERN.test(rawTitle)
+  ) {
+    const cleaned = stripLiturgicalPrefix(normalizeAllCapsTitle(rawTitle));
+    return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+  }
+
+  // 3. Weekday or Sunday combined with a commemorated saint/feast via " / "
+  if (rawTitle.includes(' / ')) {
+    const afterSlash = rawTitle.split(' / ').slice(1).join(' / ').trim();
+    const cleaned = stripLiturgicalPrefix(normalizeAllCapsTitle(afterSlash));
+    if (cleaned) return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+  }
+
+  // 4. Transferred or parenthetical commemoration on Sundays
+  const parenMatch = rawTitle.match(/\((?:Transferred|Commemoration):\s*([^)]+)\)/i);
+  if (parenMatch && parenMatch[1]) {
+    const cleaned = stripLiturgicalPrefix(normalizeAllCapsTitle(parenMatch[1].trim()));
+    if (cleaned) return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+  }
+
+  // 5. Saint name from liturgical day entry or daily Saints calendar
+  if (dayInfo.saintName && dayInfo.saintName.trim()) {
+    return dayInfo.saintName.trim();
+  }
+
+  const dailySaint = getSaintForDate(month, day);
+  if (dailySaint?.name) {
+    return dailySaint.name;
+  }
+
+  return stripLiturgicalPrefix(normalizeAllCapsTitle(rawTitle));
+}
+
 export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> = ({
   selectedDateStr,
   onSelectDate,
   isOpen,
   onClose,
-  align = 'right'
+  align = 'right',
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Parse initial selected date
-  const [selectedYear, selectedMonth] = selectedDateStr.split('-').map(Number);
+  const [selectedYear, selectedMonth, selectedDay] = selectedDateStr
+    .split('-')
+    .map(Number);
   const [viewYear, setViewYear] = useState<number>(selectedYear || 2026);
-  const [viewMonth, setViewMonth] = useState<number>((selectedMonth ? selectedMonth - 1 : 9)); // 0-indexed
+  const [viewMonth, setViewMonth] = useState<number>(
+    selectedMonth ? selectedMonth - 1 : 0
+  ); // 0-indexed
 
-  // Keep view aligned if selected date changes externally
   useEffect(() => {
     if (selectedDateStr) {
       const [y, m] = selectedDateStr.split('-').map(Number);
@@ -45,10 +168,20 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
     }
   }, [selectedDateStr]);
 
-  // Click outside to close
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      const container = containerRef.current;
+      // Ignore hidden responsive instances (e.g. md:hidden vs hidden md:flex)
+      if (!container || container.offsetParent === null) return;
+      const target = e.target;
+      if (
+        target instanceof Element &&
+        (target.closest('[data-liturgical-calendar-popover="true"]') ||
+          target.closest('[data-liturgical-calendar-trigger="true"]'))
+      ) {
+        return;
+      }
+      if (!container.contains(target as Node)) {
         onClose();
       }
     };
@@ -69,261 +202,173 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
   if (!isOpen) return null;
 
   const liturgicalDays = getLiturgicalMonth(viewYear, viewMonth);
-
-  // Days in month calculation
-  const firstDayOfWeek = new Date(viewYear, viewMonth, 1).getDay(); // 0 is Sunday
+  const firstDayOfWeek = new Date(viewYear, viewMonth, 1).getDay();
   const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
 
   const handlePrevMonth = () => {
     if (viewMonth === 0) {
       setViewMonth(11);
-      setViewYear(prev => prev - 1);
+      setViewYear((prev) => prev - 1);
     } else {
-      setViewMonth(prev => prev - 1);
+      setViewMonth((prev) => prev - 1);
     }
   };
 
   const handleNextMonth = () => {
     if (viewMonth === 11) {
       setViewMonth(0);
-      setViewYear(prev => prev + 1);
+      setViewYear((prev) => prev + 1);
     } else {
-      setViewMonth(prev => prev + 1);
+      setViewMonth((prev) => prev + 1);
     }
   };
 
-  // Dynamic dates for Today and upcoming Sunday Mass
   const now = new Date();
-  const todayYear = now.getFullYear();
-  const todayMonth = now.getMonth();
-  const todayDateStr = `${todayYear}-${String(todayMonth + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  const todayLabel = `Today: ${now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}`;
+  const todayDateStr = `${now.getFullYear()}-${String(
+    now.getMonth() + 1
+  ).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
-  const dayOfWeek = now.getDay(); // 0 is Sunday
-  const daysUntilSunday = dayOfWeek === 0 ? 0 : 7 - dayOfWeek;
-  const nextSunday = new Date(now);
-  nextSunday.setDate(now.getDate() + daysUntilSunday);
-  const sundayYear = nextSunday.getFullYear();
-  const sundayMonth = nextSunday.getMonth();
-  const nextSundayDateStr = `${sundayYear}-${String(sundayMonth + 1).padStart(2, '0')}-${String(nextSunday.getDate()).padStart(2, '0')}`;
-  const nextSundayLabel = `Sunday Mass: ${nextSunday.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}`;
+  const monthName = new Date(viewYear, viewMonth, 1).toLocaleDateString(
+    'en-US',
+    {
+      month: 'long',
+      year: 'numeric',
+    }
+  );
 
-  const handleJumpToToday = () => {
-    onSelectDate(todayDateStr);
-    setViewYear(todayYear);
-    setViewMonth(todayMonth);
-    onClose();
-  };
+  const selectedDayInfo =
+    selectedYear && selectedMonth && selectedDay
+      ? getLiturgicalDayInfo(selectedYear, selectedMonth - 1, selectedDay)
+      : liturgicalDays.find((d) => d.date === selectedDateStr);
 
-  const handleJumpToSunday = () => {
-    onSelectDate(nextSundayDateStr);
-    setViewYear(sundayYear);
-    setViewMonth(sundayMonth);
-    onClose();
-  };
-
-  const monthName = new Date(viewYear, viewMonth, 1).toLocaleDateString('en-US', {
-    month: 'long',
-    year: 'numeric'
-  });
-
-  const selectedDayInfo = liturgicalDays.find(d => d.date === selectedDateStr);
+  const selectedWeekday =
+    selectedYear && selectedMonth && selectedDay
+      ? new Date(selectedYear, selectedMonth - 1, selectedDay).getDay()
+      : now.getDay();
+  const rosaryMysteryName =
+    ROSARY_MYSTERY_BY_WEEKDAY[selectedWeekday] || 'The Glorious Mysteries';
 
   return (
-    <div 
+    <div
       ref={containerRef}
-      className={`absolute top-full mt-2 z-50 ${align === 'left' ? 'left-0 right-auto' : 'right-0 left-auto'} w-[296px] sm:w-[328px] max-w-[calc(100vw-1.5rem)] rounded-2xl overflow-hidden border border-[#A78262] shadow-[0_22px_48px_rgba(30,15,5,0.45)] bg-gradient-to-b from-[#E4D5C6] via-[#DBC9B7] to-[#E4D5C6] backdrop-blur-2xl text-[#3A2213] animate-fadeIn`}
+      data-liturgical-calendar-popover="true"
+      onMouseDown={(e) => e.stopPropagation()}
+      className={`absolute top-full mt-2 z-50 ${
+        align === 'left' ? 'left-0 right-auto' : 'right-0 left-auto'
+      } w-[320px] sm:w-[356px] max-w-[calc(100vw-1.5rem)] rounded-2xl bg-white border border-stone-300 p-5 sm:p-6 shadow-[0_20px_48px_rgba(28,18,12,0.22)] text-stone-900 text-left animate-fadeIn`}
     >
-      {/* Header: Month / Year Navigation */}
-      <div className="px-3 py-2.5 border-b border-[#BFA287] bg-[#D2BEAA]/90 backdrop-blur-md flex items-center justify-between gap-1">
-        <div className="flex items-center gap-1 min-w-0">
-          <CalendarIcon className="w-3.5 h-3.5 text-[#5D371F] shrink-0" />
-          <select
-            value={viewMonth}
-            onChange={(e) => setViewMonth(Number(e.target.value))}
-            className="font-cinzel !text-xs font-bold text-[#341D10] bg-[#DFCEBD] hover:bg-[#EAE0D4] border border-[#BFA287] rounded-md px-1 py-0.5 cursor-pointer focus:outline-none max-w-[110px]"
-            title="Select Month"
-          >
-            {[
-              'January', 'February', 'March', 'April', 'May', 'June',
-              'July', 'August', 'September', 'October', 'November', 'December'
-            ].map((m, idx) => (
-              <option key={m} value={idx}>{m}</option>
-            ))}
-          </select>
-          <select
-            value={viewYear}
-            onChange={(e) => setViewYear(Number(e.target.value))}
-            className="font-cinzel !text-xs font-bold text-[#341D10] bg-[#DFCEBD] hover:bg-[#EAE0D4] border border-[#BFA287] rounded-md px-1 py-0.5 cursor-pointer focus:outline-none"
-            title="Select Year"
-          >
-            {[2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035].map(y => (
-              <option key={y} value={y}>{y}</option>
-            ))}
-          </select>
+      {/* Header: Title & Month Navigation */}
+      <div className="flex items-center justify-between border-b border-stone-200 pb-3">
+        <div>
+          <h3 className="font-serif text-2xl font-bold text-stone-900 leading-tight">
+            Catholic Calendar
+          </h3>
         </div>
-
-        <div className="flex items-center gap-0.5">
+        <div className="flex items-center gap-1">
           <button
+            type="button"
             onClick={handlePrevMonth}
-            className="p-1 rounded-lg text-[#5D371F] hover:text-[#25130A] hover:bg-[#C4AC94]/70 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer transition-colors"
+            aria-label="Previous Month"
             title="Previous Month"
           >
-            <ChevronLeft className="w-3.5 h-3.5" />
+            <ChevronLeft className="w-4 h-4" />
           </button>
           <button
+            type="button"
             onClick={handleNextMonth}
-            className="p-1 rounded-lg text-[#5D371F] hover:text-[#25130A] hover:bg-[#C4AC94]/70 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer transition-colors"
+            aria-label="Next Month"
             title="Next Month"
           >
-            <ChevronRight className="w-3.5 h-3.5" />
-          </button>
-          <button
-            onClick={onClose}
-            className="ml-1 p-1 rounded-lg text-[#6D452B] hover:text-[#25130A] hover:bg-[#C4AC94]/70 transition-colors cursor-pointer"
-            title="Close Calendar"
-          >
-            <X className="w-3.5 h-3.5" />
+            <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       </div>
 
-      {/* Quick Jump Bar */}
-      <div className="px-3 py-1.5 bg-[#CBB5A0]/85 border-b border-[#BFA287]/80 flex flex-wrap items-center justify-between gap-1 text-[11px]">
-        <button
-          onClick={handleJumpToToday}
-          className="flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-serif font-bold bg-[#EFE4D7] text-[#341D10] hover:bg-[#FAF4ED] border border-[#A78262]/60 transition-all cursor-pointer shadow-2xs"
-          title={`Select ${todayLabel}`}
-        >
-          <Clock className="w-2.5 h-2.5 text-[#5D371F]" />
-          <span>{todayLabel}</span>
-        </button>
-        <button
-          onClick={handleJumpToSunday}
-          className="text-[10px] font-serif text-[#4D2C17] hover:text-[#25130A] underline cursor-pointer font-bold"
-          title={`Select ${nextSundayLabel}`}
-        >
-          {nextSundayLabel}
-        </button>
+      {/* Month Row */}
+      <div className="flex items-center justify-between py-3 text-sm font-semibold text-stone-800 font-sans">
+        <span>{monthName}</span>
       </div>
 
-      {/* Calendar Grid */}
-      <div className="p-2.5 sm:p-3 space-y-1.5 bg-[#DFCFBE]/50">
-        {/* Days of Week Header */}
-        <div className="grid grid-cols-7 gap-1 text-center font-cinzel text-[10px] font-bold pb-0.5 text-[#6D482F]">
-          <span className="text-[#7A3E1B]">Sun</span>
-          <span>Mon</span>
-          <span>Tue</span>
-          <span>Wed</span>
-          <span>Thu</span>
-          <span>Fri</span>
-          <span>Sat</span>
-        </div>
-
-        {/* Days Matrix */}
-        <div className="grid grid-cols-7 gap-1">
-          {/* Empty cells before month starts */}
-          {Array.from({ length: firstDayOfWeek }).map((_, i) => (
-            <div key={`empty-${i}`} className="h-7 sm:h-8 rounded-lg opacity-0" />
-          ))}
-
-          {/* Actual Month Days */}
-          {Array.from({ length: daysInMonth }).map((_, index) => {
-            const dayNum = index + 1;
-            const dateStr = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
-            const isSelected = dateStr === selectedDateStr;
-            const isToday = dateStr === todayDateStr;
-            const dayData = liturgicalDays[index];
-            const colorMeta = dayData ? LITURGICAL_COLORS_INFO[dayData.color] : LITURGICAL_COLORS_INFO.white;
-            const isSunday = (firstDayOfWeek + index) % 7 === 0;
-
-            return (
-              <button
-                key={dateStr}
-                onClick={() => {
-                  onSelectDate(dateStr);
-                  onClose();
-                }}
-                title={dayData ? `${dayData.title} (${colorMeta.name})` : dateStr}
-                className={`relative flex flex-col items-center justify-center h-7 sm:h-8 rounded-lg transition-all duration-150 cursor-pointer group text-xs ${
-                  isSelected
-                    ? 'bg-gradient-to-br from-[#5D371F] via-[#4A2A17] to-[#341D10] text-[#FFFDF8] font-bold shadow-sm border border-[#25130A] scale-105 z-10'
-                    : isToday
-                    ? 'bg-[#EBDDCF] text-[#341D10] font-bold border border-[#8B5A2B] hover:bg-[#F2E8DC]'
-                    : 'bg-[#F6EFE7]/90 hover:bg-[#EAE0D3] text-[#3B2213] border border-[#D5C2B0]/80 hover:border-[#A78262]'
-                }`}
-              >
-                <span className={`font-serif text-xs leading-none ${isSunday && !isSelected ? 'text-[#7A3E1B] font-bold' : ''}`}>
-                  {dayNum}
-                </span>
-
-                {/* Liturgical Day Color Indicator Dot */}
-                <div className="flex items-center gap-0.5 mt-0.5">
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'ring-1 ring-white/60' : 'shadow-2xs'}`}
-                    style={{ backgroundColor: colorMeta.hex }}
-                    title={`Liturgical Color: ${colorMeta.name}`}
-                  />
-                  {dayData?.rank === 'Solemnity' && (
-                    <span
-                      className="w-1.5 h-1.5 rounded-full bg-[#8B5A2B]"
-                      title="Solemnity"
-                    />
-                  )}
-                </div>
-              </button>
-            );
-          })}
-        </div>
+      {/* Days of Week Header */}
+      <div className="grid grid-cols-7 gap-1 text-center text-xs font-medium text-stone-500 pb-2 font-sans">
+        <span>Su</span>
+        <span>Mo</span>
+        <span>Tu</span>
+        <span>We</span>
+        <span>Th</span>
+        <span>Fr</span>
+        <span>Sa</span>
       </div>
 
-      {/* Selected Day Info Preview Banner */}
-      {selectedDayInfo && (
-        <div className="px-3.5 py-2.5 bg-[#D0BC9F]/90 border-t border-[#BFA287] text-xs space-y-1">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-serif text-[10px] text-[#4D2C17] font-bold flex items-center gap-1.5">
-              <span 
-                className="w-2 h-2 rounded-full inline-block shrink-0 shadow-2xs" 
-                style={{ backgroundColor: LITURGICAL_COLORS_INFO[selectedDayInfo.color].hex }} 
+      {/* Days Matrix */}
+      <div className="grid grid-cols-7 gap-1 font-sans tabular-nums text-xs">
+        {Array.from({ length: firstDayOfWeek }).map((_, i) => (
+          <div key={`empty-${i}`} className="h-9" />
+        ))}
+
+        {Array.from({ length: daysInMonth }).map((_, index) => {
+          const dayNum = index + 1;
+          const dateStr = `${viewYear}-${String(viewMonth + 1).padStart(
+            2,
+            '0'
+          )}-${String(dayNum).padStart(2, '0')}`;
+          const isSelected = dateStr === selectedDateStr;
+          const isToday = dateStr === todayDateStr;
+          const dayData = liturgicalDays[index];
+          const dayColor: LiturgicalColor = dayData?.color || 'green';
+          const colorMeta = LITURGICAL_COLORS_INFO[dayColor];
+
+          return (
+            <button
+              key={dateStr}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelectDate(dateStr);
+              }}
+              className={`h-9 flex flex-col items-center justify-center rounded-lg border transition-colors cursor-pointer ${
+                isSelected
+                  ? 'bg-[#4A2A17] text-white border-[#4A2A17] font-semibold'
+                  : isToday
+                    ? 'bg-[#F4EFE6] text-[#9A3412] border-[#9A3412] font-semibold'
+                    : 'bg-[#FBF9F5] text-stone-800 border-stone-200 hover:bg-stone-200/70'
+              }`}
+              title={
+                dayData
+                  ? `${dateStr}: ${dayData.title} (${colorMeta.name})`
+                  : dateStr
+              }
+            >
+              <span className="leading-none">{dayNum}</span>
+              <span
+                className={`w-3 h-0.5 mt-1 rounded-full ${getColorBarClass(
+                  dayColor
+                )}`}
               />
-              {selectedDayInfo.rank} · {LITURGICAL_COLORS_INFO[selectedDayInfo.color].name}
-            </span>
-            <span className="text-[10px] text-[#5D371F] font-serif font-medium whitespace-nowrap">
-              {selectedDayInfo.date.split('-').length === 3
-                ? `${selectedDayInfo.date.split('-')[1]}-${selectedDayInfo.date.split('-')[2]}-${selectedDayInfo.date.split('-')[0]}`
-                : selectedDayInfo.date}
-            </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Selected Day & Holy Rosary Summary */}
+      {selectedDayInfo && (
+        <div className="mt-4 pt-3 border-t border-stone-200 text-xs text-stone-600 space-y-1 font-sans">
+          <div>
+            <strong className="text-stone-900">Date Selected:</strong>{' '}
+            {getSelectedCommemoration(
+              selectedDayInfo,
+              selectedMonth || viewMonth + 1,
+              selectedDay || 1
+            )}
           </div>
-          <p className="font-serif text-[#2B170B] text-[11px] font-semibold line-clamp-1">
-            {selectedDayInfo.title}
-          </p>
+          <div>
+            <strong className="text-stone-900">Holy Rosary:</strong>{' '}
+            {rosaryMysteryName}
+          </div>
         </div>
       )}
-
-      {/* Liturgical Color Key Footer */}
-      <div className="px-3 py-1.5 bg-[#C5AE96] border-t border-[#B7997E] flex items-center justify-between text-[9px] text-[#4D2C17] font-serif font-medium">
-        <span className="hidden sm:inline">Liturgical Colors:</span>
-        <div className="flex items-center gap-2.5">
-          <div className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#15803d]" />
-            <span>Green</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#eab308]" />
-            <span>White</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#b91c1c]" />
-            <span>Red</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#6b21a8]" />
-            <span>Violet</span>
-          </div>
-        </div>
-      </div>
-
     </div>
   );
 };
-

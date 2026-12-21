@@ -1,4 +1,9 @@
 @import "tailwindcss";
+@source not "../public";
+@source not "./assets";
+@source not "../server.ts";
+@source not "../vite.config.ts";
+@source not "../api";
 
 @theme {
   --font-serif: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;

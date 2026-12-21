@@ -2101,7 +2101,10 @@ export default defineConfig(() => {
       hmr: false as const,
       watch: {
         ignored: [
-          '**/public/downloads/**',
+          '**/public/**',
+          '**/src/assets/**',
+          '**/tmp/**',
+          '**/.eucharistic_hymns/**',
           '**/dist/**',
           '**/node_modules/**',
           '**/.git/**',
