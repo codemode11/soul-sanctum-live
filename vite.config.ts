@@ -1917,14 +1917,16 @@ Include 3 to 5 accurate Magisterial citations and 3 related follow-up questions.
   };
 }
 
-export default defineConfig(() => {
+export default defineConfig(({ command }) => {
   return {
     base: '/',
     plugins: [
       react(),
       tailwindcss(),
       vaticanNewsPlugin(),
-      VitePWA({
+      ...(command === 'build'
+        ? [
+            VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [
           'apple-touch-icon.png',
@@ -2087,6 +2089,20 @@ export default defineConfig(() => {
           }
         },
       },
+          ]
+        : [
+            {
+              name: 'virtual-pwa-register-dev-noop',
+              resolveId(id: string) {
+                if (id === 'virtual:pwa-register') return '\0virtual:pwa-register';
+              },
+              load(id: string) {
+                if (id === '\0virtual:pwa-register') {
+                  return 'export function registerSW() { return () => Promise.resolve(); }';
+                }
+              },
+            },
+          ]),
     ],
     build: {
       copyPublicDir: false,

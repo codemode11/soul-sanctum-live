@@ -104,6 +104,23 @@ function getColorBarClass(color: LiturgicalColor): string {
   }
 }
 
+const LITURGICAL_BAR_KEY_ROWS: Array<
+  Array<{
+    color: LiturgicalColor;
+    label: string;
+  }>
+> = [
+  [
+    { color: 'green', label: 'Ordinary' },
+    { color: 'white', label: 'Feast' },
+    { color: 'violet', label: 'Advent / Lent' },
+  ],
+  [
+    { color: 'red', label: 'Martyr / Spirit' },
+    { color: 'rose', label: 'Gaudete / Laetare' },
+  ],
+];
+
 function normalizeAllCapsTitle(raw: string): string {
   const letters = raw.replace(/[^A-Za-z]/g, '');
   if (!letters || letters !== letters.toUpperCase()) return raw;
@@ -377,7 +394,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
       if (navRect.width >= 240) {
         document.documentElement.style.setProperty(
           '--sanctum-hero-right-w',
-          `${Math.round(navRect.width)}px`
+          `${navRect.width.toFixed(2)}px`
         );
       } else {
         document.documentElement.style.removeProperty('--sanctum-hero-right-w');
@@ -388,20 +405,20 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
         const secondRect = articles[1].getBoundingClientRect();
         const parentEl = container.offsetParent as HTMLElement;
         const parentRect = parentEl.getBoundingClientRect();
-        const twoArticleHeight = Math.round(secondRect.bottom - firstRect.top);
+        const twoArticleHeight = secondRect.bottom - firstRect.top;
 
         if (twoArticleHeight >= 300) {
           document.documentElement.style.setProperty(
             '--sanctum-hero-right-h',
-            `${twoArticleHeight}px`
+            `${twoArticleHeight.toFixed(2)}px`
           );
           document.documentElement.style.setProperty(
             '--sanctum-hero-right-top',
-            `${Math.round(firstRect.top - parentRect.top)}px`
+            `${(firstRect.top - parentRect.top).toFixed(2)}px`
           );
           document.documentElement.style.setProperty(
             '--sanctum-hero-right-right',
-            `${Math.round(parentRect.right - navRect.right)}px`
+            `${(parentRect.right - navRect.right).toFixed(2)}px`
           );
           return;
         }
@@ -534,7 +551,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
         align === 'left'
           ? 'left-0 right-auto'
           : 'right-0 lg:right-[var(--sanctum-hero-right-right,0px)] left-auto'
-      } w-[320px] sm:w-[346px] lg:w-[var(--sanctum-hero-right-w,max(270px,calc((min(100vw,1420px)-84px)/3.75)))] xl:w-[var(--sanctum-hero-right-w,max(295px,calc((min(100vw,1420px)-88px)/3.85)))] lg:h-[var(--sanctum-hero-right-h,auto)] max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-96px)] overflow-y-auto flex flex-col rounded-2xl bg-white border border-stone-300 p-4 sm:p-4 shadow-[0_20px_48px_rgba(28,18,12,0.22)] text-stone-900 text-left animate-fadeIn`}
+      } w-[320px] sm:w-[346px] lg:w-[var(--sanctum-hero-right-w,max(270px,calc((min(100vw,1420px)-84px)/3.75)))] xl:w-[var(--sanctum-hero-right-w,max(295px,calc((min(100vw,1420px)-88px)/3.85)))] lg:h-[var(--sanctum-hero-right-h,auto)] max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-96px)] overflow-y-auto flex flex-col rounded-xl bg-white border border-stone-300 p-4 sm:p-4 shadow-[0_20px_48px_rgba(28,18,12,0.22)] text-stone-900 text-left animate-fadeIn`}
     >
       {/* Header: Title & Month Navigation */}
       <div className="shrink-0 flex items-center justify-between border-b border-stone-200 pb-2.5">
@@ -649,8 +666,36 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
         </div>
       )}
 
+      {/* Liturgical Color Bars Key (Two Left-Aligned Rows Above Weather) */}
+      <div
+        className="shrink-0 mt-2 space-y-1 font-sans"
+        aria-label="Liturgical colors"
+      >
+        {LITURGICAL_BAR_KEY_ROWS.map((row, rowIndex) => (
+          <div
+            key={rowIndex}
+            className="flex flex-wrap items-center justify-start gap-x-3 gap-y-1"
+          >
+            {row.map((item) => (
+              <span
+                key={item.color}
+                title={LITURGICAL_COLORS_INFO[item.color].meaning}
+                className="inline-flex items-center gap-1 text-[10px] text-stone-500 leading-tight"
+              >
+                <span
+                  className={`w-3 h-0.5 rounded-full shrink-0 ${getColorBarClass(
+                    item.color
+                  )}`}
+                />
+                <span>{item.label}</span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+
       {/* Weather Summary */}
-      <div className="shrink-0 mt-2.5 pt-2.5 border-t border-stone-200 font-sans">
+      <div className="shrink-0 mt-2 pt-2 border-t border-stone-200 font-sans">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 min-w-0">
             {renderWeatherIcon(weather.weatherCode)}

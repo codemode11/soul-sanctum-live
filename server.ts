@@ -10784,6 +10784,9 @@ if ('serviceWorker' in navigator) {
     // and excluding large media downloads from chokidar watching so cold starts never time out.
     const vitePromise = import('vite').then(({ createServer: createViteServer }) =>
       createViteServer({
+        optimizeDeps: {
+          holdUntilCrawlEnd: false,
+        },
         server: {
           middlewareMode: true,
           ws: false,
