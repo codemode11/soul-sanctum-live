@@ -1,5 +1,16 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Sun,
+  CloudSun,
+  Cloud,
+  CloudFog,
+  CloudRain,
+  CloudLightning,
+  RefreshCw,
+  MapPin,
+} from 'lucide-react';
 import {
   getLiturgicalDayInfo,
   getLiturgicalMonth,
@@ -25,6 +36,55 @@ const ROSARY_MYSTERY_BY_WEEKDAY: Record<number, string> = {
   5: 'The Sorrowful Mysteries',
   6: 'The Joyful Mysteries',
 };
+
+interface CalendarWeatherCity {
+  id: string;
+  name: string;
+  lat: number;
+  lon: number;
+}
+
+const CALENDAR_WEATHER_CITIES: CalendarWeatherCity[] = [
+  { id: 'cebu', name: 'Cebu City', lat: 10.3157, lon: 123.8854 },
+  { id: 'vatican', name: 'Vatican City', lat: 41.9029, lon: 12.4534 },
+  { id: 'manila', name: 'Manila', lat: 14.5995, lon: 120.9842 },
+  { id: 'jerusalem', name: 'Jerusalem', lat: 31.7683, lon: 35.2137 },
+  { id: 'fatima', name: 'Fátima', lat: 39.6172, lon: -8.6521 },
+  { id: 'lourdes', name: 'Lourdes', lat: 43.0915, lon: -0.0457 },
+];
+
+const WEATHER_CITY_STORAGE_KEY = 'sanctum_calendar_weather_city_v1';
+const WEATHER_UNIT_STORAGE_KEY = 'sanctum_calendar_weather_unit_v1';
+
+interface CalendarWeatherState {
+  tempC: number | null;
+  highC: number | null;
+  lowC: number | null;
+  humidity: number | null;
+  windKmh: number | null;
+  weatherCode: number;
+  loading: boolean;
+  error: boolean;
+}
+
+function getWeatherConditionLabel(code: number): string {
+  if (code === 0) return 'Clear Sky';
+  if (code <= 3) return 'Partly Cloudy';
+  if (code <= 48) return 'Misty';
+  if (code <= 67) return 'Rain Showers';
+  if (code <= 82) return 'Showers';
+  return 'Thunderstorm';
+}
+
+function renderWeatherIcon(code: number) {
+  const iconClass = 'w-4 h-4 text-[#6B3E1E] shrink-0';
+  if (code === 0) return <Sun className={iconClass} />;
+  if (code <= 2) return <CloudSun className={iconClass} />;
+  if (code === 3) return <Cloud className={iconClass} />;
+  if (code <= 48) return <CloudFog className={iconClass} />;
+  if (code <= 82) return <CloudRain className={iconClass} />;
+  return <CloudLightning className={iconClass} />;
+}
 
 function getColorBarClass(color: LiturgicalColor): string {
   switch (color) {
@@ -158,6 +218,160 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
     selectedMonth ? selectedMonth - 1 : 0
   ); // 0-indexed
 
+  const [weatherCityId, setWeatherCityId] = useState<string>(() => {
+    try {
+      return localStorage.getItem(WEATHER_CITY_STORAGE_KEY) || 'cebu';
+    } catch {
+      return 'cebu';
+    }
+  });
+  const [customCoords, setCustomCoords] = useState<{
+    name: string;
+    lat: number;
+    lon: number;
+  } | null>(null);
+  const [useFahrenheit, setUseFahrenheit] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(WEATHER_UNIT_STORAGE_KEY) === 'F';
+    } catch {
+      return false;
+    }
+  });
+  const [weather, setWeather] = useState<CalendarWeatherState>({
+    tempC: null,
+    highC: null,
+    lowC: null,
+    humidity: null,
+    windKmh: null,
+    weatherCode: 1,
+    loading: false,
+    error: false,
+  });
+
+  const activeWeatherTarget =
+    weatherCityId === 'local' && customCoords
+      ? customCoords
+      : CALENDAR_WEATHER_CITIES.find((c) => c.id === weatherCityId) ||
+        CALENDAR_WEATHER_CITIES[0];
+
+  const fetchWeather = useCallback(async (lat: number, lon: number) => {
+    setWeather((prev) => ({ ...prev, loading: true, error: false }));
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Weather fetch failed');
+      const data = await res.json();
+      setWeather({
+        tempC:
+          typeof data.current?.temperature_2m === 'number'
+            ? Math.round(data.current.temperature_2m)
+            : null,
+        highC:
+          typeof data.daily?.temperature_2m_max?.[0] === 'number'
+            ? Math.round(data.daily.temperature_2m_max[0])
+            : null,
+        lowC:
+          typeof data.daily?.temperature_2m_min?.[0] === 'number'
+            ? Math.round(data.daily.temperature_2m_min[0])
+            : null,
+        humidity:
+          typeof data.current?.relative_humidity_2m === 'number'
+            ? Math.round(data.current.relative_humidity_2m)
+            : null,
+        windKmh:
+          typeof data.current?.wind_speed_10m === 'number'
+            ? Math.round(data.current.wind_speed_10m)
+            : null,
+        weatherCode: data.current?.weather_code ?? 1,
+        loading: false,
+        error: false,
+      });
+    } catch {
+      setWeather((prev) => ({ ...prev, loading: false, error: true }));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    fetchWeather(activeWeatherTarget.lat, activeWeatherTarget.lon);
+  }, [isOpen, activeWeatherTarget.lat, activeWeatherTarget.lon, fetchWeather]);
+
+  const handleSelectWeatherCity = (nextId: string) => {
+    setWeatherCityId(nextId);
+    if (nextId !== 'local') {
+      try {
+        localStorage.setItem(WEATHER_CITY_STORAGE_KEY, nextId);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+  };
+
+  const handleToggleUnit = () => {
+    setUseFahrenheit((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(WEATHER_UNIT_STORAGE_KEY, next ? 'F' : 'C');
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const handleLocateWeather = () => {
+    if (!navigator.geolocation) return;
+    setWeather((prev) => ({ ...prev, loading: true, error: false }));
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = Number(pos.coords.latitude.toFixed(4));
+        const lon = Number(pos.coords.longitude.toFixed(4));
+        setCustomCoords({ name: 'Local Weather', lat, lon });
+        setWeatherCityId('local');
+      },
+      () => {
+        setWeather((prev) => ({ ...prev, loading: false }));
+      },
+      { timeout: 8000 }
+    );
+  };
+
+  const formatTemp = (c: number | null) => {
+    if (c === null) return '—';
+    return useFahrenheit ? `${Math.round((c * 9) / 5 + 32)}°F` : `${c}°C`;
+  };
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const syncHeroRightWidth = () => {
+      if (window.innerWidth < 1024) {
+        document.documentElement.style.removeProperty('--sanctum-hero-right-w');
+        return;
+      }
+      const heroRightNav = document.querySelector<HTMLElement>(
+        'nav[aria-label="Other Articles"]'
+      );
+      if (heroRightNav) {
+        const rect = heroRightNav.getBoundingClientRect();
+        if (rect.width >= 240) {
+          document.documentElement.style.setProperty(
+            '--sanctum-hero-right-w',
+            `${Math.round(rect.width)}px`
+          );
+          return;
+        }
+      }
+      document.documentElement.style.removeProperty('--sanctum-hero-right-w');
+    };
+
+    syncHeroRightWidth();
+    window.addEventListener('resize', syncHeroRightWidth);
+    return () => {
+      window.removeEventListener('resize', syncHeroRightWidth);
+      document.documentElement.style.removeProperty('--sanctum-hero-right-w');
+    };
+  }, [isOpen]);
+
   useEffect(() => {
     if (selectedDateStr) {
       const [y, m] = selectedDateStr.split('-').map(Number);
@@ -255,7 +469,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
       onMouseDown={(e) => e.stopPropagation()}
       className={`absolute top-full mt-2 z-50 ${
         align === 'left' ? 'left-0 right-auto' : 'right-0 left-auto'
-      } w-[320px] sm:w-[356px] max-w-[calc(100vw-1.5rem)] rounded-2xl bg-white border border-stone-300 p-5 sm:p-6 shadow-[0_20px_48px_rgba(28,18,12,0.22)] text-stone-900 text-left animate-fadeIn`}
+      } w-[320px] sm:w-[346px] lg:w-[var(--sanctum-hero-right-w,max(270px,calc((min(100vw,1420px)-84px)/3.75)))] xl:w-[var(--sanctum-hero-right-w,max(295px,calc((min(100vw,1420px)-88px)/3.85)))] max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-110px)] overflow-y-auto rounded-2xl bg-white border border-stone-300 p-4 sm:p-5 shadow-[0_20px_48px_rgba(28,18,12,0.22)] text-stone-900 text-left animate-fadeIn`}
     >
       {/* Header: Title & Month Navigation */}
       <div className="flex items-center justify-between border-b border-stone-200 pb-3">
@@ -369,6 +583,90 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
           </div>
         </div>
       )}
+
+      {/* Weather Summary */}
+      <div className="mt-3 pt-3 border-t border-stone-200 font-sans">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            {renderWeatherIcon(weather.weatherCode)}
+            <select
+              aria-label="Select weather city"
+              value={weatherCityId}
+              onChange={(e) => handleSelectWeatherCity(e.target.value)}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-transparent text-xs font-semibold text-stone-900 focus:outline-none cursor-pointer truncate max-w-[125px]"
+            >
+              {customCoords && (
+                <option value="local">{customCoords.name}</option>
+              )}
+              {CALENDAR_WEATHER_CITIES.map((city) => (
+                <option key={city.id} value={city.id}>
+                  {city.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex items-center gap-1 shrink-0">
+            <span className="text-sm font-bold tabular-nums text-stone-900 mr-0.5">
+              {weather.loading && weather.tempC === null
+                ? '…'
+                : formatTemp(weather.tempC)}
+            </span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleToggleUnit();
+              }}
+              className="px-1.5 py-0.5 rounded border border-stone-200 bg-[#FBF9F5] text-[10px] font-semibold text-stone-700 hover:bg-stone-100 cursor-pointer transition-colors"
+              title="Switch °C / °F"
+            >
+              {useFahrenheit ? '°F' : '°C'}
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleLocateWeather();
+              }}
+              className="p-1 rounded border border-stone-200 bg-[#FBF9F5] text-stone-600 hover:bg-stone-100 hover:text-stone-900 cursor-pointer transition-colors"
+              aria-label="Use my location"
+              title="Use my location"
+            >
+              <MapPin className="w-3 h-3" />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                fetchWeather(activeWeatherTarget.lat, activeWeatherTarget.lon);
+              }}
+              className="p-1 rounded border border-stone-200 bg-[#FBF9F5] text-stone-600 hover:bg-stone-100 hover:text-stone-900 cursor-pointer transition-colors"
+              aria-label="Refresh weather"
+              title="Refresh weather"
+            >
+              <RefreshCw
+                className={`w-3 h-3 ${weather.loading ? 'animate-spin' : ''}`}
+              />
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-stone-600 tabular-nums">
+          <span className="truncate">
+            {weather.error
+              ? 'Weather unavailable'
+              : getWeatherConditionLabel(weather.weatherCode)}
+          </span>
+          <span className="shrink-0 text-stone-500">
+            {weather.highC !== null && weather.lowC !== null
+              ? `H:${formatTemp(weather.highC)} L:${formatTemp(weather.lowC)}`
+              : ''}
+            {weather.humidity !== null ? ` · ${weather.humidity}%` : ''}
+          </span>
+        </div>
+      </div>
     </div>
   );
 };
