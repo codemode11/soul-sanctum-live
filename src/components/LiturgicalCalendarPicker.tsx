@@ -343,32 +343,95 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
 
   useEffect(() => {
     if (!isOpen) return;
-    const syncHeroRightWidth = () => {
+
+    const clearHeroRightVars = () => {
+      document.documentElement.style.removeProperty('--sanctum-hero-right-w');
+      document.documentElement.style.removeProperty('--sanctum-hero-right-h');
+      document.documentElement.style.removeProperty('--sanctum-hero-right-top');
+      document.documentElement.style.removeProperty('--sanctum-hero-right-right');
+    };
+
+    const syncHeroRightBounds = () => {
+      const container = containerRef.current;
+      // Only let the visible popover instance measure & set desktop overlay bounds
+      if (!container || container.offsetParent === null) return;
+
       if (window.innerWidth < 1024) {
-        document.documentElement.style.removeProperty('--sanctum-hero-right-w');
+        clearHeroRightVars();
         return;
       }
+
       const heroRightNav = document.querySelector<HTMLElement>(
         'nav[aria-label="Other Articles"]'
       );
-      if (heroRightNav) {
-        const rect = heroRightNav.getBoundingClientRect();
-        if (rect.width >= 240) {
+      if (!heroRightNav) {
+        clearHeroRightVars();
+        return;
+      }
+
+      const navRect = heroRightNav.getBoundingClientRect();
+      const articles = heroRightNav.querySelectorAll<HTMLElement>(
+        ':scope > button, :scope > article'
+      );
+
+      if (navRect.width >= 240) {
+        document.documentElement.style.setProperty(
+          '--sanctum-hero-right-w',
+          `${Math.round(navRect.width)}px`
+        );
+      } else {
+        document.documentElement.style.removeProperty('--sanctum-hero-right-w');
+      }
+
+      if (articles.length >= 2) {
+        const firstRect = articles[0].getBoundingClientRect();
+        const secondRect = articles[1].getBoundingClientRect();
+        const parentEl = container.offsetParent as HTMLElement;
+        const parentRect = parentEl.getBoundingClientRect();
+        const twoArticleHeight = Math.round(secondRect.bottom - firstRect.top);
+
+        if (twoArticleHeight >= 300) {
           document.documentElement.style.setProperty(
-            '--sanctum-hero-right-w',
-            `${Math.round(rect.width)}px`
+            '--sanctum-hero-right-h',
+            `${twoArticleHeight}px`
+          );
+          document.documentElement.style.setProperty(
+            '--sanctum-hero-right-top',
+            `${Math.round(firstRect.top - parentRect.top)}px`
+          );
+          document.documentElement.style.setProperty(
+            '--sanctum-hero-right-right',
+            `${Math.round(parentRect.right - navRect.right)}px`
           );
           return;
         }
       }
-      document.documentElement.style.removeProperty('--sanctum-hero-right-w');
+
+      document.documentElement.style.removeProperty('--sanctum-hero-right-h');
+      document.documentElement.style.removeProperty('--sanctum-hero-right-top');
+      document.documentElement.style.removeProperty('--sanctum-hero-right-right');
     };
 
-    syncHeroRightWidth();
-    window.addEventListener('resize', syncHeroRightWidth);
+    syncHeroRightBounds();
+    const rafId = window.requestAnimationFrame(syncHeroRightBounds);
+    window.addEventListener('resize', syncHeroRightBounds);
+
+    const heroRightNav = document.querySelector<HTMLElement>(
+      'nav[aria-label="Other Articles"]'
+    );
+    const resizeObserver =
+      heroRightNav && typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(syncHeroRightBounds)
+        : null;
+    if (resizeObserver && heroRightNav) {
+      resizeObserver.observe(heroRightNav);
+    }
+
     return () => {
-      window.removeEventListener('resize', syncHeroRightWidth);
-      document.documentElement.style.removeProperty('--sanctum-hero-right-w');
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', syncHeroRightBounds);
+      resizeObserver?.disconnect();
+      clearHeroRightVars();
     };
   }, [isOpen]);
 
@@ -467,14 +530,16 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
       ref={containerRef}
       data-liturgical-calendar-popover="true"
       onMouseDown={(e) => e.stopPropagation()}
-      className={`absolute top-full mt-2 z-50 ${
-        align === 'left' ? 'left-0 right-auto' : 'right-0 left-auto'
-      } w-[320px] sm:w-[346px] lg:w-[var(--sanctum-hero-right-w,max(270px,calc((min(100vw,1420px)-84px)/3.75)))] xl:w-[var(--sanctum-hero-right-w,max(295px,calc((min(100vw,1420px)-88px)/3.85)))] max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-110px)] overflow-y-auto rounded-2xl bg-white border border-stone-300 p-4 sm:p-5 shadow-[0_20px_48px_rgba(28,18,12,0.22)] text-stone-900 text-left animate-fadeIn`}
+      className={`absolute top-full mt-2 lg:mt-0 lg:top-[var(--sanctum-hero-right-top,calc(100%+0.5rem))] z-50 ${
+        align === 'left'
+          ? 'left-0 right-auto'
+          : 'right-0 lg:right-[var(--sanctum-hero-right-right,0px)] left-auto'
+      } w-[320px] sm:w-[346px] lg:w-[var(--sanctum-hero-right-w,max(270px,calc((min(100vw,1420px)-84px)/3.75)))] xl:w-[var(--sanctum-hero-right-w,max(295px,calc((min(100vw,1420px)-88px)/3.85)))] lg:h-[var(--sanctum-hero-right-h,auto)] max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-96px)] overflow-y-auto flex flex-col rounded-2xl bg-white border border-stone-300 p-4 sm:p-4 shadow-[0_20px_48px_rgba(28,18,12,0.22)] text-stone-900 text-left animate-fadeIn`}
     >
       {/* Header: Title & Month Navigation */}
-      <div className="flex items-center justify-between border-b border-stone-200 pb-3">
+      <div className="shrink-0 flex items-center justify-between border-b border-stone-200 pb-2.5">
         <div>
-          <h3 className="font-serif text-2xl font-bold text-stone-900 leading-tight">
+          <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 leading-tight">
             Catholic Calendar
           </h3>
         </div>
@@ -501,12 +566,12 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
       </div>
 
       {/* Month Row */}
-      <div className="flex items-center justify-between py-3 text-sm font-semibold text-stone-800 font-sans">
+      <div className="shrink-0 flex items-center justify-between py-2 text-sm font-semibold text-stone-800 font-sans">
         <span>{monthName}</span>
       </div>
 
       {/* Days of Week Header */}
-      <div className="grid grid-cols-7 gap-1 text-center text-xs font-medium text-stone-500 pb-2 font-sans">
+      <div className="shrink-0 grid grid-cols-7 gap-1 text-center text-xs font-medium text-stone-500 pb-1.5 font-sans">
         <span>Su</span>
         <span>Mo</span>
         <span>Tu</span>
@@ -517,9 +582,9 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
       </div>
 
       {/* Days Matrix */}
-      <div className="grid grid-cols-7 gap-1 font-sans tabular-nums text-xs">
+      <div className="grid grid-cols-7 gap-1 lg:flex-1 lg:min-h-0 lg:auto-rows-fr font-sans tabular-nums text-xs">
         {Array.from({ length: firstDayOfWeek }).map((_, i) => (
-          <div key={`empty-${i}`} className="h-9" />
+          <div key={`empty-${i}`} className="h-9 lg:h-full lg:min-h-[28px]" />
         ))}
 
         {Array.from({ length: daysInMonth }).map((_, index) => {
@@ -542,7 +607,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
                 e.stopPropagation();
                 onSelectDate(dateStr);
               }}
-              className={`h-9 flex flex-col items-center justify-center rounded-lg border transition-colors cursor-pointer ${
+              className={`h-9 lg:h-full lg:min-h-[28px] flex flex-col items-center justify-center rounded-lg border transition-colors cursor-pointer ${
                 isSelected
                   ? 'bg-[#4A2A17] text-white border-[#4A2A17] font-semibold'
                   : isToday
@@ -568,7 +633,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
 
       {/* Selected Day & Holy Rosary Summary */}
       {selectedDayInfo && (
-        <div className="mt-4 pt-3 border-t border-stone-200 text-xs text-stone-600 space-y-1 font-sans">
+        <div className="shrink-0 mt-2.5 pt-2.5 border-t border-stone-200 text-xs text-stone-600 space-y-1 font-sans">
           <div>
             <strong className="text-stone-900">Date Selected:</strong>{' '}
             {getSelectedCommemoration(
@@ -585,7 +650,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
       )}
 
       {/* Weather Summary */}
-      <div className="mt-3 pt-3 border-t border-stone-200 font-sans">
+      <div className="shrink-0 mt-2.5 pt-2.5 border-t border-stone-200 font-sans">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 min-w-0">
             {renderWeatherIcon(weather.weatherCode)}
