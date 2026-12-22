@@ -2107,6 +2107,45 @@ app.get('/soul-sanctum', (_req, res) => {
 });
 
 registerStandaloneReelRoutes({
+  slug: 'soul-sanctum-christmas-edition-reel',
+  mp4Name: 'soul-sanctum-christmas-edition-reel.mp4',
+  posterName: 'soul-sanctum-christmas-edition-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Christmas-Edition-Showcase-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Christmas-Edition-Showcase-Cover.jpg',
+  pageTitle: 'Soul Sanctum — Christmas Edition Showcase Reel | New & Enhanced Features',
+  eyebrow: 'Soul Sanctum Showcase Reel • Christmas Edition • Vertical 9:16 HD (1080×1920)',
+  heading: 'Soul Sanctum: Christmas Edition (New & Enhanced)',
+  summaryHtml: 'Christmas Edition narrated tour of the newly refreshed <strong>Soul Sanctum</strong> website (<strong>https://soul-sanctum.vercel.app</strong>)—highlighting the new layout, the new Catholic Calendar with live Weather widget, seven muted backgrounds for calm prayer and study, the customizable Daily Dashboard grouping fourteen spiritually uplifting widgets, and forty enhanced Catholic tools, set to J. S. Bach’s <strong><em>Jesu, Joy of Man’s Desiring</em></strong>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 34s • 8.2 MB)',
+  ver: 1,
+  caption: `Soul Sanctum — Christmas Edition (New & Enhanced)
+Visit today: https://soul-sanctum.vercel.app
+
+This Christmas season, step into a newly refreshed Soul Sanctum—your calm, ad-free Catholic sanctuary online, updated every single day with the Liturgy, Scripture, Sacred Art, and the living life of the Church.
+
+What’s New & Enhanced:
+• A New Layout — Cleaner editorial hierarchy, carved Soul Sanctum masthead, and effortless desktop & mobile prayer views
+• New Catholic Calendar with a Live Weather Widget — Jump to any feast day, view the commemorated saint, Rosary mysteries, seasonal liturgical color guide, and live local weather (°C/°F)
+• Choice of 7 Muted Backgrounds — Midnight Indigo, Espresso Umber, Warm Parchment, Dark Blue, Cardinal Burgundy, and Light Limestone frosted palettes designed to help you focus on prayer and study
+• New Customizable Daily Dashboard — Fourteen spiritually uplifting widgets grouped together: Mass Readings audio, Live EWTN & 24/7 Perpetual Adoration, Patristic Bible Commentary, Divine Office, Saint of the Day, Chaplet & Holy Rosary, Catholic Radio, Holy Mass Live, Vatican News, Catholic Articles Reader, Magisterium AI, Medjugorje Messages & Glossary
+• 40 Integrated Catholic Tools — Five 73-book Catholic Bibles, Eucharistic Miracles, Sacred Art Gallery, 14 Virtual Pilgrimages, Prayer Wall & Daily Habit Checklist
+
+Visit Soul Sanctum today: https://soul-sanctum.vercel.app
+
+Music: J. S. Bach — Jesu, Joy of Man’s Desiring
+
+#SoulSanctum #ChristmasEdition #CatholicWebsite #DailyLiturgy #CatholicDashboard #PrayWithoutCeasing #MassReadings #HolyRosary #CatholicPrayer`,
+});
+
+app.get('/soul-sanctum-christmas-reel', (_req, res) => {
+  res.redirect(302, '/soul-sanctum-christmas-edition-reel');
+});
+
+app.get('/soul-sanctum-christmas', (_req, res) => {
+  res.redirect(302, '/soul-sanctum-christmas-edition-reel');
+});
+
+registerStandaloneReelRoutes({
   slug: 'what-god-has-prepared-reel',
   mp4Name: 'what-god-has-prepared-reel.mp4',
   posterName: 'what-god-has-prepared-poster.jpg',
@@ -5541,8 +5580,70 @@ app.get('/sant-joan-reel', (_req, res) => {
   res.redirect(302, '/st-joan-de-les-abadesses-eucharistic-miracle-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'montserrat-eucharistic-miracle-reel',
+  mp4Name: 'montserrat-eucharistic-miracle-reel.mp4',
+  posterName: 'montserrat-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Montserrat-1657-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Montserrat-1657-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Montserrat (1657) — The Three Masses That Freed a Soul | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Montserrat (1657)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>W. A. Mozart’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>bespoke Caravaggio-style sacred oil paintings</strong>—recounting 1657 at the Benedictine Abbey of Montserrat in Catalonia, when three Holy Masses offered by Abbot Millán de Mirando visibly delivered a grieving daughter’s deceased father from purgatorial flames into snow-white heavenly glory, confirmed when a linen cloth held near the unseen fire burst into flame, and closing with the prominent <strong>Soul Sanctum</strong> gold masthead prayer frame.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 38s • 5.4 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Montserrat, Spain (1657) — The Three Masses That Freed a Soul
+
+High in the mountains of Catalonia in 1657, a weeping young woman and her widowed mother knelt before Benedictine Abbot Millán de Mirando at the Monastery of Our Lady of Montserrat, begging him to celebrate three Holy Masses for her deceased father’s soul.
+
+During the first Mass, she beheld her father amid frightening purgatorial flames beside the altar—and when asked to verify her vision, a white linen cloth held near the unseen fire instantly scorched and burst into flame. At the second Mass he stood relieved beside the deacon, and at the third he appeared clothed in dazzling snow-white robes and ascended into heaven, solemnly documented by the Benedictine General and the Bishop of Astorga.
+
+Closing Prayer:
+Lord Jesus Christ, by the saving grace of every Holy Mass, bring peace to the souls in purgatory and draw our hearts closer to Your altar. Amen.
+
+Music: W. A. Mozart — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #Montserrat #Catalonia #Spain #HolyMass #Purgatory #AveVerumCorpus #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/montserrat-reel', (_req, res) => {
+  res.redirect(302, '/montserrat-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'onil-eucharistic-miracle-reel',
+  mp4Name: 'onil-eucharistic-miracle-reel.mp4',
+  posterName: 'onil-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Onil-1824-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Onil-1824-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Onil (1824) — The Incorrupt Hosts Found in the Field | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Onil (1824)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>César Franck’s <em>Panis Angelicus</em></strong> and illustrated with <strong>bespoke Caravaggio-style sacred oil paintings</strong>—recounting November 1824 in Alicante, Spain, when consecrated Hosts stolen from St. James the Apostle parish were discovered spotless and intact by Teresa Carbonell in a green field in Tibi twenty-three days later, carried home in triumphal procession, canonically verified uncorrupted 119 years later, and closing with the prominent <strong>Soul Sanctum</strong> gold masthead prayer frame.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 51s • 6.4 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Onil, Spain (1824) — The Incorrupt Hosts Found in the Field
+
+On the night of November 5, 1824, a former altar boy broke into the parish church of St. James the Apostle in Onil, Spain, forced open the tabernacle, and stole the silver pyx containing the consecrated Hosts—refusing even after his arrest in Alicante to reveal where he had abandoned Our Lord.
+
+Twenty-three days later, at dawn on November 28, 1824, Teresa Carbonell discovered the silver pyx nestled in a green meadow near Tibi, its consecrated Hosts spotless and untouched by dampness or decay. Returned to Onil in grand candlelit procession and canonically verified completely incorrupt 119 years later in 1943, the miraculous Host remains venerated in St. James parish church to this day.
+
+Closing Prayer:
+Lord Jesus Christ, who kept Your Sacred Hosts spotless in the open fields of Onil, shield our faith from every darkness and dwell forever within our hearts. Amen.
+
+Music: César Franck — Panis Angelicus
+
+#EucharisticMiraclesOfTheWorld #Onil #Alicante #Spain #IncorruptHost #PanisAngelicus #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/onil-reel', (_req, res) => {
+  res.redirect(302, '/onil-eucharistic-miracle-reel');
+});
+
 app.get('/eucharistic-miracles-reels', (_req, res) => {
   const allItems = [
+    { slug: 'onil-eucharistic-miracle-reel', title: 'Onil, Spain (1824)', sub: 'The Incorrupt Hosts Found in the Field • Franck Panis Angelicus', poster: '/downloads/onil-eucharistic-miracle-poster.jpg?v=1', mp4File: 'onil-eucharistic-miracle-reel.mp4', meta: '1m 51s • 6.4 MB' },
+    { slug: 'montserrat-eucharistic-miracle-reel', title: 'Montserrat, Spain (1657)', sub: 'The Three Masses That Freed a Soul • Mozart Ave Verum Corpus', poster: '/downloads/montserrat-eucharistic-miracle-poster.jpg?v=1', mp4File: 'montserrat-eucharistic-miracle-reel.mp4', meta: '1m 38s • 5.4 MB' },
     { slug: 'st-joan-de-les-abadesses-eucharistic-miracle-reel', title: 'St. Joan de les Abadesses, Spain (1251–1426)', sub: 'Santíssim Misteri • Host Preserved 175 Years • Byrd Ave Verum Corpus', poster: '/downloads/st-joan-de-les-abadesses-eucharistic-miracle-poster.jpg?v=1', mp4File: 'st-joan-de-les-abadesses-eucharistic-miracle-reel.mp4', meta: '3m 30s • 12.6 MB' },
     { slug: 'san-mauro-la-bruca-eucharistic-miracle-reel', title: 'San Mauro La Bruca, Italy (1969)', sub: 'The Incorrupt Hosts on the Village Road • Mozart Ave Verum Corpus', poster: '/downloads/san-mauro-la-bruca-eucharistic-miracle-poster.jpg?v=2', mp4File: 'san-mauro-la-bruca-eucharistic-miracle-reel.mp4', meta: '1m 41s • 6.3 MB' },
     { slug: 'silla-eucharistic-miracle-reel', title: 'Silla, Spain (1907)', sub: 'The Hosts Sheltered in the Stone Wall • Franck Panis Angelicus', poster: '/downloads/silla-eucharistic-miracle-poster.jpg?v=2', mp4File: 'silla-eucharistic-miracle-reel.mp4', meta: '1m 34s • 6.2 MB' },

@@ -181,7 +181,7 @@ export const Header: React.FC<HeaderProps> = ({
               : 'text-white hover:text-amber-200 [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.85))]'
           }`}
         >
-          <span className="font-serif font-semibold text-[12.6px] sm:text-[13.65px] whitespace-nowrap leading-none">
+          <span className="font-sans font-normal text-xs whitespace-nowrap leading-none">
             <span className="sm:hidden">{formattedCompactDate}</span>
             <span className="hidden sm:inline">{formattedDate}</span>
           </span>
@@ -259,11 +259,11 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
 
               <div className="inline-flex flex-col items-center px-4 py-2 rounded-xl bg-black/20 backdrop-blur-[2px] border border-amber-400/25 space-y-0.5">
-                <span className="font-semibold text-white tracking-wide text-xs sm:text-sm drop-shadow-sm font-serif">
+                <span className="font-normal text-white tracking-wide text-xs drop-shadow-sm font-sans">
                   {mainTitlePart}
                 </span>
                 {memorialPart && (
-                  <span className="text-xs sm:text-sm text-white font-semibold not-italic font-serif drop-shadow-sm">
+                  <span className="text-xs text-white font-normal not-italic font-sans drop-shadow-sm">
                     {memorialPart}
                   </span>
                 )}
@@ -291,7 +291,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <p className="text-xs sm:text-sm font-serif text-amber-100/95">
                   {mottoText} <span className="text-[#D4AF37] font-semibold">• {mottoCitation}</span>
                 </p>
-                <p className="text-xs sm:text-sm font-serif text-white font-semibold not-italic mt-0.5">
+                <p className="text-xs font-sans text-white font-normal not-italic mt-0.5">
                   {liturgicalTitle}
                 </p>
               </div>
@@ -312,7 +312,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Mobile Top Row (< md): Liturgical Day on Left, Calendar Date on Right */}
             <div className="w-full flex items-center justify-between gap-3 md:hidden">
               <div className="flex flex-col items-start text-left min-w-0">
-                <span className={`font-serif font-semibold text-[12.6px] leading-tight ${
+                <span className={`font-sans font-normal text-xs leading-tight ${
                   isLightEditorialMasthead
                     ? 'text-[#7A5D47]'
                     : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
@@ -320,7 +320,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {mainTitlePart}
                 </span>
                 {memorialPart && (
-                  <span className={`font-serif font-semibold not-italic text-[12.6px] leading-tight ${
+                  <span className={`font-sans font-normal not-italic text-xs leading-tight ${
                     isLightEditorialMasthead
                       ? 'text-[#7A5D47]'
                       : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
@@ -336,7 +336,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* Left Zone (Desktop): Daily Liturgical Title (Level with the Bible Verse Row) */}
             <div className="hidden md:flex flex-col items-start gap-0.5 text-left md:row-start-1 md:col-start-1 md:justify-self-start md:self-end min-w-0">
-              <span className={`font-serif font-semibold text-[13.65px] leading-tight ${
+              <span className={`font-sans font-normal text-xs leading-tight ${
                 isLightEditorialMasthead
                   ? 'text-[#7A5D47]'
                   : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
@@ -344,7 +344,7 @@ export const Header: React.FC<HeaderProps> = ({
                 {mainTitlePart}
               </span>
               {memorialPart && (
-                <span className={`font-serif font-semibold not-italic text-[13.65px] leading-tight ${
+                <span className={`font-sans font-normal not-italic text-xs leading-tight ${
                   isLightEditorialMasthead
                     ? 'text-[#7A5D47]'
                     : 'text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.9))]'
