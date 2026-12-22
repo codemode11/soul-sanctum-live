@@ -2931,7 +2931,7 @@ export function getLiturgicalDayInfo(year: number, monthIndex0: number, day: num
       rank = 'Weekday';
       color = 'violet';
       if (monthIndex0 === 11 && day >= 17) {
-        title = `Late Advent Weekday (December ${day} — "O Antiphons")`;
+        title = 'Advent Weekday ("O Antiphons")';
       } else {
         title = `${dayOfWeekStr} of the ${ordWeek} Week of Advent`;
       }

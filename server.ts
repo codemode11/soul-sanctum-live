@@ -5640,8 +5640,70 @@ app.get('/onil-reel', (_req, res) => {
   res.redirect(302, '/onil-eucharistic-miracle-reel');
 });
 
+registerStandaloneReelRoutes({
+  slug: 'liege-eucharistic-miracle-reel',
+  mp4Name: 'liege-eucharistic-miracle-reel.mp4',
+  posterName: 'liege-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Liege-1246-Corpus-Christi-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Liege-1246-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Liège (1246–1264) — The Vision That Gave the World Corpus Christi | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Liège (1246–1264)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>St. Thomas Aquinas’s <em>Pange Lingua</em></strong> and illustrated with <strong>bespoke Caravaggio-style sacred oil paintings</strong>—recounting the mystical vision of Saint Juliana of Cornillon in Belgium, the dark notch upon a radiant full moon symbolizing the Church’s missing feast of the Eucharist, Bishop Robert of Thourotte’s 1246 institution, Pope Urban IV’s universal bull <em>Transiturus de hoc mundo</em> (1264), and St. Thomas Aquinas’s immortal Corpus Christi liturgy.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 2m 02s • 8.3 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Liège, Belgium (1246–1264) — The Vision That Gave the World Corpus Christi
+
+Inside the quiet Augustinian abbey of Mont-Cornillon near Liège, young Saint Juliana repeatedly beheld a mystical vision whenever she knelt before the Blessed Sacrament: a radiant full moon marked by a single dark notch. Christ revealed that the shining moon represented the liturgical year of the Church, and the dark spot signified the absence of a solemn feast dedicated solely to the Most Holy Eucharist.
+
+Guided by Bishop Robert of Thourotte—who instituted the feast in 1246 (first celebrated June 5, 1249)—and Archdeacon Jacques Panteléon, who later became Pope Urban IV and promulgated the papal bull Transiturus de hoc mundo in 1264, Corpus Christi entered the universal calendar of the Church, crowned by the timeless Office and hymns (Pange Lingua, Tantum Ergo, O Salutaris Hostia) composed by Saint Thomas Aquinas.
+
+Closing Prayer:
+Lord Jesus Christ, Who called Saint Juliana of Liège to kindle the whole world's love for Your Real Presence in the Blessed Sacrament, illuminate our hearts with unwavering faith and draw us ever closer to the Altar of Your grace. Amen.
+
+Music: Traditional Chant — Pange Lingua Gloriosi
+
+#EucharisticMiraclesOfTheWorld #Liege #Belgium #CorpusChristi #StJulianaOfCornillon #StThomasAquinas #PangeLingua #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/liege-reel', (_req, res) => {
+  res.redirect(302, '/liege-eucharistic-miracle-reel');
+});
+
+registerStandaloneReelRoutes({
+  slug: 'benningen-eucharistic-miracle-reel',
+  mp4Name: 'benningen-eucharistic-miracle-reel.mp4',
+  posterName: 'benningen-eucharistic-miracle-poster.jpg',
+  downloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Benningen-1216-Reel.mp4',
+  posterDownloadFilename: 'Soul-Sanctum-Eucharistic-Miracle-of-Benningen-1216-Cover.jpg',
+  pageTitle: 'The Eucharistic Miracle of Benningen (1216) — The Bleeding Host Between the Millstones | Soul Sanctum',
+  eyebrow: 'The Eucharistic Miracles of the World • Vertical 9:16 HD (1080×1920)',
+  heading: 'The Eucharistic Miracle of Benningen (1216)',
+  summaryHtml: 'Contemplative documentary from <em>The Eucharistic Miracles of the World</em> underscored by <strong>William Byrd’s <em>Ave Verum Corpus</em></strong> and illustrated with <strong>bespoke Caravaggio-style sacred oil paintings</strong>—recounting the 1216 Bavarian miracle in Benningen, where a consecrated Host stolen during a bitter feud between two millers bled profusely from between heavy granite millstones on the Feast of St. Gregory, bringing the guilty miller to public repentance and inspiring Bishop Friedrich of Augsburg and the historic <em>Riedkapelle zum Hochwürdigen Gut</em>.',
+  mp4Label: 'Download Reel MP4 (1080×1920 • 1m 46s • 8.0 MB)',
+  ver: 1,
+  caption: `The Eucharistic Miracle of Benningen, Germany (1216) — The Bleeding Host Between the Millstones
+
+In the Bavarian village of Benningen in 1216, a bitter feud between two local millers drove one of them to a terrible sacrilege: after receiving Holy Communion at Mass, he secretly removed the consecrated Host and hid it between the heavy granite millstones of his rival's mill to frame him.
+
+On the Feast of Saint Gregory, fresh crimson Blood poured forth so profusely from between the stones that the miracle could not be concealed. Overwhelmed with remorse, the guilty miller fell to his knees and publicly confessed before the entire village and clergy. Investigated by Bishop Friedrich of Augsburg—who enshrined the Host in St. Martin's Church in Memmingen—the miracle inspired the construction of the Riedkapelle zum Hochwürdigen Gut in 1221, where restored ceiling frescoes by Johann Friedrich Sichelbein still recount the miracle today.
+
+Closing Prayer:
+Lord Jesus Christ, Whose Precious Blood poured forth from the humble Host at Benningen to turn bitter hatred into humble repentance, cleanse our hearts of all resentment and teach us to adore You in the Blessed Sacrament with sorrowful love and peace. Amen.
+
+Music: William Byrd — Ave Verum Corpus
+
+#EucharisticMiraclesOfTheWorld #Benningen #Bavaria #Germany #BleedingHost #AveVerumCorpus #EucharisticMiracle #RealPresence #StCarloAcutis #CatholicDocumentary #SoulSanctum`,
+});
+
+app.get('/benningen-reel', (_req, res) => {
+  res.redirect(302, '/benningen-eucharistic-miracle-reel');
+});
+
 app.get('/eucharistic-miracles-reels', (_req, res) => {
   const allItems = [
+    { slug: 'benningen-eucharistic-miracle-reel', title: 'Benningen, Germany (1216)', sub: 'The Bleeding Host Between the Millstones • Byrd Ave Verum Corpus', poster: '/downloads/benningen-eucharistic-miracle-poster.jpg?v=1', mp4File: 'benningen-eucharistic-miracle-reel.mp4', meta: '1m 46s • 8.0 MB' },
+    { slug: 'liege-eucharistic-miracle-reel', title: 'Liège, Belgium (1246–1264)', sub: 'The Vision That Gave the World Corpus Christi • Pange Lingua', poster: '/downloads/liege-eucharistic-miracle-poster.jpg?v=1', mp4File: 'liege-eucharistic-miracle-reel.mp4', meta: '2m 02s • 8.3 MB' },
     { slug: 'onil-eucharistic-miracle-reel', title: 'Onil, Spain (1824)', sub: 'The Incorrupt Hosts Found in the Field • Franck Panis Angelicus', poster: '/downloads/onil-eucharistic-miracle-poster.jpg?v=1', mp4File: 'onil-eucharistic-miracle-reel.mp4', meta: '1m 51s • 6.4 MB' },
     { slug: 'montserrat-eucharistic-miracle-reel', title: 'Montserrat, Spain (1657)', sub: 'The Three Masses That Freed a Soul • Mozart Ave Verum Corpus', poster: '/downloads/montserrat-eucharistic-miracle-poster.jpg?v=1', mp4File: 'montserrat-eucharistic-miracle-reel.mp4', meta: '1m 38s • 5.4 MB' },
     { slug: 'st-joan-de-les-abadesses-eucharistic-miracle-reel', title: 'St. Joan de les Abadesses, Spain (1251–1426)', sub: 'Santíssim Misteri • Host Preserved 175 Years • Byrd Ave Verum Corpus', poster: '/downloads/st-joan-de-les-abadesses-eucharistic-miracle-poster.jpg?v=1', mp4File: 'st-joan-de-les-abadesses-eucharistic-miracle-reel.mp4', meta: '3m 30s • 12.6 MB' },

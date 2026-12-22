@@ -36,7 +36,7 @@ async function synthChunk(text, outPath) {
     let tts = null;
     try {
       tts = new MsEdgeTTS();
-      await tts.setMetadata('en-US-AndrewMultilingualNeural', OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3);
+      await tts.setMetadata('en-US-AndrewNeural', OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3);
       const { audioStream } = tts.toStream(text, { rate: '-10%', pitch: '-2Hz' });
       const chunks = [];
       await new Promise((resolve, reject) => {
@@ -66,7 +66,13 @@ async function synthChunk(text, outPath) {
 async function synthTTS(text, outPath) {
   const spokenText = text
     .replace(/\bBlessed(?=\s+(?:Sacrament|Virgin|Mother|Trinity|Host|Altar|Eucharist|Carlo|Fulton|Mary|Body|Blood))/gi, 'blessid')
-    .replace(/\bBruges\b/g, 'Brouge');
+    .replace(/\bBruges\b/g, 'Brouge')
+    .replace(/\bLiège\b/g, 'Lee-ezh')
+    .replace(/\bPanteléon\b/g, 'Pahn-tay-lay-ohn')
+    .replace(/\bThourotte\b/g, 'Too-rote')
+    .replace(/\bTransiturus de hoc mundo\b/g, 'Trahn-see-too-roos day hoke moon-doh')
+    .replace(/\bRiedkapelle zum Hochwürdigen Gut\b/g, 'Reed-kah-pel-leh tsoom Hohk-voor-dee-gen Goot')
+    .replace(/\bRiedkapelle\b/g, 'Reed-kah-pel-leh');
   const rawSentences = spokenText.match(/[^.!?]+[.!?]+/g)?.map(s => s.trim()).filter(Boolean) || [spokenText];
   const chunks = [];
   for (const s of rawSentences) {
