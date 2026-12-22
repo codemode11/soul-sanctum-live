@@ -1869,10 +1869,10 @@ export default function App() {
                         {showClassicLeftMotto ? (
                           <div className="pl-0 sm:pl-[64px] xl:pl-[74px] 2xl:pl-[84px] max-w-md sm:max-w-[380px] mx-auto sm:mx-0 text-center sm:text-left">
                             <div className="flex flex-row sm:flex-col items-baseline justify-center sm:items-start gap-x-2 flex-wrap">
-                              <span className="text-sm sm:text-lg md:text-xl font-serif not-italic text-white font-semibold tracking-wide [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.92))]">
+                              <span className="text-sm sm:text-lg md:text-xl font-serif not-italic text-white font-semibold tracking-[-0.02em] [word-spacing:-0.04em] [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_8px_rgba(0,0,0,0.92))]">
                                 {mottoText}
                               </span>
-                              <span className="text-xs sm:text-base md:text-[17px] font-serif not-italic font-semibold text-[#E8C55A] tracking-wide [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_6px_rgba(0,0,0,0.95))] sm:mt-0.5">
+                              <span className="text-xs sm:text-base md:text-[17px] font-serif not-italic font-semibold lining-nums text-[#E8C55A] tracking-normal [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.98))_drop-shadow(0_2px_6px_rgba(0,0,0,0.95))] sm:mt-0.5">
                                 {mottoCitation}
                               </span>
                             </div>

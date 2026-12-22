@@ -11,6 +11,8 @@ import {
   RefreshCw,
   MapPin,
   Settings,
+  Activity,
+  ExternalLink,
 } from 'lucide-react';
 import {
   getLiturgicalDayInfo,
@@ -66,6 +68,40 @@ interface CalendarWeatherState {
   weatherCode: number;
   loading: boolean;
   error: boolean;
+}
+
+const EARTHQUAKE_SCOPE_STORAGE_KEY = 'sanctum_calendar_quake_scope_v1';
+
+interface CalendarEarthquakeEvent {
+  id: string;
+  mag: number | null;
+  place: string;
+  time: number; // epoch ms
+  depthKm: number | null;
+  url: string;
+}
+
+interface CalendarEarthquakeState {
+  todayLatest: CalendarEarthquakeEvent | null;
+  todayCount: number;
+  lastEvent: CalendarEarthquakeEvent | null;
+  loading: boolean;
+  error: boolean;
+}
+
+function formatEarthquakeTimestamp(epochMs: number): string {
+  return new Date(epochMs).toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+
+function formatEarthquakeMag(mag: number | null): string {
+  if (mag === null || Number.isNaN(mag)) return 'M—';
+  return `M${mag.toFixed(1)}`;
 }
 
 function getWeatherConditionLabel(code: number): string {
@@ -326,10 +362,138 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
     }
   }, []);
 
+  const [quakeScope, setQuakeScope] = useState<'nearby' | 'global'>(() => {
+    try {
+      return localStorage.getItem(EARTHQUAKE_SCOPE_STORAGE_KEY) === 'global'
+        ? 'global'
+        : 'nearby';
+    } catch {
+      return 'nearby';
+    }
+  });
+  const [quakeState, setQuakeState] = useState<CalendarEarthquakeState>({
+    todayLatest: null,
+    todayCount: 0,
+    lastEvent: null,
+    loading: false,
+    error: false,
+  });
+
+  const fetchEarthquakes = useCallback(
+    async (lat: number, lon: number, scope: 'nearby' | 'global') => {
+      setQuakeState((prev) => ({ ...prev, loading: true, error: false }));
+      try {
+        const now = new Date();
+        const localTodayStartMs = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate(),
+          0,
+          0,
+          0,
+          0
+        ).getTime();
+
+        const lookbackDays = scope === 'global' ? 7 : 365;
+        const startIso = new Date(
+          Date.now() - lookbackDays * 86400000
+        ).toISOString();
+
+        const params = new URLSearchParams({
+          format: 'geojson',
+          starttime: startIso,
+          orderby: 'time',
+          limit: '25',
+        });
+        if (scope === 'nearby') {
+          params.set('latitude', String(lat));
+          params.set('longitude', String(lon));
+          params.set('maxradiuskm', '500');
+        } else {
+          params.set('minmagnitude', '4.0');
+        }
+
+        const res = await fetch(
+          `https://earthquake.usgs.gov/fdsnws/event/1/query?${params.toString()}`
+        );
+        if (!res.ok) throw new Error('Earthquake fetch failed');
+        const data = await res.json();
+        const rawFeatures = Array.isArray(data?.features) ? data.features : [];
+
+        const events: CalendarEarthquakeEvent[] = rawFeatures
+          .map((f: any) => {
+            const props = f?.properties || {};
+            const coords = Array.isArray(f?.geometry?.coordinates)
+              ? f.geometry.coordinates
+              : [];
+            return {
+              id: String(f?.id || props.code || Math.random()),
+              mag: typeof props.mag === 'number' ? props.mag : null,
+              place:
+                typeof props.place === 'string' && props.place.trim()
+                  ? props.place.trim()
+                  : 'Unspecified region',
+              time: typeof props.time === 'number' ? props.time : 0,
+              depthKm:
+                typeof coords[2] === 'number' ? Math.round(coords[2]) : null,
+              url:
+                typeof props.url === 'string'
+                  ? props.url
+                  : 'https://earthquake.usgs.gov/earthquakes/map/',
+            };
+          })
+          .filter((ev: CalendarEarthquakeEvent) => ev.time > 0)
+          .sort(
+            (a: CalendarEarthquakeEvent, b: CalendarEarthquakeEvent) =>
+              b.time - a.time
+          );
+
+        const todayEvents = events.filter((ev) => ev.time >= localTodayStartMs);
+        const todayLatest = todayEvents[0] || null;
+        const lastEvent = todayLatest ? events[1] || null : events[0] || null;
+
+        setQuakeState({
+          todayLatest,
+          todayCount: todayEvents.length,
+          lastEvent,
+          loading: false,
+          error: false,
+        });
+      } catch {
+        setQuakeState((prev) => ({ ...prev, loading: false, error: true }));
+      }
+    },
+    []
+  );
+
+  const handleToggleQuakeScope = () => {
+    setQuakeScope((prev) => {
+      const next = prev === 'nearby' ? 'global' : 'nearby';
+      try {
+        localStorage.setItem(EARTHQUAKE_SCOPE_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
+
   useEffect(() => {
     if (!isOpen) return;
     fetchWeather(activeWeatherTarget.lat, activeWeatherTarget.lon);
-  }, [isOpen, activeWeatherTarget.lat, activeWeatherTarget.lon, fetchWeather]);
+    fetchEarthquakes(
+      activeWeatherTarget.lat,
+      activeWeatherTarget.lon,
+      quakeScope
+    );
+  }, [
+    isOpen,
+    activeWeatherTarget.lat,
+    activeWeatherTarget.lon,
+    quakeScope,
+    fetchWeather,
+    fetchEarthquakes,
+  ]);
 
   const handleSelectWeatherCity = (nextId: string) => {
     setWeatherCityId(nextId);
@@ -578,13 +742,13 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
         align === 'left'
           ? 'left-0 right-auto'
           : 'right-0 lg:right-[var(--sanctum-hero-right-right,0px)] left-auto'
-      } w-[320px] sm:w-[346px] lg:w-[var(--sanctum-hero-right-w,max(270px,calc((min(100vw,1420px)-84px)/3.75)))] xl:w-[var(--sanctum-hero-right-w,max(295px,calc((min(100vw,1420px)-88px)/3.85)))] lg:h-[var(--sanctum-hero-right-h,auto)] max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-96px)] overflow-y-auto flex flex-col rounded-xl bg-white border border-stone-300 p-4 sm:p-4 shadow-[0_20px_48px_rgba(28,18,12,0.22)] text-stone-900 text-left animate-fadeIn`}
+      } w-[320px] sm:w-[346px] lg:w-[var(--sanctum-hero-right-w,max(270px,calc((min(100vw,1420px)-84px)/3.75)))] xl:w-[var(--sanctum-hero-right-w,max(295px,calc((min(100vw,1420px)-88px)/3.85)))] lg:h-[var(--sanctum-hero-right-h,auto)] max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-96px)] overflow-y-auto flex flex-col rounded-xl bg-white border border-stone-300 p-3.5 sm:p-4 shadow-[0_20px_48px_rgba(28,18,12,0.22)] text-stone-900 text-left animate-fadeIn`}
     >
-      {/* Header: Title & Month Navigation */}
-      <div className="shrink-0 flex items-center justify-between border-b border-stone-200 pb-2.5">
+      {/* Header: Month & Navigation */}
+      <div className="shrink-0 flex items-center justify-between border-b border-stone-200 pb-2">
         <div>
           <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 leading-tight">
-            Catholic Calendar
+            {monthName}
           </h3>
         </div>
         <div className="flex items-center gap-1">
@@ -660,13 +824,8 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
         </div>
       </div>
 
-      {/* Month Row */}
-      <div className="shrink-0 flex items-center justify-between py-2 text-sm font-semibold text-stone-800 font-sans">
-        <span>{monthName}</span>
-      </div>
-
       {/* Days of Week Header */}
-      <div className="shrink-0 grid grid-cols-7 gap-1 text-center text-xs font-medium text-stone-500 pb-1.5 font-sans">
+      <div className="shrink-0 grid grid-cols-7 gap-1 text-center text-xs font-medium text-stone-500 pt-1.5 pb-1 font-sans">
         <span>Su</span>
         <span>Mo</span>
         <span>Tu</span>
@@ -679,7 +838,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
       {/* Days Matrix */}
       <div className="grid grid-cols-7 gap-1 lg:flex-1 lg:min-h-0 lg:auto-rows-fr font-sans tabular-nums text-xs">
         {Array.from({ length: firstDayOfWeek }).map((_, i) => (
-          <div key={`empty-${i}`} className="h-9 lg:h-full lg:min-h-[28px]" />
+          <div key={`empty-${i}`} className="h-8 lg:h-full lg:min-h-[24px]" />
         ))}
 
         {Array.from({ length: daysInMonth }).map((_, index) => {
@@ -702,7 +861,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
                 e.stopPropagation();
                 onSelectDate(dateStr);
               }}
-              className={`h-9 lg:h-full lg:min-h-[28px] flex flex-col items-center justify-center rounded-lg border transition-colors cursor-pointer ${
+              className={`h-8 lg:h-full lg:min-h-[24px] flex flex-col items-center justify-center rounded-lg border transition-colors cursor-pointer ${
                 isSelected
                   ? 'bg-[#4A2A17] text-white border-[#4A2A17] font-semibold'
                   : isToday
@@ -728,7 +887,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
 
       {/* Selected Day & Holy Rosary Summary */}
       {selectedDayInfo && (
-        <div className="shrink-0 mt-2.5 pt-2.5 border-t border-stone-200 text-xs text-stone-600 space-y-1 font-sans">
+        <div className="shrink-0 mt-2 pt-2 border-t border-stone-200 text-xs text-stone-600 space-y-0.5 font-sans">
           <div>
             <strong className="text-stone-900">Date Selected:</strong>{' '}
             {getSelectedCommemoration(
@@ -745,7 +904,7 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
       )}
 
       {/* Weather Summary */}
-      <div className="shrink-0 mt-2.5 pt-2.5 border-t border-stone-200 font-sans">
+      <div className="shrink-0 mt-2 pt-2 border-t border-stone-200 font-sans">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 min-w-0">
             {renderWeatherIcon(weather.weatherCode)}
@@ -825,6 +984,179 @@ export const LiturgicalCalendarPicker: React.FC<LiturgicalCalendarPickerProps> =
               : ''}
             {weather.humidity !== null ? ` · ${weather.humidity}%` : ''}
           </span>
+        </div>
+      </div>
+
+      {/* Earthquake Today & Last Earthquake */}
+      <div className="shrink-0 mt-2 pt-2 border-t border-stone-200 font-sans">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <Activity className="w-4 h-4 text-[#9A3412] shrink-0" />
+            <span className="text-xs font-semibold text-stone-900 truncate">
+              Earthquakes
+            </span>
+            <span className="text-[10.5px] text-stone-500 truncate">
+              {quakeScope === 'nearby'
+                ? `· ${activeWeatherTarget.name} (500 km)`
+                : '· Global (M4.0+)'}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleToggleQuakeScope();
+              }}
+              className="px-1.5 py-0.5 rounded border border-stone-200 bg-[#FBF9F5] text-[10px] font-semibold text-stone-700 hover:bg-stone-100 cursor-pointer transition-colors"
+              title="Switch between Nearby (500 km) and Global (M4.0+)"
+            >
+              {quakeScope === 'nearby' ? 'Nearby' : 'Global'}
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                fetchEarthquakes(
+                  activeWeatherTarget.lat,
+                  activeWeatherTarget.lon,
+                  quakeScope
+                );
+              }}
+              className="p-1 rounded border border-stone-200 bg-[#FBF9F5] text-stone-600 hover:bg-stone-100 hover:text-stone-900 cursor-pointer transition-colors"
+              aria-label="Refresh earthquakes"
+              title="Refresh earthquakes"
+            >
+              <RefreshCw
+                className={`w-3 h-3 ${quakeState.loading ? 'animate-spin' : ''}`}
+              />
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-1.5 space-y-1.5 text-[11px] leading-snug tabular-nums">
+          {quakeState.loading &&
+          !quakeState.todayLatest &&
+          !quakeState.lastEvent ? (
+            <div className="text-stone-500">Checking USGS seismic feed…</div>
+          ) : quakeState.error &&
+            !quakeState.todayLatest &&
+            !quakeState.lastEvent ? (
+            <div className="text-stone-500">Earthquake feed unavailable</div>
+          ) : (
+            <>
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-stone-800">
+                    Today:
+                    {quakeState.todayLatest ? (
+                      <>
+                        {' '}
+                        <span className="font-bold text-[#9A3412]">
+                          {formatEarthquakeMag(quakeState.todayLatest.mag)}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="font-normal text-stone-500">
+                        {' '}
+                        None reported today
+                      </span>
+                    )}
+                  </span>
+                  {quakeState.todayLatest && (
+                    <span
+                      className="shrink-0 text-[10px] text-stone-500"
+                      title={new Date(
+                        quakeState.todayLatest.time
+                      ).toLocaleString('en-US', {
+                        dateStyle: 'full',
+                        timeStyle: 'long',
+                      })}
+                    >
+                      {formatEarthquakeTimestamp(quakeState.todayLatest.time)}
+                      {quakeState.todayCount > 1
+                        ? ` (${quakeState.todayCount})`
+                        : ''}
+                    </span>
+                  )}
+                </div>
+                {quakeState.todayLatest && (
+                  <a
+                    href={quakeState.todayLatest.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex items-center gap-1 text-stone-600 hover:text-[#9A3412] underline decoration-stone-300 underline-offset-2 truncate"
+                    title={`${formatEarthquakeMag(quakeState.todayLatest.mag)} — ${quakeState.todayLatest.place}`}
+                  >
+                    <span className="truncate">
+                      {quakeState.todayLatest.place}
+                      {quakeState.todayLatest.depthKm !== null
+                        ? ` · ${quakeState.todayLatest.depthKm} km depth`
+                        : ''}
+                    </span>
+                    <ExternalLink className="w-2.5 h-2.5 shrink-0 text-stone-400" />
+                  </a>
+                )}
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-stone-800">
+                    {quakeState.todayLatest ? 'Previous:' : 'Last Earthquake:'}
+                    {quakeState.lastEvent ? (
+                      <>
+                        {' '}
+                        <span className="font-bold text-stone-900">
+                          {formatEarthquakeMag(quakeState.lastEvent.mag)}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="font-normal text-stone-500">
+                        {' '}
+                        {quakeState.todayLatest
+                          ? 'None prior in 365 days'
+                          : 'None in past 365 days'}
+                      </span>
+                    )}
+                  </span>
+                  {quakeState.lastEvent && (
+                    <span
+                      className="shrink-0 text-[10px] text-stone-500"
+                      title={new Date(quakeState.lastEvent.time).toLocaleString(
+                        'en-US',
+                        {
+                          dateStyle: 'full',
+                          timeStyle: 'long',
+                        }
+                      )}
+                    >
+                      {formatEarthquakeTimestamp(quakeState.lastEvent.time)}
+                    </span>
+                  )}
+                </div>
+                {quakeState.lastEvent && (
+                  <a
+                    href={quakeState.lastEvent.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex items-center gap-1 text-stone-600 hover:text-[#9A3412] underline decoration-stone-300 underline-offset-2 truncate"
+                    title={`${formatEarthquakeMag(quakeState.lastEvent.mag)} — ${quakeState.lastEvent.place}`}
+                  >
+                    <span className="truncate">
+                      {quakeState.lastEvent.place}
+                      {quakeState.lastEvent.depthKm !== null
+                        ? ` · ${quakeState.lastEvent.depthKm} km depth`
+                        : ''}
+                    </span>
+                    <ExternalLink className="w-2.5 h-2.5 shrink-0 text-stone-400" />
+                  </a>
+                )}
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>

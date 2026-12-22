@@ -65,14 +65,31 @@ async function synthChunk(text, outPath) {
 
 async function synthTTS(text, outPath) {
   const spokenText = text
-    .replace(/\bBlessed(?=\s+(?:Sacrament|Virgin|Mother|Trinity|Host|Altar|Eucharist|Carlo|Fulton|Mary|Body|Blood))/gi, 'blessid')
+    .replace(/\bBlessed(?=\s+(?:Sacrament|Virgin|Mother|Trinity|Host|Altar|Eucharist|Carlo|Fulton|Mary|Body|Blood|Raymond))/gi, 'blessid')
     .replace(/\bBruges\b/g, 'Brouge')
     .replace(/\bLiège\b/g, 'Lee-ezh')
     .replace(/\bPanteléon\b/g, 'Pahn-tay-lay-ohn')
     .replace(/\bThourotte\b/g, 'Too-rote')
     .replace(/\bTransiturus de hoc mundo\b/g, 'Trahn-see-too-roos day hoke moon-doh')
     .replace(/\bRiedkapelle zum Hochwürdigen Gut\b/g, 'Reed-kah-pel-leh tsoom Hohk-voor-dee-gen Goot')
-    .replace(/\bRiedkapelle\b/g, 'Reed-kah-pel-leh');
+    .replace(/\bRiedkapelle\b/g, 'Reed-kah-pel-leh')
+    .replace(/\bMiddleburg-Lovanio\b/g, 'Mid-dle-burg Loh-vah-nyoh')
+    .replace(/\bLouvain\b/g, 'Loo-van')
+    .replace(/\bCava de' Tirreni\b/g, 'Kah-vah day Teer-ray-nee')
+    .replace(/\bSantuario di Monte Castello\b/g, 'Sahn-too-ah-ryoh dee Mohn-tay Kahs-tel-loh')
+    .replace(/\bMonte Castello\b/g, 'Mohn-tay Kahs-tel-loh')
+    .replace(/\bNeuvy-Saint-Sépulcre\b/g, 'Nuh-vee San Say-pewl-kruh')
+    .replace(/\bLa Rochelle\b/g, 'Lah Roh-shell')
+    .replace(/\bAdjutorium nostrum in nomine Domini\b/g, 'Ahd-yoo-toh-ree-oom noh-stroom een noh-mee-nay Doh-mee-nee')
+    .replace(/\bAndré Frémiot\b/g, 'Ahn-dray Fray-myoh')
+    .replace(/\bWeingarten\b/g, 'Vyne-gahr-ten')
+    .replace(/\bWelf\b/g, 'Velf')
+    .replace(/\bWilichon\b/g, 'Vee-lee-kon')
+    .replace(/\bDer Blutritt\b/g, 'Dare Bloot-rit')
+    .replace(/\bBlutritt\b/g, 'Bloot-rit')
+    .replace(/\bIldegarde\b/g, 'Eel-day-gar-day')
+    .replace(/\bCabitza\b/g, 'Kah-beet-sah')
+    .replace(/\bGiovanotti\b/g, 'Joh-vah-noh-tee');
   const rawSentences = spokenText.match(/[^.!?]+[.!?]+/g)?.map(s => s.trim()).filter(Boolean) || [spokenText];
   const chunks = [];
   for (const s of rawSentences) {
