@@ -1,5 +1,6 @@
 import {createRoot} from 'react-dom/client';
 import {registerSW} from 'virtual:pwa-register';
+import {SpeedInsights} from '@vercel/speed-insights/react';
 import App from './App.tsx';
 import './index.css';
 import {installGlobalCurvedQuotes} from './utils/smartQuotes';
@@ -71,5 +72,10 @@ if (typeof window !== 'undefined') {
 
 const rootEl = document.getElementById('root')!;
 installGlobalCurvedQuotes(rootEl);
-createRoot(rootEl).render(<App />);
+createRoot(rootEl).render(
+  <>
+    <App />
+    <SpeedInsights />
+  </>,
+);
 
